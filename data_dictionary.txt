@@ -1,0 +1,1092 @@
+ACTIVITY_EVENTS
+Time-ordered product views, searches, enquiries, cart events and quotes.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  session_id [INTEGER; required, FK sessions.id]  Session id.
+  product_id [INTEGER; nullable, FK products.id]  Product id.
+  external_key [VARCHAR; required]  Stable identifier from this source, scoped by source_id (events by session_id).
+  event_type [VARCHAR; required]  Event type.
+  search_query [VARCHAR; nullable]  Search query.
+  event_time [VARCHAR; required]  Event time.
+  details [JSON; required]  JSON activity metadata, synthetic label in demo.
+
+  Constraints and indexes
+CREATE TABLE activity_events (
+	id INTEGER NOT NULL, 
+	session_id INTEGER NOT NULL, 
+	product_id INTEGER, 
+	external_key VARCHAR NOT NULL, 
+	event_type VARCHAR NOT NULL, 
+	search_query VARCHAR, 
+	event_time VARCHAR NOT NULL, 
+	details JSON NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (session_id, external_key), 
+	CHECK (event_type IN ('view','search','enquiry','add_to_cart','download','quote_request')), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id), 
+	FOREIGN KEY(product_id) REFERENCES products (id)
+)
+
+BUSINESS_SIGNALS
+External business observations with event/collection times, relevance and visible conflict status.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; nullable, FK companies.id]  Company id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  external_key [VARCHAR; required]  Stable identifier from this source, scoped by source_id (events by session_id).
+  signal_type [VARCHAR; required]  Signal type.
+  title [VARCHAR; required]  Title.
+  description [TEXT; required]  Description.
+  category [VARCHAR; required]  Category.
+  source_url [VARCHAR; required]  Source url.
+  published_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  discovered_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  last_seen [VARCHAR; required]  Last confirmation or relationship observation timestamp in UTC.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  relevance [FLOAT; required]  Relevance.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  expires_at [VARCHAR; nullable]  Optional explicit UTC tender deadline or project end; effective ageing also applies.
+  location_id [INTEGER; nullable, FK locations.id]  Existing location row describing the public project or tender site.
+  project_status [VARCHAR; required, default 'unknown']  Project lifecycle separate from source signal status. Completed/withdrawn/cancelled/awarded records are inactive.
+
+  Constraints and indexes
+CREATE TABLE business_signals (
+	id INTEGER NOT NULL, 
+	company_id INTEGER, 
+	source_id INTEGER NOT NULL, 
+	external_key VARCHAR NOT NULL, 
+	signal_type VARCHAR NOT NULL, 
+	title VARCHAR NOT NULL, 
+	description TEXT NOT NULL, 
+	category VARCHAR NOT NULL, 
+	source_url VARCHAR NOT NULL, 
+	published_at VARCHAR NOT NULL, 
+	discovered_at VARCHAR NOT NULL, 
+	last_seen VARCHAR NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	relevance FLOAT NOT NULL, 
+	status VARCHAR NOT NULL, expires_at VARCHAR, location_id INTEGER REFERENCES locations(id), project_status VARCHAR NOT NULL DEFAULT 'unknown'
+ CHECK (project_status IN ('unknown','planned','active','completed','withdrawn','cancelled','awarded')), 
+	PRIMARY KEY (id), 
+	UNIQUE (source_id, external_key), 
+	CHECK (confidence BETWEEN 0 AND 1 AND relevance BETWEEN 0 AND 1), 
+	CHECK (status IN ('active','conflicting','expired')), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+CHANGE_LOG
+Field-level changes for mutable imports, including prior and new JSON values.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  entity_id [INTEGER; required, FK entities.id]  Entity id.
+  field_name [VARCHAR; required]  Field name.
+  old_value [JSON; nullable]  Old value.
+  new_value [JSON; nullable]  New value.
+  changed_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+
+  Constraints and indexes
+CREATE TABLE change_log (
+	id INTEGER NOT NULL, 
+	entity_id INTEGER NOT NULL, 
+	field_name VARCHAR NOT NULL, 
+	old_value JSON, 
+	new_value JSON, 
+	changed_at VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(entity_id) REFERENCES entities (id) ON DELETE CASCADE
+)
+
+COMPANIES
+Canonical business accounts, current classification and identity confidence.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  legal_name [VARCHAR; required]  Legal name.
+  normalized_name [VARCHAR; required]  Lowercase letters/digits after removing common company legal suffixes.
+  industry [VARCHAR; nullable]  Industry.
+  description [TEXT; nullable]  Description.
+  website [VARCHAR; nullable]  Website.
+  company_size [VARCHAR; nullable]  Company size.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  identity_confidence [FLOAT; required]  Confidence weight for the canonical account in [0,1].
+  verification_status [VARCHAR; required]  Observed, inferred, unverified or synthetic label. Demo defaults to synthetic.
+  updated_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+
+  Constraints and indexes
+CREATE TABLE companies (
+	id INTEGER NOT NULL, 
+	legal_name VARCHAR NOT NULL, 
+	normalized_name VARCHAR NOT NULL, 
+	industry VARCHAR, 
+	description TEXT, 
+	website VARCHAR, 
+	company_size VARCHAR, 
+	status VARCHAR NOT NULL, 
+	identity_confidence FLOAT NOT NULL, 
+	verification_status VARCHAR NOT NULL, 
+	updated_at VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	CHECK (identity_confidence BETWEEN 0 AND 1), 
+	FOREIGN KEY(id) REFERENCES entities (id)
+)
+
+COMPANY_CAPABILITIES
+Evidence-backed specialisations, technical/manufacturing/service capabilities, coverage, certifications and experience.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; required, FK companies.id]  Company id.
+  kind [VARCHAR; required]  Kind.
+  name [VARCHAR; required]  Name.
+  details [TEXT; nullable]  JSON activity metadata, synthetic label in demo.
+  evidence_id [INTEGER; required, FK evidence.id]  Evidence id.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  state [VARCHAR; required]  State.
+  last_verified [VARCHAR; required]  UTC time the role, capability or offering was last confirmed.
+
+  Constraints and indexes
+CREATE TABLE company_capabilities (
+	id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	kind VARCHAR NOT NULL, 
+	name VARCHAR NOT NULL, 
+	details TEXT, 
+	evidence_id INTEGER NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	state VARCHAR NOT NULL, 
+	last_verified VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (company_id, kind, name, evidence_id), 
+	CHECK (kind IN ('specialisation','technical','manufacturing','service','coverage','certification','experience')), 
+	CHECK (state IN ('supported','denied','conflicting','unknown')), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id)
+)
+
+COMPANY_IDENTIFIERS
+Source-attributed canonical search identifiers, preserving original and normalized values.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; required, FK companies.id]  Company id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  kind [VARCHAR; required]  Kind.
+  original_value [VARCHAR; required]  Original source identifier, retained separately from normalized search value.
+  normalized_value [VARCHAR; required]  Normalized value.
+  verified [BOOLEAN; required]  Verified.
+  first_seen [VARCHAR; required]  First collection or relationship observation timestamp in UTC.
+  last_seen [VARCHAR; required]  Last confirmation or relationship observation timestamp in UTC.
+
+  Constraints and indexes
+CREATE TABLE company_identifiers (
+	id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	source_id INTEGER NOT NULL, 
+	kind VARCHAR NOT NULL, 
+	original_value VARCHAR NOT NULL, 
+	normalized_value VARCHAR NOT NULL, 
+	verified BOOLEAN NOT NULL, 
+	first_seen VARCHAR NOT NULL, 
+	last_seen VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+COMPANY_OFFERINGS
+Existing catalogue products offered by a particular supplier, with evidence.
+
+  company_id [INTEGER; required, PK, FK companies.id]  Company id.
+  product_id [INTEGER; required, PK, FK products.id]  Product id.
+  evidence_id [INTEGER; required, FK evidence.id]  Evidence id.
+  last_verified [VARCHAR; required]  UTC time the role, capability or offering was last confirmed.
+
+  Constraints and indexes
+CREATE TABLE company_offerings (
+	company_id INTEGER NOT NULL, 
+	product_id INTEGER NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	last_verified VARCHAR NOT NULL, 
+	PRIMARY KEY (company_id, product_id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(product_id) REFERENCES products (id), 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id)
+)
+
+COMPANY_RECORDS
+Original fragmented business records, source keys, raw and normalized identifiers.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  external_key [VARCHAR; required]  Stable identifier from this source, scoped by source_id (events by session_id).
+  raw_name [VARCHAR; nullable]  Original source name, retained before normalization.
+  normalized_name [VARCHAR; nullable]  Lowercase letters/digits after removing common company legal suffixes.
+  raw_gstin [VARCHAR; nullable]  Original source gstin, retained before normalization.
+  gstin [VARCHAR; nullable]  Gstin.
+  raw_email [VARCHAR; nullable]  Original source email, retained before normalization.
+  domain [VARCHAR; nullable]  Domain.
+  raw_phone [VARCHAR; nullable]  Original source phone, retained before normalization.
+  phone [VARCHAR; nullable]  Phone.
+  raw_address [VARCHAR; nullable]  Original source address, retained before normalization.
+  pin_code [VARCHAR; nullable]  Pin code.
+  observed_at [VARCHAR; required]  UTC event/fact observation time, distinct from collection/import time.
+  imported_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+
+  Constraints and indexes
+CREATE TABLE company_records (
+	id INTEGER NOT NULL, 
+	source_id INTEGER NOT NULL, 
+	external_key VARCHAR NOT NULL, 
+	raw_name VARCHAR, 
+	normalized_name VARCHAR, 
+	raw_gstin VARCHAR, 
+	gstin VARCHAR, 
+	raw_email VARCHAR, 
+	domain VARCHAR, 
+	raw_phone VARCHAR, 
+	phone VARCHAR, 
+	raw_address VARCHAR, 
+	pin_code VARCHAR, 
+	observed_at VARCHAR NOT NULL, 
+	imported_at VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (source_id, external_key), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+COMPANY_ROLES
+Multiple source-evidenced industrial business roles per company.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; required, FK companies.id]  Company id.
+  role [VARCHAR; required]  Role.
+  evidence_id [INTEGER; required, FK evidence.id]  Evidence id.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  last_verified [VARCHAR; required]  UTC time the role, capability or offering was last confirmed.
+
+  Constraints and indexes
+CREATE TABLE company_roles (
+	id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	role VARCHAR NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	last_verified VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (company_id, role, evidence_id), 
+	CHECK (role IN ('manufacturer','oem','supplier','distributor','dealer','system_integrator','industrial_service_provider','customer')), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id)
+)
+
+CONTACTS
+Minimal business contact details with source, purpose and retention deadline.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; nullable, FK companies.id]  Company id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  full_name [VARCHAR; nullable]  Full name.
+  designation [VARCHAR; nullable]  Designation.
+  work_email [VARCHAR; nullable]  Work email.
+  phone [VARCHAR; nullable]  Phone.
+  purpose [VARCHAR; required]  Purpose.
+  retain_until [VARCHAR; required]  UTC retention deadline. Enforced by a future application retention job.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+
+  Constraints and indexes
+CREATE TABLE contacts (
+	id INTEGER NOT NULL, 
+	company_id INTEGER, 
+	source_id INTEGER NOT NULL, 
+	full_name VARCHAR, 
+	designation VARCHAR, 
+	work_email VARCHAR, 
+	phone VARCHAR, 
+	purpose VARCHAR NOT NULL, 
+	retain_until VARCHAR NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	PRIMARY KEY (id), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+ENTITIES
+Shared primary-key registry supporting extensible evidence and graph foreign keys.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  kind [VARCHAR; required]  Kind.
+  created_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+
+  Constraints and indexes
+CREATE TABLE entities (
+	id INTEGER NOT NULL, 
+	kind VARCHAR NOT NULL, 
+	created_at VARCHAR NOT NULL, 
+	PRIMARY KEY (id)
+)
+
+EVIDENCE
+Source-attributed claims, supporting text, confidence, observed and first/last collection times.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  entity_id [INTEGER; required, FK entities.id]  Entity id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  attribute_name [VARCHAR; required]  Attribute name.
+  observed_value [VARCHAR; required]  Claim value retained separately from canonical company fields.
+  supporting_text [TEXT; required]  Supporting text.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  verification_status [VARCHAR; required]  Observed, inferred, unverified or synthetic label. Demo defaults to synthetic.
+  observed_at [VARCHAR; required]  UTC event/fact observation time, distinct from collection/import time.
+  first_seen [VARCHAR; required]  First collection or relationship observation timestamp in UTC.
+  last_seen [VARCHAR; required]  Last confirmation or relationship observation timestamp in UTC.
+
+  Constraints and indexes
+CREATE TABLE evidence (
+	id INTEGER NOT NULL, 
+	entity_id INTEGER NOT NULL, 
+	source_id INTEGER NOT NULL, 
+	attribute_name VARCHAR NOT NULL, 
+	observed_value VARCHAR NOT NULL, 
+	supporting_text TEXT NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	verification_status VARCHAR NOT NULL, 
+	observed_at VARCHAR NOT NULL, 
+	first_seen VARCHAR NOT NULL, 
+	last_seen VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	CHECK (last_seen >= first_seen), 
+	FOREIGN KEY(entity_id) REFERENCES entities (id) ON DELETE CASCADE, 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+GRAPH_EDGES
+Persisted evidence-backed relationships, FK endpoints, time validity and confidence.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  source_entity_id [INTEGER; required, FK entities.id]  Source entity id.
+  target_entity_id [INTEGER; required, FK entities.id]  Target entity id.
+  relationship_type [VARCHAR; required]  Relationship type.
+  evidence_id [INTEGER; required, FK evidence.id]  Evidence id.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  first_seen [VARCHAR; required]  First collection or relationship observation timestamp in UTC.
+  last_seen [VARCHAR; required]  Last confirmation or relationship observation timestamp in UTC.
+  valid_to [VARCHAR; nullable]  UTC expiry of a superseded relationship, NULL while active.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  confidence_status [VARCHAR; required, default 'probable']  Verified, probable, uncertain or rejected relationship confidence state.
+  relationship_kind [VARCHAR; required, default 'observed']  Observed business relationship or suggested sales opportunity. Suggestions cannot be verified.
+  recommendation_id [INTEGER; nullable, FK prospect_recommendations.id]  Trace from a suggested graph edge to the stored prospective customer recommendation.
+
+  Constraints and indexes
+CREATE TABLE graph_edges (
+	id INTEGER NOT NULL, 
+	source_entity_id INTEGER NOT NULL, 
+	target_entity_id INTEGER NOT NULL, 
+	relationship_type VARCHAR NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	first_seen VARCHAR NOT NULL, 
+	last_seen VARCHAR NOT NULL, 
+	valid_to VARCHAR, 
+	status VARCHAR NOT NULL, confidence_status VARCHAR NOT NULL DEFAULT 'probable'
+ CHECK (confidence_status IN ('verified','probable','uncertain','rejected')), relationship_kind VARCHAR NOT NULL DEFAULT 'observed'
+ CHECK (relationship_kind IN ('observed','suggested')), recommendation_id INTEGER REFERENCES prospect_recommendations(id), 
+	PRIMARY KEY (id), 
+	UNIQUE (source_entity_id, target_entity_id, relationship_type, evidence_id), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	CHECK (last_seen >= first_seen), 
+	FOREIGN KEY(source_entity_id) REFERENCES entities (id) ON DELETE CASCADE, 
+	FOREIGN KEY(target_entity_id) REFERENCES entities (id) ON DELETE CASCADE, 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id) ON DELETE CASCADE
+)
+
+IDENTITY_MATCH_EVIDENCE
+Foreign-key associations from identity decisions to original source observations.
+
+  match_id [INTEGER; required, PK, FK identity_matches.id]  Match id.
+  evidence_id [INTEGER; required, PK, FK evidence.id]  Evidence id.
+
+  Constraints and indexes
+CREATE TABLE identity_match_evidence (
+	match_id INTEGER NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	PRIMARY KEY (match_id, evidence_id), 
+	FOREIGN KEY(match_id) REFERENCES identity_matches (id), 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id) ON DELETE CASCADE
+)
+
+IDENTITY_MATCHES
+Pairwise suggested, accepted, rejected or review decisions and weighted component explanations.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  record_a [INTEGER; required, FK company_records.id]  Record a.
+  record_b [INTEGER; required, FK company_records.id]  Record b.
+  score [FLOAT; required]  Rule-derived rank score. Opportunities use [0,100], identity matches [0,1].
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  reasons [JSON; required]  JSON explanation, including weighted comparisons or recommendation reasons.
+  created_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  reviewed_at [VARCHAR; nullable]  UTC ISO 8601 timestamp.
+
+  Constraints and indexes
+CREATE TABLE identity_matches (
+	id INTEGER NOT NULL, 
+	record_a INTEGER NOT NULL, 
+	record_b INTEGER NOT NULL, 
+	score FLOAT NOT NULL, 
+	status VARCHAR NOT NULL, 
+	reasons JSON NOT NULL, 
+	created_at VARCHAR NOT NULL, 
+	reviewed_at VARCHAR, 
+	PRIMARY KEY (id), 
+	UNIQUE (record_a, record_b), 
+	CHECK (record_a < record_b), 
+	CHECK (score BETWEEN 0 AND 1), 
+	CHECK (status IN ('accepted','rejected','needs_review','suggested')), 
+	FOREIGN KEY(record_a) REFERENCES company_records (id), 
+	FOREIGN KEY(record_b) REFERENCES company_records (id)
+)
+
+INGESTION_RUNS
+Durable run status, counts and failure type, including rolled-back imports.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  started_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  completed_at [VARCHAR; nullable]  UTC ISO 8601 timestamp.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  processed [INTEGER; required]  Processed.
+  error [TEXT; nullable]  Error.
+
+  Constraints and indexes
+CREATE TABLE ingestion_runs (
+	id INTEGER NOT NULL, 
+	source_id INTEGER NOT NULL, 
+	started_at VARCHAR NOT NULL, 
+	completed_at VARCHAR, 
+	status VARCHAR NOT NULL, 
+	processed INTEGER NOT NULL, 
+	error TEXT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+LOCATIONS
+Registered, office, warehouse or shipping location per account, primary flag and source.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; required, FK companies.id]  Company id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  address_type [VARCHAR; required]  Address type.
+  address_line [VARCHAR; nullable]  Address line.
+  city [VARCHAR; nullable]  City.
+  district [VARCHAR; nullable]  District.
+  state [VARCHAR; nullable]  State.
+  country [VARCHAR; required]  Country.
+  pin_code [VARCHAR; nullable]  Pin code.
+  latitude [FLOAT; nullable]  Latitude.
+  longitude [FLOAT; nullable]  Longitude.
+  is_primary [BOOLEAN; required]  Is primary.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  observed_at [VARCHAR; required]  UTC event/fact observation time, distinct from collection/import time.
+
+  Constraints and indexes
+CREATE TABLE locations (
+	id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	source_id INTEGER NOT NULL, 
+	address_type VARCHAR NOT NULL, 
+	address_line VARCHAR, 
+	city VARCHAR, 
+	district VARCHAR, 
+	state VARCHAR, 
+	country VARCHAR NOT NULL, 
+	pin_code VARCHAR, 
+	latitude FLOAT, 
+	longitude FLOAT, 
+	is_primary BOOLEAN NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	observed_at VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	CHECK (pin_code IS NULL OR (length(pin_code)=6 AND pin_code NOT GLOB '*[^0-9]*')), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+OPPORTUNITIES
+Current inferred company/product recommendations with scores, components and cutoff time.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; required, FK companies.id]  Company id.
+  product_id [INTEGER; required, FK products.id]  Product id.
+  score [FLOAT; required]  Rule-derived rank score. Opportunities use [0,100], identity matches [0,1].
+  category [VARCHAR; required]  Category.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  reasons [JSON; required]  JSON explanation, including weighted comparisons or recommendation reasons.
+  components [JSON; required]  JSON values of deterministic scoring components or comparisons.
+  generated_at [VARCHAR; required]  UTC time the rule output was computed.
+  as_of [VARCHAR; required]  Event-time cutoff used for the latest recommendation computation.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  is_product_gap [BOOLEAN; required, default 0]  True when no completed purchase of this product exists at the recommendation cutoff.
+
+  Constraints and indexes
+CREATE TABLE opportunities (
+	id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	product_id INTEGER NOT NULL, 
+	score FLOAT NOT NULL, 
+	category VARCHAR NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	reasons JSON NOT NULL, 
+	components JSON NOT NULL, 
+	generated_at VARCHAR NOT NULL, 
+	as_of VARCHAR NOT NULL, 
+	status VARCHAR NOT NULL, is_product_gap BOOLEAN NOT NULL DEFAULT 0, 
+	PRIMARY KEY (id), 
+	UNIQUE (company_id, product_id), 
+	CHECK (score BETWEEN 0 AND 100), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(product_id) REFERENCES products (id)
+)
+
+OPPORTUNITY_EVIDENCE
+Supporting evidence rows and their allocated scoring contributions.
+
+  opportunity_id [INTEGER; required, PK, FK opportunities.id]  Opportunity id.
+  evidence_id [INTEGER; required, PK, FK evidence.id]  Evidence id.
+  contribution [FLOAT; required]  Allocated contribution of this evidence to the opportunity score.
+  explanation [VARCHAR; required]  Explanation.
+  is_current [BOOLEAN; required, default 1]  Current supporting evidence flag. Earlier evidence links remain for historical review.
+  component [VARCHAR; required, default 'legacy']  Component.
+
+  Constraints and indexes
+CREATE TABLE opportunity_evidence (
+	opportunity_id INTEGER NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	contribution FLOAT NOT NULL, 
+	explanation VARCHAR NOT NULL, is_current BOOLEAN NOT NULL DEFAULT 1, component VARCHAR NOT NULL DEFAULT 'legacy', 
+	PRIMARY KEY (opportunity_id, evidence_id), 
+	FOREIGN KEY(opportunity_id) REFERENCES opportunities (id) ON DELETE CASCADE, 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id) ON DELETE CASCADE
+)
+
+OPPORTUNITY_REVISIONS
+Append-only snapshots of recommendation scores, explanations, evidence and actions.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  opportunity_id [INTEGER; required, FK opportunities.id]  Opportunity id.
+  as_of [VARCHAR; required]  Event-time cutoff used for the latest recommendation computation.
+  recorded_at [VARCHAR; required]  UTC time this version was retained.
+  fingerprint [VARCHAR; required]  Stable recommendation payload hash preventing duplicate identical revisions.
+  payload [JSON; required]  JSON snapshot of recommendation fields, evidence allocations and suggested action.
+
+  Constraints and indexes
+CREATE TABLE opportunity_revisions (
+	id INTEGER NOT NULL, 
+	opportunity_id INTEGER NOT NULL, 
+	as_of VARCHAR NOT NULL, 
+	recorded_at VARCHAR NOT NULL, 
+	fingerprint VARCHAR NOT NULL, 
+	payload JSON NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (opportunity_id, fingerprint), 
+	FOREIGN KEY(opportunity_id) REFERENCES opportunities (id) ON DELETE CASCADE
+)
+
+ORDER_ITEMS
+Historical order lines with immutable price, quantity, discount and exact subtotal.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  order_id [INTEGER; required, FK orders.id]  Order id.
+  product_id [INTEGER; required, FK products.id]  Product id.
+  line_number [INTEGER; required]  Line number.
+  quantity [INTEGER; required]  Quantity.
+  unit_price_paise [INTEGER; required]  Integer amount in INR paise.
+  discount_paise [INTEGER; required]  Total discount for the line in paise, never a percentage.
+  subtotal_paise [INTEGER; required]  quantity * unit_price_paise - discount_paise.
+
+  Constraints and indexes
+CREATE TABLE order_items (
+	id INTEGER NOT NULL, 
+	order_id INTEGER NOT NULL, 
+	product_id INTEGER NOT NULL, 
+	line_number INTEGER NOT NULL, 
+	quantity INTEGER NOT NULL, 
+	unit_price_paise INTEGER NOT NULL, 
+	discount_paise INTEGER NOT NULL, 
+	subtotal_paise INTEGER NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (order_id, line_number), 
+	CHECK (quantity > 0), 
+	CHECK (unit_price_paise >= 0 AND discount_paise >= 0), 
+	CHECK (subtotal_paise = quantity * unit_price_paise - discount_paise AND subtotal_paise >= 0), 
+	FOREIGN KEY(order_id) REFERENCES orders (id), 
+	FOREIGN KEY(product_id) REFERENCES products (id)
+)
+
+ORDERS
+Historical source-linked order header, billing/shipping locations, GSTIN and total.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  record_id [INTEGER; required, FK company_records.id]  Record id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  external_key [VARCHAR; required]  Stable identifier from this source, scoped by source_id (events by session_id).
+  order_number [VARCHAR; required]  Order number.
+  invoice_gstin [VARCHAR; nullable]  Identifier supplied on that historical invoice, nullable when absent.
+  billing_location_id [INTEGER; nullable, FK locations.id]  Billing location id.
+  shipping_location_id [INTEGER; nullable, FK locations.id]  Shipping location id.
+  order_date [VARCHAR; required]  Order date.
+  observed_at [VARCHAR; required]  UTC event/fact observation time, distinct from collection/import time.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  total_paise [INTEGER; required]  Sum of line subtotals. Importer validates equality atomically.
+  currency [VARCHAR; required]  INR in this MVP. Cross-currency totals require conversion before enabling other currencies.
+  seller_company_id [INTEGER; nullable, FK companies.id]  Supplier that received the order. NULL means unresolved attribution, never a proven new lead.
+
+  Constraints and indexes
+CREATE TABLE orders (
+	id INTEGER NOT NULL, 
+	record_id INTEGER NOT NULL, 
+	source_id INTEGER NOT NULL, 
+	external_key VARCHAR NOT NULL, 
+	order_number VARCHAR NOT NULL, 
+	invoice_gstin VARCHAR, 
+	billing_location_id INTEGER, 
+	shipping_location_id INTEGER, 
+	order_date VARCHAR NOT NULL, 
+	observed_at VARCHAR NOT NULL, 
+	status VARCHAR NOT NULL, 
+	total_paise INTEGER NOT NULL, 
+	currency VARCHAR NOT NULL, seller_company_id INTEGER REFERENCES companies(id), 
+	PRIMARY KEY (id), 
+	UNIQUE (source_id, external_key), 
+	CHECK (total_paise >= 0), 
+	CHECK (status IN ('paid','fulfilled','cancelled','draft')), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(record_id) REFERENCES company_records (id), 
+	FOREIGN KEY(source_id) REFERENCES sources (id), 
+	FOREIGN KEY(billing_location_id) REFERENCES locations (id), 
+	FOREIGN KEY(shipping_location_id) REFERENCES locations (id)
+)
+
+PRIVACY_REQUESTS
+Deletion audit containing aggregate counts without subject identifiers.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  completed_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  deleted_contacts [INTEGER; required]  Deleted contacts.
+  redacted_sessions [INTEGER; required]  Redacted sessions.
+  purpose [VARCHAR; required]  Purpose.
+
+  Constraints and indexes
+CREATE TABLE privacy_requests (
+	id INTEGER NOT NULL, 
+	completed_at VARCHAR NOT NULL, 
+	deleted_contacts INTEGER NOT NULL, 
+	redacted_sessions INTEGER NOT NULL, 
+	purpose VARCHAR NOT NULL, 
+	PRIMARY KEY (id)
+)
+
+PRODUCT_CATEGORIES
+Unique category entities for the existing knowledge graph.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  name [VARCHAR; required]  Name.
+
+  Constraints and indexes
+CREATE TABLE product_categories (
+	id INTEGER NOT NULL, 
+	name VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	UNIQUE (name)
+)
+
+PRODUCTS
+Supplier catalogue with SKU, technical specifications and current paise price.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  sku [VARCHAR; required]  Sku.
+  name [VARCHAR; required]  Name.
+  category [VARCHAR; required]  Category.
+  subcategory [VARCHAR; nullable]  Subcategory.
+  brand [VARCHAR; nullable]  Brand.
+  description [TEXT; nullable]  Description.
+  specifications [JSON; required]  JSON product specifications such as voltage, payload, interface and capacity.
+  hsn_code [VARCHAR; nullable]  Hsn code.
+  unit_price_paise [INTEGER; required]  Integer amount in INR paise.
+  stock_status [VARCHAR; required]  Stock status.
+  category_id [INTEGER; nullable, FK product_categories.id]  Normalized graph category entity, linked without altering the original category text.
+
+  Constraints and indexes
+CREATE TABLE products (
+	id INTEGER NOT NULL, 
+	sku VARCHAR NOT NULL, 
+	name VARCHAR NOT NULL, 
+	category VARCHAR NOT NULL, 
+	subcategory VARCHAR, 
+	brand VARCHAR, 
+	description TEXT, 
+	specifications JSON NOT NULL, 
+	hsn_code VARCHAR, 
+	unit_price_paise INTEGER NOT NULL, 
+	stock_status VARCHAR NOT NULL, category_id INTEGER REFERENCES product_categories(id), 
+	PRIMARY KEY (id), 
+	CHECK (unit_price_paise >= 0), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	UNIQUE (sku)
+)
+
+PROJECT_REQUIREMENTS
+Versioned inferred project and tender requirements extracted from existing business signals.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  signal_id [INTEGER; required, FK business_signals.id]  Signal id.
+  category [VARCHAR; required]  Category.
+  requirement_text [TEXT; required]  Rule explanation describing the possible project requirement.
+  extraction_method [VARCHAR; required]  Deterministic extraction rule version.
+  content_hash [VARCHAR; required]  Deterministic signature of source project content and associated account.
+  relevance [FLOAT; required]  Relevance.
+  evidence_id [INTEGER; required, FK evidence.id]  Evidence id.
+  valid_from [VARCHAR; required]  UTC start of this extracted requirement version.
+  valid_to [VARCHAR; nullable]  UTC expiry of a superseded relationship, NULL while active.
+
+  Constraints and indexes
+CREATE TABLE project_requirements (
+	id INTEGER NOT NULL, 
+	signal_id INTEGER NOT NULL, 
+	category VARCHAR NOT NULL, 
+	requirement_text TEXT NOT NULL, 
+	extraction_method VARCHAR NOT NULL, 
+	content_hash VARCHAR NOT NULL, 
+	relevance FLOAT NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	valid_from VARCHAR NOT NULL, 
+	valid_to VARCHAR, 
+	PRIMARY KEY (id), 
+	UNIQUE (signal_id, category, content_hash), 
+	CHECK (relevance BETWEEN 0 AND 1), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(signal_id) REFERENCES business_signals (id), 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id)
+)
+
+PROSPECT_EVALUATIONS
+Versioned discovery runs with weights, policy, cutoff and complete request context.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  request_id [INTEGER; required, FK prospect_requests.id]  Request id.
+  evaluation_key [VARCHAR; required]  Evaluation key.
+  evaluated_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  as_of [VARCHAR; required]  Event-time cutoff used for the latest recommendation computation.
+  scoring_method [VARCHAR; required]  Scoring method.
+  weights [JSON; required]  Weights.
+  freshness_policy [JSON; required]  Freshness policy.
+  request_snapshot [JSON; required]  Immutable request configuration plus effective catalogue, reference customers and exclusions.
+  exclusions [JSON; required]  Exclusions.
+
+  Constraints and indexes
+CREATE TABLE prospect_evaluations (
+	id INTEGER NOT NULL, 
+	request_id INTEGER NOT NULL, 
+	evaluation_key VARCHAR NOT NULL, 
+	evaluated_at VARCHAR NOT NULL, 
+	as_of VARCHAR NOT NULL, 
+	scoring_method VARCHAR NOT NULL, 
+	weights JSON NOT NULL, 
+	freshness_policy JSON NOT NULL, 
+	request_snapshot JSON NOT NULL, 
+	exclusions JSON NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (request_id, evaluation_key), 
+	FOREIGN KEY(request_id) REFERENCES prospect_requests (id)
+)
+
+PROSPECT_RECOMMENDATION_EVIDENCE
+Factor-specific associations from recommended companies to source observations.
+
+  recommendation_id [INTEGER; required, PK, FK prospect_recommendations.id]  Trace from a suggested graph edge to the stored prospective customer recommendation.
+  evidence_id [INTEGER; required, PK, FK evidence.id]  Evidence id.
+  factor [VARCHAR; required, PK]  Factor.
+
+  Constraints and indexes
+CREATE TABLE prospect_recommendation_evidence (
+	recommendation_id INTEGER NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	factor VARCHAR NOT NULL, 
+	PRIMARY KEY (recommendation_id, evidence_id, factor), 
+	FOREIGN KEY(recommendation_id) REFERENCES prospect_recommendations (id), 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id)
+)
+
+PROSPECT_RECOMMENDATIONS
+Ranked potential customers, measured factors, uncertainty and evidence-backed explanations.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  evaluation_id [INTEGER; required, FK prospect_evaluations.id]  Evaluation id.
+  company_id [INTEGER; required, FK companies.id]  Company id.
+  rank [INTEGER; required]  Rank.
+  score [FLOAT; required]  Rule-derived rank score. Opportunities use [0,100], identity matches [0,1].
+  factors [JSON; required]  JSON measured fit factors in [0,1]. Missing factors remain null.
+  strengths [JSON; required]  Strengths.
+  limitations [JSON; required]  Limitations.
+  missing_information [JSON; required]  Explicit unknown fields and capability confirmations requiring follow-up.
+  explanation [TEXT; required]  Explanation.
+  business_potential [JSON; nullable]  Optional supported opportunity value. NULL in the demo because budget/revenue is unconfirmed.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  freshness [JSON; required]  JSON signal freshness, coverage and source availability/reliability at evaluation.
+
+  Constraints and indexes
+CREATE TABLE prospect_recommendations (
+	id INTEGER NOT NULL, 
+	evaluation_id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	rank INTEGER NOT NULL, 
+	score FLOAT NOT NULL, 
+	factors JSON NOT NULL, 
+	strengths JSON NOT NULL, 
+	limitations JSON NOT NULL, 
+	missing_information JSON NOT NULL, 
+	explanation TEXT NOT NULL, 
+	business_potential JSON, 
+	confidence FLOAT NOT NULL, 
+	freshness JSON NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (evaluation_id, company_id), 
+	UNIQUE (evaluation_id, rank), 
+	CHECK (rank > 0 AND score BETWEEN 0 AND 100 AND confidence BETWEEN 0 AND 1), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(evaluation_id) REFERENCES prospect_evaluations (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id)
+)
+
+PROSPECT_REQUEST_COMPANIES
+Foreign-key company exclusions and reference customers for a request.
+
+  request_id [INTEGER; required, PK, FK prospect_requests.id]  Request id.
+  company_id [INTEGER; required, PK, FK companies.id]  Company id.
+  purpose [VARCHAR; required, PK]  Purpose.
+
+  Constraints and indexes
+CREATE TABLE prospect_request_companies (
+	request_id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	purpose VARCHAR NOT NULL, 
+	PRIMARY KEY (request_id, company_id, purpose), 
+	CHECK (purpose IN ('excluded','reference_customer')), 
+	FOREIGN KEY(request_id) REFERENCES prospect_requests (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id)
+)
+
+PROSPECT_REQUEST_PRODUCTS
+Foreign-key selection of specific products for a discovery request.
+
+  request_id [INTEGER; required, PK, FK prospect_requests.id]  Request id.
+  product_id [INTEGER; required, PK, FK products.id]  Product id.
+
+  Constraints and indexes
+CREATE TABLE prospect_request_products (
+	request_id INTEGER NOT NULL, 
+	product_id INTEGER NOT NULL, 
+	PRIMARY KEY (request_id, product_id), 
+	FOREIGN KEY(request_id) REFERENCES prospect_requests (id), 
+	FOREIGN KEY(product_id) REFERENCES products (id)
+)
+
+PROSPECT_REQUESTS
+Immutable objective, target industries/regions, profiles, capabilities, exclusions and search filters.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  requesting_company_id [INTEGER; required, FK companies.id]  Business seeking prospective customers for its own catalogue and objective.
+  external_key [VARCHAR; required]  Stable identifier from this source, scoped by source_id (events by session_id).
+  objective [TEXT; required]  Objective.
+  target_industries [JSON; required]  Target industries.
+  target_regions [JSON; required]  Target regions.
+  product_categories [JSON; required]  Product categories.
+  desired_profiles [JSON; required]  Desired profiles.
+  required_criteria [JSON; required]  Capability names to evaluate. Unobserved criteria remain unknown unless strict filtering is requested.
+  excluded_criteria [JSON; required]  Excluded criteria.
+  search_filters [JSON; required]  Search filters.
+  created_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+
+  Constraints and indexes
+CREATE TABLE prospect_requests (
+	id INTEGER NOT NULL, 
+	requesting_company_id INTEGER NOT NULL, 
+	external_key VARCHAR NOT NULL, 
+	objective TEXT NOT NULL, 
+	target_industries JSON NOT NULL, 
+	target_regions JSON NOT NULL, 
+	product_categories JSON NOT NULL, 
+	desired_profiles JSON NOT NULL, 
+	required_criteria JSON NOT NULL, 
+	excluded_criteria JSON NOT NULL, 
+	search_filters JSON NOT NULL, 
+	created_at VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (requesting_company_id, external_key), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(requesting_company_id) REFERENCES companies (id)
+)
+
+RECORD_LINKS
+One active canonical mapping per original record with scored explanation.
+
+  record_id [INTEGER; required, PK, FK company_records.id]  Record id.
+  company_id [INTEGER; required, FK companies.id]  Company id.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  method [VARCHAR; required]  Method.
+  explanation [TEXT; required]  Explanation.
+  decided_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  confidence_status [VARCHAR; required, default 'probable']  Verified, probable, uncertain or rejected relationship confidence state.
+
+  Constraints and indexes
+CREATE TABLE record_links (
+	record_id INTEGER NOT NULL, 
+	company_id INTEGER NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	method VARCHAR NOT NULL, 
+	explanation TEXT NOT NULL, 
+	decided_at VARCHAR NOT NULL, confidence_status VARCHAR NOT NULL DEFAULT 'probable'
+ CHECK (confidence_status IN ('verified','probable','uncertain','rejected')), 
+	PRIMARY KEY (record_id), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	FOREIGN KEY(record_id) REFERENCES company_records (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id)
+)
+
+REQUIREMENT_PRODUCT_MATCHES
+Catalogue product matches for extracted requirements, with relevance and evidence.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  requirement_id [INTEGER; required, FK project_requirements.id]  Requirement id.
+  product_id [INTEGER; required, FK products.id]  Product id.
+  relevance [FLOAT; required]  Relevance.
+  explanation [TEXT; required]  Explanation.
+  evidence_id [INTEGER; required, FK evidence.id]  Evidence id.
+  created_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+
+  Constraints and indexes
+CREATE TABLE requirement_product_matches (
+	id INTEGER NOT NULL, 
+	requirement_id INTEGER NOT NULL, 
+	product_id INTEGER NOT NULL, 
+	relevance FLOAT NOT NULL, 
+	explanation TEXT NOT NULL, 
+	evidence_id INTEGER NOT NULL, 
+	created_at VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (requirement_id, product_id), 
+	CHECK (relevance BETWEEN 0 AND 1), 
+	FOREIGN KEY(requirement_id) REFERENCES project_requirements (id), 
+	FOREIGN KEY(product_id) REFERENCES products (id), 
+	FOREIGN KEY(evidence_id) REFERENCES evidence (id)
+)
+
+SALES_ACTIONS
+Plain-language suggested action per product opportunity.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  opportunity_id [INTEGER; required, FK opportunities.id]  Opportunity id.
+  action [TEXT; required]  Action.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+
+  Constraints and indexes
+CREATE TABLE sales_actions (
+	id INTEGER NOT NULL, 
+	opportunity_id INTEGER NOT NULL, 
+	action TEXT NOT NULL, 
+	status VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (opportunity_id), 
+	FOREIGN KEY(opportunity_id) REFERENCES opportunities (id) ON DELETE CASCADE
+)
+
+SESSIONS
+Known or unresolved website journey, synthetic device/IP and resolution explanation.
+
+  id [INTEGER; required, PK, FK entities.id]  Primary identifier. Typed entity tables reuse entities.id.
+  company_id [INTEGER; nullable, FK companies.id]  Company id.
+  contact_id [INTEGER; nullable, FK contacts.id]  Contact id.
+  source_id [INTEGER; required, FK sources.id]  Source registry reference. Source availability influences recommendations.
+  external_key [VARCHAR; required]  Stable identifier from this source, scoped by source_id (events by session_id).
+  domain [VARCHAR; nullable]  Domain.
+  device_identifier [VARCHAR; nullable]  Device identifier.
+  source_ip [VARCHAR; nullable]  Synthetic reserved documentation IP in the seed.
+  device_type [VARCHAR; nullable]  Device type.
+  user_agent [VARCHAR; nullable]  User agent.
+  started_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  ended_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  resolution_status [VARCHAR; required]  Resolution status.
+  resolution_reason [TEXT; nullable]  Resolution reason.
+  confidence [FLOAT; required]  Rule or evidence weight in [0,1], uncalibrated.
+  purpose [VARCHAR; required]  Purpose.
+  retain_until [VARCHAR; required]  UTC retention deadline. Enforced by a future application retention job.
+
+  Constraints and indexes
+CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	company_id INTEGER, 
+	contact_id INTEGER, 
+	source_id INTEGER NOT NULL, 
+	external_key VARCHAR NOT NULL, 
+	domain VARCHAR, 
+	device_identifier VARCHAR, 
+	source_ip VARCHAR, 
+	device_type VARCHAR, 
+	user_agent VARCHAR, 
+	started_at VARCHAR NOT NULL, 
+	ended_at VARCHAR NOT NULL, 
+	resolution_status VARCHAR NOT NULL, 
+	resolution_reason TEXT, 
+	confidence FLOAT NOT NULL, 
+	purpose VARCHAR NOT NULL, 
+	retain_until VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (source_id, external_key), 
+	CHECK (ended_at >= started_at), 
+	CHECK (confidence BETWEEN 0 AND 1), 
+	CHECK ((company_id IS NULL AND resolution_status='unresolved') OR (company_id IS NOT NULL AND resolution_status='resolved' AND resolution_reason IS NOT NULL)), 
+	FOREIGN KEY(id) REFERENCES entities (id), 
+	FOREIGN KEY(company_id) REFERENCES companies (id), 
+	FOREIGN KEY(contact_id) REFERENCES contacts (id) ON DELETE SET NULL, 
+	FOREIGN KEY(source_id) REFERENCES sources (id)
+)
+
+SOURCES
+Permitted or synthetic source registry with reliability, availability, independence group and purpose.
+
+  id [INTEGER; required, PK]  Primary identifier. Typed entity tables reuse entities.id.
+  name [VARCHAR; required]  Name.
+  kind [VARCHAR; required]  Kind.
+  reference [VARCHAR; nullable]  Reference.
+  independence_group [VARCHAR; required]  Copies from the same source family share this group for corroboration.
+  reliability [FLOAT; required]  Reliability.
+  status [VARCHAR; required]  Lifecycle state. See schema.sql for enforced enum values where applicable.
+  collected_at [VARCHAR; required]  UTC ISO 8601 timestamp.
+  purpose [VARCHAR; required]  Purpose.
+
+  Constraints and indexes
+CREATE TABLE sources (
+	id INTEGER NOT NULL, 
+	name VARCHAR NOT NULL, 
+	kind VARCHAR NOT NULL, 
+	reference VARCHAR, 
+	independence_group VARCHAR NOT NULL, 
+	reliability FLOAT NOT NULL, 
+	status VARCHAR NOT NULL, 
+	collected_at VARCHAR NOT NULL, 
+	purpose VARCHAR NOT NULL, 
+	PRIMARY KEY (id), 
+	CHECK (reliability BETWEEN 0 AND 1), 
+	CHECK (kind IN ('internal','public','synthetic')), 
+	CHECK (status IN ('available','unreachable','retired'))
+)

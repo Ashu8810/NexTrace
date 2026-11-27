@@ -1,0 +1,5978 @@
+{
+  "label": "ALL RECORDS SYNTHETIC; fictional companies and invalid identifiers",
+  "as_of": "2026-11-26T00:00:00+00:00",
+  "companies": [
+    {
+      "code": "C00",
+      "legal_name": "RoboTech Industries Pvt Ltd",
+      "industry": "Robotics",
+      "description": "Fictional robotics business for the NexTrace demonstration.",
+      "website": "https://company-0.example",
+      "company_size": "50-200",
+      "city": "Bengaluru",
+      "district": "Bengaluru Urban",
+      "state": "Karnataka",
+      "pin_code": "560001"
+    },
+    {
+      "code": "C01",
+      "legal_name": "Asterline Controls Pvt Ltd",
+      "industry": "Industrial automation",
+      "description": "Fictional industrial automation business for the NexTrace demonstration.",
+      "website": "https://company-1.example",
+      "company_size": "50-200",
+      "city": "Chennai",
+      "district": "Chennai",
+      "state": "Tamil Nadu",
+      "pin_code": "600001"
+    },
+    {
+      "code": "C02",
+      "legal_name": "Copperwing Electronics Pvt Ltd",
+      "industry": "Electronics manufacturing",
+      "description": "Fictional electronics manufacturing business for the NexTrace demonstration.",
+      "website": "https://company-2.example",
+      "company_size": "50-200",
+      "city": "Hyderabad",
+      "district": "Hyderabad",
+      "state": "Telangana",
+      "pin_code": "500001"
+    },
+    {
+      "code": "C03",
+      "legal_name": "Torquevale Components Pvt Ltd",
+      "industry": "Automotive components",
+      "description": "Fictional automotive components business for the NexTrace demonstration.",
+      "website": "https://company-3.example",
+      "company_size": "50-200",
+      "city": "Pune",
+      "district": "Pune",
+      "state": "Maharashtra",
+      "pin_code": "411001"
+    },
+    {
+      "code": "C04",
+      "legal_name": "Skyloom Drone Systems Pvt Ltd",
+      "industry": "Drone technology",
+      "description": "Fictional drone technology business for the NexTrace demonstration.",
+      "website": "https://company-4.example",
+      "company_size": "50-200",
+      "city": "Mumbai",
+      "district": "Mumbai City",
+      "state": "Maharashtra",
+      "pin_code": "400001"
+    },
+    {
+      "code": "C05",
+      "legal_name": "Bayfield Warehouse Systems Pvt Ltd",
+      "industry": "Warehousing and logistics",
+      "description": "Fictional warehousing and logistics business for the NexTrace demonstration.",
+      "website": "https://company-5.example",
+      "company_size": "50-200",
+      "city": "New Delhi",
+      "district": "New Delhi",
+      "state": "Delhi",
+      "pin_code": "110001"
+    },
+    {
+      "code": "C06",
+      "legal_name": "Layerforge Printing Pvt Ltd",
+      "industry": "3D printing",
+      "description": "Fictional 3d printing business for the NexTrace demonstration.",
+      "website": "https://company-6.example",
+      "company_size": "50-200",
+      "city": "Coimbatore",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "pin_code": "641001"
+    },
+    {
+      "code": "C07",
+      "legal_name": "Meadow Circuit Works Pvt Ltd",
+      "industry": "Robotics",
+      "description": "Fictional robotics business for the NexTrace demonstration.",
+      "website": "https://company-7.example",
+      "company_size": "50-200",
+      "city": "Ahmedabad",
+      "district": "Ahmedabad",
+      "state": "Gujarat",
+      "pin_code": "380001"
+    },
+    {
+      "code": "C08",
+      "legal_name": "Rivetpath Automation Pvt Ltd",
+      "industry": "Industrial automation",
+      "description": "Fictional industrial automation business for the NexTrace demonstration.",
+      "website": "https://company-8.example",
+      "company_size": "50-200",
+      "city": "Bengaluru",
+      "district": "Bengaluru Urban",
+      "state": "Karnataka",
+      "pin_code": "560001"
+    },
+    {
+      "code": "C09",
+      "legal_name": "Cloudspindle Robotics Pvt Ltd",
+      "industry": "Electronics manufacturing",
+      "description": "Fictional electronics manufacturing business for the NexTrace demonstration.",
+      "website": "https://company-9.example",
+      "company_size": "50-200",
+      "city": "Chennai",
+      "district": "Chennai",
+      "state": "Tamil Nadu",
+      "pin_code": "600001"
+    },
+    {
+      "code": "C10",
+      "legal_name": "Prismrail Devices Pvt Ltd",
+      "industry": "Automotive components",
+      "description": "Fictional automotive components business for the NexTrace demonstration.",
+      "website": "https://company-10.example",
+      "company_size": "50-200",
+      "city": "Hyderabad",
+      "district": "Hyderabad",
+      "state": "Telangana",
+      "pin_code": "500001"
+    },
+    {
+      "code": "C11",
+      "legal_name": "Northgear Manufacturing Pvt Ltd",
+      "industry": "Drone technology",
+      "description": "Fictional drone technology business for the NexTrace demonstration.",
+      "website": "https://company-11.example",
+      "company_size": "50-200",
+      "city": "Pune",
+      "district": "Pune",
+      "state": "Maharashtra",
+      "pin_code": "411001"
+    },
+    {
+      "code": "C12",
+      "legal_name": "Aerovale Systems Pvt Ltd",
+      "industry": "Warehousing and logistics",
+      "description": "Fictional warehousing and logistics business for the NexTrace demonstration.",
+      "website": "https://company-12.example",
+      "company_size": "50-200",
+      "city": "Mumbai",
+      "district": "Mumbai City",
+      "state": "Maharashtra",
+      "pin_code": "400001"
+    },
+    {
+      "code": "C13",
+      "legal_name": "Dockvine Logistics Pvt Ltd",
+      "industry": "3D printing",
+      "description": "Fictional 3d printing business for the NexTrace demonstration.",
+      "website": "https://company-13.example",
+      "company_size": "50-200",
+      "city": "New Delhi",
+      "district": "New Delhi",
+      "state": "Delhi",
+      "pin_code": "110001"
+    },
+    {
+      "code": "C14",
+      "legal_name": "Printcove Labs Pvt Ltd",
+      "industry": "Robotics",
+      "description": "Fictional robotics business for the NexTrace demonstration.",
+      "website": "https://company-14.example",
+      "company_size": "50-200",
+      "city": "Coimbatore",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "pin_code": "641001"
+    },
+    {
+      "code": "C15",
+      "legal_name": "Amberloop Electronics Pvt Ltd",
+      "industry": "Industrial automation",
+      "description": "Fictional industrial automation business for the NexTrace demonstration.",
+      "website": "https://company-15.example",
+      "company_size": "50-200",
+      "city": "Ahmedabad",
+      "district": "Ahmedabad",
+      "state": "Gujarat",
+      "pin_code": "380001"
+    },
+    {
+      "code": "C16",
+      "legal_name": "Servofern Robotics Pvt Ltd",
+      "industry": "Electronics manufacturing",
+      "description": "Fictional electronics manufacturing business for the NexTrace demonstration.",
+      "website": "https://company-16.example",
+      "company_size": "50-200",
+      "city": "Bengaluru",
+      "district": "Bengaluru Urban",
+      "state": "Karnataka",
+      "pin_code": "560001"
+    },
+    {
+      "code": "C17",
+      "legal_name": "Voltmeadow Controls Pvt Ltd",
+      "industry": "Automotive components",
+      "description": "Fictional automotive components business for the NexTrace demonstration.",
+      "website": "https://company-17.example",
+      "company_size": "50-200",
+      "city": "Chennai",
+      "district": "Chennai",
+      "state": "Tamil Nadu",
+      "pin_code": "600001"
+    },
+    {
+      "code": "C18",
+      "legal_name": "Boardcrest Manufacturing Pvt Ltd",
+      "industry": "Drone technology",
+      "description": "Fictional drone technology business for the NexTrace demonstration.",
+      "website": "https://company-18.example",
+      "company_size": "50-200",
+      "city": "Hyderabad",
+      "district": "Hyderabad",
+      "state": "Telangana",
+      "pin_code": "500001"
+    },
+    {
+      "code": "C19",
+      "legal_name": "Axlebrook Components Pvt Ltd",
+      "industry": "Warehousing and logistics",
+      "description": "Fictional warehousing and logistics business for the NexTrace demonstration.",
+      "website": "https://company-19.example",
+      "company_size": "50-200",
+      "city": "Pune",
+      "district": "Pune",
+      "state": "Maharashtra",
+      "pin_code": "411001"
+    },
+    {
+      "code": "C20",
+      "legal_name": "Rotorcove Drones Pvt Ltd",
+      "industry": "3D printing",
+      "description": "Fictional 3d printing business for the NexTrace demonstration.",
+      "website": "https://company-20.example",
+      "company_size": "50-200",
+      "city": "Mumbai",
+      "district": "Mumbai City",
+      "state": "Maharashtra",
+      "pin_code": "400001"
+    },
+    {
+      "code": "C21",
+      "legal_name": "Storehaven Logistics Pvt Ltd",
+      "industry": "Robotics",
+      "description": "Fictional robotics business for the NexTrace demonstration.",
+      "website": "https://company-21.example",
+      "company_size": "50-200",
+      "city": "New Delhi",
+      "district": "New Delhi",
+      "state": "Delhi",
+      "pin_code": "110001"
+    },
+    {
+      "code": "C22",
+      "legal_name": "Stratavale Printing Pvt Ltd",
+      "industry": "Industrial automation",
+      "description": "Fictional industrial automation business for the NexTrace demonstration.",
+      "website": "https://company-22.example",
+      "company_size": "50-200",
+      "city": "Coimbatore",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "pin_code": "641001"
+    },
+    {
+      "code": "C23",
+      "legal_name": "Fluxgrove Instruments Pvt Ltd",
+      "industry": "Electronics manufacturing",
+      "description": "Fictional electronics manufacturing business for the NexTrace demonstration.",
+      "website": "https://company-23.example",
+      "company_size": "50-200",
+      "city": "Ahmedabad",
+      "district": "Ahmedabad",
+      "state": "Gujarat",
+      "pin_code": "380001"
+    }
+  ],
+  "records": [
+    {
+      "key": "C00-anchor",
+      "company": "C00",
+      "raw_name": "RoboTech Industries Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0000",
+      "raw_email": "procurement@company-0.example",
+      "raw_phone": "SYNTH-PHONE-0000",
+      "raw_address": "Synthetic industrial estate unit 1",
+      "pin_code": "560001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C00-fragment",
+      "company": null,
+      "raw_name": "Robo Tech Industries",
+      "raw_gstin": "SYNTH-GST-0000",
+      "raw_email": "sales@robotech-alias.example",
+      "raw_phone": "SYNTH-OLD-PHONE-0000",
+      "raw_address": "Synthetic old office, moved",
+      "pin_code": "560001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C01-anchor",
+      "company": "C01",
+      "raw_name": "RoboTech Industrial Services",
+      "raw_gstin": "SYNTH-GST-0001",
+      "raw_email": "purchasing@generic-mail.example",
+      "raw_phone": "SYNTH-PHONE-0001",
+      "raw_address": "Synthetic industrial estate unit 2",
+      "pin_code": "600001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C01-fragment",
+      "company": null,
+      "raw_name": "RoboTech Industrial Services Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0001",
+      "raw_email": "sales@generic-mail.example",
+      "raw_phone": "SYNTH-PHONE-0001",
+      "raw_address": "Synthetic industrial estate unit 2",
+      "pin_code": "600001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C02-anchor",
+      "company": "C02",
+      "raw_name": "Copperwing Electronics Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0002",
+      "raw_email": "procurement@company-2.example",
+      "raw_phone": "SYNTH-PHONE-0002",
+      "raw_address": "Synthetic industrial estate unit 3",
+      "pin_code": "500001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C02-fragment",
+      "company": null,
+      "raw_name": "COPPERWING ELECTRONICS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0002",
+      "raw_email": "sales@company-2.example",
+      "raw_phone": "SYNTH-PHONE-0002",
+      "raw_address": "Synthetic industrial estate unit 3",
+      "pin_code": "500001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C03-anchor",
+      "company": "C03",
+      "raw_name": "Torquevale Components Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0003",
+      "raw_email": "procurement@company-3.example",
+      "raw_phone": "SYNTH-PHONE-0003",
+      "raw_address": "Synthetic industrial estate unit 4",
+      "pin_code": "411001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C03-fragment",
+      "company": null,
+      "raw_name": "TORQUEVALE COMPONENTS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0003",
+      "raw_email": "sales@company-3.example",
+      "raw_phone": "SYNTH-PHONE-0003",
+      "raw_address": "Synthetic industrial estate unit 4",
+      "pin_code": "411001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C04-anchor",
+      "company": "C04",
+      "raw_name": "Skyloom Drone Systems Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0004",
+      "raw_email": "procurement@company-4.example",
+      "raw_phone": "SYNTH-PHONE-0004",
+      "raw_address": "Synthetic industrial estate unit 5",
+      "pin_code": "400001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C04-fragment",
+      "company": null,
+      "raw_name": "SKYLOOM DRONE SYSTEMS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0004",
+      "raw_email": "sales@company-4.example",
+      "raw_phone": "SYNTH-PHONE-0004",
+      "raw_address": "Synthetic industrial estate unit 5",
+      "pin_code": "400001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C05-anchor",
+      "company": "C05",
+      "raw_name": "Bayfield Warehouse Systems Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0005",
+      "raw_email": "procurement@company-5.example",
+      "raw_phone": "SYNTH-PHONE-0005",
+      "raw_address": "Synthetic industrial estate unit 6",
+      "pin_code": "110001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C05-fragment",
+      "company": null,
+      "raw_name": "BAYFIELD WAREHOUSE SYSTEMS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0005",
+      "raw_email": "sales@company-5.example",
+      "raw_phone": "SYNTH-PHONE-0005",
+      "raw_address": "Synthetic industrial estate unit 6",
+      "pin_code": "110001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C06-anchor",
+      "company": "C06",
+      "raw_name": "Layerforge Printing Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0006",
+      "raw_email": "procurement@company-6.example",
+      "raw_phone": "SYNTH-PHONE-0006",
+      "raw_address": "Synthetic industrial estate unit 7",
+      "pin_code": "641001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C06-fragment",
+      "company": null,
+      "raw_name": "LAYERFORGE PRINTING PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0006",
+      "raw_email": "sales@company-6.example",
+      "raw_phone": "SYNTH-PHONE-0006",
+      "raw_address": "Synthetic industrial estate unit 7",
+      "pin_code": "641001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C07-anchor",
+      "company": "C07",
+      "raw_name": "Meadow Circuit Works Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0007",
+      "raw_email": "procurement@company-7.example",
+      "raw_phone": "SYNTH-PHONE-0007",
+      "raw_address": "Synthetic industrial estate unit 8",
+      "pin_code": "380001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C07-fragment",
+      "company": null,
+      "raw_name": "MEADOW CIRCUIT WORKS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0007",
+      "raw_email": "sales@company-7.example",
+      "raw_phone": "SYNTH-PHONE-0007",
+      "raw_address": "Synthetic industrial estate unit 8",
+      "pin_code": "380001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C08-anchor",
+      "company": "C08",
+      "raw_name": "Rivetpath Automation Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0008",
+      "raw_email": "procurement@company-8.example",
+      "raw_phone": "SYNTH-PHONE-0008",
+      "raw_address": "Synthetic industrial estate unit 9",
+      "pin_code": "560001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C08-fragment",
+      "company": null,
+      "raw_name": "RIVETPATH AUTOMATION PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0008",
+      "raw_email": "sales@company-8.example",
+      "raw_phone": "SYNTH-PHONE-0008",
+      "raw_address": "Synthetic industrial estate unit 9",
+      "pin_code": "560001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C09-anchor",
+      "company": "C09",
+      "raw_name": "Cloudspindle Robotics Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0009",
+      "raw_email": "procurement@company-9.example",
+      "raw_phone": "SYNTH-PHONE-0009",
+      "raw_address": "Synthetic industrial estate unit 10",
+      "pin_code": "600001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C09-fragment",
+      "company": null,
+      "raw_name": "CLOUDSPINDLE ROBOTICS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0009",
+      "raw_email": "sales@company-9.example",
+      "raw_phone": "SYNTH-PHONE-0009",
+      "raw_address": "Synthetic industrial estate unit 10",
+      "pin_code": "600001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C10-anchor",
+      "company": "C10",
+      "raw_name": "Prismrail Devices Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0010",
+      "raw_email": "procurement@company-10.example",
+      "raw_phone": "SYNTH-PHONE-0010",
+      "raw_address": "Synthetic industrial estate unit 11",
+      "pin_code": "500001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C10-fragment",
+      "company": null,
+      "raw_name": "PRISMRAIL DEVICES PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0010",
+      "raw_email": "sales@company-10.example",
+      "raw_phone": "SYNTH-PHONE-0010",
+      "raw_address": "Synthetic industrial estate unit 11",
+      "pin_code": "500001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C11-anchor",
+      "company": "C11",
+      "raw_name": "Northgear Manufacturing Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0011",
+      "raw_email": "procurement@company-11.example",
+      "raw_phone": "SYNTH-PHONE-0011",
+      "raw_address": "Synthetic industrial estate unit 12",
+      "pin_code": "411001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C11-fragment",
+      "company": null,
+      "raw_name": "NORTHGEAR MANUFACTURING PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0011",
+      "raw_email": "sales@company-11.example",
+      "raw_phone": "SYNTH-PHONE-0011",
+      "raw_address": "Synthetic industrial estate unit 12",
+      "pin_code": "411001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C12-anchor",
+      "company": "C12",
+      "raw_name": "Aerovale Systems Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0012",
+      "raw_email": "procurement@company-12.example",
+      "raw_phone": "SYNTH-PHONE-0012",
+      "raw_address": "Synthetic industrial estate unit 13",
+      "pin_code": "400001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C12-fragment",
+      "company": null,
+      "raw_name": "AEROVALE SYSTEMS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0012",
+      "raw_email": "sales@company-12.example",
+      "raw_phone": "SYNTH-PHONE-0012",
+      "raw_address": "Synthetic industrial estate unit 13",
+      "pin_code": "400001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C13-anchor",
+      "company": "C13",
+      "raw_name": "Dockvine Logistics Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0013",
+      "raw_email": "procurement@company-13.example",
+      "raw_phone": "SYNTH-PHONE-0013",
+      "raw_address": "Synthetic industrial estate unit 14",
+      "pin_code": "110001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C13-fragment",
+      "company": null,
+      "raw_name": "DOCKVINE LOGISTICS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0013",
+      "raw_email": "sales@company-13.example",
+      "raw_phone": "SYNTH-PHONE-0013",
+      "raw_address": "Synthetic industrial estate unit 14",
+      "pin_code": "110001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C14-anchor",
+      "company": "C14",
+      "raw_name": "Printcove Labs Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0014",
+      "raw_email": "procurement@company-14.example",
+      "raw_phone": "SYNTH-PHONE-0014",
+      "raw_address": "Synthetic industrial estate unit 15",
+      "pin_code": "641001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C14-fragment",
+      "company": null,
+      "raw_name": "PRINTCOVE LABS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0014",
+      "raw_email": "sales@company-14.example",
+      "raw_phone": "SYNTH-PHONE-0014",
+      "raw_address": "Synthetic industrial estate unit 15",
+      "pin_code": "641001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C15-anchor",
+      "company": "C15",
+      "raw_name": "Amberloop Electronics Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0015",
+      "raw_email": "procurement@company-15.example",
+      "raw_phone": "SYNTH-PHONE-0015",
+      "raw_address": "Synthetic industrial estate unit 16",
+      "pin_code": "380001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C15-fragment",
+      "company": null,
+      "raw_name": "AMBERLOOP ELECTRONICS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0015",
+      "raw_email": "sales@company-15.example",
+      "raw_phone": "SYNTH-PHONE-0015",
+      "raw_address": "Synthetic industrial estate unit 16",
+      "pin_code": "380001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C16-anchor",
+      "company": "C16",
+      "raw_name": "Servofern Robotics Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0016",
+      "raw_email": "procurement@company-16.example",
+      "raw_phone": "SYNTH-PHONE-0016",
+      "raw_address": "Synthetic industrial estate unit 17",
+      "pin_code": "560001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C16-fragment",
+      "company": null,
+      "raw_name": "SERVOFERN ROBOTICS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0016",
+      "raw_email": "sales@company-16.example",
+      "raw_phone": "SYNTH-PHONE-0016",
+      "raw_address": "Synthetic industrial estate unit 17",
+      "pin_code": "560001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C17-anchor",
+      "company": "C17",
+      "raw_name": "Voltmeadow Controls Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0017",
+      "raw_email": "procurement@company-17.example",
+      "raw_phone": "SYNTH-PHONE-0017",
+      "raw_address": "Synthetic industrial estate unit 18",
+      "pin_code": "600001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C17-fragment",
+      "company": null,
+      "raw_name": "VOLTMEADOW CONTROLS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0017",
+      "raw_email": "sales@company-17.example",
+      "raw_phone": "SYNTH-PHONE-0017",
+      "raw_address": "Synthetic industrial estate unit 18",
+      "pin_code": "600001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C18-anchor",
+      "company": "C18",
+      "raw_name": "Boardcrest Manufacturing Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0018",
+      "raw_email": "procurement@company-18.example",
+      "raw_phone": "SYNTH-PHONE-0018",
+      "raw_address": "Synthetic industrial estate unit 19",
+      "pin_code": "500001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C18-fragment",
+      "company": null,
+      "raw_name": "BOARDCREST MANUFACTURING PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0018",
+      "raw_email": "sales@company-18.example",
+      "raw_phone": "SYNTH-PHONE-0018",
+      "raw_address": "Synthetic industrial estate unit 19",
+      "pin_code": "500001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C19-anchor",
+      "company": "C19",
+      "raw_name": "Axlebrook Components Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0019",
+      "raw_email": "procurement@company-19.example",
+      "raw_phone": "SYNTH-PHONE-0019",
+      "raw_address": "Synthetic industrial estate unit 20",
+      "pin_code": "411001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C19-fragment",
+      "company": null,
+      "raw_name": "AXLEBROOK COMPONENTS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0019",
+      "raw_email": "sales@company-19.example",
+      "raw_phone": "SYNTH-PHONE-0019",
+      "raw_address": "Synthetic industrial estate unit 20",
+      "pin_code": "411001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C20-anchor",
+      "company": "C20",
+      "raw_name": "Rotorcove Drones Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0020",
+      "raw_email": "procurement@company-20.example",
+      "raw_phone": "SYNTH-PHONE-0020",
+      "raw_address": "Synthetic industrial estate unit 21",
+      "pin_code": "400001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C20-fragment",
+      "company": null,
+      "raw_name": "ROTORCOVE DRONES PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0020",
+      "raw_email": "sales@company-20.example",
+      "raw_phone": "SYNTH-PHONE-0020",
+      "raw_address": "Synthetic industrial estate unit 21",
+      "pin_code": "400001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C21-anchor",
+      "company": "C21",
+      "raw_name": "Storehaven Logistics Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0021",
+      "raw_email": "procurement@company-21.example",
+      "raw_phone": "SYNTH-PHONE-0021",
+      "raw_address": "Synthetic industrial estate unit 22",
+      "pin_code": "110001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C21-fragment",
+      "company": null,
+      "raw_name": "STOREHAVEN LOGISTICS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0021",
+      "raw_email": "sales@company-21.example",
+      "raw_phone": "SYNTH-PHONE-0021",
+      "raw_address": "Synthetic industrial estate unit 22",
+      "pin_code": "110001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C22-anchor",
+      "company": "C22",
+      "raw_name": "Stratavale Printing Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0022",
+      "raw_email": "procurement@company-22.example",
+      "raw_phone": "SYNTH-PHONE-0022",
+      "raw_address": "Synthetic industrial estate unit 23",
+      "pin_code": "641001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C22-fragment",
+      "company": null,
+      "raw_name": "STRATAVALE PRINTING PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0022",
+      "raw_email": "sales@company-22.example",
+      "raw_phone": "SYNTH-PHONE-0022",
+      "raw_address": "Synthetic industrial estate unit 23",
+      "pin_code": "641001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "C23-anchor",
+      "company": "C23",
+      "raw_name": "Fluxgrove Instruments Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-0023",
+      "raw_email": "procurement@company-23.example",
+      "raw_phone": "SYNTH-PHONE-0023",
+      "raw_address": "Synthetic industrial estate unit 24",
+      "pin_code": "380001",
+      "source_id": 1,
+      "observed_at": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "key": "C23-fragment",
+      "company": null,
+      "raw_name": "FLUXGROVE INSTRUMENTS PRIVATE LIMITED",
+      "raw_gstin": "SYNTH-GST-0023",
+      "raw_email": "sales@company-23.example",
+      "raw_phone": "SYNTH-PHONE-0023",
+      "raw_address": "Synthetic industrial estate unit 24",
+      "pin_code": "380001",
+      "source_id": 2,
+      "observed_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+      "key": "similar-false",
+      "company": null,
+      "raw_name": "RoboTech Instruments Pvt Ltd",
+      "raw_gstin": "SYNTH-GST-9999",
+      "raw_email": "office@robot-other.example",
+      "raw_phone": null,
+      "raw_address": null,
+      "pin_code": "560001",
+      "source_id": 2,
+      "observed_at": "2026-11-25T00:00:00+00:00"
+    },
+    {
+      "key": "shared-pin",
+      "company": null,
+      "raw_name": "Unrelated Machine Services",
+      "raw_gstin": null,
+      "raw_email": "office@generic-mail.example",
+      "raw_phone": null,
+      "raw_address": null,
+      "pin_code": "560001",
+      "source_id": 2,
+      "observed_at": "2026-11-25T00:00:00+00:00"
+    },
+    {
+      "key": "thin",
+      "company": null,
+      "raw_name": "Robo",
+      "raw_gstin": null,
+      "raw_email": "office@generic-mail.example",
+      "raw_phone": null,
+      "raw_address": null,
+      "pin_code": null,
+      "source_id": 2,
+      "observed_at": "2026-11-25T00:00:00+00:00"
+    },
+    {
+      "key": "conflict",
+      "company": null,
+      "raw_name": "RoboTech Industries",
+      "raw_gstin": "SYNTH-GST-OTHER",
+      "raw_email": "office@company-0.example",
+      "raw_phone": null,
+      "raw_address": null,
+      "pin_code": "560001",
+      "source_id": 2,
+      "observed_at": "2026-11-25T00:00:00+00:00"
+    }
+  ],
+  "products": [
+    {
+      "sku": "SYN-000",
+      "name": "6-axis educational robot arm",
+      "category": "Robotics",
+      "unit_price_paise": 950000,
+      "specifications": {
+        "payload_kg": 2,
+        "reach_mm": 500,
+        "interface": "RS485"
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. 6-axis educational robot arm",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-001",
+      "name": "24V PLC controller",
+      "category": "Industrial automation",
+      "unit_price_paise": 185000,
+      "specifications": {
+        "inputs": 16,
+        "outputs": 8,
+        "protocol": "Modbus TCP"
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. 24V PLC controller",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-002",
+      "name": "32-bit development board",
+      "category": "Electronic components",
+      "unit_price_paise": 180000,
+      "specifications": {
+        "cpu": "Cortex M4",
+        "logic_v": 3.3
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. 32-bit development board",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-003",
+      "name": "Industrial inductive proximity sensor",
+      "category": "Sensors",
+      "unit_price_paise": 85000,
+      "specifications": {
+        "range_mm": 8,
+        "supply_v": "6-36",
+        "output": "NPN",
+        "rating": "IP67"
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. Industrial inductive proximity sensor",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-004",
+      "name": "NEMA23 stepper motor",
+      "category": "Motors",
+      "unit_price_paise": 240000,
+      "specifications": {
+        "torque_nm": 2.2,
+        "current_a": 3,
+        "step_deg": 1.8
+      },
+      "hsn_code": "8501",
+      "description": "Synthetic catalogue entry. NEMA23 stepper motor",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-005",
+      "name": "48V brushless motor driver",
+      "category": "Controllers",
+      "unit_price_paise": 460000,
+      "specifications": {
+        "peak_current_a": 30,
+        "interface": "CAN"
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. 48V brushless motor driver",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-006",
+      "name": "Quadrotor flight controller",
+      "category": "Drones",
+      "unit_price_paise": 790000,
+      "specifications": {
+        "imu": "dual",
+        "outputs": 8,
+        "voltage_v": 5
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. Quadrotor flight controller",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-007",
+      "name": "Direct-drive extrusion kit",
+      "category": "3D printing",
+      "unit_price_paise": 375000,
+      "specifications": {
+        "filament_mm": 1.75,
+        "max_temperature_c": 300
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. Direct-drive extrusion kit",
+      "brand": "NexDemo"
+    },
+    {
+      "sku": "SYN-008",
+      "name": "24V 10A industrial power supply",
+      "category": "Power systems",
+      "unit_price_paise": 290000,
+      "specifications": {
+        "output_v": 24,
+        "current_a": 10,
+        "mount": "DIN rail"
+      },
+      "hsn_code": null,
+      "description": "Synthetic catalogue entry. 24V 10A industrial power supply",
+      "brand": "NexDemo"
+    }
+  ],
+  "orders": [
+    {
+      "key": "ORD-00-00",
+      "record": "C00-anchor",
+      "company": "C00",
+      "order_date": "2026-07-09T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 2,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-00-01",
+      "record": "C00-fragment",
+      "company": "C00",
+      "order_date": "2026-08-03T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 3,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-00-02",
+      "record": "C00-anchor",
+      "company": "C00",
+      "order_date": "2026-08-28T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 4,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-01-00",
+      "record": "C01-anchor",
+      "company": "C01",
+      "order_date": "2026-07-10T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 3,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-01-01",
+      "record": "C01-fragment",
+      "company": "C01",
+      "order_date": "2026-08-04T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 4,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-01-02",
+      "record": "C01-anchor",
+      "company": "C01",
+      "order_date": "2026-08-29T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 5,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-01-03",
+      "record": "C01-fragment",
+      "company": "C01",
+      "order_date": "2026-09-23T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 6,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-02-00",
+      "record": "C02-anchor",
+      "company": "C02",
+      "order_date": "2026-07-11T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 4,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-02-01",
+      "record": "C02-fragment",
+      "company": "C02",
+      "order_date": "2026-08-05T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 5,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-02-02",
+      "record": "C02-anchor",
+      "company": "C02",
+      "order_date": "2026-08-30T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 6,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-02-03",
+      "record": "C02-fragment",
+      "company": "C02",
+      "order_date": "2026-09-24T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 7,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-02-04",
+      "record": "C02-anchor",
+      "company": "C02",
+      "order_date": "2026-10-19T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 2,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-03-00",
+      "record": "C03-anchor",
+      "company": "C03",
+      "order_date": "2026-07-12T00:00:00+00:00",
+      "status": "cancelled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 5,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-03-01",
+      "record": "C03-fragment",
+      "company": "C03",
+      "order_date": "2026-08-06T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 6,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-03-02",
+      "record": "C03-anchor",
+      "company": "C03",
+      "order_date": "2026-08-31T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 7,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-03-03",
+      "record": "C03-fragment",
+      "company": "C03",
+      "order_date": "2026-09-25T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 2,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-03-04",
+      "record": "C03-anchor",
+      "company": "C03",
+      "order_date": "2026-10-20T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 3,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-03-05",
+      "record": "C03-fragment",
+      "company": "C03",
+      "order_date": "2026-11-14T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 4,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-04-00",
+      "record": "C04-anchor",
+      "company": "C04",
+      "order_date": "2026-07-13T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 6,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 6,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-04-01",
+      "record": "C04-fragment",
+      "company": "C04",
+      "order_date": "2026-08-07T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 7,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 7,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-04-02",
+      "record": "C04-anchor",
+      "company": "C04",
+      "order_date": "2026-09-01T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 2,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 2,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-05-00",
+      "record": "C05-anchor",
+      "company": "C05",
+      "order_date": "2026-07-14T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 7,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-05-01",
+      "record": "C05-fragment",
+      "company": "C05",
+      "order_date": "2026-08-08T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 2,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-05-02",
+      "record": "C05-anchor",
+      "company": "C05",
+      "order_date": "2026-09-02T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 3,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-05-03",
+      "record": "C05-fragment",
+      "company": "C05",
+      "order_date": "2026-09-27T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 4,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-06-00",
+      "record": "C06-anchor",
+      "company": "C06",
+      "order_date": "2026-07-15T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 2,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 2,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-06-01",
+      "record": "C06-fragment",
+      "company": "C06",
+      "order_date": "2026-08-09T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 3,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 3,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-06-02",
+      "record": "C06-anchor",
+      "company": "C06",
+      "order_date": "2026-09-03T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 4,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 4,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-06-03",
+      "record": "C06-fragment",
+      "company": "C06",
+      "order_date": "2026-09-28T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 5,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 5,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-06-04",
+      "record": "C06-anchor",
+      "company": "C06",
+      "order_date": "2026-10-23T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 6,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 6,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-07-00",
+      "record": "C07-anchor",
+      "company": "C07",
+      "order_date": "2026-07-16T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 3,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-07-01",
+      "record": "C07-fragment",
+      "company": "C07",
+      "order_date": "2026-08-10T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 4,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-07-02",
+      "record": "C07-anchor",
+      "company": "C07",
+      "order_date": "2026-09-04T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 5,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-07-03",
+      "record": "C07-fragment",
+      "company": "C07",
+      "order_date": "2026-09-29T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 6,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-07-04",
+      "record": "C07-anchor",
+      "company": "C07",
+      "order_date": "2026-10-24T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 7,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-07-05",
+      "record": "C07-fragment",
+      "company": "C07",
+      "order_date": "2026-11-18T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 2,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-08-00",
+      "record": "C08-anchor",
+      "company": "C08",
+      "order_date": "2026-07-17T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 4,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-08-01",
+      "record": "C08-fragment",
+      "company": "C08",
+      "order_date": "2026-08-11T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 5,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-08-02",
+      "record": "C08-anchor",
+      "company": "C08",
+      "order_date": "2026-09-05T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 6,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-09-00",
+      "record": "C09-anchor",
+      "company": "C09",
+      "order_date": "2026-07-18T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 5,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-09-01",
+      "record": "C09-fragment",
+      "company": "C09",
+      "order_date": "2026-08-12T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 6,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-09-02",
+      "record": "C09-anchor",
+      "company": "C09",
+      "order_date": "2026-09-06T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 7,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-09-03",
+      "record": "C09-fragment",
+      "company": "C09",
+      "order_date": "2026-10-01T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 2,
+          "quantity": 2,
+          "unit_price_paise": 180000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-10-00",
+      "record": "C10-anchor",
+      "company": "C10",
+      "order_date": "2026-07-19T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 6,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-10-01",
+      "record": "C10-fragment",
+      "company": "C10",
+      "order_date": "2026-08-13T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 7,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-10-02",
+      "record": "C10-anchor",
+      "company": "C10",
+      "order_date": "2026-09-07T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 2,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-10-03",
+      "record": "C10-fragment",
+      "company": "C10",
+      "order_date": "2026-10-02T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 3,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-10-04",
+      "record": "C10-anchor",
+      "company": "C10",
+      "order_date": "2026-10-27T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 4,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-11-00",
+      "record": "C11-anchor",
+      "company": "C11",
+      "order_date": "2026-07-20T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 7,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 7,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-11-01",
+      "record": "C11-fragment",
+      "company": "C11",
+      "order_date": "2026-08-14T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 2,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 2,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-11-02",
+      "record": "C11-anchor",
+      "company": "C11",
+      "order_date": "2026-09-08T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 3,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 3,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-11-03",
+      "record": "C11-fragment",
+      "company": "C11",
+      "order_date": "2026-10-03T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 4,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 4,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-11-04",
+      "record": "C11-anchor",
+      "company": "C11",
+      "order_date": "2026-10-28T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 5,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 5,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-11-05",
+      "record": "C11-fragment",
+      "company": "C11",
+      "order_date": "2026-11-22T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 6,
+          "quantity": 6,
+          "unit_price_paise": 790000,
+          "discount_paise": 0
+        },
+        {
+          "product": 5,
+          "quantity": 6,
+          "unit_price_paise": 460000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-12-00",
+      "record": "C12-anchor",
+      "company": "C12",
+      "order_date": "2026-07-21T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 2,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-12-01",
+      "record": "C12-fragment",
+      "company": "C12",
+      "order_date": "2026-08-15T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 3,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-12-02",
+      "record": "C12-anchor",
+      "company": "C12",
+      "order_date": "2026-09-09T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 4,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-13-00",
+      "record": "C13-anchor",
+      "company": "C13",
+      "order_date": "2026-07-22T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 3,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 3,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-13-01",
+      "record": "C13-fragment",
+      "company": "C13",
+      "order_date": "2026-08-16T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 4,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 4,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-13-02",
+      "record": "C13-anchor",
+      "company": "C13",
+      "order_date": "2026-09-10T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 5,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 5,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-13-03",
+      "record": "C13-fragment",
+      "company": "C13",
+      "order_date": "2026-10-05T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 7,
+          "quantity": 6,
+          "unit_price_paise": 375000,
+          "discount_paise": 0
+        },
+        {
+          "product": 4,
+          "quantity": 6,
+          "unit_price_paise": 240000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-14-00",
+      "record": "C14-anchor",
+      "company": "C14",
+      "order_date": "2026-07-23T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 4,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-14-01",
+      "record": "C14-fragment",
+      "company": "C14",
+      "order_date": "2026-08-17T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 5,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-14-02",
+      "record": "C14-anchor",
+      "company": "C14",
+      "order_date": "2026-09-11T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 6,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-14-03",
+      "record": "C14-fragment",
+      "company": "C14",
+      "order_date": "2026-10-06T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 7,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-14-04",
+      "record": "C14-anchor",
+      "company": "C14",
+      "order_date": "2026-10-31T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 2,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-15-00",
+      "record": "C15-anchor",
+      "company": "C15",
+      "order_date": "2026-07-24T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 5,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 5,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-15-01",
+      "record": "C15-fragment",
+      "company": "C15",
+      "order_date": "2026-08-18T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 6,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 6,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-15-02",
+      "record": "C15-anchor",
+      "company": "C15",
+      "order_date": "2026-09-12T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 7,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 7,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-15-03",
+      "record": "C15-fragment",
+      "company": "C15",
+      "order_date": "2026-10-07T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 2,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-15-04",
+      "record": "C15-anchor",
+      "company": "C15",
+      "order_date": "2026-11-01T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 3,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 3,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-15-05",
+      "record": "C15-fragment",
+      "company": "C15",
+      "order_date": "2026-11-26T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 1,
+          "quantity": 4,
+          "unit_price_paise": 185000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 4,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    },
+    {
+      "key": "ORD-00-00",
+      "record": "C00-anchor",
+      "company": "C00",
+      "order_date": "2026-07-09T00:00:00+00:00",
+      "status": "fulfilled",
+      "items": [
+        {
+          "product": 0,
+          "quantity": 2,
+          "unit_price_paise": 950000,
+          "discount_paise": 0
+        },
+        {
+          "product": 3,
+          "quantity": 2,
+          "unit_price_paise": 85000,
+          "discount_paise": 0
+        }
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "key": "WEB-00-0",
+      "company": "C00",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-00-1",
+      "company": "C00",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-00-2",
+      "company": "C00",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-00-3",
+      "company": "C00",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 0,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "6-axis educational robot arm"
+        },
+        {
+          "key": "view",
+          "product": 0,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 0,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-01-0",
+      "company": "C01",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-01-1",
+      "company": "C01",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-01-2",
+      "company": "C01",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-01-3",
+      "company": "C01",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-02-0",
+      "company": "C02",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-02-1",
+      "company": "C02",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-02-2",
+      "company": "C02",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 2,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "32-bit development board"
+        },
+        {
+          "key": "view",
+          "product": 2,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 2,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-02-3",
+      "company": "C02",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-03-0",
+      "company": "C03",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-03-1",
+      "company": "C03",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-03-2",
+      "company": "C03",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-03-3",
+      "company": "C03",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-04-0",
+      "company": "C04",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-04-1",
+      "company": "C04",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-04-2",
+      "company": "C04",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 6,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "Quadrotor flight controller"
+        },
+        {
+          "key": "view",
+          "product": 6,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 6,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-04-3",
+      "company": "C04",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-05-0",
+      "company": "C05",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-05-1",
+      "company": "C05",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 0,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "6-axis educational robot arm"
+        },
+        {
+          "key": "view",
+          "product": 0,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 0,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-05-2",
+      "company": "C05",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-05-3",
+      "company": "C05",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-06-0",
+      "company": "C06",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-06-1",
+      "company": "C06",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-06-2",
+      "company": "C06",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 7,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "Direct-drive extrusion kit"
+        },
+        {
+          "key": "view",
+          "product": 7,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 7,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-06-3",
+      "company": "C06",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-07-0",
+      "company": "C07",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-07-1",
+      "company": "C07",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-07-2",
+      "company": "C07",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-07-3",
+      "company": "C07",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 0,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "6-axis educational robot arm"
+        },
+        {
+          "key": "view",
+          "product": 0,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 0,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-08-0",
+      "company": "C08",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-08-1",
+      "company": "C08",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-08-2",
+      "company": "C08",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-08-3",
+      "company": "C08",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-09-0",
+      "company": "C09",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-09-1",
+      "company": "C09",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-09-2",
+      "company": "C09",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 2,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "32-bit development board"
+        },
+        {
+          "key": "view",
+          "product": 2,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 2,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-09-3",
+      "company": "C09",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-10-0",
+      "company": "C10",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-10-1",
+      "company": "C10",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-10-2",
+      "company": "C10",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-10-3",
+      "company": "C10",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-11-0",
+      "company": "C11",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-11-1",
+      "company": "C11",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-11-2",
+      "company": "C11",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 6,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "Quadrotor flight controller"
+        },
+        {
+          "key": "view",
+          "product": 6,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 6,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-11-3",
+      "company": "C11",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-12-0",
+      "company": "C12",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-12-1",
+      "company": "C12",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 0,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "6-axis educational robot arm"
+        },
+        {
+          "key": "view",
+          "product": 0,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 0,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-12-2",
+      "company": "C12",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-12-3",
+      "company": "C12",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-13-0",
+      "company": "C13",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-13-1",
+      "company": "C13",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-13-2",
+      "company": "C13",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 7,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "Direct-drive extrusion kit"
+        },
+        {
+          "key": "view",
+          "product": 7,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 7,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-13-3",
+      "company": "C13",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-14-0",
+      "company": "C14",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-14-1",
+      "company": "C14",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-14-2",
+      "company": "C14",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-14-3",
+      "company": "C14",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 0,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "6-axis educational robot arm"
+        },
+        {
+          "key": "view",
+          "product": 0,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 0,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-15-0",
+      "company": "C15",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-15-1",
+      "company": "C15",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-15-2",
+      "company": "C15",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-15-3",
+      "company": "C15",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-16-0",
+      "company": "C16",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-16-1",
+      "company": "C16",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-16-2",
+      "company": "C16",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 2,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "32-bit development board"
+        },
+        {
+          "key": "view",
+          "product": 2,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 2,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-16-3",
+      "company": "C16",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-17-0",
+      "company": "C17",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-17-1",
+      "company": "C17",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-17-2",
+      "company": "C17",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-17-3",
+      "company": "C17",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-18-0",
+      "company": "C18",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-18-1",
+      "company": "C18",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-18-2",
+      "company": "C18",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 6,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "Quadrotor flight controller"
+        },
+        {
+          "key": "view",
+          "product": 6,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 6,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-18-3",
+      "company": "C18",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-19-0",
+      "company": "C19",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-19-1",
+      "company": "C19",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 0,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "6-axis educational robot arm"
+        },
+        {
+          "key": "view",
+          "product": 0,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 0,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-19-2",
+      "company": "C19",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-19-3",
+      "company": "C19",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-20-0",
+      "company": "C20",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-20-1",
+      "company": "C20",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-20-2",
+      "company": "C20",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 7,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "Direct-drive extrusion kit"
+        },
+        {
+          "key": "view",
+          "product": 7,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 7,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-20-3",
+      "company": "C20",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-21-0",
+      "company": "C21",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-21-1",
+      "company": "C21",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-21-2",
+      "company": "C21",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 5,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "48V brushless motor driver"
+        },
+        {
+          "key": "view",
+          "product": 5,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 5,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-21-3",
+      "company": "C21",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 0,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "6-axis educational robot arm"
+        },
+        {
+          "key": "view",
+          "product": 0,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 0,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-22-0",
+      "company": "C22",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-22-1",
+      "company": "C22",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 4,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "NEMA23 stepper motor"
+        },
+        {
+          "key": "view",
+          "product": 4,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 4,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-22-2",
+      "company": "C22",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-22-3",
+      "company": "C22",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 1,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "24V PLC controller"
+        },
+        {
+          "key": "view",
+          "product": 1,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 1,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-23-0",
+      "company": "C23",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-23-1",
+      "company": "C23",
+      "contact": true,
+      "started_at": "2026-11-23T00:00:00+00:00",
+      "ended_at": "2026-11-23T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 8,
+          "event_type": "search",
+          "event_time": "2026-11-23T00:01:00+00:00",
+          "search_query": "24V 10A industrial power supply"
+        },
+        {
+          "key": "view",
+          "product": 8,
+          "event_type": "view",
+          "event_time": "2026-11-23T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 8,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-23T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-23-2",
+      "company": "C23",
+      "contact": true,
+      "started_at": "2026-11-22T00:00:00+00:00",
+      "ended_at": "2026-11-22T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 2,
+          "event_type": "search",
+          "event_time": "2026-11-22T00:01:00+00:00",
+          "search_query": "32-bit development board"
+        },
+        {
+          "key": "view",
+          "product": 2,
+          "event_type": "view",
+          "event_time": "2026-11-22T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 2,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-22T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-23-3",
+      "company": "C23",
+      "contact": true,
+      "started_at": "2026-11-21T00:00:00+00:00",
+      "ended_at": "2026-11-21T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-21T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-21T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "add_to_cart",
+          "event_time": "2026-11-21T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-0",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-1",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-2",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-3",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-4",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-5",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-6",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "ANON-7",
+      "company": null,
+      "contact": false,
+      "started_at": "2026-11-25T00:00:00+00:00",
+      "ended_at": "2026-11-25T00:05:00+00:00",
+      "events": [
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-25T00:02:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "WEB-00-0",
+      "company": "C00",
+      "contact": true,
+      "started_at": "2026-11-24T00:00:00+00:00",
+      "ended_at": "2026-11-24T00:12:00+00:00",
+      "events": [
+        {
+          "key": "search",
+          "product": 3,
+          "event_type": "search",
+          "event_time": "2026-11-24T00:01:00+00:00",
+          "search_query": "Industrial inductive proximity sensor"
+        },
+        {
+          "key": "view",
+          "product": 3,
+          "event_type": "view",
+          "event_time": "2026-11-24T00:03:00+00:00"
+        },
+        {
+          "key": "intent",
+          "product": 3,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00+00:00"
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "key": "SIG-0",
+      "company": "C00",
+      "source_id": 3,
+      "signal_type": "project",
+      "title": "SYNTHETIC Warehouse automation project",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-18T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-1",
+      "company": "C01",
+      "source_id": 3,
+      "signal_type": "tender",
+      "title": "SYNTHETIC Industrial sensor tender",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-17T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-2",
+      "company": "C02",
+      "source_id": 3,
+      "signal_type": "hiring",
+      "title": "SYNTHETIC Hiring automation engineers",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-16T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-3",
+      "company": "C03",
+      "source_id": 3,
+      "signal_type": "import_export",
+      "title": "SYNTHETIC Component import requirement",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-15T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-4",
+      "company": "C04",
+      "source_id": 3,
+      "signal_type": "news",
+      "title": "SYNTHETIC Drone operations expansion",
+      "description": "Fictional Controllers requirement for a simulated business activity.",
+      "category": "Controllers",
+      "published_at": "2026-11-14T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-5",
+      "company": "C05",
+      "source_id": 3,
+      "signal_type": "website_update",
+      "title": "SYNTHETIC Growing electronics production",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-13T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-6",
+      "company": "C06",
+      "source_id": 3,
+      "signal_type": "project",
+      "title": "SYNTHETIC Warehouse automation project",
+      "description": "Fictional Motors requirement for a simulated business activity.",
+      "category": "Motors",
+      "published_at": "2026-11-12T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-7",
+      "company": "C07",
+      "source_id": 3,
+      "signal_type": "tender",
+      "title": "SYNTHETIC Industrial sensor tender",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-11T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-8",
+      "company": "C08",
+      "source_id": 3,
+      "signal_type": "hiring",
+      "title": "SYNTHETIC Hiring automation engineers",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-10T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-9",
+      "company": "C09",
+      "source_id": 3,
+      "signal_type": "import_export",
+      "title": "SYNTHETIC Component import requirement",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-10",
+      "company": "C10",
+      "source_id": 3,
+      "signal_type": "news",
+      "title": "SYNTHETIC Drone operations expansion",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-08T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-11",
+      "company": "C11",
+      "source_id": 3,
+      "signal_type": "website_update",
+      "title": "SYNTHETIC Growing electronics production",
+      "description": "Fictional Controllers requirement for a simulated business activity.",
+      "category": "Controllers",
+      "published_at": "2026-11-07T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-12",
+      "company": "C12",
+      "source_id": 3,
+      "signal_type": "project",
+      "title": "SYNTHETIC Warehouse automation project",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-06T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-13",
+      "company": "C13",
+      "source_id": 3,
+      "signal_type": "tender",
+      "title": "SYNTHETIC Industrial sensor tender",
+      "description": "Fictional Motors requirement for a simulated business activity.",
+      "category": "Motors",
+      "published_at": "2026-11-05T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-14",
+      "company": "C14",
+      "source_id": 3,
+      "signal_type": "hiring",
+      "title": "SYNTHETIC Hiring automation engineers",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-15",
+      "company": "C15",
+      "source_id": 3,
+      "signal_type": "import_export",
+      "title": "SYNTHETIC Component import requirement",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-03T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-16",
+      "company": "C16",
+      "source_id": 3,
+      "signal_type": "news",
+      "title": "SYNTHETIC Drone operations expansion",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-02T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-17",
+      "company": "C17",
+      "source_id": 3,
+      "signal_type": "website_update",
+      "title": "SYNTHETIC Growing electronics production",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-18",
+      "company": "C18",
+      "source_id": 3,
+      "signal_type": "project",
+      "title": "SYNTHETIC Warehouse automation project",
+      "description": "Fictional Controllers requirement for a simulated business activity.",
+      "category": "Controllers",
+      "published_at": "2026-10-31T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-19",
+      "company": "C19",
+      "source_id": 3,
+      "signal_type": "tender",
+      "title": "SYNTHETIC Industrial sensor tender",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-10-30T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-20",
+      "company": "C20",
+      "source_id": 3,
+      "signal_type": "hiring",
+      "title": "SYNTHETIC Hiring automation engineers",
+      "description": "Fictional Motors requirement for a simulated business activity.",
+      "category": "Motors",
+      "published_at": "2026-10-29T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-21",
+      "company": "C21",
+      "source_id": 3,
+      "signal_type": "import_export",
+      "title": "SYNTHETIC Component import requirement",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-22",
+      "company": "C22",
+      "source_id": 3,
+      "signal_type": "news",
+      "title": "SYNTHETIC Drone operations expansion",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-10-27T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-23",
+      "company": "C23",
+      "source_id": 3,
+      "signal_type": "website_update",
+      "title": "SYNTHETIC Growing electronics production",
+      "description": "Fictional Sensors requirement for a simulated business activity.",
+      "category": "Sensors",
+      "published_at": "2026-10-26T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.85,
+      "relevance": 0.9,
+      "status": "active"
+    },
+    {
+      "key": "SIG-CONFLICT",
+      "company": "C00",
+      "source_id": 4,
+      "signal_type": "project",
+      "title": "SYNTHETIC project reportedly paused",
+      "description": "Fictional source disputes project activity.",
+      "category": "Sensors",
+      "published_at": "2026-11-18T00:00:00+00:00",
+      "discovered_at": "2026-11-23T00:00:00+00:00",
+      "last_seen": "2026-11-25T00:00:00+00:00",
+      "confidence": 0.65,
+      "relevance": 0.9,
+      "status": "conflicting"
+    }
+  ],
+  "labels": [
+    {
+      "a": "C00-anchor",
+      "b": "C00-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C01-anchor",
+      "b": "C01-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C02-anchor",
+      "b": "C02-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C03-anchor",
+      "b": "C03-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C04-anchor",
+      "b": "C04-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C05-anchor",
+      "b": "C05-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C06-anchor",
+      "b": "C06-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C07-anchor",
+      "b": "C07-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C08-anchor",
+      "b": "C08-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C09-anchor",
+      "b": "C09-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C10-anchor",
+      "b": "C10-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C11-anchor",
+      "b": "C11-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C12-anchor",
+      "b": "C12-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C13-anchor",
+      "b": "C13-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C14-anchor",
+      "b": "C14-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C15-anchor",
+      "b": "C15-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C16-anchor",
+      "b": "C16-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C17-anchor",
+      "b": "C17-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C18-anchor",
+      "b": "C18-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C19-anchor",
+      "b": "C19-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C20-anchor",
+      "b": "C20-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C21-anchor",
+      "b": "C21-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C22-anchor",
+      "b": "C22-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C23-anchor",
+      "b": "C23-fragment",
+      "same": true,
+      "scenario": "Name variants, changed contact or address"
+    },
+    {
+      "a": "C00-anchor",
+      "b": "similar-false",
+      "same": false,
+      "scenario": "similar-false"
+    },
+    {
+      "a": "C00-anchor",
+      "b": "shared-pin",
+      "same": false,
+      "scenario": "shared-pin"
+    },
+    {
+      "a": "C00-anchor",
+      "b": "thin",
+      "same": false,
+      "scenario": "thin"
+    },
+    {
+      "a": "C00-anchor",
+      "b": "conflict",
+      "same": false,
+      "scenario": "conflict"
+    },
+    {
+      "a": "C00-anchor",
+      "b": "C01-anchor",
+      "same": false,
+      "scenario": "Similar real-world names, different GSTIN"
+    },
+    {
+      "a": "C01-anchor",
+      "b": "C08-anchor",
+      "same": false,
+      "scenario": "Unrelated companies share geography"
+    }
+  ]
+}

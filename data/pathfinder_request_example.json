@@ -1,0 +1,36 @@
+{
+  "requesting_company_id": 677,
+  "external_key": "warehouse-south-india-custom",
+  "objective": "Enter the warehouse automation market in South India with robotics components",
+  "target_industries": [
+    "Industrial automation",
+    "Warehousing and logistics",
+    "Robotics"
+  ],
+  "target_regions": [
+    "South India"
+  ],
+  "product_categories": [
+    "Sensors",
+    "Motors",
+    "Controllers",
+    "Industrial automation"
+  ],
+  "desired_profiles": {
+    "roles": [
+      "system_integrator",
+      "industrial_service_provider",
+      "oem"
+    ]
+  },
+  "required_criteria": [
+    "warehouse automation"
+  ],
+  "excluded_criteria": [],
+  "search_filters": {
+    "limit": 10
+  },
+  "product_ids": [],
+  "excluded_company_ids": [],
+  "reference_customer_ids": []
+}

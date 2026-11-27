@@ -1,0 +1,71 @@
+NexTrace Industrial Opportunity Intelligence, database version 3
+
+Opportunity Pathfinder stores a requesting supplier's sales objective, target market and catalogue selection. It ranks potential customer companies using supported industry, product, project, geography, customer similarity, company profile and capability factors. Results include source evidence, limitations, unknown information, confidence, freshness and the scoring version. The initial database, version-2 project intelligence and all four existing workflows remain available.
+
+Upgrade an existing version-1 or version-2 copy in place
+
+    python -m nextrace init --db data/nextrace.sqlite
+
+connect() applies each pending migration transactionally, checks foreign keys, and advances PRAGMA user_version to 3. A pre-upgrade backup is created. init never reseeds. The supplied database is already upgraded and includes the additive fictional demonstration. Its data/nextrace.sqlite.pre-v3.bak is the preserved version-2 database. Keep your own backup before migrating a separate local deployment.
+
+Use the stored demonstration
+
+    python -m nextrace pathfinder-demo --output pathfinder_demo_results.json
+    python -m nextrace prospect-results --evaluation-id 3
+    python -m nextrace sales-routes --evaluation-id 3 --output sales_route_example.json
+
+The shipped example uses the original nine products, 72 orders and customer history. It adds one fictional robotics component supplier and three fictional prospective companies in Bengaluru, Chennai and Hyderabad, plus evidence-backed roles, capabilities, coverage, projects and one completed project. The original single supplier had no explicit company record. The demo assigns its original source-1 synthetic orders to the new fictional supplier through orders.seller_company_id. This is an explicit synthetic fixture assumption. The demo limits assignment to original order keys in data/synthetic.json. Later imported orders with unresolved seller attribution remain unresolved. Calling the demo again reuses source keys, products, companies, request and evaluation.
+
+The displayed evaluation uses 27 November 2026 at 00:00 UTC. Earlier demo evaluation rows are retained as historical synthetic examples. The latest supplied example is evaluation 3. pathfinder_demo_results.json contains its full output. The score ranks observed objective fit and carries confidence/coverage separately. Synthetic results should be assessed as examples, with real-world performance evaluated on representative data later.
+
+Create a discovery request
+
+Use nextrace.pathfinder.create_request(session, **arguments) or a JSON file through
+
+    python -m nextrace pathfinder --request-file data/pathfinder_request_example.json --evaluation-key run-1 --as-of 2026-11-27T00:00:00+00:00
+
+The requesting_company_id in the supplied example belongs to the shipped synthetic supplier. Resolve the business ID and register its catalogue when adapting the example to your own data. Fields include external_key, objective, target_industries, target_regions, product_categories, product_ids, desired_profiles, required_criteria, excluded_company_ids, reference_customer_ids, excluded_criteria and search_filters.
+
+Specific product IDs must belong to the requesting supplier's company_offerings. Product categories are validated against that catalogue. desired_profiles supports roles and company_size lists. required_criteria lists capability descriptions to check. Exclusions support company IDs, or field/value criteria for industry, role, capability, state or city. Search filters support min_score, limit (1-100), candidate_company_ids and strict_required. Unknown required capabilities remain visible by default. strict_required=true excludes unconfirmed or denied capabilities as an explicit user filter.
+
+A request key is scoped to its requesting company. Reusing the key with changed criteria is rejected. Create another key for a changed objective. evaluate_request(session, request_id, evaluation_key, as_of, weights=None, policy=None) appends an evaluation. Retrying the same evaluation key and parameters returns the original stored result. Use a new key when refreshing with newer source data or another scoring configuration. The complete criteria, effective product IDs, reference customers, exclusions, weights and freshness policy are snapshotted with the evaluation.
+
+Scoring and unknown information
+
+Default weights are industry 0.15, product 0.25, project 0.20, geography 0.15, customer similarity 0.10, company profile 0.05 and capabilities 0.10. Supply all seven keys to override the weights. Values must be finite and nonnegative with a positive total. These are configurable demonstration defaults. No model or external AI service is used.
+
+Each observed fit factor lies in [0,1]. Unknown factors remain JSON null. The score is the weighted mean over known applicable factors, multiplied by 100. Missing information is excluded from that mean and contributes to the separately reported evidence-coverage/confidence measure. Compare the factors and confidence with the score when assessing incompletely observed companies. The score is a ranking measure and does not estimate purchase probability. A candidate needs positive product or project demand evidence. Industry similarity and a nearby address alone do not establish demand. Estimated business_potential remains null because no supported prospective budget or revenue estimate is available in this dataset.
+
+Industry fit uses source-backed company classifications. Product fit uses the supplier's catalogue against project requirements, browsing/enquiry events and current business signals. Project fit additionally uses overlap with the stored objective. Geography uses known company/project locations and evidenced regional coverage. South India expands to Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, Kerala and Puducherry. Other region strings match known states, districts, cities or PIN codes. Broader geocoding and language parsing need explicit extensions. Capability conflicts remain uncertain. Absence of a capability or business role is not evidence that the company lacks it.
+
+Reference customers must have completed purchases from the requesting supplier. Without an explicit reference list, the five highest-value purchasing accounts are selected from that supplier's orders. Their known industry and company-size context provides a limited, explainable similarity factor. This factor has a lower default weight than combined product and project relevance. Richer behavioural embeddings or learned similarity are outside this database upgrade.
+
+Existing customers with any prior order from this requesting supplier are excluded. Orders received by another supplier do not make a candidate an existing customer of the requester. Unattributed historical orders cannot prove a never-ordered claim, so affected candidates are excluded with an explanation until seller attribution is resolved. Uncertain identity associations are never used to establish a successful reference customer.
+
+Company and project data
+
+company_roles allows multiple manufacturer, OEM, supplier, distributor, dealer, system_integrator, industrial_service_provider and customer roles. company_capabilities stores specialisation, technical/manufacturing capabilities, services, geographic coverage, certifications and experience, with evidence, confidence, state and last_verified. company_offerings reuses catalogue products. product_categories creates reusable category nodes for graph visualisation, while products.category retains its original text.
+
+Use company_data.add_role(), add_capability(), offer_product(), record_company_relationship() and associate_project_company() for validated mutations. Source details are obtained through each evidence_id, avoiding a second source registry. Evidence may be synthetic, unverified, inferred or verified as recorded by the existing provenance mechanism. No certifications or manufacturing abilities are inferred from missing fields.
+
+Projects and tenders remain in business_signals with existing project_requirements and requirement_product_matches. Added location_id references an existing location. Added project_status distinguishes unknown, planned, active, completed, withdrawn, cancelled and awarded. Completed, withdrawn, cancelled and awarded records cannot support active opportunities. Publication/discovery dates, explicit expires_at, last_seen, source reliability and configurable ageing remain enforced. Multiple companies can be associated with one project using evidence-backed COMPANY_ASSOCIATED_WITH_PROJECT graph edges. This avoids creating another project registry.
+
+One graph, two relationship kinds
+
+Existing graph_edges now include relationship_kind ('observed' or 'suggested') and an optional recommendation_id. CUSTOMER_OF, SUPPLIER_TO, DISTRIBUTOR_FOR, DEALER_FOR, OEM_FOR, MANUFACTURER_FOR and SYSTEM_INTEGRATOR_FOR represent evidence-backed observed business relationships. SUGGESTED_CUSTOMER is an inferred potential sales route tied to a stored recommendation and its request/evaluation. SQL guards and the review service prevent suggestions from becoming verified observed relationships. Record a new observed edge with actual supporting evidence when a business relationship is established. The suggestion remains historical.
+
+sales_route_graph(session, evaluation_id) projects the existing NetworkX graph with that evaluation's suggested routes, observed customers, company roles, offerings, categories, project requirements and source-backed connections. This is data for a future visual interface. No frontend or complete application was added. The graph uses current source and relationship records filtered by the evaluation's event-time cutoff. Stored recommendation snapshots preserve what was ranked even if sources later change. A fully bitemporal historical graph snapshot is outside this upgrade.
+
+Existing workflows and interfaces
+
+Existing search(), brief(), territory(), leads(), refresh_opportunities(), project_matches(), product_gaps() and customer_timeline() remain callable. purchase_summary(), brief(), territory() and leads() accept optional requesting_business_id for supplier-specific purchase context. The CLI exposes --requesting-business-id for brief, territory and leads. next_need_for_business() provides supplier-scoped product requirements using that business's offerings and purchase history. The original global opportunities/revisions remain the legacy single-supplier demonstration. Pathfinder evaluation results are stored independently of those product-level recommendations, while sharing companies, sources, evidence, projects and the graph.
+
+Tests and preservation
+
+verify_pathfinder.py checks objective-led ranks, exclusions, missing information, multiple roles, reused catalogue, completed projects, source evidence, replay safety, configurable weights, supplier-specific history, unresolved sellers, graph metadata and raw SQL guards. verify_pathfinder_migration.py checks version-2 to version-3 migration, equality of all original column values, foreign keys, guards and repeated opening. The three prior test scripts still exercise version-1 migration, version-2 intelligence, ingestion and deletion. Tests use temporary database copies.
+
+pathfinder_preservation_report.json compares every original primary-key row and source value against version 2. All existing operational and source data is retained. New seller/category attribution occupies new columns. Legacy recommendation values are retained in opportunity_revisions when scores refresh. Original data/synthetic.json remains unchanged. schema.sql, erd.mmd, queries.sql and data_dictionary.txt document the complete current schema. pathfinder_upgrade_report.txt lists changes and limitations.
+
+Remaining integration work
+
+Live external-source connectors, access control, multi-user application authorisation, HTTP endpoints, the mobile interface and scheduled ingestion/refresh remain separate application work. Category/keyword matching needs richer technical requirements for detailed specification compatibility. Source contradiction handling, identity confidence, evidence and expiry from version 2 remain available. Numerical estimated deal values require new supported budget/quantity evidence. Company geography and customer similarity use the explicit rules described above. No consortium planning, partnership optimisation or general-purpose company registry was introduced.

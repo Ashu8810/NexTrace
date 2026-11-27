@@ -1,0 +1,471 @@
+erDiagram
+    activity_events {
+        integer id PK
+        integer session_id FK
+        integer product_id FK
+        varchar external_key
+        varchar event_type
+        varchar search_query
+        varchar event_time
+        json details
+    }
+    products |o--o{ activity_events : "product_id"
+    sessions ||--o{ activity_events : "session_id"
+    entities ||--o{ activity_events : "id"
+    business_signals {
+        integer id PK
+        integer company_id FK
+        integer source_id FK
+        varchar external_key
+        varchar signal_type
+        varchar title
+        text description
+        varchar category
+        varchar source_url
+        varchar published_at
+        varchar discovered_at
+        varchar last_seen
+        float confidence
+        float relevance
+        varchar status
+        varchar expires_at
+        integer location_id FK
+        varchar project_status
+    }
+    sources ||--o{ business_signals : "source_id"
+    companies |o--o{ business_signals : "company_id"
+    entities ||--o{ business_signals : "id"
+    locations |o--o{ business_signals : "location_id"
+    change_log {
+        integer id PK
+        integer entity_id FK
+        varchar field_name
+        json old_value
+        json new_value
+        varchar changed_at
+    }
+    entities ||--o{ change_log : "entity_id"
+    companies {
+        integer id PK
+        varchar legal_name
+        varchar normalized_name
+        varchar industry
+        text description
+        varchar website
+        varchar company_size
+        varchar status
+        float identity_confidence
+        varchar verification_status
+        varchar updated_at
+    }
+    entities ||--o{ companies : "id"
+    company_capabilities {
+        integer id PK
+        integer company_id FK
+        varchar kind
+        varchar name
+        text details
+        integer evidence_id FK
+        float confidence
+        varchar state
+        varchar last_verified
+    }
+    evidence ||--o{ company_capabilities : "evidence_id"
+    companies ||--o{ company_capabilities : "company_id"
+    entities ||--o{ company_capabilities : "id"
+    company_identifiers {
+        integer id PK
+        integer company_id FK
+        integer source_id FK
+        varchar kind
+        varchar original_value
+        varchar normalized_value
+        boolean verified
+        varchar first_seen
+        varchar last_seen
+    }
+    sources ||--o{ company_identifiers : "source_id"
+    companies ||--o{ company_identifiers : "company_id"
+    company_offerings {
+        integer company_id PK
+        integer product_id PK
+        integer evidence_id FK
+        varchar last_verified
+    }
+    evidence ||--o{ company_offerings : "evidence_id"
+    products ||--o{ company_offerings : "product_id"
+    companies ||--o{ company_offerings : "company_id"
+    company_records {
+        integer id PK
+        integer source_id FK
+        varchar external_key
+        varchar raw_name
+        varchar normalized_name
+        varchar raw_gstin
+        varchar gstin
+        varchar raw_email
+        varchar domain
+        varchar raw_phone
+        varchar phone
+        varchar raw_address
+        varchar pin_code
+        varchar observed_at
+        varchar imported_at
+    }
+    sources ||--o{ company_records : "source_id"
+    entities ||--o{ company_records : "id"
+    company_roles {
+        integer id PK
+        integer company_id FK
+        varchar role
+        integer evidence_id FK
+        float confidence
+        varchar last_verified
+    }
+    evidence ||--o{ company_roles : "evidence_id"
+    companies ||--o{ company_roles : "company_id"
+    contacts {
+        integer id PK
+        integer company_id FK
+        integer source_id FK
+        varchar full_name
+        varchar designation
+        varchar work_email
+        varchar phone
+        varchar purpose
+        varchar retain_until
+        float confidence
+    }
+    sources ||--o{ contacts : "source_id"
+    companies |o--o{ contacts : "company_id"
+    entities ||--o{ contacts : "id"
+    entities {
+        integer id PK
+        varchar kind
+        varchar created_at
+    }
+    evidence {
+        integer id PK
+        integer entity_id FK
+        integer source_id FK
+        varchar attribute_name
+        varchar observed_value
+        text supporting_text
+        float confidence
+        varchar verification_status
+        varchar observed_at
+        varchar first_seen
+        varchar last_seen
+    }
+    sources ||--o{ evidence : "source_id"
+    entities ||--o{ evidence : "entity_id"
+    graph_edges {
+        integer id PK
+        integer source_entity_id FK
+        integer target_entity_id FK
+        varchar relationship_type
+        integer evidence_id FK
+        float confidence
+        varchar first_seen
+        varchar last_seen
+        varchar valid_to
+        varchar status
+        varchar confidence_status
+        varchar relationship_kind
+        integer recommendation_id FK
+    }
+    evidence ||--o{ graph_edges : "evidence_id"
+    entities ||--o{ graph_edges : "target_entity_id"
+    entities ||--o{ graph_edges : "source_entity_id"
+    prospect_recommendations |o--o{ graph_edges : "recommendation_id"
+    identity_match_evidence {
+        integer match_id PK
+        integer evidence_id PK
+    }
+    evidence ||--o{ identity_match_evidence : "evidence_id"
+    identity_matches ||--o{ identity_match_evidence : "match_id"
+    identity_matches {
+        integer id PK
+        integer record_a FK
+        integer record_b FK
+        float score
+        varchar status
+        json reasons
+        varchar created_at
+        varchar reviewed_at
+    }
+    company_records ||--o{ identity_matches : "record_b"
+    company_records ||--o{ identity_matches : "record_a"
+    ingestion_runs {
+        integer id PK
+        integer source_id FK
+        varchar started_at
+        varchar completed_at
+        varchar status
+        integer processed
+        text error
+    }
+    sources ||--o{ ingestion_runs : "source_id"
+    locations {
+        integer id PK
+        integer company_id FK
+        integer source_id FK
+        varchar address_type
+        varchar address_line
+        varchar city
+        varchar district
+        varchar state
+        varchar country
+        varchar pin_code
+        float latitude
+        float longitude
+        boolean is_primary
+        float confidence
+        varchar observed_at
+    }
+    sources ||--o{ locations : "source_id"
+    companies ||--o{ locations : "company_id"
+    entities ||--o{ locations : "id"
+    opportunities {
+        integer id PK
+        integer company_id FK
+        integer product_id FK
+        float score
+        varchar category
+        float confidence
+        json reasons
+        json components
+        varchar generated_at
+        varchar as_of
+        varchar status
+        boolean is_product_gap
+    }
+    products ||--o{ opportunities : "product_id"
+    companies ||--o{ opportunities : "company_id"
+    opportunity_evidence {
+        integer opportunity_id PK
+        integer evidence_id PK
+        float contribution
+        varchar explanation
+        boolean is_current
+        varchar component
+    }
+    evidence ||--o{ opportunity_evidence : "evidence_id"
+    opportunities ||--o{ opportunity_evidence : "opportunity_id"
+    opportunity_revisions {
+        integer id PK
+        integer opportunity_id FK
+        varchar as_of
+        varchar recorded_at
+        varchar fingerprint
+        json payload
+    }
+    opportunities ||--o{ opportunity_revisions : "opportunity_id"
+    order_items {
+        integer id PK
+        integer order_id FK
+        integer product_id FK
+        integer line_number
+        integer quantity
+        integer unit_price_paise
+        integer discount_paise
+        integer subtotal_paise
+    }
+    products ||--o{ order_items : "product_id"
+    orders ||--o{ order_items : "order_id"
+    orders {
+        integer id PK
+        integer record_id FK
+        integer source_id FK
+        varchar external_key
+        varchar order_number
+        varchar invoice_gstin
+        integer billing_location_id FK
+        integer shipping_location_id FK
+        varchar order_date
+        varchar observed_at
+        varchar status
+        integer total_paise
+        varchar currency
+        integer seller_company_id FK
+    }
+    locations |o--o{ orders : "shipping_location_id"
+    locations |o--o{ orders : "billing_location_id"
+    sources ||--o{ orders : "source_id"
+    company_records ||--o{ orders : "record_id"
+    entities ||--o{ orders : "id"
+    companies |o--o{ orders : "seller_company_id"
+    privacy_requests {
+        integer id PK
+        varchar completed_at
+        integer deleted_contacts
+        integer redacted_sessions
+        varchar purpose
+    }
+    product_categories {
+        integer id PK
+        varchar name
+    }
+    entities ||--o{ product_categories : "id"
+    products {
+        integer id PK
+        varchar sku
+        varchar name
+        varchar category
+        varchar subcategory
+        varchar brand
+        text description
+        json specifications
+        varchar hsn_code
+        integer unit_price_paise
+        varchar stock_status
+        integer category_id FK
+    }
+    entities ||--o{ products : "id"
+    product_categories |o--o{ products : "category_id"
+    project_requirements {
+        integer id PK
+        integer signal_id FK
+        varchar category
+        text requirement_text
+        varchar extraction_method
+        varchar content_hash
+        float relevance
+        integer evidence_id FK
+        varchar valid_from
+        varchar valid_to
+    }
+    evidence ||--o{ project_requirements : "evidence_id"
+    business_signals ||--o{ project_requirements : "signal_id"
+    entities ||--o{ project_requirements : "id"
+    prospect_evaluations {
+        integer id PK
+        integer request_id FK
+        varchar evaluation_key
+        varchar evaluated_at
+        varchar as_of
+        varchar scoring_method
+        json weights
+        json freshness_policy
+        json request_snapshot
+        json exclusions
+    }
+    prospect_requests ||--o{ prospect_evaluations : "request_id"
+    prospect_recommendation_evidence {
+        integer recommendation_id PK
+        integer evidence_id PK
+        varchar factor PK
+    }
+    evidence ||--o{ prospect_recommendation_evidence : "evidence_id"
+    prospect_recommendations ||--o{ prospect_recommendation_evidence : "recommendation_id"
+    prospect_recommendations {
+        integer id PK
+        integer evaluation_id FK
+        integer company_id FK
+        integer rank
+        float score
+        json factors
+        json strengths
+        json limitations
+        json missing_information
+        text explanation
+        json business_potential
+        float confidence
+        json freshness
+    }
+    companies ||--o{ prospect_recommendations : "company_id"
+    prospect_evaluations ||--o{ prospect_recommendations : "evaluation_id"
+    entities ||--o{ prospect_recommendations : "id"
+    prospect_request_companies {
+        integer request_id PK
+        integer company_id PK
+        varchar purpose PK
+    }
+    companies ||--o{ prospect_request_companies : "company_id"
+    prospect_requests ||--o{ prospect_request_companies : "request_id"
+    prospect_request_products {
+        integer request_id PK
+        integer product_id PK
+    }
+    products ||--o{ prospect_request_products : "product_id"
+    prospect_requests ||--o{ prospect_request_products : "request_id"
+    prospect_requests {
+        integer id PK
+        integer requesting_company_id FK
+        varchar external_key
+        text objective
+        json target_industries
+        json target_regions
+        json product_categories
+        json desired_profiles
+        json required_criteria
+        json excluded_criteria
+        json search_filters
+        varchar created_at
+    }
+    companies ||--o{ prospect_requests : "requesting_company_id"
+    entities ||--o{ prospect_requests : "id"
+    record_links {
+        integer record_id PK
+        integer company_id FK
+        float confidence
+        varchar method
+        text explanation
+        varchar decided_at
+        varchar confidence_status
+    }
+    companies ||--o{ record_links : "company_id"
+    company_records ||--o{ record_links : "record_id"
+    requirement_product_matches {
+        integer id PK
+        integer requirement_id FK
+        integer product_id FK
+        float relevance
+        text explanation
+        integer evidence_id FK
+        varchar created_at
+    }
+    evidence ||--o{ requirement_product_matches : "evidence_id"
+    products ||--o{ requirement_product_matches : "product_id"
+    project_requirements ||--o{ requirement_product_matches : "requirement_id"
+    sales_actions {
+        integer id PK
+        integer opportunity_id FK
+        text action
+        varchar status
+    }
+    opportunities ||--o{ sales_actions : "opportunity_id"
+    sessions {
+        integer id PK
+        integer company_id FK
+        integer contact_id FK
+        integer source_id FK
+        varchar external_key
+        varchar domain
+        varchar device_identifier
+        varchar source_ip
+        varchar device_type
+        varchar user_agent
+        varchar started_at
+        varchar ended_at
+        varchar resolution_status
+        text resolution_reason
+        float confidence
+        varchar purpose
+        varchar retain_until
+    }
+    sources ||--o{ sessions : "source_id"
+    contacts |o--o{ sessions : "contact_id"
+    companies |o--o{ sessions : "company_id"
+    entities ||--o{ sessions : "id"
+    sources {
+        integer id PK
+        varchar name
+        varchar kind
+        varchar reference
+        varchar independence_group
+        float reliability
+        varchar status
+        varchar collected_at
+        varchar purpose
+    }
