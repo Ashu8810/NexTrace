@@ -58,7 +58,7 @@ export async function apiRequest<T>(
     if (timeout.aborted)
       throw new ApiError('The API took too long to respond. Please try again.')
     throw new ApiError(
-      'Unable to reach NexTrack. Check that the API is running and allows this workspace origin.',
+      'Unable to reach NexTrace. Check that the API is running and allows this workspace origin.',
     )
   }
 }

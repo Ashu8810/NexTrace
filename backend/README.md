@@ -1,6 +1,6 @@
-# NexTrack backend
+# NexTrace backend
 
-Python 3.12 + FastAPI adapter for the existing NexTrack SQLite database. The
+Python 3.12 + FastAPI adapter for the existing NexTrace SQLite database. The
 existing database and intelligence modules remain the source of truth.
 
 ## Install and run
@@ -46,9 +46,9 @@ NEXTRACE_DATABASE_PATH=data/nextrace.sqlite
 CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
-The legacy `NEXTRACE_DATABASE_PATH` name is intentionally preserved; no
-`NEXTRACK_DATABASE_PATH` alias is introduced. The Python package remains `nextrace`
-and the database filename remains `nextrace.sqlite`.
+`NEXTRACE_DATABASE_PATH` is the preferred database configuration variable.
+The Python package remains `nextrace` and the database filename remains
+`nextrace.sqlite`.
 
 `CORS_ORIGINS` accepts explicit comma-separated HTTP(S) origins. Both local
 frontend origins above are allowed by default. Whitespace, duplicate origins,
@@ -56,7 +56,7 @@ and trailing slashes are normalized. An explicitly empty value disables
 cross-origin access. Wildcards, credentials, URL paths, queries and fragments
 are rejected. Existing process variables take precedence over `backend/.env`.
 
-The file must already exist and have NexTrack schema version 3. Missing files,
+The file must already exist and have NexTrace schema version 3. Missing files,
 unsupported schema versions, and incompatible schemas stop startup with an error.
 The API never creates a database, seeds data, changes the schema, or runs migrations.
 

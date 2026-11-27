@@ -26,8 +26,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             engine.dispose()
 
     application = FastAPI(
-        title="NexTrack — Industrial Opportunity Intelligence",
-        description="Read-only company intelligence over the existing NexTrack SQLite workspace.",
+        title="NexTrace — Industrial Opportunity Intelligence",
+        description="Read-only company intelligence over the existing NexTrace SQLite workspace.",
         version="0.1.0",
         lifespan=lifespan,
     )

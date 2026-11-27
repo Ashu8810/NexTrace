@@ -17,7 +17,7 @@ def create_readonly_engine(path: Path) -> Engine:
     path = path.resolve()
     if not path.is_file():
         raise FileNotFoundError(
-            "Existing NexTrack database not found. Check NEXTRACE_DATABASE_PATH."
+            "Existing NexTrace database not found. Check NEXTRACE_DATABASE_PATH."
         )
 
     # mode=ro also prevents SQLite from creating a file if it disappears later.
@@ -43,7 +43,7 @@ def create_readonly_engine(path: Path) -> Engine:
             version = connection.exec_driver_sql("PRAGMA user_version").scalar_one()
             if version != SCHEMA_VERSION:
                 raise RuntimeError(
-                    f"Expected NexTrack schema version {SCHEMA_VERSION}; found {version}. "
+                    f"Expected NexTrace schema version {SCHEMA_VERSION}; found {version}. "
                     "The API does not run migrations."
                 )
             inspector = inspect(connection)
@@ -51,7 +51,7 @@ def create_readonly_engine(path: Path) -> Engine:
                 columns = {column["name"] for column in inspector.get_columns(model.__tablename__)}
                 required = set(model.__table__.columns.keys())
                 if not required <= columns:
-                    raise RuntimeError(f"Incomplete NexTrack table: {model.__tablename__}")
+                    raise RuntimeError(f"Incomplete NexTrace table: {model.__tablename__}")
             # Search also depends on these source identity relationships.
             from nextrace.models import CompanyRecord, RecordLink
 

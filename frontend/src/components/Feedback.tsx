@@ -33,7 +33,7 @@ export function LoadingState({
     <div className="feedback" role="status">
       <span className="loading-indicator" />
       <p>{message}</p>
-      <span className="muted text-sm">Retrieving data from NexTrack</span>
+      <span className="muted text-sm">Retrieving data from NexTrace</span>
     </div>
   )
 }

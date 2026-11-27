@@ -149,7 +149,7 @@ def test_connections_returned_and_disposed(database_path):
 
 def test_openapi_brand_and_unhealthy_schema(client):
     document = client.get("/openapi.json").json()
-    assert document["info"]["title"] == "NexTrack — Industrial Opportunity Intelligence"
+    assert document["info"]["title"] == "NexTrace — Industrial Opportunity Intelligence"
     health = document["paths"]["/api/health"]["get"]
     assert "503" in health["responses"]
     assert "version" in document["components"]["schemas"]["HealthResponse"]["required"]

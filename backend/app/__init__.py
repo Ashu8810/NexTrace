@@ -1,4 +1,4 @@
-"""NexTrack FastAPI adapter for the backward-compatible nextrace package."""
+"""NexTrace FastAPI adapter for the existing nextrace package."""
 
 import sys
 from pathlib import Path

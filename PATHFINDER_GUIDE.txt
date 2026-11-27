@@ -1,4 +1,4 @@
-NexTrack Industrial Opportunity Intelligence, database version 3
+NexTrace Industrial Opportunity Intelligence, database version 3
 
 Opportunity Pathfinder stores a requesting supplier's sales objective, target market and catalogue selection. It ranks potential customer companies using supported industry, product, project, geography, customer similarity, company profile and capability factors. Results include source evidence, limitations, unknown information, confidence, freshness and the scoring version. The initial database, version-2 project intelligence and all four existing workflows remain available.
 

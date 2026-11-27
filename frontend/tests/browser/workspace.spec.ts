@@ -33,7 +33,9 @@ test('overview shows real totals, branding, demo provenance and no console error
   })
   const records = await directory(request)
   await page.goto('/')
-  await expect(page).toHaveTitle('Overview · NexTrack')
+  await expect(page).toHaveTitle('Overview · NexTrace')
+  await expect(page.locator('.brand')).toContainText('NexTrace')
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/nextrace.svg')
   await expect(
     page.getByRole('heading', { name: 'Intelligence overview' }),
   ).toBeVisible()
@@ -99,12 +101,9 @@ test('real company search, profile relationships, and directory return', async (
   await expect(page.locator('#contacts .related-card')).toHaveCount(
     detail.contacts.length,
   )
-  if (
-    detail.verification_status === 'synthetic' &&
-    detail.description?.includes('NexTrace demonstration')
-  ) {
-    await expect(page.locator('.company-description')).toContainText(
-      'NexTrack demonstration',
+  if (detail.description) {
+    await expect(page.locator('.company-description')).toHaveText(
+      detail.description,
     )
   }
   await page.getByRole('link', { name: 'Back to account directory' }).click()
@@ -168,7 +167,7 @@ test('pagination and browser history preserve query and page', async ({
 test('empty search, missing profile, invalid parameters and unknown routes have explicit feedback', async ({
   page,
 }) => {
-  await page.goto('/accounts?q=zzzz-no-such-nextrack-account')
+  await page.goto('/accounts?q=zzzz-no-such-nextrace-account')
   await expect(
     page.getByRole('heading', { name: 'No matching accounts' }),
   ).toBeVisible()

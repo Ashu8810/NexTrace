@@ -97,7 +97,7 @@ export function AppShell() {
   }, [])
 
   useEffect(() => {
-    document.title = `${title} · NexTrack`
+    document.title = `${title} · NexTrace`
   }, [title])
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -124,7 +124,7 @@ export function AppShell() {
             <Network size={23} strokeWidth={1.7} />
           </span>
           <span>
-            Nex<span className="brand-light">Track</span>
+            Nex<span className="brand-light">Trace</span>
             <small>INDUSTRIAL OPPORTUNITY INTELLIGENCE</small>
           </span>
         </Link>
@@ -253,7 +253,7 @@ export function AppShell() {
         <footer className="workspace-footer">
           <span>
             <span className={`status-dot ${connected ? 'blue' : 'amber'}`} />
-            NexTrack · {connectionInfo.label}
+            NexTrace · {connectionInfo.label}
           </span>
           <span>
             PHASE 1.5 <span className="footer-separator">/</span> ACCOUNT

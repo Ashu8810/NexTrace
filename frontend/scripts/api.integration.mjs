@@ -4,8 +4,8 @@ import { test } from 'node:test'
 // Run the actual Vite-transformed frontend request utility against live FastAPI.
 // Both development servers must be running. No data or responses are mocked.
 const frontend =
-  process.env.NEXTRACK_FRONTEND_URL ||
   process.env.NEXTRACE_FRONTEND_URL ||
+  process.env.NEXTRACK_FRONTEND_URL || // Compatibility with the previous test-script override.
   'http://localhost:5173'
 const transformed = await fetch(`${frontend}/src/api/client.ts`)
 assert.equal(
@@ -29,7 +29,10 @@ test('health and frontend-origin CORS', async () => {
     await fetch(`${api.API_BASE_URL.replace(/\/api$/, '')}/openapi.json`)
   ).json()
   assert.equal(health.version, document.info.version)
-  assert.match(document.info.title, /NexTrack/)
+  assert.equal(
+    document.info.title,
+    'NexTrace — Industrial Opportunity Intelligence',
+  )
   const response = await fetch(`${api.API_BASE_URL}/health`, {
     headers: { Origin: frontend },
   })
@@ -84,7 +87,7 @@ test('detail preserves actual identity relationships', async () => {
 
 test('unmatched searches and out-of-range pages are empty', async () => {
   assert.equal(
-    (await api.getCompanies({ q: 'zzzz-nextrack-no-such-account' })).total,
+    (await api.getCompanies({ q: 'zzzz-nextrace-no-such-account' })).total,
     0,
   )
   assert.deepEqual((await api.getCompanies({ page: 2147483647 })).items, [])

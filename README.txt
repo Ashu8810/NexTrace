@@ -1,14 +1,14 @@
-NexTrack — Industrial Opportunity Intelligence, database version 3
+NexTrace — Industrial Opportunity Intelligence, database version 3
 
 Phase 1.5 application: frontend/ contains the React/Vite workspace and backend/
 contains the read-only FastAPI adapter. See their README.md files for installation,
-configuration, browser regression tests and run commands. The former product name
-was NexTrace. The nextrace Python package, SQLite filename and NEXTRACE_DATABASE_PATH
-configuration remain unchanged for compatibility.
+configuration, browser regression tests and run commands. The official product
+name is NexTrace — Industrial Opportunity Intelligence. The nextrace Python
+package, SQLite filename and NEXTRACE_DATABASE_PATH configuration remain unchanged.
 
 Read PATHFINDER_GUIDE.txt for the version-3 Opportunity Pathfinder request, ranking, company-capability and sales-route interfaces. pathfinder_upgrade_report.txt records the current upgrade and preservation results. upgrade_report.txt describes the earlier version-2 upgrade.
 
-This package implements the database and Python intelligence layer for Think Robotics PS1 and the NexTrack presentation. It includes a populated SQLite database, synthetic input data, SQLAlchemy models, identity matching, NetworkX projection, four workflow functions, incremental import support, contact deletion, and measured validation outputs.
+This package implements the database and Python intelligence layer for Think Robotics PS1 and the NexTrace presentation. It includes a populated SQLite database, synthetic input data, SQLAlchemy models, identity matching, NetworkX projection, four workflow functions, incremental import support, contact deletion, and measured validation outputs.
 
 Run with Python 3.12 (the verified version)
 
@@ -129,7 +129,7 @@ Sources reviewed
 Official Think Robotics PS1, retrieved 26 November 2026
 https://www.codered26.xyz/tracks/track-6/think-robotics/problems/ps-1
 
-codered.pptx, slides 2-5 describing NexTrack workflows, technology, scoring and pipeline.
+codered.pptx, slides 2-5 describing NexTrace workflows, technology, scoring and pipeline.
 The two uploaded pasted-text files supplied the proposed database architecture and implementation context. They were treated as project context. All generated records are fictional and no external company records were scraped into the database.
 
 Version 2 temporal services and preservation

@@ -1,4 +1,4 @@
-# NexTrack — Industrial Opportunity Intelligence (Phase 1.5)
+# NexTrace — Industrial Opportunity Intelligence (Phase 1.5)
 
 Vite, React, TypeScript and Tailwind CSS v4. Uses the existing FastAPI backend;
 all company information comes from its existing SQLite V3 database.
@@ -122,9 +122,9 @@ are fictional. Record-level verification labels remain unchanged.
 
 An owner may explicitly configure `demo`, `mixed` or `live` in `frontend/.env`
 when they know the workspace provenance. Use `live` for confirmed real datasets.
-Changing Vite configuration requires a dev-server restart/rebuild. The shipped
-demo description's old product reference is updated at display time only for
-synthetic records; stored descriptions and all identifiers remain untouched.
+Changing Vite configuration requires a dev-server restart/rebuild. Company
+descriptions are displayed exactly as supplied by the backend; stored descriptions
+and all identifiers remain untouched.
 
 ## Browser regressions
 
@@ -148,3 +148,7 @@ The four official workflow modules are Account Intelligence, Territory
 Intelligence, Lead Discovery and Next-Need Intelligence. Pathfinder and Trajectory
 are additional differentiators. Only the existing Account Intelligence scope
 is implemented; the other five modules remain clearly labelled placeholders.
+
+The live API test script accepts `NEXTRACE_FRONTEND_URL` as its preferred frontend
+server override. The previous `NEXTRACK_FRONTEND_URL` spelling is accepted only
+as a compatibility fallback when the preferred variable is unset.
