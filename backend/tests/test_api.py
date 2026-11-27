@@ -191,4 +191,7 @@ def test_swagger_and_openapi(client):
     response = client.get("/openapi.json")
     assert response.status_code == 200
     paths = response.json()["paths"]
-    assert set(paths) == {"/api/health", "/api/companies", "/api/companies/{company_id}"}
+    assert set(paths) == {"/api/health", "/api/companies", "/api/companies/{company_id}"} | {
+        f"/api/companies/{{company_id}}/{section}" for section in
+        ("brief", "purchases", "activity", "signals", "identity", "opportunities", "evidence")
+    }

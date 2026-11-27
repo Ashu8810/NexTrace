@@ -8,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from .config import Settings
 from .database import create_readonly_engine
-from .routes import companies, health
+from .routes import account_intelligence, companies, health
 
 logger = logging.getLogger(__name__)
 
@@ -20,6 +20,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(application: FastAPI):
         engine = create_readonly_engine(configuration.database_path)
         application.state.engine = engine
+        application.state.settings = configuration
         try:
             yield
         finally:
@@ -52,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     application.include_router(health.router, prefix="/api")
     application.include_router(companies.router, prefix="/api")
+    application.include_router(account_intelligence.router, prefix="/api")
     return application
 
 

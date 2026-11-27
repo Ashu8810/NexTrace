@@ -1,0 +1,547 @@
+NEXTRACE — PHASE 2A: ACCOUNT INTELLIGENCE BACKEND
+Verification date: 2026-11-28 (Asia/Calcutta)
+
+1. EXISTING ARCHITECTURE DISCOVERED
+The existing backend is a FastAPI adapter using SQLAlchemy models from the
+nextrace package. SQLite V3 remains the source of truth. A shared entities
+registry anchors company/source records, orders, sessions, signals, evidence and
+stored relationships. Original company records resolve through record_links;
+orders retain original record IDs. Project requirements and recommendation
+revisions preserve stored extraction/evaluation history. Company offerings and
+explicit order sellers were added in V3. The frontend remains the existing
+Phase 1.5 React/Vite application. No frontend implementation was added or changed.
+
+2. INTELLIGENCE FUNCTIONS INSPECTED
+Inspected the actual analytics, models, db, identity, provenance, projects,
+freshness, temporal, graph and pathfinder modules, SQL schema/migrations,
+dictionary, README files, historical Phase 1.5 report and existing tests.
+analytics.brief(session, company_id, as_of, policy=None,
+requesting_business_id=None) reads profiles, records, history, activity, signals,
+stored opportunities, project matches and evidence. It does not write in its
+unscoped form. Its raw output is unsuitable for direct HTTP publication because
+it contains broad source/contact fields, unfiltered evidence, and an exact-cutoff
+legacy recommendation selection. Its safe profile collections are reused through
+typed adapters. Existing timestamps and freshness semantics were inspected rather
+than replaced with assumed fields or a new scoring algorithm.
+
+3. FUNCTIONS AND MODELS REUSED
+Reuse includes analytics.brief (with no requesting_business_id),
+freshness.signal_state, projects.project_matches(include_inactive=True), existing
+SQLAlchemy models, the existing Session dependency, NullPool connection lifecycle,
+read-only engine and existing HTTP error handling. Models include canonical and
+source identities, identifiers/matches, order headers/lines/products/sellers,
+sessions/events, signals, requirements/matches, roles/capabilities/offerings,
+opportunities/evidence/actions/revisions, evidence, entities and sources.
+Purchase aggregates use the original paid/fulfilled and trusted-link rules with
+an adapter that additionally separates currency and nullable seller attribution.
+The original global purchase_summary is not passed through as a supplier/currency
+aggregate because its single value aggregate does not supply those distinctions.
+
+4. FUNCTIONS UNSAFE OR INAPPROPRIATE FOR THESE GET REQUESTS
+db.connect can initialize/migrate and change journal mode; it is not called.
+identity resolve/review/enrichment/revalidation functions mutate mappings and
+provenance. projects.sync_project_requirements and graph.materialize/review mutate
+stored extractions/relationships. provenance.observe/snapshot_opportunity write
+evidence or revisions. analytics.refresh_opportunities writes scores, actions and
+history. temporal.update_company_profile/set_source_status write and may refresh
+recommendations. Ingestion, seeding and migration entry points are not used.
+Pathfinder create/evaluate functions write requests/evaluations/relationships.
+next_need_for_business is read-only but derives new rankings, so it is also
+excluded: this milestone reads stored recommendations only. Territory, lead,
+timeline and graph-projection workflows were inspected but not exposed as APIs.
+
+5. BASELINE RESULTS
+git status was recorded before modifications; unrelated untracked report and
+backup files were retained. The existing 78 backend tests passed. The only
+baseline warning was the existing Starlette/HTTPX TestClient deprecation.
+The authoritative database checksum exactly matched the prior milestone.
+Initial SQLite integrity_check returned ok; foreign_key_check returned no rows;
+schema user_version was 3. The initial logical dump hash matched the final hash.
+Protected source/data fingerprints and the clean starting Git state were recorded.
+
+6. FILES CREATED AND MODIFIED
+CREATED backend/app/routes/account_intelligence.py
+  Seven typed read-only routes, shared reference-time dependency and documented errors.
+CREATED backend/app/schemas/account_intelligence.py
+  Explicit public response allowlists, nullable fields, UTC timestamps and typed pages.
+CREATED backend/app/services/account_context.py
+  Request-local event-time filtering and bounded explicit provenance associations.
+CREATED backend/app/services/account_service.py
+  Brief, purchase, activity, identity and evidence adapters without source payload leakage.
+CREATED backend/app/services/account_signals.py
+  Stored signal/requirement views using original freshness/project functions.
+CREATED backend/app/services/account_opportunities.py
+  Stored recommendation, action and revision reads with explicit legacy supplier limits.
+CREATED backend/scripts/export_account_contract.py
+  GET-only reproducible export of actual OpenAPI model fields and live synthetic examples.
+CREATED backend/tests/test_account_intelligence.py
+  87 additional automated cases, preserving all original 78 cases.
+CREATED docs/ACCOUNT_INTELLIGENCE_API.md
+  Dedicated Phase 2B source-of-truth contract, 48 model definitions and seven full examples.
+CREATED PHASE_2A_REPORT.txt
+  This implementation, evidence, preservation and handoff report.
+MODIFIED backend/app/config.py
+  Optional validated NEXTRACE_REFERENCE_TIME; existing database/CORS conventions retained.
+MODIFIED backend/app/main.py
+  Register the new router and expose existing settings through app lifespan state.
+MODIFIED backend/.env.example
+  Explain optional explicit historical/demo time; real current UTC remains the default.
+MODIFIED backend/tests/test_api.py
+  Extend the existing exact OpenAPI path assertion to include the seven new routes.
+MODIFIED backend/README.md
+  Document endpoints, reference-time configuration, safety, limitations and contract exporter.
+MODIFIED README.txt
+  Point to the Phase 2A backend milestone and Phase 2B API contract.
+No dependencies, frontend source, database modules, data records, schema, migrations,
+backups or historical reports were modified. No unrelated files were deleted.
+
+7. IMPLEMENTED ENDPOINTS
+GET /api/companies/{company_id}/brief
+GET /api/companies/{company_id}/purchases
+GET /api/companies/{company_id}/activity
+GET /api/companies/{company_id}/signals
+GET /api/companies/{company_id}/identity
+GET /api/companies/{company_id}/opportunities
+GET /api/companies/{company_id}/evidence
+All proposed paths were retained. Additional query parameters are documented:
+as_of; page/page_size; seller_company_id for purchases; independent session_page
+and session_page_size for activity; scoped evidence_id lookup for provenance.
+Existing health/list/detail endpoints and response contracts remain functional.
+
+8. ACTUAL EXAMPLE RESPONSES
+The contract contains seven complete JSON responses captured through live HTTP
+from the actual synthetic company 1 dataset at explicit reference
+2026-11-28T00:00:00Z. Page sizes are 1 where supported; brief previews are fixed
+at up to 5. The excerpts below select actual response fields, not fabricated data.
+They are historical/demo examples, not assertions that the example date is now.
+
+{
+  "brief": {
+    "company_id": 1,
+    "as_of": "2026-11-28T00:00:00Z",
+    "reference_mode": "explicit",
+    "company": {
+      "id": 1,
+      "legal_name": "RoboTech Industries Pvt Ltd",
+      "normalized_name": "robotechindustries",
+      "industry": "Robotics",
+      "description": "Fictional robotics business for the NexTrace demonstration.",
+      "website": "https://company-0.example",
+      "company_size": "50-200",
+      "status": "active",
+      "identity_confidence": 0.95,
+      "verification_status": "synthetic",
+      "updated_at": "2026-11-26T17:18:28Z"
+    },
+    "purchase_summary": {
+      "order_count": 3,
+      "completed_order_count": 3,
+      "completed_value_paise": 9315000,
+      "currency": "INR",
+      "most_recent_completed_purchase": "2026-08-28T00:00:00Z",
+      "by_supplier_and_currency": [
+        {
+          "currency": "INR",
+          "seller_company_id": 677,
+          "completed_order_count": 3,
+          "completed_value_paise": 9315000
+        }
+      ],
+      "monthly_completed_purchases": [
+        {
+          "currency": "INR",
+          "seller_company_id": 677,
+          "completed_order_count": 1,
+          "completed_value_paise": 2070000,
+          "month": "2026-07"
+        },
+        {
+          "currency": "INR",
+          "seller_company_id": 677,
+          "completed_order_count": 2,
+          "completed_value_paise": 7245000,
+          "month": "2026-08"
+        }
+      ],
+      "monetary_unit": "paise",
+      "interpretation": "Paid/fulfilled orders only contribute to completed totals. Null sellers remain unattributed. Mixed currencies are never summed."
+    },
+    "activity_summary": {
+      "session_count": 4,
+      "event_count": 12,
+      "events_by_type": {
+        "quote_request": 1,
+        "view": 4,
+        "search": 4,
+        "add_to_cart": 3
+      },
+      "most_recent_event": "2026-11-24T00:08:00Z"
+    }
+  },
+  "purchases": {
+    "company_id": 1,
+    "as_of": "2026-11-28T00:00:00Z",
+    "reference_mode": "explicit",
+    "orders": {
+      "total": 3,
+      "page": 1,
+      "page_size": 1,
+      "total_pages": 3,
+      "items": [
+        {
+          "id": 160,
+          "order_number": "ORD-00-02",
+          "order_date": "2026-08-28T00:00:00Z",
+          "status": "fulfilled",
+          "total_paise": 4140000,
+          "currency": "INR",
+          "seller": {
+            "id": 677,
+            "legal_name": "Synthetic NexTrace Component Supply"
+          }
+        }
+      ]
+    },
+    "summary": {
+      "order_count": 3,
+      "completed_order_count": 3,
+      "completed_value_paise": 9315000,
+      "currency": "INR",
+      "most_recent_completed_purchase": "2026-08-28T00:00:00Z",
+      "by_supplier_and_currency": [
+        {
+          "currency": "INR",
+          "seller_company_id": 677,
+          "completed_order_count": 3,
+          "completed_value_paise": 9315000
+        }
+      ],
+      "monthly_completed_purchases": [
+        {
+          "currency": "INR",
+          "seller_company_id": 677,
+          "completed_order_count": 1,
+          "completed_value_paise": 2070000,
+          "month": "2026-07"
+        },
+        {
+          "currency": "INR",
+          "seller_company_id": 677,
+          "completed_order_count": 2,
+          "completed_value_paise": 7245000,
+          "month": "2026-08"
+        }
+      ],
+      "monetary_unit": "paise",
+      "interpretation": "Paid/fulfilled orders only contribute to completed totals. Null sellers remain unattributed. Mixed currencies are never summed."
+    }
+  },
+  "activity": {
+    "company_id": 1,
+    "as_of": "2026-11-28T00:00:00Z",
+    "reference_mode": "explicit",
+    "events": {
+      "total": 12,
+      "page": 1,
+      "page_size": 1,
+      "total_pages": 12,
+      "items": [
+        {
+          "id": 233,
+          "session_id": 230,
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00Z",
+          "search_query": null,
+          "product": {
+            "id": 100,
+            "sku": "SYN-003",
+            "name": "Industrial inductive proximity sensor",
+            "category": "Sensors"
+          }
+        }
+      ]
+    },
+    "summary": {
+      "session_count": 4,
+      "event_count": 12,
+      "events_by_type": {
+        "quote_request": 1,
+        "view": 4,
+        "search": 4,
+        "add_to_cart": 3
+      },
+      "most_recent_event": "2026-11-24T00:08:00Z"
+    }
+  },
+  "signals": {
+    "company_id": 1,
+    "as_of": "2026-11-28T00:00:00Z",
+    "reference_mode": "explicit",
+    "signals": {
+      "total": 2,
+      "page": 1,
+      "page_size": 1,
+      "total_pages": 2,
+      "items": [
+        {
+          "id": 654,
+          "title": "SYNTHETIC project reportedly paused",
+          "signal_type": "project",
+          "status": "conflicting",
+          "project_status": "unknown",
+          "confidence": 0.65,
+          "verification_status": "synthetic",
+          "freshness": {
+            "effective_status": "conflicting",
+            "age_days": 10.0,
+            "days_since_confirmation": 3.0,
+            "source_status": "available",
+            "effective_weight": 0.317559,
+            "eligible": false
+          }
+        }
+      ]
+    }
+  },
+  "identity": {
+    "company_id": 1,
+    "as_of": "2026-11-28T00:00:00Z",
+    "reference_mode": "explicit",
+    "matches": {
+      "total": 78,
+      "page": 1,
+      "page_size": 1,
+      "total_pages": 78,
+      "items": [
+        {
+          "id": 998,
+          "record_a": 107,
+          "record_b": 157,
+          "score": 0.28,
+          "status": "needs_review",
+          "reasons": {
+            "components": {
+              "name": 0.25,
+              "gstin": 0.0,
+              "phone": 0.0,
+              "domain": 0.0,
+              "address": 0.0,
+              "pin": 0.03
+            },
+            "gstin_conflict": true,
+            "name_similarity": 1.0,
+            "strong_anchor": false,
+            "rule": "GSTIN conflict requires review; auto-link requires strong anchor and threshold",
+            "review_explanation": null
+          },
+          "evidence_ids": [
+            2698,
+            2699
+          ]
+        }
+      ]
+    }
+  },
+  "opportunities": {
+    "company_id": 1,
+    "as_of": "2026-11-28T00:00:00Z",
+    "reference_mode": "explicit",
+    "opportunities": {
+      "total": 5,
+      "page": 1,
+      "page_size": 1,
+      "total_pages": 5,
+      "items": [
+        {
+          "id": 2,
+          "product": {
+            "id": 100,
+            "sku": "SYN-003",
+            "name": "Industrial inductive proximity sensor",
+            "category": "Sensors"
+          },
+          "score": 55.45,
+          "confidence": 0.95,
+          "scope": "legacy_single_supplier_unattributed",
+          "supplier_company_id": null,
+          "as_of": "2026-11-26T00:00:00Z",
+          "freshness_status": "historical_evaluation",
+          "is_current": false
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "company_id": 1,
+    "as_of": "2026-11-28T00:00:00Z",
+    "reference_mode": "explicit",
+    "evidence": {
+      "total": 222,
+      "page": 1,
+      "page_size": 1,
+      "total_pages": 222,
+      "items": [
+        {
+          "id": 257,
+          "entity_id": 242,
+          "entity_kind": "sessions",
+          "attribute_name": "record",
+          "value": null,
+          "redacted": true,
+          "confidence": 0.95,
+          "verification_status": "synthetic",
+          "observed_at": "2026-11-26T17:18:29Z",
+          "contexts": [
+            "account_entity",
+            "stored_relationship"
+          ]
+        }
+      ]
+    }
+  }
+}
+
+9. DATABASE SAFETY MEASURES
+The existing engine retains mode=ro, PRAGMA query_only=ON, foreign_keys=ON,
+20-second busy timeout, NullPool closure and one Session per request. No GET
+runs migrations, seeds, identity matching, graph materialization, recommendation
+generation, action creation or revision snapshots. Tests instrument statements
+and connection checkout/checkin, block mutation/evaluation services, verify direct
+write rejection and run concurrent requests. All data-changing fixtures use
+temporary backup copies of the actual schema/data, never the authoritative file.
+Public schemas omit raw source/email/address payloads, session IP/device/user-agent
+fields and unrestricted event/revision JSON. Sensitive/non-allowlisted evidence
+values and explanations are null with an explicit redacted flag.
+
+10. DATABASE CHECKSUM COMPARISON
+Authoritative path: data/nextrace.sqlite
+SHA-256 BEFORE: 2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+SHA-256 AFTER:  2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+Logical SQLite dump SHA-256 BEFORE and AFTER:
+c6898be1ebd043c659f2a1062b36dbe7f09f90c345b97609387838ce5962aa67
+Final integrity_check: ok. Final foreign_key_check: no violations. Schema version: 3.
+
+11. PROTECTED FILE VERIFICATION
+31 protected data/intelligence/schema files were verified unchanged. Tracked
+protected bytes match the clean starting Git baseline. The existing autouse test
+fixture independently compares checksums before/after tests, including untracked
+migration backups. No frontend source files changed (verified with Git diff).
+The detailed unchanged checksums are listed below.
+
+data/nextrace.sqlite  2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+data/nextrace.sqlite.pre-v2.bak  2d67f06849301ab96899ba2a25b6d465628f6f981eaf04912dacea6a9f8cb617
+data/nextrace.sqlite.pre-v3.bak  83c0f2db5107727e48054a91d668fba1d043b13bfe1d7606c77c0507d3a3f815
+data/pathfinder_request_example.json  198d93d8d094b3e0c51de2df3b91a53f4e3c9ec5903da4b59816f82e95086c86
+data/synthetic.json  f06d43df64aa8e940d04ec7694ad39ac1c65850ddf214d5e475451314c05d8e8
+data_dictionary.txt  64c8470859c33303bc7ef131f39b2958565a344af4a9bafc83c0acab9e2e184f
+erd.mmd  b58ebc27d97343009bcc1c480cd1dcff6ce86d43189a7cf7d7fb5cd7afe370ac
+nextrace/__init__.py  c7c54e228ecc42dd8cb53f284dcb89af414f834ee4b11cef5bb030c5fa6b64cc
+nextrace/__main__.py  732ac198faaedf9e3905546563e91d87fdfea9428e2ea3b846c35f764093a317
+nextrace/analytics.py  2230373633aa153ca38beee7bd70db60ce7ce7fe8c2cdf6fb5111ef4387c0b04
+nextrace/company_data.py  b567af4c4e37e59fbd49eac4c94734deb1c0723ba4e49629eada5aa0d174eb74
+nextrace/db.py  726b55ee0dfee473a21f044f6ef0390a5c434546e1fdd26aa015132d5ddfc54b
+nextrace/freshness.py  4f215da772292522b46a00e493c8bc78f97d3001349e09656f089dcb6a27ca37
+nextrace/generate.py  bc155ae055c4ad4e1d1ee862bc5d8b6aaed777f015ed3e9bb363409c5ed8e214
+nextrace/graph.py  927da98141c41a39dfabbcdec758400a01f3c171f760ffe2a9c0013a002f1989
+nextrace/identity.py  832684831c709b58213796ffaf4ace69966457ab12ae753afaa0409333352d8e
+nextrace/ingest.py  7612d276afc09c7f5738e1bd4c65dc2edbf826b0e647eb86474801281177985b
+nextrace/migrations/002_project_intelligence.sql  e7c8c9398625a5a71a68144465b29866e90e282f22edc2d3d3bed7ccce7b9c69
+nextrace/migrations/003_opportunity_pathfinder.sql  48d15a8d3ea443a779500bccd801fa80cbaca9fcbf13dab530c38eb976047cb3
+nextrace/migrations/__init__.py  1b8917949d19372829ea3893a67251ad7ec4e9261eb9a513e5b568f569e2bed4
+nextrace/models.py  2535d2f2cf7b15464998665aaa8e956ed892f8dd0d5e1d0b2d6293059344625c
+nextrace/pathfinder.py  8d83cd1bbdf6fb76198e30012ef2eae57dd0000e96a5dedba127dc417c0d3716
+nextrace/pathfinder_demo.py  9db95830221697ba252401db1a5ec05c117e2e38a0717917086869775dd5a2d8
+nextrace/privacy.py  1f4ab30a108a88b1a0141e647370fc9fc45d9ae72f0c3281494555513317addf
+nextrace/projects.py  f7fec5d9be3f03c4b05ac688ff0e26affc5c057cec853549c5de4cd3a5f48d16
+nextrace/provenance.py  fa4cda6075d475de46af336e8cd1986cfea524066eac61a6a236d2ad2eb2eed0
+nextrace/seed.py  f1238978c5f5e634d1ad4857bb904a7cc7365ec7d273feec9cf7c774749c18a5
+nextrace/temporal.py  51999e9d287f441d60a56abf358c9ab5cc36d169d210f1aa366cbe54ae748c6c
+nextrace/validate.py  bdc8a42b6672e0666f447da45981e56ab6581a68aca36a0a99462b93a291b0d2
+queries.sql  9c581ce9cac85bdb496b7d62451d2e5c6c90f51f5ab1978ba1e9ba2ae847256e
+schema.sql  9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a
+
+12. FINAL TEST RESULTS
+165 backend tests passed: the original 78 retained plus 87 new cases.
+Coverage includes every endpoint and response model, malformed/nonexistent IDs,
+validation, pagination, exact completed money, cancelled orders, supplier/null
+attribution, mixed currencies, trusted identities, empty datasets, multiple
+locations, observed activity ordering, lifecycle/freshness, future/historical
+evaluations, null fields, provenance resolution/scoping, private-payload canaries,
+safe DB failures, concurrent reads, connection closure and forbidden mutation calls.
+Only the pre-existing Starlette/HTTPX deprecation warning remains.
+
+13. LIVE HTTP VERIFICATION
+All seven endpoints passed live HTTP checks for all 28 existing companies:
+196 successful company/endpoint combinations. The finalized server also passed
+seven valid-time and seven naive-time rejection checks; its Swagger schemas
+declare 200/404/422/503 responses for every new operation. Swagger /docs returned
+200. The contract exporter successfully traversed 48 actual response model schemas
+and captured seven full live examples. No recommendation refresh was invoked.
+
+14. FRONTEND REGRESSION VERIFICATION
+Existing frontend lint: passed.
+Existing strict TypeScript/Vite production build: passed.
+Existing live API integration tests: 8 passed against the finalized backend.
+Existing Chromium browser smoke tests: 12 passed.
+The same Phase 1.5 shell, totals, search, pagination, profile relationships,
+navigation/placeholders, demo metadata and connection recovery remain functional.
+No expanded frontend, graph visualization or new frontend business logic was added.
+
+15. REMAINING LIMITATIONS
+The API uses current resolved identities, lifecycle states and catalogue ownership
+with event-time filters; it does not reconstruct as-known-then identity/profile
+history. Collections are materialized per account before slicing, appropriate for
+the current MVP; larger datasets may need SQL pagination and batched reads.
+Legacy opportunity rows cannot identify a supplier. Catalogue owners are exposed
+separately and never used to retroactively attribute a score. Default real-current
+evaluation correctly marks older stored rankings historical; a deliberate demo
+reference must be configured or supplied explicitly. Generic evidence has an age
+but no invented universal expiry policy. This is not a new ranking algorithm.
+No graph exploration, complete trajectory, territory, lead discovery, new Next-Need
+generation, Pathfinder evaluation, authentication, LLM or external ingestion was
+implemented. Firefox/WebKit and production hosting were not tested. The existing
+Starlette/HTTPX warning is non-blocking; dependencies were not upgraded to hide it.
+
+16. API CONTRACT LOCATION
+docs/ACCOUNT_INTELLIGENCE_API.md
+Contains all request parameters, exact model fields/nullability, complete real
+synthetic examples, pagination/order, error bodies, monetary units, timestamps,
+confidence/freshness semantics, supplier limits, evidence relationships and
+recommended endpoint use for each future Phase 2B section. Swagger is also current.
+
+17. EXACT RUN AND VERIFICATION COMMANDS
+From repository root, terminal 1:
+  cd backend
+  ..\.venv\Scripts\uvicorn.exe app.main:app --reload
+
+From repository root, terminal 2 (unchanged frontend):
+  cd frontend
+  npm run dev
+
+API: http://127.0.0.1:8000/api
+Swagger: http://127.0.0.1:8000/docs
+Frontend: http://localhost:5173
+
+Backend tests, from repository root:
+  .\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+
+Frontend regressions, from frontend/:
+  npm run lint
+  npm run build
+  npm run test:api
+  npm run test:browser
+
+Refresh the generated contract appendix with the backend running, from root:
+  .\.venv\Scripts\python.exe backend/scripts/export_account_contract.py
+
+NEXTRACE_DATABASE_PATH remains the database configuration variable. Optional
+NEXTRACE_REFERENCE_TIME sets a deliberate aware reference; query as_of overrides
+it. Leave it unset for current UTC. Use npm.cmd if PowerShell blocks npm.ps1.
+Dependencies were already installed; backend/frontend README files retain clean
+installation instructions. Task-owned verification servers are stopped afterward.
+
+18. READINESS FOR PHASE 2B
+READY for the expanded Account Intelligence frontend to consume the typed,
+read-only contract without guessing fields or recreating backend rules. Interactive
+knowledge graph exploration requires a separately authorized contract/milestone;
+it was deliberately not implemented during this backend-only Phase 2A task.

@@ -1,5 +1,10 @@
 NexTrace — Industrial Opportunity Intelligence, database version 3
 
+Phase 2A adds seven typed, read-only Account Intelligence endpoints in backend/.
+docs/ACCOUNT_INTELLIGENCE_API.md is the Phase 2B request/response contract, with
+actual synthetic examples and temporal/supplier limitations. The frontend remains
+at Phase 1.5; expanded account pages and interactive graph work are not implemented.
+
 Phase 1.5 application: frontend/ contains the React/Vite workspace and backend/
 contains the read-only FastAPI adapter. See their README.md files for installation,
 configuration, browser regression tests and run commands. The official product

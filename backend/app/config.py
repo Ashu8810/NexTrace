@@ -2,6 +2,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
+from datetime import datetime
 
 from dotenv import load_dotenv
 
@@ -45,6 +46,16 @@ def parse_cors_origins(value: str) -> tuple[str, ...]:
 class Settings:
     database_path: Path
     cors_origins: tuple[str, ...] = DEFAULT_CORS_ORIGINS
+    reference_time: str | None = None
+
+    def __post_init__(self):
+        if self.reference_time is not None:
+            try:
+                parsed = datetime.fromisoformat(self.reference_time)
+                if parsed.tzinfo is None or parsed.utcoffset() is None:
+                    raise ValueError()
+            except ValueError:
+                raise ValueError("NEXTRACE_REFERENCE_TIME must be an aware ISO 8601 timestamp") from None
 
     @classmethod
     def from_environment(cls) -> "Settings":
@@ -56,4 +67,5 @@ class Settings:
         if not path.is_absolute():
             path = PROJECT_ROOT / path
         origins = parse_cors_origins(os.getenv("CORS_ORIGINS", ",".join(DEFAULT_CORS_ORIGINS)))
-        return cls(database_path=path.resolve(), cors_origins=origins)
+        reference = os.getenv("NEXTRACE_REFERENCE_TIME", "").strip() or None
+        return cls(database_path=path.resolve(), cors_origins=origins, reference_time=reference)

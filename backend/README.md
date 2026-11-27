@@ -67,6 +67,13 @@ The API never creates a database, seeds data, changes the schema, or runs migrat
 | GET | `/api/health` | Application status, actual database-read connectivity and app version; 200 when connected, 503 when a database query fails |
 | GET | `/api/companies` | Company profiles and pagination metadata |
 | GET | `/api/companies/{company_id}` | Canonical company profile plus identifiers, locations and contacts |
+| GET | `/api/companies/{company_id}/brief` | Concise typed account summary and bounded previews |
+| GET | `/api/companies/{company_id}/purchases` | Paginated order lines, exact completed totals and supplier/currency trends |
+| GET | `/api/companies/{company_id}/activity` | Observed events, sessions and product-interest counts |
+| GET | `/api/companies/{company_id}/signals` | Stored signals, project requirements, matches and freshness |
+| GET | `/api/companies/{company_id}/identity` | Stored source links, identifiers, matches and candidate identities |
+| GET | `/api/companies/{company_id}/opportunities` | Stored legacy rankings, supplier limitations, actions and revisions |
+| GET | `/api/companies/{company_id}/evidence` | Paginated, privacy-filtered account provenance and scoped evidence lookup |
 
 Listing accepts `q` (optional, 1–200 characters, whitespace trimmed), `page`
 (default 1, 1–2147483647) and `page_size` (default 20, 1–100). Without `q`, all
@@ -139,7 +146,8 @@ updates. Normal SQLite directory/WAL permissions are still required.
 Existing CLI and analytics, ingestion (`nextrace/ingest.py`, not `ingestion.py`),
 identity, graph, freshness, project, provenance, temporal and Pathfinder modules
 are unchanged. Full intelligence workflows remain callable through those modules;
-this foundation exposes only the requested health/list/detail HTTP routes.
+Phase 2A additionally exposes seven read-only Account Intelligence endpoints. The
+existing health/list/detail contracts remain unchanged.
 
 ## Tests
 
@@ -192,7 +200,46 @@ connection closure and rejection of company writes. Preservation checks cover
 the original database, schema, synthetic input, intelligence modules and
 migration backups. All mutating fixtures use temporary SQLite backup copies.
 
-The frontend exposes Account Intelligence. Territory, Lead Discovery, Next-Need,
+The frontend still exposes the Phase 1.5 Account Intelligence interface. Territory, Lead Discovery, Next-Need,
 Opportunity Pathfinder and Trajectory remain labelled placeholders. No Phase 2
 logic or schema migrations are included. See `../frontend/README.md` for browser
 regression commands.
+
+## Phase 2A Account Intelligence contract
+
+See [docs/ACCOUNT_INTELLIGENCE_API.md](../docs/ACCOUNT_INTELLIGENCE_API.md) for
+every request parameter, all response fields, complete real synthetic examples,
+ordering, errors, privacy rules and recommended Phase 2B section usage. Swagger
+also exposes the response models and 404/422/503 contracts.
+
+All seven endpoints accept an optional aware `as_of`. Otherwise they use
+`NEXTRACE_REFERENCE_TIME` when configured, or real current UTC when unset. The
+effective UTC time and `reference_mode` are always returned. A deliberate demo
+configuration can use `NEXTRACE_REFERENCE_TIME=2026-11-26T00:00:00+00:00`.
+Do not silently treat the historical dataset as current. This is an event-time
+cutoff over current stored identities/lifecycle states, not an as-known-then
+historical reconstruction.
+
+Purchase totals use integer storage paise and paid/fulfilled orders only, with
+currency/supplier separation and full-result aggregates. Legacy product scores
+do not have a supplier ID; current catalogue ownership is reported separately
+and never used to invent historical supplier attribution. Stored evaluations
+and evidence are qualified for time and verification, not recalculated.
+
+The original `brief()` is reused only through a typed allowlist. Freshness and
+project matching reuse existing read-only functions. The adapters never invoke
+identity resolution, recommendation refresh, Pathfinder evaluation, graph
+materialization, provenance writes or automatic migrations. `NullPool`,
+`mode=ro`, `query_only=ON` and request-session cleanup remain unchanged.
+
+Refresh the generated contract appendix from a running backend (repository root):
+
+```powershell
+.\.venv\Scripts\python.exe backend/scripts/export_account_contract.py
+```
+
+This exporter makes only GET requests and updates the contract's schema/example
+appendix. It does not modify the database. Backend tests include schema validity,
+all seven routes, scoped evidence resolution, safe errors, nullable fields,
+historical/freshness states, exact money, concurrent requests, connection cleanup
+and blocked mutation/evaluation calls. Tests that modify data use temporary copies.
