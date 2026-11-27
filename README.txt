@@ -1,8 +1,14 @@
-NexTrace Industrial Opportunity Intelligence database version 3
+NexTrack — Industrial Opportunity Intelligence, database version 3
+
+Phase 1.5 application: frontend/ contains the React/Vite workspace and backend/
+contains the read-only FastAPI adapter. See their README.md files for installation,
+configuration, browser regression tests and run commands. The former product name
+was NexTrace. The nextrace Python package, SQLite filename and NEXTRACE_DATABASE_PATH
+configuration remain unchanged for compatibility.
 
 Read PATHFINDER_GUIDE.txt for the version-3 Opportunity Pathfinder request, ranking, company-capability and sales-route interfaces. pathfinder_upgrade_report.txt records the current upgrade and preservation results. upgrade_report.txt describes the earlier version-2 upgrade.
 
-This package implements the database and Python intelligence layer for Think Robotics PS1 and the NexTrace presentation. It includes a populated SQLite database, synthetic input data, SQLAlchemy models, identity matching, NetworkX projection, four workflow functions, incremental import support, contact deletion, and measured validation outputs.
+This package implements the database and Python intelligence layer for Think Robotics PS1 and the NexTrack presentation. It includes a populated SQLite database, synthetic input data, SQLAlchemy models, identity matching, NetworkX projection, four workflow functions, incremental import support, contact deletion, and measured validation outputs.
 
 Run with Python 3.12 (the verified version)
 
@@ -102,7 +108,7 @@ Alignment to PS1 and the presentation
 06 Every canonical link includes confidence, method and explanation; candidates and reviews are retained.
 07 Provenance includes source, observation/collection times, confidence, visible conflicts and independence groups.
 08 Incremental imports, replay deduplication, change logs, atomic rollback and source degradation are implemented.
-09 Ready-made brief and query functions support the planned phone-friendly FastAPI/React interface. This deliverable is the database/backend package. The salesperson-facing dashboard and API route wiring remain application integration work because no repository was supplied.
+09 The read-only FastAPI adapter and React dashboard expose health, company search, pagination and company profiles. The original intelligence functions remain available through Python; their advanced HTTP routes and visualizations are future application work.
 
 The PowerPoint's Past/Present/Future experience maps to chronological transactions, current sessions/signals and inferred opportunities. React Flow can consume the NetworkX nodes/edges and Recharts can consume grouped order/event histories. The package uses the SQLite and NetworkX choices shown on slide 3.
 
@@ -123,7 +129,7 @@ Sources reviewed
 Official Think Robotics PS1, retrieved 26 November 2026
 https://www.codered26.xyz/tracks/track-6/think-robotics/problems/ps-1
 
-codered.pptx, slides 2-5 describing NexTrace workflows, technology, scoring and pipeline.
+codered.pptx, slides 2-5 describing NexTrack workflows, technology, scoring and pipeline.
 The two uploaded pasted-text files supplied the proposed database architecture and implementation context. They were treated as project context. All generated records are fictional and no external company records were scraped into the database.
 
 Version 2 temporal services and preservation
@@ -136,4 +142,4 @@ The migration preservation report verifies equality of every original column val
 
 New schema objects are project_requirements, requirement_product_matches, identity_match_evidence and opportunity_revisions. Added columns are business_signals.expires_at, record_links.confidence_status, graph_edges.confidence_status, opportunities.is_product_gap, and opportunity_evidence.is_current/component. Additional indexes support company/type/date, expiry, confidence and new FK lookups.
 
-There were no HTTP API routes in the existing package. Existing Python functions and CLI entry points were extended. No frontend or web server was added. Mobile UI, FastAPI route integration, live external connectors, detailed technical product-compatibility checking, explicit entity split/reassignment and scheduled refresh/retention processing remain application work. Core functionality runs locally without an LLM or hosted service.
+The original package supplied Python functions and CLI entry points. The Phase 1.5 application now includes a responsive React shell, Account Intelligence and read-only FastAPI company endpoints. Advanced intelligence routes, graph visualization, live external connectors, detailed technical product compatibility, entity split/reassignment and scheduled retention remain future work. Core functionality runs locally without an LLM or hosted service.

@@ -1,0 +1,214 @@
+NEXTRACK — PHASE 1.5 REFINEMENT, INTEGRATION AND STABILITY
+Verified on 2026-11-28 (Asia/Calcutta). Phase 1.5 only.
+
+1. INITIAL FINDINGS
+Existing React/Vite/TypeScript frontend, read-only FastAPI adapter, SQLite V3 and original nextrace intelligence package were present. Account search, pagination and profile relationships already worked. The source still used NexTrace branding, a single fixed CORS origin, versionless health responses and manual-only connection checks. Next-Need navigation and workspace provenance were missing.
+
+2. BASELINE RESULTS
+Backend: 42 passed, one existing Starlette/HTTPX deprecation warning.
+Frontend: ESLint passed; strict TypeScript/Vite production build passed.
+Live API: initial attempt failed with ECONNREFUSED because Vite was stopped; all 8 checks passed after starting the existing local apps, before code changes.
+SQLite: integrity_check=ok; no foreign-key violations; user_version=3.
+Baseline source/protected-asset fingerprints were recorded before editing.
+
+3. ALREADY RESOLVED BEFORE THIS TASK
+The API already used SQLite mode=ro and query_only=ON; refused missing databases and old schema versions; did not run migrations; reused the existing models/search; and handled 404/422/503 errors. URL query parameters, trimmed/encoded search, pagination, request cancellation and profile relationships were present. These behaviors and their existing tests were retained.
+
+4. CORRECTED ISSUES
+Completed safe NexTrack branding, configurable explicit CORS, actual API-version health reporting, 30-second connection monitoring, conservative demo-data metadata, search guidance, Next-Need navigation and targeted responsive refinements. Lifecycle review also identified that the bare creator URL selected SingletonThreadPool even though the creator opened a file. NullPool now closes each returned connection; concurrent reads and lifecycle events are covered by regressions. No intelligence-service rewrite or Phase 2 implementation was added.
+
+5. EVERY CREATED OR MODIFIED FILE
+MODIFIED .gitignore
+  Ignore local environment files, dependencies, builds and browser-test artifacts without hiding database backups.
+
+MODIFIED backend/.env.example
+  Document configurable CORS origins alongside the existing database variable.
+
+MODIFIED backend/app/__init__.py
+  Update the adapter description while preserving the nextrace package identity.
+
+MODIFIED backend/app/config.py
+  Parse and validate explicit configurable CORS origins with safe development defaults.
+
+MODIFIED backend/app/database.py
+  Retain read-only guards, update error branding, and close connections with NullPool instead of the implicit thread-local pool.
+
+MODIFIED backend/app/main.py
+  Rebrand API documentation, apply configured CORS, and include the actual application version in unhealthy responses.
+
+MODIFIED backend/app/routes/health.py
+  Define success/unhealthy health schemas and report request.app.version after a real company-table read.
+
+MODIFIED backend/README.md
+  Document branding, CORS, versioned health responses, connection closure and regression coverage.
+
+MODIFIED backend/tests/conftest.py
+  Extend preservation assertions to intelligence sources, migrations and migration backups.
+
+MODIFIED backend/tests/test_api.py
+  Update existing health response assertions for the additive version field.
+
+MODIFIED backend/tests/test_database.py
+  Explicitly verify PRAGMA query_only remains enabled.
+
+CREATED backend/tests/test_refinements.py
+  Add CORS, version, confidentiality, identifier search, concurrent-read, lifecycle and no-write regressions.
+
+MODIFIED frontend/.env.example
+  Document configurable workspace provenance without changing the default API URL.
+
+MODIFIED frontend/.gitignore
+  Exclude generated browser reports, screenshots, traces and coverage.
+
+MODIFIED frontend/index.html
+  Rebrand title, description and favicon reference.
+
+MODIFIED frontend/package-lock.json
+  Lock the added Playwright test packages and synchronize safe package metadata; retain existing application versions.
+
+MODIFIED frontend/package.json
+  Rebrand package metadata and add the locked Playwright dependency and browser-test command.
+
+CREATED frontend/playwright.config.ts
+  Configure one Chromium worker and the actual existing local backend/frontend servers.
+
+CREATED frontend/public/nextrack.svg
+  Provide the rebranded favicon path; retain the old asset for compatibility.
+
+MODIFIED frontend/README.md
+  Document Phase 1.5 setup, search methods, health polling, provenance, browser checks and remaining scope.
+
+MODIFIED frontend/scripts/api.integration.mjs
+  Verify health version against OpenAPI, update branding and support a NexTrack frontend URL override with legacy fallback.
+
+MODIFIED frontend/src/api/client.ts
+  Update the network-error product reference while preserving the shared request path, timeout and cancellation.
+
+MODIFIED frontend/src/api/types.ts
+  Match the versioned success/unhealthy health schema.
+
+MODIFIED frontend/src/App.tsx
+  Add the Next-Need placeholder route without replacing existing routes.
+
+MODIFIED frontend/src/components/AppShell.tsx
+  Rebrand shell and titles, share polling status, add seventh navigation entry, persistent provenance badge and visible search-submit control.
+
+CREATED frontend/src/components/DemoDataBadge.tsx
+  Infer provenance only from a complete directory or explicit owner configuration, with conservative unknown handling.
+
+MODIFIED frontend/src/components/Feedback.tsx
+  Rebrand the shared loading message.
+
+MODIFIED frontend/src/components/profile/CompanyInformation.tsx
+  Rebrand only the product phrase in synthetic demo descriptions at display time, leaving stored source text unchanged.
+
+CREATED frontend/src/hooks/useConnection.ts
+  Poll the shared API about every 30 seconds with cancellation, overlap prevention, Strict Mode cleanup and state-equality checks.
+
+MODIFIED frontend/src/hooks/useWorkspace.ts
+  Share the same connection state between sidebar, overview and footer.
+
+MODIFIED frontend/src/index.css
+  Targeted text/table readability, focus, sticky header, provenance badge and short-screen sidebar refinements.
+
+MODIFIED frontend/src/pages/AccountsPage.tsx
+  Expose verified search capabilities and accessible help text while preserving URL-based search and pagination.
+
+MODIFIED frontend/src/pages/OverviewPage.tsx
+  Use shared connection phases and update planned-module/phase copy; totals remain real API results.
+
+MODIFIED frontend/src/pages/PlaceholderPage.tsx
+  Add the clearly labelled Next-Need placeholder with no recommendation logic.
+
+CREATED frontend/tests/browser/workspace.spec.ts
+  Add 12 browser regressions against real company data with controlled transport/database faults and timeout checks.
+
+MODIFIED PATHFINDER_GUIDE.txt
+  Rebrand the guide heading while preserving all Python commands and database references.
+
+MODIFIED README.txt
+  Update root branding and document the current Phase 1.5 application and compatibility names.
+
+CREATED PHASE_1_5_REPORT.txt
+  Deliver this structured verification, preservation and handoff report.
+
+No pre-existing files were deleted. Existing source files, database files and migration backups were retained. Generated dist/, node_modules/, .pytest_cache/, test-results/ and playwright-report/ contents are excluded from this source-file inventory and ignored appropriately.
+
+6. BACKEND IMPROVEMENTS
+CORS_ORIGINS defaults to http://localhost:5173,http://127.0.0.1:5173. Parsing trims whitespace, normalizes trailing slashes, removes duplicates, supports explicit HTTP(S) origins and rejects wildcards, credentials, paths, queries, fragments and malformed ports/URLs. Empty configuration disables cross-origin access. GET and preflight allow/deny cases are tested.
+Health reads companies through the actual engine and returns status, database and request.app.version. Failures return HTTP 503 with version and no internal details. The FastAPI title is NexTrack — Industrial Opportunity Intelligence.
+NEXTRACE_DATABASE_PATH, the nextrace Python package, database filename, all tables and migrations remain compatible. No NEXTRACK_DATABASE_PATH alias was introduced. Missing/incompatible files still stop startup safely.
+Read-only mode, query_only, foreign keys and 20-second busy timeout remain enabled. Each request closes its connection; shutdown disposes the engine.
+
+7. FRONTEND IMPROVEMENTS
+One shared connection state distinguishes Connecting, Connected, Disconnected and Database unavailable. Health checks begin on load, repeat about 30 seconds after completion, recover automatically, cancel on unmount and cannot overlap. Strict Mode does not duplicate the first request. Unchanged responses retain state identity. Manual refresh remains available.
+The persistent header DEMO DATA/MIXED DATA indicator is based on complete verification metadata or explicit VITE_WORKSPACE_DATA_MODE. Auto mode never classifies an incomplete sample as a fully synthetic workspace. Record-level verification remains visible.
+Search guidance accurately exposes canonical/source names, GSTIN, domain and phone support. Existing normalization and identity logic is reused. History, safe encoding, trimming, reset-to-page-one and stale-request protection are verified.
+All seven navigation entries exist. Next-Need and the other advanced modules remain explicit placeholders. No invented analytics or company records were added.
+
+8. DATABASE AND ORIGINAL-SOURCE PRESERVATION
+Authoritative file: data/nextrace.sqlite
+SHA-256 BEFORE: 2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+SHA-256 AFTER:  2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+Logical SQLite dump SHA-256 BEFORE and AFTER:
+c6898be1ebd043c659f2a1062b36dbe7f09f90c345b97609387838ce5962aa67
+Schema.sql SHA-256 BEFORE and AFTER:
+9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a
+31 protected files verified byte-for-byte unchanged, including data, backups, original nextrace sources/migrations, schema, dictionary, ERD and SQL queries.
+Final integrity_check=ok; foreign_key_check returned no rows; user_version=3; 28 companies. Testing mutations used isolated temporary database copies only.
+
+9. FINAL BACKEND RESULTS
+78 passed, 0 failed. The original 42 cases remain, with health assertions updated for the additive version field. Coverage includes CORS, real database reads, configurable versions, safe unhealthy responses, supported identifiers, write rejection, connection closure and parallel requests. One pre-existing Starlette/HTTPX deprecation warning remains.
+
+10. FINAL FRONTEND LINT AND BUILD
+npm run lint: PASS (exit 0).
+npm run build: PASS (exit 0), including strict TypeScript and Vite production bundle generation.
+Existing application dependency versions were retained. Only the small @playwright/test development dependency and its test packages were added. npm dependency inspection and Python pip check passed.
+
+11. LIVE API INTEGRATION
+8 passed, 0 failed. Tests execute the actual Vite-transformed frontend request module against FastAPI: health/version/CORS, listing, real-name search, distinct pagination, original profile relationships, empty results, 404/422 errors and cancellation.
+Swagger /docs and Vite both returned HTTP 200. OpenAPI reports the new product title and application version 0.1.0.
+
+12. BROWSER VERIFICATION
+12 passed, 0 failed on the final run (Chromium, 55.0 seconds).
+Covered overview totals/branding/demo provenance; real company and identifier search; profile relationships; query/page history; empty/error/unknown routes; all placeholders and direct refresh; automatic offline/database-unavailable recovery; overlapping refresh protection; delayed-search cancellation; mobile navigation, keyboard search and viewport overflow; incomplete provenance samples; and the actual 15-second request timeout.
+No unexpected JavaScript exceptions were recorded. The healthy overview check reported no console errors. Controlled fault scenarios intentionally generate failed HTTP/network requests.
+Desktop and mobile screenshots were inspected. Artifacts are in ignored frontend/test-results/ and frontend/playwright-report/.
+An earlier run had one initial connection-reset failure while the development reload watcher restarted the backend. The trace confirmed ERR_CONNECTION_RESET. Final verification used a fresh non-reloading backend, as the test configuration uses when it starts the server itself, and all 12 cases passed. No automatic retry policy hid the initial failure.
+
+13. REMAINING LIMITS
+Firefox/WebKit and production hosting were not exercised. The production bundle built successfully, and local Chromium behavior is verified. Recovery tests inject transport/503 faults at the browser boundary rather than killing a shared user server.
+The pre-existing Starlette/HTTPX deprecation warning is non-blocking; existing dependencies were not upgraded merely to silence it.
+Territory, Lead Discovery, Next-Need, Pathfinder and Trajectory logic, knowledge graphs, authentication and other Phase 2/production features remain outside this task.
+
+14. EXACT RUN AND TEST COMMANDS
+Dependencies are already installed in this workspace. For a clean setup, follow the frontend/backend READMEs (Python 3.12, Node 24 verified).
+
+Terminal 1, from repository root:
+  cd backend
+  ..\.venv\Scripts\uvicorn.exe app.main:app --reload
+
+Terminal 2, from repository root:
+  cd frontend
+  npm run dev
+
+Frontend: http://localhost:5173
+API: http://127.0.0.1:8000/api
+Swagger: http://127.0.0.1:8000/docs
+
+Backend tests, from repository root:
+  .\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+
+Frontend checks, from frontend/:
+  npm run lint
+  npm run build
+  npm run test:api
+  npm run test:browser
+
+One-time browser installation after npm ci on another machine:
+  npx playwright install chromium
+
+Use npm.cmd instead of npm if PowerShell blocks npm.ps1. The browser suite can start the existing apps itself when they are not running. The live API script requires both development servers running. Task-owned verification servers are stopped after verification.
+
+15. PHASE 2 READINESS
+YES: the existing foundation is ready to begin Phase 2. Backend, frontend build/lint, live integration, browser behavior and preservation checks are verified. Phase 2 functionality has not been started.

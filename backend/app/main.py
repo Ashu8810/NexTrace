@@ -1,0 +1,58 @@
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
+
+from .config import Settings
+from .database import create_readonly_engine
+from .routes import companies, health
+
+logger = logging.getLogger(__name__)
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    configuration = settings if settings is not None else Settings.from_environment()
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        engine = create_readonly_engine(configuration.database_path)
+        application.state.engine = engine
+        try:
+            yield
+        finally:
+            engine.dispose()
+
+    application = FastAPI(
+        title="NexTrack — Industrial Opportunity Intelligence",
+        description="Read-only company intelligence over the existing NexTrack SQLite workspace.",
+        version="0.1.0",
+        lifespan=lifespan,
+    )
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(configuration.cors_origins),
+        allow_methods=["GET"],
+        allow_headers=["*"],
+    )
+
+    @application.exception_handler(SQLAlchemyError)
+    async def database_error(request: Request, exc: SQLAlchemyError):
+        logger.error("Database request failed (%s)", type(exc).__name__)
+        if request.url.path == "/api/health":
+            return JSONResponse(
+                status_code=503,
+                content=health.HealthResponse(
+                    status="degraded", database="unavailable", version=request.app.version
+                ).model_dump(),
+            )
+        return JSONResponse(status_code=503, content={"detail": "Database unavailable"})
+
+    application.include_router(health.router, prefix="/api")
+    application.include_router(companies.router, prefix="/api")
+    return application
+
+
+app = create_app()
