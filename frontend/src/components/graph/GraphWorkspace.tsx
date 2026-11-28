@@ -1,0 +1,580 @@
+import './constellation.css'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
+import {
+  Orbit,
+  SlidersHorizontal,
+  Maximize2,
+  Minimize2,
+  ZoomIn,
+  ZoomOut,
+  Scan,
+  RefreshCw,
+  Search,
+  List,
+  X,
+  RotateCcw,
+} from 'lucide-react'
+import type { ReactFlowInstance, Viewport } from '@xyflow/react'
+import { getGraphMetadata } from '../../api/knowledgeGraph'
+import { useAccountIntelligence } from '../../hooks/useAccountIntelligence'
+import { useKnowledgeGraph } from '../../hooks/useKnowledgeGraph'
+import { readGraphQuery, filterCount } from '../../lib/graphQuery'
+import { graphLimits } from '../../lib/graphMapping'
+import { timestamp } from '../../lib/accountFormat'
+import { LoadingState, ErrorState } from '../Feedback'
+import { GraphLegend } from './GraphLegend'
+import { ConstellationCanvas } from './ConstellationCanvas'
+import type { GraphSelection } from './ConstellationCanvas'
+import type { StarFlowNode, RelationshipFlowEdge } from './flowTypes'
+import { GraphInspector } from './GraphInspector'
+import { GraphEntityList } from './GraphEntityList'
+import type { SectionProps } from '../account/Shared'
+
+export default function GraphWorkspace({
+  companyId,
+  asOf,
+  active,
+  navigate,
+}: SectionProps & { navigate: (section: string) => void }) {
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const queryText = params.toString()
+  const query = useMemo(
+    () => readGraphQuery(new URLSearchParams(queryText)),
+    [queryText],
+  )
+  const graph = useKnowledgeGraph(companyId, asOf, query, active)
+  const [legendOpen, setLegendOpen] = useState(true)
+  const [selection, setSelection] = useState<{
+    key: string
+    value: GraphSelection
+  }>({ key: '', value: null })
+  const selected = selection.key === graph.key ? selection.value : null
+  const select = useCallback(
+    (value: GraphSelection) => setSelection({ key: graph.key, value }),
+    [graph.key],
+  )
+  const { expand } = graph
+  const expandNode = useCallback(
+    (id: string) => {
+      select({ kind: 'node', id })
+      expand(id)
+    },
+    [select, expand],
+  )
+  const [search, setSearch] = useState('')
+  const [recordsOpen, setRecordsOpen] = useState(false)
+  const [labels, setLabels] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const [layoutVersion, setLayoutVersion] = useState(0)
+  const [flow, setFlow] = useState<ReactFlowInstance<
+    StarFlowNode,
+    RelationshipFlowEdge
+  > | null>(null)
+  const [viewport, setViewport] = useState<{ key: string; value: Viewport }>()
+  const [metadataRequested, setMetadataRequested] = useState(false)
+  const loadMetadata = useCallback(
+    (signal: AbortSignal) => getGraphMetadata(companyId, asOf, signal),
+    [companyId, asOf],
+  )
+  const metadataResult = useAccountIntelligence(
+    `graph-metadata:${companyId}:${asOf}`,
+    active && metadataRequested,
+    loadMetadata,
+  )
+  const metadata = metadataResult.data?.metadata ?? graph.metadata
+  const limits = graphLimits(metadata)
+  const container = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!expanded || !active) return
+    const previousOverflow = document.body.style.overflow
+    const previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
+    document.body.style.overflow = 'hidden'
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]'))
+        setExpanded(false)
+    }
+    window.addEventListener('keydown', escape)
+    container.current?.focus()
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', escape)
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
+  }, [expanded, active])
+  const change = (parameter: string, values: string[]) =>
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+        next.delete(parameter)
+        values.forEach((value) => next.append(parameter, value))
+        return next
+      },
+      { state: location.state },
+    )
+  const resetFilters = () =>
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+        for (const key of [...next.keys()])
+          if (key.startsWith('g_')) next.delete(key)
+        return next
+      },
+      { state: location.state },
+    )
+  const refreshMetadata = () =>
+    metadataRequested ? metadataResult.retry() : setMetadataRequested(true)
+  const locate = (id: string) => {
+    const point = flow?.getNode(id)?.position ?? graph.positions[id]
+    if (point) void flow?.setCenter(point.x, point.y, { zoom: 1, duration: 0 })
+  }
+  const hits =
+    graph.view?.nodes
+      .filter((node) =>
+        `${node.label} ${node.id}`
+          .toLowerCase()
+          .includes(search.trim().toLowerCase()),
+      )
+      .slice(0, 8) ?? []
+  const selectedNode =
+    selected?.kind === 'node'
+      ? graph.view?.nodes.find((node) => node.id === selected.id)
+      : undefined
+  const last = graph.report
+  return (
+    <div
+      ref={container}
+      tabIndex={expanded ? -1 : undefined}
+      role={expanded && active ? 'dialog' : undefined}
+      aria-modal={expanded && active ? true : undefined}
+      className={`graph-workspace ${expanded && active ? 'graph-expanded' : ''}`}
+      aria-label="Account constellation workspace"
+      onKeyDown={(event) => {
+        if (
+          !expanded ||
+          !active ||
+          event.key !== 'Tab' ||
+          document.querySelector('dialog[open]')
+        )
+          return
+        const controls = [
+          ...event.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], input, select, textarea, summary, [tabindex="0"]',
+          ),
+        ].filter((element) => element.getClientRects().length)
+        const first = controls[0],
+          last = controls[controls.length - 1]
+        if (
+          event.shiftKey &&
+          (document.activeElement === first ||
+            document.activeElement === event.currentTarget)
+        ) {
+          event.preventDefault()
+          last?.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first?.focus()
+        }
+      }}
+    >
+      <div className="graph-heading">
+        <div>
+          <div className="graph-eyebrow">
+            <Orbit size={13} /> NEXTRACE / CONNECTED INTELLIGENCE
+          </div>
+          <h2>Account Constellation</h2>
+          <p>
+            {graph.view?.nodes.find(
+              (node) => node.id === graph.view?.root_node_id,
+            )?.label ?? `Account ${companyId}`}{' '}
+            · Explore connected records and their evidence.
+          </p>
+        </div>
+        <button
+          className="button secondary"
+          onClick={() => {
+            setExpanded((value) => !value)
+            setLayoutVersion((value) => value + 1)
+          }}
+          aria-label={
+            expanded ? 'Exit expanded graph' : 'Expand graph workspace'
+          }
+        >
+          {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+          {expanded ? 'Exit expanded view' : 'Expanded view'}
+        </button>
+      </div>
+      <div className="graph-toolbar">
+        <button
+          className="graph-tool"
+          onClick={() => setLegendOpen((value) => !value)}
+          aria-expanded={legendOpen}
+          aria-label="Toggle legend and filters"
+        >
+          <SlidersHorizontal size={15} />
+          Legend & Filters <span>{filterCount(query)}</span>
+        </button>
+        <form
+          className="graph-search"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (hits[0]) {
+              select({ kind: 'node', id: hits[0].id })
+              locate(hits[0].id)
+            }
+          }}
+        >
+          <Search size={14} />
+          <input
+            aria-label="Search loaded graph"
+            placeholder="Search loaded graph…"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          {search && (
+            <button
+              aria-label="Clear loaded graph search"
+              type="button"
+              onClick={() => setSearch('')}
+            >
+              <X size={12} />
+            </button>
+          )}
+        </form>
+        <div className="graph-tools">
+          <button
+            className="graph-icon-button"
+            aria-label="Zoom in graph"
+            onClick={() => void flow?.zoomIn({ duration: 0 })}
+          >
+            <ZoomIn size={16} />
+          </button>
+          <button
+            className="graph-icon-button"
+            aria-label="Zoom out graph"
+            onClick={() => void flow?.zoomOut({ duration: 0 })}
+          >
+            <ZoomOut size={16} />
+          </button>
+          <button
+            className="graph-icon-button"
+            aria-label="Fit graph to view"
+            onClick={() => void flow?.fitView({ padding: '16%', duration: 0 })}
+          >
+            <Scan size={16} />
+          </button>
+          <button
+            className="graph-icon-button"
+            aria-label="Reset graph layout"
+            onClick={() => {
+              graph.layout()
+              setLayoutVersion((value) => value + 1)
+            }}
+          >
+            <RotateCcw size={15} />
+          </button>
+          <button
+            className="graph-icon-button"
+            aria-label="Reset loaded graph"
+            onClick={() => {
+              graph.retry()
+              select(null)
+            }}
+          >
+            <RefreshCw size={15} />
+          </button>
+          <button
+            className="graph-tool"
+            aria-expanded={recordsOpen}
+            onClick={() => setRecordsOpen((value) => !value)}
+          >
+            <List size={15} />
+            Loaded records
+          </button>
+        </div>
+      </div>
+      {search && (
+        <div className="graph-search-results">
+          <span>Loaded graph matches only</span>
+          {hits.length ? (
+            hits.map((node) => (
+              <button
+                key={node.id}
+                onClick={() => {
+                  select({ kind: 'node', id: node.id })
+                  locate(node.id)
+                }}
+              >
+                {node.label}
+                <small>{node.id}</small>
+              </button>
+            ))
+          ) : (
+            <p>No matches among currently loaded nodes.</p>
+          )}
+        </div>
+      )}
+      <div className="graph-scoped-stats">
+        <span>
+          <strong>{graph.view?.nodes.length ?? '…'}</strong> displayed stars
+        </span>
+        <span>
+          <strong>{graph.view?.edges.length ?? '…'}</strong> displayed
+          relationships
+        </span>
+        <span>
+          Permitted account projection:{' '}
+          {metadata
+            ? `${metadata.scope_node_count} nodes / ${metadata.scope_edge_count} relationships`
+            : 'loading…'}
+        </span>
+        <span>{timestamp(asOf)}</span>
+      </div>
+      <div className="graph-content-grid">
+        {legendOpen && metadata && (
+          <GraphLegend
+            metadata={metadata}
+            query={query}
+            change={change}
+            reset={resetFilters}
+            close={() => setLegendOpen(false)}
+            refresh={refreshMetadata}
+            refreshing={metadataRequested && metadataResult.loading}
+            metadataError={metadataResult.error?.message}
+          />
+        )}
+        <div className="graph-stage">
+          <div className="graph-view-settings">
+            <label>
+              Depth
+              <select
+                aria-label="Graph traversal depth"
+                value={query.depth ?? limits.default_depth}
+                onChange={(event) => change('g_depth', [event.target.value])}
+              >
+                {Array.from(
+                  { length: limits.maximum_depth },
+                  (_, index) => index + 1,
+                ).map((depth) => (
+                  <option key={depth} value={depth}>
+                    {depth} {depth === 1 ? 'hop' : 'hops'}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Response limits
+              <select
+                aria-label="Graph response node limit"
+                value={query.max_nodes ?? limits.default_max_nodes}
+                onChange={(event) => change('g_nodes', [event.target.value])}
+              >
+                {[
+                  ...new Set([limits.default_max_nodes, limits.maximum_nodes]),
+                ].map((value) => (
+                  <option key={value} value={value}>
+                    {value} nodes
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Graph response edge limit"
+                value={query.max_edges ?? limits.default_max_edges}
+                onChange={(event) => change('g_edges', [event.target.value])}
+              >
+                {[
+                  ...new Set([limits.default_max_edges, limits.maximum_edges]),
+                ].map((value) => (
+                  <option key={value} value={value}>
+                    {value} edges
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={labels}
+                onChange={(event) => setLabels(event.target.checked)}
+              />
+              Show edge labels
+            </label>
+            {selected && (
+              <button className="graph-reset-link" onClick={() => select(null)}>
+                Clear selection
+              </button>
+            )}
+          </div>
+          {graph.loading ? (
+            <div className="graph-loading">
+              <LoadingState message="Mapping the account constellation…" />
+            </div>
+          ) : graph.error ? (
+            <div className="graph-loading">
+              <ErrorState message={graph.error.message} onRetry={graph.retry} />
+              <button className="button secondary" onClick={resetFilters}>
+                Reset graph filters
+              </button>
+            </div>
+          ) : (
+            graph.view &&
+            metadata && (
+              <>
+                {active && (
+                  <ConstellationCanvas
+                    key={graph.key}
+                    view={graph.view}
+                    positions={graph.positions}
+                    metadata={metadata}
+                    selection={selected}
+                    onSelect={select}
+                    onExpand={expandNode}
+                    completed={graph.completed}
+                    expanding={graph.expanding}
+                    labels={labels}
+                    layoutVersion={layoutVersion}
+                    onMoveNode={graph.move}
+                    onFlow={setFlow}
+                    viewport={
+                      viewport?.key === graph.key ? viewport.value : undefined
+                    }
+                    onViewport={(value) =>
+                      setViewport({ key: graph.key, value })
+                    }
+                  />
+                )}
+                {graph.view.nodes.length === 1 && (
+                  <div className="graph-notice">
+                    Only the focal company was returned.{' '}
+                    {filterCount(query) ? (
+                      <>
+                        Filters remove connecting paths before traversal.{' '}
+                        <button onClick={resetFilters}>Reset filters</button> or
+                        broaden your choices.
+                      </>
+                    ) : (
+                      'No connected records were returned at this depth/reference. This does not establish absence outside this stored dataset.'
+                    )}
+                  </div>
+                )}
+                <div className="graph-response-status">
+                  <span>
+                    Last response: {last?.returned_node_count} /{' '}
+                    {last?.available_node_count} radius/path nodes ·{' '}
+                    {last?.returned_edge_count} / {last?.available_edge_count}{' '}
+                    relationships.
+                  </span>
+                  {last?.truncation.depth_limited && (
+                    <span>More depth available</span>
+                  )}
+                  {last &&
+                    (last.truncation.nodes_omitted > 0 ||
+                      last.truncation.edges_omitted > 0) && (
+                      <span className="graph-warning">
+                        Omitted in last response:{' '}
+                        {last.truncation.nodes_omitted} nodes /{' '}
+                        {last.truncation.edges_omitted} edges.{' '}
+                        {last.truncation.node_limit_reached &&
+                          'Node limit reached. '}
+                        {last.truncation.edge_limit_reached &&
+                          'Edge limit reached.'}
+                      </span>
+                    )}
+                  {metadata.unsupported_relationship_count > 0 && (
+                    <span className="graph-warning">
+                      {metadata.unsupported_relationship_count} unsupported
+                      stored relationship types excluded.
+                    </span>
+                  )}
+                </div>
+                {graph.expanding && (
+                  <p role="status" className="graph-notice">
+                    Expanding {graph.expanding} within this account…
+                  </p>
+                )}
+                {graph.message && (
+                  <p role="status" className="graph-notice">
+                    {graph.message}
+                  </p>
+                )}
+                {graph.expansionError && (
+                  <div className="graph-notice" role="alert">
+                    Expansion failed: {graph.expansionError.message}
+                    <button
+                      onClick={() =>
+                        selected?.kind === 'node' && graph.expand(selected.id)
+                      }
+                    >
+                      Retry selected expansion
+                    </button>
+                  </div>
+                )}
+                {selectedNode && (
+                  <div className="graph-selected-actions">
+                    <span>{selectedNode.label}</span>
+                    <button
+                      className="button secondary"
+                      disabled={
+                        !selectedNode.can_expand ||
+                        graph.completed.includes(selectedNode.id) ||
+                        !!graph.expanding
+                      }
+                      onClick={() => graph.expand(selectedNode.id)}
+                    >
+                      {graph.completed.includes(selectedNode.id)
+                        ? 'Expanded at these settings'
+                        : selectedNode.can_expand
+                          ? 'Expand selected node'
+                          : 'No further incident records in this response'}
+                    </button>
+                  </div>
+                )}
+              </>
+            )
+          )}
+        </div>
+        {active && selected && graph.view && metadata && (
+          <GraphInspector
+            key={`${graph.key}:${selected.kind}:${selected.id}`}
+            companyId={companyId}
+            asOf={asOf}
+            selection={selected}
+            view={graph.view}
+            metadata={metadata}
+            onClose={() => select(null)}
+            expand={expandNode}
+            locate={locate}
+            navigate={navigate}
+            canExpand={
+              !!selectedNode?.can_expand &&
+              !graph.completed.includes(selectedNode.id) &&
+              !graph.expanding
+            }
+          />
+        )}
+      </div>
+      {recordsOpen && graph.view && metadata && (
+        <GraphEntityList
+          view={graph.view}
+          metadata={metadata}
+          select={select}
+          search={search}
+        />
+      )}
+      <details className="graph-scope-note">
+        <summary>Scope, evidence & reference semantics</summary>
+        <p>
+          {metadata?.scope_note} {metadata?.temporal_note}{' '}
+          {metadata?.confidence_note} Counts are account-scoped, not global.
+          Available radius/path counts are never summed across expansions.
+          Expansion availability is response-relative.
+        </p>
+      </details>
+    </div>
+  )
+}

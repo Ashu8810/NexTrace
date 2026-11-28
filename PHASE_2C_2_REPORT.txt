@@ -1,0 +1,367 @@
+NexTrace — Phase 2C.2: Interactive Constellation Knowledge Graph
+Verification date: 28 November 2026 (Asia/Calcutta)
+
+1. Architecture discovered
+
+The existing React/Vite/strict TypeScript account route loads a brief, pins its
+effective aware reference in the URL and mounts AccountWorkspace with a
+company/reference/refresh key. Seven independent account sections, their caches,
+the shell, directory and shared EvidenceInspector already existed. FastAPI exposes
+five scoped graph GETs over the existing SQLite V3 / NetworkX MultiDiGraph adapter.
+
+Read the Phase 2B/2C.1 reports, both READMEs, Account Intelligence API documentation,
+graph API/schema/example/verification/preservation documents, actual graph routes,
+schemas, projection/node/semantics/service code, frontend clients, hooks and tests.
+Inspected the installed React Flow 13.0.3 declarations and actual live responses.
+No replacement backend, inference algorithm, database migration or new dependency.
+
+2. Baseline verification
+
+Captured the initial Git status, all 31 protected SHA-256 values, and all 32 backend
+Python file hashes before implementation. Existing unrelated untracked historical
+reports, SQLite backups and the pre-existing refinement artifact were preserved.
+Baseline: 253 backend tests, 19 API tests, 30 Chromium tests, lint and build passed.
+The first API-check invocation ran after Playwright had stopped its owned servers;
+it failed to connect. Restarting task-owned FastAPI/Vite servers resolved it; all
+19 passed before implementation. SQLite integrity/FKs/version and DB SHA matched.
+
+3. Files created and modified
+
+Created:
+  frontend/src/api/graphTypes.ts, knowledgeGraph.ts
+  frontend/src/hooks/useKnowledgeGraph.ts
+  frontend/src/lib/graphMapping.ts, graphLayout.ts, graphMerge.ts, graphQuery.ts
+  frontend/src/components/graph/GraphWorkspace.tsx, ConstellationCanvas.tsx,
+    StarNode.tsx, RelationshipEdge.tsx, GraphLegend.tsx, GraphInspector.tsx,
+    NodeDetails.tsx, GraphEntityList.tsx, flowTypes.ts, constellation.css
+  frontend/scripts/graph.integration.mjs
+  frontend/tests/browser/knowledge-graph.spec.ts
+  docs/KNOWLEDGE_GRAPH_FRONTEND.md
+  docs/PHASE_2C_2_LIVE_VERIFICATION.json
+  docs/PHASE_2C_2_PRESERVATION.json
+  PHASE_2C_2_REPORT.txt
+
+Modified:
+  README.txt, frontend/README.md, frontend/package.json (test script only)
+  frontend/src/api/accountIntelligence.ts
+  frontend/src/components/account/AccountWorkspace.tsx, BriefSection.tsx,
+    EvidenceInspector.tsx, Shared.tsx, evidenceContext.ts, account.css
+  frontend/src/lib/accountFormat.ts
+
+No backend implementation, existing test file, lockfile, API contract export,
+original intelligence module, migration, schema or authoritative data file changed.
+
+4. Graph workspace integration
+
+Added tab=graph / Knowledge Graph and the Account Constellation display title.
+The brief has Open Knowledge Graph. Existing account header, reference meaning,
+metrics, seven sections, directory/search, independent paging and history remain.
+The graph module and React Flow CSS are lazy-loaded only after a graph visit.
+Expanded view has a clear exit, Escape, focus cycling and restoration. The focal
+account's actual label stays in the graph heading, including expanded view.
+
+5. Constellation visual design
+
+Midnight #060D20 canvas, restrained navy lighting, inert low-opacity point texture,
+thin luminous curves, custom four-point stars and subtle halos. The focal company
+has a larger star and FOCAL COMPANY label. Other sizes/brightness are presentation
+only; no score, confidence, revenue or importance encoding. No particle animation,
+galaxy artwork, continuous simulation or rectangular default nodes.
+
+6. Node colour mapping
+
+One central mapping, shared with rendering, legend and loaded-list icons:
+  companies #F1F5FF; company_records #94A3B8; contacts #CBD5E1;
+  locations #A5B4FC; orders #2DD4BF; sessions #818CF8;
+  activity_events #F472B6; business_signals #FBBF24;
+  project_requirements #FB923C; company_capabilities #A3E635;
+  products #38BDF8; product_categories #C084FC.
+Actual metadata supplies labels/counts. Explicit type labels and Lucide icons
+supplement colour. Unknown future kinds use a neutral question icon fallback.
+No evidence, metadata source or legacy opportunity stars were invented.
+
+7. Interactive legend and filters
+
+Legend & Filters opens by default and collapses/reopens. Entity counts are clearly
+labelled as full permitted projection counts before filtering. All 12 kinds remain
+visible, including zero-count capabilities in RoboTech. Three actual line samples,
+20 exact relationship choices/interpretations, and a status/interaction key follow.
+
+Entity, nature, exact relationship, minimum confidence, confidence state, lifecycle,
+freshness and eligibility filters call the server. They use g_* URL parameters,
+retain existing account parameters/history and cancel superseded requests. All/Any
+clears individual groups. The final checkbox cannot silently become an empty,
+unrestricted list. Reset all removes graph query parameters. Minimum confidence
+zero excludes null; undefined eligibility remains separate from false. Multiple
+advanced values from direct URLs remain exact and are disclosed in the panel.
+
+8. Relationship mapping and parallel-edge handling
+
+Observed solid #7DD3FC; inferred dashed #C084FC; structural dotted #94A3B8.
+Directed markers retain actual source/target. Parallel and reverse edges keep
+stable IDs and deterministic offset quadratic paths. No bundles are collapsed and
+no aggregate confidence is invented. Every edge is individually available in the
+keyboard list. Labels appear on hover/selection, with an optional show-all control.
+Independent amber cautions retain nature styling. Selection outlines are separate.
+Inspectors show original stored kind, nature, confidence/state, lifecycle, temporal
+state, freshness, eligibility and origin independently. Structural nulls stay null.
+
+9. Graph layout and stability
+
+Static deterministic radial groups, real-parent placement for deeper categories,
+and finite label-rectangle allocation. No Math.random, force loop or dependency.
+New nodes are placed near an expansion anchor/actual parent; previous/manual
+positions remain fixed. Drag, zoom, pan, fit and re-layout are separate controls.
+Expansion never automatically fits the viewport. Panel resizing preserves zoom
+and adjusts the screen centre. Tab return restores the current viewport/session.
+
+Visual review corrected a React Flow 13 API mismatch, changed numeric fit padding
+(pixels in v13) to percentage strings, removed relaxation-cycle label collisions,
+softened unrelated-node dimming and preserved the visual centre on panel resize.
+Reduced-motion settings disable transitions; no continuous animation uses CPU.
+
+10. Expansion and merge behaviour
+
+Use actual can_expand and the neighbors GET with the same company, pin, filters
+and limits. Preserve the focal root and returned connector path; validate stable
+IDs and all endpoints. Merge node/edge maps by exact string ID. Completed anchors
+are disabled at unchanged settings. Cumulative budgets use metadata (200/400).
+Reject an over-budget merge atomically, retain the current graph and offer reset
+or narrower filters. Never cut a partial connector path or grow without bounds.
+Displayed totals count unique merged IDs; overlapping available counts are not
+summed. Radius/path counts refer to the last response, separately from scope totals.
+
+Expansion has its own loading/error/retry state. Errors do not destroy the canvas.
+Inactive expansions abort and clear busy state. A delayed-filter regression found
+that returning to the old query could restore an incompatible expanded session;
+the completed-context guard and explicit loading state now invalidate it correctly.
+
+11. Node and relationship inspectors
+
+The existing request/state utilities fetch node/edge detail GETs. Schema-derived
+types retain all public details and reuse SignalFreshness only where identical.
+All 12 detail variants are rendered from the discriminated entity_kind union.
+Company public summary, identity record, minimal contact, location, exact order,
+session, activity, signal freshness, extracted requirement, capability, product
+and category fields use their actual allowlists. Workspace links remain in the
+focal account at the same pin. Public-summary peers do not open private records.
+
+Relationship inspection includes direction, metadata interpretation, all independent
+states, dates, stored explanation or unavailable, source, evidence and recommendation
+reference. Product matches do not confirm technical suitability; suggested customers
+never become observed customers. Legacy opportunities remain supplier unattributed.
+Stored scores are rankings, not purchase probabilities. No explanation is generated.
+
+12. Evidence integration
+
+Reused EvidenceContext, EvidenceButtons and EvidenceInspector. Numeric buttons
+remain compatible; graph references accept exact decimal strings in request URLs.
+The shared account response parser still rejects unsafe numeric integers. An
+isolated browser case proves 9007199254740993 reaches the lookup unchanged and
+an unsafe numeric response shows a clear precision limitation, with no detail row.
+Redaction, scope, reference pin, loading/errors/empty state, Escape, focus trap and
+restoration remain. Mobile evidence dialogs stack over the graph inspector safely.
+Unavailable evidence is a backend count/note with no invented link or endpoint.
+
+13. Reference-time handling
+
+Brief as_of pins every graph/metadata/detail/expansion/evidence request. The original
+current/configured/explicit meaning stays in the account URL/header; graph responses
+being explicit do not relabel it. Company/reference/refresh remounts clear graphs,
+caches, selection and evidence. Context and filter guards reject stale responses.
+Event cutoffs coexist with latest stored identity/lifecycle/catalogue knowledge;
+scope disclosures do not claim exact historical reconstruction or a trajectory slider.
+
+14. String identifier precision
+
+Graph node/edge/company/entity/source/evidence/evaluation IDs remain strings.
+entity:, edge:, opportunity: and activity_product: namespaces survive unchanged;
+route components are safely encoded. No merge by labels or Number conversion.
+Order integer paise strings format through BigInt without floating-point loss,
+including large and negative fractional values. Account numeric safeguards remain.
+
+15. Scope and privacy preservation
+
+Only the five implemented scoped graph GETs and existing evidence GET are used.
+Related-company nodes remain public-summary leaves. No global traversal/private
+expansion, materialization, graph mutation, inference, recommendation generation,
+scraping, authentication or additional infrastructure. Unknown evidence and rejected,
+conflicting, historical or ineligible states retain their exact meanings.
+
+16. Responsive and accessibility work
+
+Desktop legend/canvas/inspector grid adapts to narrower widths. Mobile uses an
+inline collapsible legend and native modal bottom inspector. Keyboard-accessible
+Loaded records provides every node and parallel edge independently. Search is
+labelled loaded graph only. Controls have explicit names and visible focus rings.
+Long labels truncate/wrap with full titles/list/inspection. Independent icons/type
+labels and line patterns supplement colour. Modal focus, Escape, restoration,
+stacked evidence, horizontal bounds and reduced motion were exercised in Chromium.
+
+17. Actual live demonstration results
+
+Real synthetic API data, no production fixture records or database changes:
+  RoboTech (1): default 21 nodes / 42 edges; depth 3 maximum 45 / 89.
+    Orders/products/source identities, observed engagement, extracted requirements,
+    identity candidates, historical stored opportunities, parallel edges and
+    conflicting/ineligible signal relationships were inspected.
+    Expanding the first business signal at default settings produced a unique
+    25-node / 46-edge displayed graph while retaining existing positions.
+  Synthetic NexTrace Component Supply (677): default 39 / 115; maximum 48 / 124.
+    72 observed CUSTOMER_OF edges and 30 inferred SUGGESTED_CUSTOMER edges.
+    Uncertain historical suggestions have unavailable evidence notes, not links.
+    Observed buyers point to supplier; suggestions follow their returned direction.
+    Related companies use the public-summary inspector and cannot expand privately.
+  Torquevale (13): default 21 / 51; maximum 36 / 78; purchase/activity relationships.
+  Account 680 supplies actual capability records for all-12-kind inspection coverage.
+
+Reran the unmodified verify_graph_live.py function with only its output ROOT
+redirected to backend/.pytest_cache/phase2c2_live, preserving the prior milestone's
+verification artifact. 196 account and 168 graph checks passed across 28 companies.
+Copied this run to docs/PHASE_2C_2_LIVE_VERIFICATION.json. Benchmark observations
+were taken with other local checks active and are not production load guarantees.
+
+18. Screenshots captured and inspected
+
+Captured and inspected all 12 requested scenarios in Chromium, with 13 main
+images (mobile legend and mobile inspector have separate images), plus a focused
+supplier legend capture. Actual paths and SHA-256 values are recorded in the
+preservation JSON. Main images:
+  frontend/test-results/visual-review/knowledge-graph-default-co-f8a78--directional-nature-styling/01-default-robotech.png
+  frontend/test-results/visual-review/knowledge-graph-progressiv-92aeb-ositions-and-pinned-filters/02-expanded-robotech.png
+  frontend/test-results/inspector-review/knowledge-graph-node-selec-64060-elve-public-detail-variants/03-node-inspector.png
+  frontend/test-results/inspector-review/knowledge-graph-parallel-a-bd12f-with-exact-state-and-labels/04-relationship-inspector.png
+  frontend/test-results/visual-review/knowledge-graph-interactiv-8dbee-filters-with-root-retention/05-interactive-legend-filters.png
+  frontend/test-results/inspector-review/knowledge-graph-requiremen-b58ae-ut-changing-inferred-nature/06-project-requirement.png
+  frontend/test-results/inspector-review/knowledge-graph-requiremen-b58ae-ut-changing-inferred-nature/07-conflicting-signal.png
+  frontend/test-results/inspector-review/knowledge-graph-supplier-o-a162c-pe-and-unavailable-evidence/08-supplier-customers-suggestions.png
+  frontend/test-results/visual-review/knowledge-graph-graph-evid-4e2d0-scape-and-focus-restoration/09-evidence-inspector.png
+  frontend/test-results/visual-review/knowledge-graph-zoom-pan-d-ff5d1-w-and-metadata-refresh-work/10-expanded-workspace.png
+  frontend/test-results/inspector-review/knowledge-graph-mobile-gra-c8aba--trap-and-evidence-stacking/11-mobile-graph.png
+  frontend/test-results/inspector-review/knowledge-graph-mobile-gra-c8aba--trap-and-evidence-stacking/12-mobile-inspector.png
+  frontend/test-results/inspector-review/knowledge-graph-mobile-gra-c8aba--trap-and-evidence-stacking/12-mobile-legend.png
+
+Reviewed hierarchy, midnight background, type colours/icons, nature/direction,
+parallel paths, warning markers, selection, source/evidence text, dense labels,
+mobile bounds, modal scrolling and contrast. Corrected layout/fit/centering issues
+and made inspector close controls sticky during long-detail scrolling. Added an
+explicit zoom/Loaded records cue for dense views. Dense full projections still
+need zoom/list inspection for complete labels; no severe default label collisions
+remain. A taller capture viewport avoids a sticky-shell screenshot stitch artifact.
+Screenshot output stays ignored under frontend/test-results/ and is reproducible.
+
+19. Backend regression results
+
+Final command: 253 passed, 1 existing Starlette/httpx deprecation warning, 65.86s.
+All 32 backend Python hashes still match the pre-implementation baseline. Tests
+use existing isolation/copies; the authoritative database remains unchanged.
+
+20. Frontend lint and build results
+
+Lint and TypeScript/Vite production build passed. Graph code/CSS form their own
+lazy chunk; ordinary brief browsing starts no graph request or graph module load.
+The build reports a non-failing MODULE_LEVEL_DIRECTIVE warning for "use no memo"
+in the installed react-compiler-runtime dependency reached through React Flow.
+No dependency version or lockfile changed. Git diff --check passed.
+
+21. API integration results
+
+31 passed: all 19 original tests unchanged, plus 12 focused graph/client/layout
+tests. Live checks cover all five GETs, all 12 detail variants, independent states,
+filters/null semantics, exact namespaces, safe encoding, scoped errors, merge/path
+validation, repeated expansion, atomic 200/400 budgets, deterministic layout,
+manual-position retention, reverse parallel offsets and large paise strings.
+Rare transport/precision cases are isolated mocks; production uses actual responses.
+
+22. Browser test results
+
+48 passed (4.4 minutes): all 30 original browser cases unchanged, plus 18 graph
+cases. The separate screenshot recapture run passed 10 cases in 56.7 seconds.
+After the final sticky-inspector/header cue adjustment, lint/build passed again
+and five focused inspector/mobile cases passed in 53.3 seconds. Those captures
+were inspected as well. Coverage includes all five graph endpoints, all 12 inspector variants, real
+parallel paths, filters/nulls/root retention, stable expansion, viewport/drag,
+metadata refresh, historical/ineligible states, public peers, unavailable evidence,
+redaction, exact string lookup, precision refusal, direct links/history/cache,
+rapid company changes, delayed filter cancellation, inactive expansion cleanup,
+503/network/404/422 recovery, timeout, keyboard lists, modal focus and mobile.
+
+No unexpected page errors in healthy graph scenarios. Intentional HTTP/network
+failures in isolated tests produce expected browser resource-error messages.
+Existing hidden Recharts zero-dimension warnings, Windows asyncio connection-reset
+messages during deliberately aborted requests, and Playwright FORCE_COLOR/NO_COLOR
+warnings were observed during baseline/testing. They did not fail verification.
+
+23. Database checksum verification
+
+Before and after SHA-256:
+2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+Read-only SQLite integrity_check: ok. foreign_key_check: no rows. user_version: 3.
+No data mutation, new migration or schema version change.
+
+24. Protected file preservation
+
+All 31 protected files match the captured baseline and prior milestone hashes.
+docs/PHASE_2C_2_PRESERVATION.json records durable before/after per-file SHA-256,
+unchanged flags, DB/SQLite checks and all 32 backend Python comparisons. Existing
+unrelated untracked files were preserved. No broad cleanup or user process kill. Stopped only the task-owned FastAPI/Vite
+listeners after verification; the documented run commands restart the applications.
+
+25. Remaining limitations
+
+This is an account-scoped, stored-data exploration milestone. Dense zoom levels
+truncate labels; zoom, Locate star, expanded view and Loaded records provide full
+inspection. Manually dragged nodes may overlap until layout reset. A completed
+anchor can be retried by resetting the graph or changing settings. Caches are
+bounded snapshots, not live subscriptions. Available counts describe one returned
+radius/path, never the complete business network. Pathfinder evidence can remain
+unavailable in account provenance. Latest stored identity/catalogue semantics and
+legacy supplier attribution are backend limitations preserved honestly.
+
+Chromium is verified. Firefox/WebKit, production hosting and production-scale
+datasets/user load are unverified. No global constellation, trajectory generation,
+new intelligence, authentication or ingestion was added. No blocking graph backend
+defect required a backend change.
+
+26. Exact run commands
+
+Repository root, baseline and final backend regression:
+  .\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+
+Task-owned development servers, in separate terminals:
+  cd backend
+  ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+  cd frontend
+  npm.cmd run dev -- --host localhost
+
+From frontend, final verification:
+  npm.cmd run lint
+  npm.cmd run build
+  npm.cmd run test:api
+  npm.cmd run test:browser
+
+Focused graph browser runs during implementation:
+  npx.cmd playwright test tests/browser/knowledge-graph.spec.ts
+  npx.cmd playwright test tests/browser/knowledge-graph.spec.ts --grep "failed expansion|rapid company|decimal strings|stalled graph"
+  npx.cmd playwright test tests/browser/knowledge-graph.spec.ts --grep "node selection|parallel and reverse|requirement matches|supplier observed|mobile graph," --output=test-results/inspector-review --reporter=list
+
+Visual recapture after improving sticky-shell screenshot framing:
+  npx.cmd playwright test tests/browser/knowledge-graph.spec.ts --grep "default constellation|node selection|parallel and reverse|progressive expansion|interactive legend|requirement matches|supplier observed|graph evidence uses|zoom, pan|mobile graph," --output=test-results/visual-review --reporter=list
+
+Live verifier invocation (repository root, Python; no source edits):
+  import importlib.util
+  from pathlib import Path
+  spec = importlib.util.spec_from_file_location('phase2c2_live', Path('backend/scripts/verify_graph_live.py').resolve())
+  module = importlib.util.module_from_spec(spec)
+  spec.loader.exec_module(module)
+  module.ROOT = Path('backend/.pytest_cache/phase2c2_live').resolve()
+  (module.ROOT / 'docs').mkdir(parents=True, exist_ok=True)
+  module.verify('http://127.0.0.1:8000')
+
+27. Readiness assessment for Phase 3
+
+The account graph frontend is ready as the completed Phase 2C.2 foundation for
+Phase 3 planning and a local synthetic-data demonstration. Backend semantics and
+protected data remain intact. Subsequent work can build on these typed, bounded,
+scoped interfaces without treating stored suggestions as new intelligence or
+claiming a production/global graph deployment.

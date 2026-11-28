@@ -1,7 +1,14 @@
-export function money(paise: number | null, currency: string | null): string {
+export function money(
+  paise: number | string | null,
+  currency: string | null,
+): string {
   if (paise === null) return 'Separate currency totals'
   if (!currency)
-    return paise === 0 ? '0.00 · currency unavailable' : 'Currency unavailable'
+    return paise === 0 || paise === '0'
+      ? '0.00 · currency unavailable'
+      : 'Currency unavailable'
+  if (typeof paise === 'string' && !/^-?\d+$/.test(paise))
+    return 'Value unavailable'
   const amount = BigInt(paise)
   const whole = amount / 100n
   const fraction = ((amount < 0n ? -amount : amount) % 100n)

@@ -14,7 +14,7 @@ export function EvidenceInspector({
 }: {
   companyId: string
   asOf: string
-  evidenceId: number
+  evidenceId: number | string
   onClose: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)

@@ -32,6 +32,18 @@ export function BriefSection({
   const profile = useAccountIntelligence(`profile:${companyId}`, active, load)
   return (
     <div className="account-stack">
+      <div className="brief-graph-entry">
+        <div>
+          <span className="eyebrow">CONNECTED ACCOUNT INTELLIGENCE</span>
+          <h2>See how the evidence connects.</h2>
+          <p>
+            Explore this account’s relationships in the Account Constellation.
+          </p>
+        </div>
+        <button className="button secondary" onClick={() => navigate('graph')}>
+          Open Knowledge Graph ↗
+        </button>
+      </div>
       <CompanyInformation company={brief.company} />
       <CompanyLocations locations={brief.locations} />
       <Resource result={profile}>

@@ -621,3 +621,30 @@ summary:focus-visible {
     padding-inline: 12px;
   }
 }
+
+.brief-graph-entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 23px;
+  border: 1px solid #3b3651;
+  background: #191623;
+  border-radius: 7px;
+}
+.brief-graph-entry h2 {
+  font-size: 15px;
+  font-weight: 550;
+  margin: 8px 0;
+}
+.brief-graph-entry p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .brief-graph-entry {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+}

@@ -1,4 +1,4 @@
-# NexTrace — Industrial Opportunity Intelligence (Phase 2B)
+# NexTrace — Industrial Opportunity Intelligence (Phase 2C.2)
 
 React, Vite, strict TypeScript and Tailwind CSS v4 extend the existing application.
 All account data comes from the read-only FastAPI adapter over SQLite V3.
@@ -37,7 +37,10 @@ a 15-second timeout and cancellation. Requests for superseded queries cannot
 replace newer results. Integer response values outside JavaScript's safe range
 are rejected with an explicit error rather than silently rounded. IDs in route
 paths remain strings, including SQLite IDs up to 9223372036854775807; displaying
-successful responses requires integers within ±9007199254740991. IDs are actual
+numeric Account Intelligence responses requires integers within ±9007199254740991.
+Graph identifiers are exact decimal/namespaced strings, including beyond that
+safe numeric range. Graph evidence URLs keep strings, while evidence responses
+retain the existing numeric precision safeguard. IDs are actual
 database identifiers, never directory positions.
 
 Existing health polling continues about 30 seconds after each completed check.
@@ -65,6 +68,7 @@ production components.
 | `?tab=identity` | Canonical identity, original source links, separate unresolved candidates and paginated match explanations |
 | `?tab=opportunities` | Stored product rankings, supporting evidence, reasons, components, suggested actions and revision dates |
 | `?tab=evidence` | Paginated evidence explorer and shared scoped inspector |
+| `?tab=graph` | Account Constellation: stars, legend, server filters, progressive expansion and scoped inspectors |
 | `/territory`, `/leads`, `/next-need`, `/pathfinder`, `/trajectory` | Existing planned-module placeholders |
 
 The account header and backend summary metrics remain across sections. Section
@@ -195,9 +199,41 @@ comes from existing synthetic records; rare edge cases are isolated response
 mocks and never modify the database. Screenshots/traces/reports are ignored under
 `test-results/` and `playwright-report/`. See `../PHASE_2B_REPORT.txt` for results.
 
+## Account Constellation
+
+The brief has an **Open Knowledge Graph** entry. React Flow, its stylesheet and
+graph components load only on the first graph visit. The existing company header,
+reference mode, navigation, seven account sections and evidence modal remain.
+
+The midnight canvas uses 12 centrally mapped entity colours/icons, three nature
+line styles, real directional markers, stable edge IDs and deterministic parallel
+curves. The focal company has a larger star; appearance never encodes confidence
+or score. **Legend & Filters** is open by default. Category, exact relationship,
+nature, confidence, lifecycle, freshness and eligibility filters call the backend.
+Search is explicitly limited to loaded records. The accessible **Loaded records**
+list exposes every loaded node and relationship independently.
+
+Default responses use depth 1, 60 nodes and 120 edges; controls use metadata limits
+up to depth 3, 200 nodes and 400 edges. Cumulative merges are bounded as well.
+Existing positions and viewport survive expansion; nodes remain draggable.
+**Reset graph layout**, **Fit**, **Reset loaded graph** and **Expanded view** are
+separate actions. Inspectors use public allowlists for all 12 kinds, preserve nulls,
+and reuse the existing evidence modal. Peer companies remain public-summary leaves.
+
+Graph request, state, layout and presentation modules live in `src/api/graphTypes.ts`,
+`src/api/knowledgeGraph.ts`, `src/hooks/useKnowledgeGraph.ts`, `src/lib/graph*.ts`
+and `src/components/graph/`. No package was added or upgraded. React Flow 13.0.3
+was already installed; percentage strings are used for its fit padding.
+
+See [graph usage, URL parameters and semantics](../docs/KNOWLEDGE_GRAPH_FRONTEND.md),
+[the backend contract](../docs/KNOWLEDGE_GRAPH_API.md) and
+[the milestone report](../PHASE_2C_2_REPORT.txt). `npm run test:api` preserves the
+original 19 checks and adds 12 graph/client/layout checks. Browser tests preserve
+all original 30 cases and add graph-specific live and isolated transport cases.
+
 ## Limits
 
-No new intelligence generation, graph exploration, authentication, external
+No new intelligence generation, global graph exploration, authentication, external
 ingestion or database/schema mutations. Confidence, temporal and supplier limits
 come from the backend contract. Cached sections do not live-update independently;
 use shell refresh to reload at the pin or Reset reference to obtain a new cutoff.

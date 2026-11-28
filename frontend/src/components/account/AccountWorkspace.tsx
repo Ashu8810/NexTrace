@@ -1,5 +1,5 @@
 import './account.css'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { Building2, Clock3, RefreshCw } from 'lucide-react'
 import type { BriefResponse } from '../../api/accountTypes'
@@ -15,6 +15,8 @@ import { IdentitySection } from './IdentitySection'
 import { OpportunitiesSection } from './OpportunitiesSection'
 import { EvidenceSection } from './EvidenceSection'
 import { EvidenceInspector } from './EvidenceInspector'
+import { LoadingState } from '../Feedback'
+const GraphWorkspace = lazy(() => import('../graph/GraphWorkspace'))
 
 const sections = [
   'brief',
@@ -24,6 +26,7 @@ const sections = [
   'identity',
   'opportunities',
   'evidence',
+  'graph',
 ]
 export function AccountWorkspace({
   companyId,
@@ -36,7 +39,8 @@ export function AccountWorkspace({
   const location = useLocation()
   const requested = params.get('tab') || 'brief'
   const tab = sections.includes(requested) ? requested : 'brief'
-  const [evidenceId, setEvidenceId] = useState<number | null>(null)
+  const [evidenceId, setEvidenceId] = useState<number | string | null>(null)
+  const [graphVisited, setGraphVisited] = useState(() => tab === 'graph')
   const mode = params.get('reference_mode')
   const referenceLabel =
     mode === 'configured'
@@ -47,7 +51,8 @@ export function AccountWorkspace({
   const company = brief.company
   const primary =
     brief.locations.find((place) => place.is_primary) || brief.locations[0]
-  const select = (next: string) =>
+  const select = (next: string) => {
+    if (next === 'graph') setGraphVisited(true)
     setParams(
       (previous) => {
         const copy = new URLSearchParams(previous)
@@ -56,6 +61,7 @@ export function AccountWorkspace({
       },
       { state: location.state },
     )
+  }
   const resetReference = () =>
     setParams(
       (previous) => {
@@ -169,7 +175,11 @@ export function AccountWorkspace({
               aria-current={section === tab ? 'page' : undefined}
               onClick={() => select(section)}
             >
-              {section === 'signals' ? 'Business Signals' : label(section)}
+              {section === 'signals'
+                ? 'Business Signals'
+                : section === 'graph'
+                  ? 'Knowledge Graph'
+                  : label(section)}
             </button>
           ))}
         </nav>
@@ -203,6 +213,21 @@ export function AccountWorkspace({
           <div hidden={tab !== 'evidence'}>
             <EvidenceSection {...shared} active={tab === 'evidence'} />
           </div>
+          {(graphVisited || tab === 'graph') && (
+            <div hidden={tab !== 'graph'}>
+              <Suspense
+                fallback={
+                  <LoadingState message="Opening the account constellation…" />
+                }
+              >
+                <GraphWorkspace
+                  {...shared}
+                  active={tab === 'graph'}
+                  navigate={select}
+                />
+              </Suspense>
+            </div>
+          )}
         </div>
         {evidenceId !== null && (
           <EvidenceInspector

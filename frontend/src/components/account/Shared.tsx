@@ -7,9 +7,13 @@ import { label } from '../../lib/format'
 import { weight } from '../../lib/accountFormat'
 import { EvidenceContext } from './evidenceContext'
 
-export function EvidenceButtons({ ids }: { ids: number[] }) {
+export function EvidenceButtons({
+  ids,
+}: {
+  ids: ReadonlyArray<number | string>
+}) {
   const open = useContext(EvidenceContext)
-  const buttons = (values: number[]) =>
+  const buttons = (values: ReadonlyArray<number | string>) =>
     values.map((id) => (
       <button
         key={id}
@@ -50,7 +54,11 @@ export function StatusBadge({ value }: { value: string | null }) {
         : 'neutral'
   return <Badge tone={tone}>{label(text)}</Badge>
 }
-export function Source({ source }: { source: SourceInfo }) {
+export function Source({
+  source,
+}: {
+  source: Omit<SourceInfo, 'id'> & { id: string | number }
+}) {
   const synthetic = /synthetic|fiction|demo/i.test(
     `${source.kind} ${source.purpose} ${source.name}`,
   )

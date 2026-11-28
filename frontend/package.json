@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:api": "node --test scripts/api.integration.mjs",
+    "test:api": "node --test scripts/api.integration.mjs scripts/graph.integration.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

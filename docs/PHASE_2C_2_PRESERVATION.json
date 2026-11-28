@@ -1,0 +1,451 @@
+{
+  "verification_date": "2026-11-28",
+  "captured_at": "2026-11-28T11:31:58+05:30",
+  "timezone": "Asia/Calcutta",
+  "protected_count": 31,
+  "all_unchanged": true,
+  "database_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+  "sqlite_integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "sqlite_foreign_key_check": [],
+  "sqlite_user_version": 3,
+  "files": {
+    "nextrace/analytics.py": {
+      "before_sha256": "2230373633aa153ca38beee7bd70db60ce7ce7fe8c2cdf6fb5111ef4387c0b04",
+      "after_sha256": "2230373633aa153ca38beee7bd70db60ce7ce7fe8c2cdf6fb5111ef4387c0b04",
+      "unchanged": true
+    },
+    "nextrace/company_data.py": {
+      "before_sha256": "b567af4c4e37e59fbd49eac4c94734deb1c0723ba4e49629eada5aa0d174eb74",
+      "after_sha256": "b567af4c4e37e59fbd49eac4c94734deb1c0723ba4e49629eada5aa0d174eb74",
+      "unchanged": true
+    },
+    "nextrace/db.py": {
+      "before_sha256": "726b55ee0dfee473a21f044f6ef0390a5c434546e1fdd26aa015132d5ddfc54b",
+      "after_sha256": "726b55ee0dfee473a21f044f6ef0390a5c434546e1fdd26aa015132d5ddfc54b",
+      "unchanged": true
+    },
+    "nextrace/freshness.py": {
+      "before_sha256": "4f215da772292522b46a00e493c8bc78f97d3001349e09656f089dcb6a27ca37",
+      "after_sha256": "4f215da772292522b46a00e493c8bc78f97d3001349e09656f089dcb6a27ca37",
+      "unchanged": true
+    },
+    "nextrace/generate.py": {
+      "before_sha256": "bc155ae055c4ad4e1d1ee862bc5d8b6aaed777f015ed3e9bb363409c5ed8e214",
+      "after_sha256": "bc155ae055c4ad4e1d1ee862bc5d8b6aaed777f015ed3e9bb363409c5ed8e214",
+      "unchanged": true
+    },
+    "nextrace/graph.py": {
+      "before_sha256": "927da98141c41a39dfabbcdec758400a01f3c171f760ffe2a9c0013a002f1989",
+      "after_sha256": "927da98141c41a39dfabbcdec758400a01f3c171f760ffe2a9c0013a002f1989",
+      "unchanged": true
+    },
+    "nextrace/identity.py": {
+      "before_sha256": "832684831c709b58213796ffaf4ace69966457ab12ae753afaa0409333352d8e",
+      "after_sha256": "832684831c709b58213796ffaf4ace69966457ab12ae753afaa0409333352d8e",
+      "unchanged": true
+    },
+    "nextrace/ingest.py": {
+      "before_sha256": "7612d276afc09c7f5738e1bd4c65dc2edbf826b0e647eb86474801281177985b",
+      "after_sha256": "7612d276afc09c7f5738e1bd4c65dc2edbf826b0e647eb86474801281177985b",
+      "unchanged": true
+    },
+    "nextrace/models.py": {
+      "before_sha256": "2535d2f2cf7b15464998665aaa8e956ed892f8dd0d5e1d0b2d6293059344625c",
+      "after_sha256": "2535d2f2cf7b15464998665aaa8e956ed892f8dd0d5e1d0b2d6293059344625c",
+      "unchanged": true
+    },
+    "nextrace/pathfinder.py": {
+      "before_sha256": "8d83cd1bbdf6fb76198e30012ef2eae57dd0000e96a5dedba127dc417c0d3716",
+      "after_sha256": "8d83cd1bbdf6fb76198e30012ef2eae57dd0000e96a5dedba127dc417c0d3716",
+      "unchanged": true
+    },
+    "nextrace/pathfinder_demo.py": {
+      "before_sha256": "9db95830221697ba252401db1a5ec05c117e2e38a0717917086869775dd5a2d8",
+      "after_sha256": "9db95830221697ba252401db1a5ec05c117e2e38a0717917086869775dd5a2d8",
+      "unchanged": true
+    },
+    "nextrace/privacy.py": {
+      "before_sha256": "1f4ab30a108a88b1a0141e647370fc9fc45d9ae72f0c3281494555513317addf",
+      "after_sha256": "1f4ab30a108a88b1a0141e647370fc9fc45d9ae72f0c3281494555513317addf",
+      "unchanged": true
+    },
+    "nextrace/projects.py": {
+      "before_sha256": "f7fec5d9be3f03c4b05ac688ff0e26affc5c057cec853549c5de4cd3a5f48d16",
+      "after_sha256": "f7fec5d9be3f03c4b05ac688ff0e26affc5c057cec853549c5de4cd3a5f48d16",
+      "unchanged": true
+    },
+    "nextrace/provenance.py": {
+      "before_sha256": "fa4cda6075d475de46af336e8cd1986cfea524066eac61a6a236d2ad2eb2eed0",
+      "after_sha256": "fa4cda6075d475de46af336e8cd1986cfea524066eac61a6a236d2ad2eb2eed0",
+      "unchanged": true
+    },
+    "nextrace/seed.py": {
+      "before_sha256": "f1238978c5f5e634d1ad4857bb904a7cc7365ec7d273feec9cf7c774749c18a5",
+      "after_sha256": "f1238978c5f5e634d1ad4857bb904a7cc7365ec7d273feec9cf7c774749c18a5",
+      "unchanged": true
+    },
+    "nextrace/temporal.py": {
+      "before_sha256": "51999e9d287f441d60a56abf358c9ab5cc36d169d210f1aa366cbe54ae748c6c",
+      "after_sha256": "51999e9d287f441d60a56abf358c9ab5cc36d169d210f1aa366cbe54ae748c6c",
+      "unchanged": true
+    },
+    "nextrace/validate.py": {
+      "before_sha256": "bdc8a42b6672e0666f447da45981e56ab6581a68aca36a0a99462b93a291b0d2",
+      "after_sha256": "bdc8a42b6672e0666f447da45981e56ab6581a68aca36a0a99462b93a291b0d2",
+      "unchanged": true
+    },
+    "nextrace/__init__.py": {
+      "before_sha256": "c7c54e228ecc42dd8cb53f284dcb89af414f834ee4b11cef5bb030c5fa6b64cc",
+      "after_sha256": "c7c54e228ecc42dd8cb53f284dcb89af414f834ee4b11cef5bb030c5fa6b64cc",
+      "unchanged": true
+    },
+    "nextrace/__main__.py": {
+      "before_sha256": "732ac198faaedf9e3905546563e91d87fdfea9428e2ea3b846c35f764093a317",
+      "after_sha256": "732ac198faaedf9e3905546563e91d87fdfea9428e2ea3b846c35f764093a317",
+      "unchanged": true
+    },
+    "nextrace/migrations/__init__.py": {
+      "before_sha256": "1b8917949d19372829ea3893a67251ad7ec4e9261eb9a513e5b568f569e2bed4",
+      "after_sha256": "1b8917949d19372829ea3893a67251ad7ec4e9261eb9a513e5b568f569e2bed4",
+      "unchanged": true
+    },
+    "nextrace/migrations/002_project_intelligence.sql": {
+      "before_sha256": "e7c8c9398625a5a71a68144465b29866e90e282f22edc2d3d3bed7ccce7b9c69",
+      "after_sha256": "e7c8c9398625a5a71a68144465b29866e90e282f22edc2d3d3bed7ccce7b9c69",
+      "unchanged": true
+    },
+    "nextrace/migrations/003_opportunity_pathfinder.sql": {
+      "before_sha256": "48d15a8d3ea443a779500bccd801fa80cbaca9fcbf13dab530c38eb976047cb3",
+      "after_sha256": "48d15a8d3ea443a779500bccd801fa80cbaca9fcbf13dab530c38eb976047cb3",
+      "unchanged": true
+    },
+    "data/nextrace.sqlite.pre-v2.bak": {
+      "before_sha256": "2d67f06849301ab96899ba2a25b6d465628f6f981eaf04912dacea6a9f8cb617",
+      "after_sha256": "2d67f06849301ab96899ba2a25b6d465628f6f981eaf04912dacea6a9f8cb617",
+      "unchanged": true
+    },
+    "data/nextrace.sqlite.pre-v3.bak": {
+      "before_sha256": "83c0f2db5107727e48054a91d668fba1d043b13bfe1d7606c77c0507d3a3f815",
+      "after_sha256": "83c0f2db5107727e48054a91d668fba1d043b13bfe1d7606c77c0507d3a3f815",
+      "unchanged": true
+    },
+    "schema.sql": {
+      "before_sha256": "9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a",
+      "after_sha256": "9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a",
+      "unchanged": true
+    },
+    "data_dictionary.txt": {
+      "before_sha256": "64c8470859c33303bc7ef131f39b2958565a344af4a9bafc83c0acab9e2e184f",
+      "after_sha256": "64c8470859c33303bc7ef131f39b2958565a344af4a9bafc83c0acab9e2e184f",
+      "unchanged": true
+    },
+    "erd.mmd": {
+      "before_sha256": "b58ebc27d97343009bcc1c480cd1dcff6ce86d43189a7cf7d7fb5cd7afe370ac",
+      "after_sha256": "b58ebc27d97343009bcc1c480cd1dcff6ce86d43189a7cf7d7fb5cd7afe370ac",
+      "unchanged": true
+    },
+    "queries.sql": {
+      "before_sha256": "9c581ce9cac85bdb496b7d62451d2e5c6c90f51f5ab1978ba1e9ba2ae847256e",
+      "after_sha256": "9c581ce9cac85bdb496b7d62451d2e5c6c90f51f5ab1978ba1e9ba2ae847256e",
+      "unchanged": true
+    },
+    "data/nextrace.sqlite": {
+      "before_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+      "after_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+      "unchanged": true
+    },
+    "data/synthetic.json": {
+      "before_sha256": "f06d43df64aa8e940d04ec7694ad39ac1c65850ddf214d5e475451314c05d8e8",
+      "after_sha256": "f06d43df64aa8e940d04ec7694ad39ac1c65850ddf214d5e475451314c05d8e8",
+      "unchanged": true
+    },
+    "data/pathfinder_request_example.json": {
+      "before_sha256": "198d93d8d094b3e0c51de2df3b91a53f4e3c9ec5903da4b59816f82e95086c86",
+      "after_sha256": "198d93d8d094b3e0c51de2df3b91a53f4e3c9ec5903da4b59816f82e95086c86",
+      "unchanged": true
+    }
+  },
+  "backend_python_preservation": {
+    "file_count": 32,
+    "all_unchanged": true,
+    "files": {
+      "backend/app/config.py": {
+        "before_sha256": "9d4a268a8604ba60d362f5bcc1b29a3fd9d3f0ffb0edf0273f73d66309ec1fcf",
+        "after_sha256": "9d4a268a8604ba60d362f5bcc1b29a3fd9d3f0ffb0edf0273f73d66309ec1fcf",
+        "unchanged": true
+      },
+      "backend/app/database.py": {
+        "before_sha256": "40d310319b1cfb7954822533305013235de2330ca6f754e2d06633d240d8d005",
+        "after_sha256": "40d310319b1cfb7954822533305013235de2330ca6f754e2d06633d240d8d005",
+        "unchanged": true
+      },
+      "backend/app/main.py": {
+        "before_sha256": "5f724ca173b12fdbc458b073e614f1b8cf1e9cfc6b81a8ffd520a5abb6826faf",
+        "after_sha256": "5f724ca173b12fdbc458b073e614f1b8cf1e9cfc6b81a8ffd520a5abb6826faf",
+        "unchanged": true
+      },
+      "backend/app/__init__.py": {
+        "before_sha256": "52ad9e8b8fca9d2fd3d2066695619615d96e4d85c6790ca9e64e5596afe8d77e",
+        "after_sha256": "52ad9e8b8fca9d2fd3d2066695619615d96e4d85c6790ca9e64e5596afe8d77e",
+        "unchanged": true
+      },
+      "backend/scripts/export_account_contract.py": {
+        "before_sha256": "34093195d216f7b805495f25687461dfc4a8af0817f57386ff0e0673d3f67ff0",
+        "after_sha256": "34093195d216f7b805495f25687461dfc4a8af0817f57386ff0e0673d3f67ff0",
+        "unchanged": true
+      },
+      "backend/scripts/export_graph_contract.py": {
+        "before_sha256": "e7c222381306bd844a48702bc8d9cce4364eb1d3b9617cf0e8db821fc32dadad",
+        "after_sha256": "e7c222381306bd844a48702bc8d9cce4364eb1d3b9617cf0e8db821fc32dadad",
+        "unchanged": true
+      },
+      "backend/scripts/verify_graph_live.py": {
+        "before_sha256": "622d870bb618cd39601cd5a9223f889b3f85784051ca1ead1320a93bfc1bdd41",
+        "after_sha256": "622d870bb618cd39601cd5a9223f889b3f85784051ca1ead1320a93bfc1bdd41",
+        "unchanged": true
+      },
+      "backend/tests/conftest.py": {
+        "before_sha256": "8828040f3ce95c521d40a367cc298775167652e0613bcaa10da718452038ab07",
+        "after_sha256": "8828040f3ce95c521d40a367cc298775167652e0613bcaa10da718452038ab07",
+        "unchanged": true
+      },
+      "backend/tests/test_account_intelligence.py": {
+        "before_sha256": "11893435546f18b9d08f8bf61f753cbe6a8d098bc934e2ae527ee3422f75c157",
+        "after_sha256": "11893435546f18b9d08f8bf61f753cbe6a8d098bc934e2ae527ee3422f75c157",
+        "unchanged": true
+      },
+      "backend/tests/test_api.py": {
+        "before_sha256": "30d90a4195618295d2d42df1b0bec666844af998fa063a3d9de9b61ac94edd9e",
+        "after_sha256": "30d90a4195618295d2d42df1b0bec666844af998fa063a3d9de9b61ac94edd9e",
+        "unchanged": true
+      },
+      "backend/tests/test_database.py": {
+        "before_sha256": "b352c937cc9bee1c49f6f01cbdb1d29741e141732d904846f39e7cc230ed4dbd",
+        "after_sha256": "b352c937cc9bee1c49f6f01cbdb1d29741e141732d904846f39e7cc230ed4dbd",
+        "unchanged": true
+      },
+      "backend/tests/test_knowledge_graph.py": {
+        "before_sha256": "57bb2f7c081bee28f399fb663ccf1e2dfcaa980c8d04aeb43fb96854cd50c6bd",
+        "after_sha256": "57bb2f7c081bee28f399fb663ccf1e2dfcaa980c8d04aeb43fb96854cd50c6bd",
+        "unchanged": true
+      },
+      "backend/tests/test_refinements.py": {
+        "before_sha256": "8dd4d9c4a8f171b1bd5ea6c7cdb533d7e295ee5b853960396914e16832d8a1ad",
+        "after_sha256": "8dd4d9c4a8f171b1bd5ea6c7cdb533d7e295ee5b853960396914e16832d8a1ad",
+        "unchanged": true
+      },
+      "backend/app/routes/account_intelligence.py": {
+        "before_sha256": "8dd8f0b78f8c1ea23a0d55063554fe312926f7ee109786f371820a9ccc840149",
+        "after_sha256": "8dd8f0b78f8c1ea23a0d55063554fe312926f7ee109786f371820a9ccc840149",
+        "unchanged": true
+      },
+      "backend/app/routes/companies.py": {
+        "before_sha256": "437fd9f20384d02d8aa0a1b2358a739dd9fab6c68acff5cb3e75a05fba8e2d58",
+        "after_sha256": "437fd9f20384d02d8aa0a1b2358a739dd9fab6c68acff5cb3e75a05fba8e2d58",
+        "unchanged": true
+      },
+      "backend/app/routes/health.py": {
+        "before_sha256": "be533f6309ce6419e837e0a211b28f4515c26d8bec3c9d28181dbfb26c13c369",
+        "after_sha256": "be533f6309ce6419e837e0a211b28f4515c26d8bec3c9d28181dbfb26c13c369",
+        "unchanged": true
+      },
+      "backend/app/routes/knowledge_graph.py": {
+        "before_sha256": "985f976b4fd96ee3d1bc37b6055df00fc861188972c35b8edd9dbeabc2271a30",
+        "after_sha256": "985f976b4fd96ee3d1bc37b6055df00fc861188972c35b8edd9dbeabc2271a30",
+        "unchanged": true
+      },
+      "backend/app/routes/__init__.py": {
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unchanged": true
+      },
+      "backend/app/schemas/account_intelligence.py": {
+        "before_sha256": "2c7595d95628e6e917fa0377eeafb9ec5ff81672e59eab3da22f066e65568aaa",
+        "after_sha256": "2c7595d95628e6e917fa0377eeafb9ec5ff81672e59eab3da22f066e65568aaa",
+        "unchanged": true
+      },
+      "backend/app/schemas/company.py": {
+        "before_sha256": "ef1d1b8edb7d032b79114b0e62291949127a30805eeb67a2743ac6702d4a1fff",
+        "after_sha256": "ef1d1b8edb7d032b79114b0e62291949127a30805eeb67a2743ac6702d4a1fff",
+        "unchanged": true
+      },
+      "backend/app/schemas/knowledge_graph.py": {
+        "before_sha256": "dd42fa35dc1b11123bd590cea51747eb7246e41ab4fef95999170a6d7560c80b",
+        "after_sha256": "dd42fa35dc1b11123bd590cea51747eb7246e41ab4fef95999170a6d7560c80b",
+        "unchanged": true
+      },
+      "backend/app/schemas/__init__.py": {
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unchanged": true
+      },
+      "backend/app/services/account_context.py": {
+        "before_sha256": "ef06a7c8e1520e9374ebaaeff27f519b832d1190dc88f5f154927b95a945f699",
+        "after_sha256": "ef06a7c8e1520e9374ebaaeff27f519b832d1190dc88f5f154927b95a945f699",
+        "unchanged": true
+      },
+      "backend/app/services/account_opportunities.py": {
+        "before_sha256": "61e95067fa42b4ce5dce80a58e3f2ff248ab7b7fb96bd7ea30ad88178f1c1bc1",
+        "after_sha256": "61e95067fa42b4ce5dce80a58e3f2ff248ab7b7fb96bd7ea30ad88178f1c1bc1",
+        "unchanged": true
+      },
+      "backend/app/services/account_service.py": {
+        "before_sha256": "986f8533160f24d847accdb78e9fd8afd307833dd36e21de1b598775626a3df5",
+        "after_sha256": "986f8533160f24d847accdb78e9fd8afd307833dd36e21de1b598775626a3df5",
+        "unchanged": true
+      },
+      "backend/app/services/account_signals.py": {
+        "before_sha256": "2a860b48adb6011b53bba1448e9ab003900117dae299758f6ac493bc6ffafea1",
+        "after_sha256": "2a860b48adb6011b53bba1448e9ab003900117dae299758f6ac493bc6ffafea1",
+        "unchanged": true
+      },
+      "backend/app/services/company_service.py": {
+        "before_sha256": "871c9b7cf092e463f213430846c9544a60a77a750f091e7ed30543788e347cbc",
+        "after_sha256": "871c9b7cf092e463f213430846c9544a60a77a750f091e7ed30543788e347cbc",
+        "unchanged": true
+      },
+      "backend/app/services/graph_nodes.py": {
+        "before_sha256": "c191845d5ef9d0864e7a412db705a2d530fc8094d4eb901012829e4a84135623",
+        "after_sha256": "c191845d5ef9d0864e7a412db705a2d530fc8094d4eb901012829e4a84135623",
+        "unchanged": true
+      },
+      "backend/app/services/graph_projection.py": {
+        "before_sha256": "1f8ddee9c52c17c4b257e0edb606791ab2106e9da6f1cb6931b1065976ba2844",
+        "after_sha256": "1f8ddee9c52c17c4b257e0edb606791ab2106e9da6f1cb6931b1065976ba2844",
+        "unchanged": true
+      },
+      "backend/app/services/graph_semantics.py": {
+        "before_sha256": "f8a8961bb3991bafa636ce21180212be03a24465d3b75ceb1213dece80f49334",
+        "after_sha256": "f8a8961bb3991bafa636ce21180212be03a24465d3b75ceb1213dece80f49334",
+        "unchanged": true
+      },
+      "backend/app/services/graph_service.py": {
+        "before_sha256": "398fb0eb1c033341c0fcbd02c81cd21dd4116a9c6c3d70b6a82203df7a5028db",
+        "after_sha256": "398fb0eb1c033341c0fcbd02c81cd21dd4116a9c6c3d70b6a82203df7a5028db",
+        "unchanged": true
+      },
+      "backend/app/services/__init__.py": {
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unchanged": true
+      }
+    }
+  },
+  "baseline": {
+    "backend_tests": 253,
+    "api_tests": 19,
+    "browser_tests": 30,
+    "lint_passed": true,
+    "build_passed": true
+  },
+  "final_verification": {
+    "backend_tests": 253,
+    "api_tests": 31,
+    "browser_tests": 48,
+    "original_api_tests_preserved": 19,
+    "original_browser_tests_preserved": 30,
+    "graph_api_tests_added": 12,
+    "graph_browser_tests_added": 18,
+    "live_account_checks": 196,
+    "live_graph_checks": 168,
+    "live_companies": 28,
+    "lint_passed": true,
+    "build_passed": true,
+    "screenshot_recapture_tests": 10,
+    "final_inspector_ui_checks": 5
+  },
+  "visual_review": {
+    "required_scenarios": 12,
+    "main_captures": [
+      {
+        "name": "01-default-robotech.png",
+        "path": "frontend/test-results/visual-review/knowledge-graph-default-co-f8a78--directional-nature-styling/01-default-robotech.png",
+        "sha256": "a6d5d0bd97eb68d48d07ceaad50241b92a3c3f4d84b36c018ada589fc09020cc",
+        "inspected": true
+      },
+      {
+        "name": "02-expanded-robotech.png",
+        "path": "frontend/test-results/visual-review/knowledge-graph-progressiv-92aeb-ositions-and-pinned-filters/02-expanded-robotech.png",
+        "sha256": "13daf847e43e1e294c824a677b7c30554de911699ae5b65a1c5b2e49c10ecacb",
+        "inspected": true
+      },
+      {
+        "name": "03-node-inspector.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-node-selec-64060-elve-public-detail-variants/03-node-inspector.png",
+        "sha256": "fcd1e9f49bca9553718e1d01c1afdadeffc648fd4e82ce2e39358f1a4afccccb",
+        "inspected": true
+      },
+      {
+        "name": "04-relationship-inspector.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-parallel-a-bd12f-with-exact-state-and-labels/04-relationship-inspector.png",
+        "sha256": "9aadeb0defeb7502e74661dda5ed450ca478910852cb45942b29f1cdff99a55c",
+        "inspected": true
+      },
+      {
+        "name": "05-interactive-legend-filters.png",
+        "path": "frontend/test-results/visual-review/knowledge-graph-interactiv-8dbee-filters-with-root-retention/05-interactive-legend-filters.png",
+        "sha256": "06cd9f82ab1a844f05e74117823194630f1460b73eefdbb254f4973a2c49a40b",
+        "inspected": true
+      },
+      {
+        "name": "06-project-requirement.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-requiremen-b58ae-ut-changing-inferred-nature/06-project-requirement.png",
+        "sha256": "d2916ec613542fbd9dc1c466cf007b1aa5239ff5e5b0ab92d2e50c21b1f3bddb",
+        "inspected": true
+      },
+      {
+        "name": "07-conflicting-signal.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-requiremen-b58ae-ut-changing-inferred-nature/07-conflicting-signal.png",
+        "sha256": "efa3cd766a2ef36db67e6b7d4f085d72c68bf2feff65e50e5543c60c03929b2e",
+        "inspected": true
+      },
+      {
+        "name": "08-supplier-customers-suggestions.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-supplier-o-a162c-pe-and-unavailable-evidence/08-supplier-customers-suggestions.png",
+        "sha256": "4f2a9c57ccb817bcc53add2ad9e54337a517654b06c72027c3dab0c4dd32a684",
+        "inspected": true
+      },
+      {
+        "name": "09-evidence-inspector.png",
+        "path": "frontend/test-results/visual-review/knowledge-graph-graph-evid-4e2d0-scape-and-focus-restoration/09-evidence-inspector.png",
+        "sha256": "c3526f77ff7f8ba635c0534e5bac8a92eb750a11124f97491bbbfeff5a4ef02a",
+        "inspected": true
+      },
+      {
+        "name": "10-expanded-workspace.png",
+        "path": "frontend/test-results/visual-review/knowledge-graph-zoom-pan-d-ff5d1-w-and-metadata-refresh-work/10-expanded-workspace.png",
+        "sha256": "415fea60bdf02f3438e6e9eca536b963e6c833ea1cf8f5c219bcf225d3cd3917",
+        "inspected": true
+      },
+      {
+        "name": "11-mobile-graph.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-mobile-gra-c8aba--trap-and-evidence-stacking/11-mobile-graph.png",
+        "sha256": "21284354b3dd8bcde654302f194542979ff40541d946cb409a0caafeeaf3fb3a",
+        "inspected": true
+      },
+      {
+        "name": "12-mobile-inspector.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-mobile-gra-c8aba--trap-and-evidence-stacking/12-mobile-inspector.png",
+        "sha256": "c7a478e59a255efcb5bdb5643a0f27851e3eb4cbf8ec94435c72034ce3a4247c",
+        "inspected": true
+      },
+      {
+        "name": "12-mobile-legend.png",
+        "path": "frontend/test-results/inspector-review/knowledge-graph-mobile-gra-c8aba--trap-and-evidence-stacking/12-mobile-legend.png",
+        "sha256": "6f6827795612723efff414cf7c5e7ff8850b8fd02f3db9b8c80a1872e3db92cf",
+        "inspected": true
+      }
+    ],
+    "additional_supplier_legend": {
+      "path": "frontend/test-results/inspector-review/supplier-legend-detail.png",
+      "sha256": "3bf7e3a07cb4e3082e8e868b44b676f32db672ff7329fc611d5d0664b2bb4025",
+      "inspected": true
+    },
+    "note": "Captured in actual Chromium with FastAPI/Vite. Tall component screenshots use a taller viewport to avoid stitching the sticky shell across the graph. Dense zoom labels require zoom/list/inspection."
+  },
+  "cleanup": "Only task-owned FastAPI PID 45756 and Vite PID 29168 were stopped after verification. Existing unrelated workspace files were preserved."
+}

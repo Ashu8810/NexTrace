@@ -16,7 +16,7 @@ export interface AccountQuery {
   session_page?: number
   session_page_size?: number
   seller_company_id?: number
-  evidence_id?: number
+  evidence_id?: number | string
 }
 
 function read<T>(

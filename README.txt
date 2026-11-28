@@ -1,11 +1,20 @@
 NexTrace — Industrial Opportunity Intelligence, database version 3
 
+Phase 2C.2 adds Account Constellation, the eighth Account Intelligence section.
+Open /accounts/1?tab=graph, or use Open Knowledge Graph in the account brief.
+The lazy-loaded React Flow canvas provides custom stars, a persistent interactive
+legend, server filters, bounded expansion, parallel relationships, typed node and
+relationship inspectors, and the existing scoped evidence inspector. Expanded
+view, keyboard-accessible loaded records and mobile drawers are included.
+docs/KNOWLEDGE_GRAPH_FRONTEND.md explains controls, URL parameters and limits.
+PHASE_2C_2_REPORT.txt and docs/PHASE_2C_2_PRESERVATION.json record verification.
+
 Phase 2C.1 adds the read-only Knowledge Graph backend: company-centred graph,
 scoped node expansion, node/relationship inspection and metadata/legend APIs.
 docs/KNOWLEDGE_GRAPH_API.md is the Phase 2C.2 integration contract, with real
 HTTP examples, exact schemas, scope, filter, evidence and temporal semantics.
 PHASE_2C_1_REPORT.txt records validation, measured performance and preservation.
-The constellation graph frontend remains a subsequent milestone.
+The Phase 2C.2 frontend consumes these five GET endpoints without backend changes.
 
 Phase 2B implements the complete Account Intelligence frontend on the existing
 Phase 2A read-only APIs. Open /accounts/:companyId to explore Brief, Purchases,
@@ -14,8 +23,7 @@ section selection and independent pagination are URL-backed. Existing directory,
 search, contacts, locations, connection monitoring and placeholders remain.
 docs/ACCOUNT_INTELLIGENCE_API.md remains the authoritative backend contract.
 PHASE_2B_REPORT.txt records implementation, validation and preservation results.
-The interactive graph frontend remains a subsequent milestone; the graph APIs
-are available in Phase 2C.1 without changing the Phase 2B interface.
+The original seven sections remain available alongside Knowledge Graph.
 
 Application: frontend/ contains the React/Vite workspace and backend/
 contains the read-only FastAPI adapter. See their README.md files for installation,
@@ -159,4 +167,4 @@ The migration preservation report verifies equality of every original column val
 
 New schema objects are project_requirements, requirement_product_matches, identity_match_evidence and opportunity_revisions. Added columns are business_signals.expires_at, record_links.confidence_status, graph_edges.confidence_status, opportunities.is_product_gap, and opportunity_evidence.is_current/component. Additional indexes support company/type/date, expiry, confidence and new FK lookups.
 
-The original package supplied Python functions and CLI entry points. The Phase 2B application includes the responsive React shell, all seven Account Intelligence sections and read-only FastAPI account endpoints. Graph visualization, live external connectors, detailed technical product compatibility, entity split/reassignment and scheduled retention remain future work. Core functionality runs locally without an LLM or hosted service.
+The original package supplied Python functions and CLI entry points. The application includes the responsive React shell, eight Account Intelligence sections, the account constellation and read-only FastAPI account/graph endpoints. Global graph exploration, live external connectors, detailed technical product compatibility, entity split/reassignment and scheduled retention remain future work. Core functionality runs locally without an LLM or hosted service.
