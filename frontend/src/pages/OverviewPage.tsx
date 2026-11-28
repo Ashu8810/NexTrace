@@ -168,7 +168,7 @@ export function OverviewPage() {
               Territory, lead discovery, Next-Need, Pathfinder and trajectory
               modules are planned for a future phase.
             </p>
-            <span className="subtle-label">PHASE 1.5 / FOUNDATION</span>
+            <span className="subtle-label">PHASE 2B / ACCOUNT INTELLIGENCE</span>
           </section>
         </aside>
       </div>

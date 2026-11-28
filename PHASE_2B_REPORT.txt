@@ -1,0 +1,302 @@
+NEXTRACE — PHASE 2B: COMPLETE ACCOUNT INTELLIGENCE FRONTEND
+Verification date: 2026-11-28 (Asia/Calcutta)
+
+1. EXISTING ARCHITECTURE DISCOVERED
+Inspected docs/ACCOUNT_INTELLIGENCE_API.md, PHASE_2A_REPORT.txt,
+PHASE_1_5_REPORT.txt, both application READMEs, original React Router routes,
+client/interfaces/hooks, profile components, CSS, API/browser tests, actual
+backend Account Intelligence schemas/routes and generated OpenAPI. The existing
+React/Vite/TypeScript application uses Tailwind v4, React Router, Lucide and an
+existing cancellable API utility. Recharts was installed but unused. The shell,
+directory, search and overview already worked. The seven Phase 2A endpoints are
+GET-only adapters over the original SQLite V3 intelligence implementation.
+
+2. BASELINE VERIFICATION
+Git status was inspected before editing. Existing unrelated untracked reports,
+backup files and the existing refinement artifact were retained untouched.
+Backend: 165 passed, one existing Starlette/HTTPX deprecation warning.
+Frontend lint and strict TypeScript/Vite build: passed.
+Existing live API integration checks: 8 passed.
+Existing Chromium browser tests: 12 passed.
+All 31 protected file fingerprints were captured before implementation, using
+the Phase 2A inventory (including data/pathfinder_request_example.json, omitted
+from the older cached 30-file manifest). The authoritative DB hash matched the
+provided SHA-256 before changes. No baseline source edits were needed.
+
+3. CREATED AND MODIFIED FILES
+Created:
+  frontend/src/api/accountTypes.ts
+  frontend/src/api/accountIntelligence.ts
+  frontend/src/hooks/useAccountIntelligence.ts
+  frontend/src/lib/accountFormat.ts
+  frontend/src/components/account/AccountWorkspace.tsx
+  frontend/src/components/account/BriefSection.tsx
+  frontend/src/components/account/PurchasesSection.tsx
+  frontend/src/components/account/ActivitySection.tsx
+  frontend/src/components/account/SignalsSection.tsx
+  frontend/src/components/account/IdentitySection.tsx
+  frontend/src/components/account/OpportunitiesSection.tsx
+  frontend/src/components/account/EvidenceSection.tsx
+  frontend/src/components/account/EvidenceInspector.tsx
+  frontend/src/components/account/Shared.tsx
+  frontend/src/components/account/evidenceContext.ts
+  frontend/src/components/account/account.css
+  frontend/tests/browser/account-intelligence.spec.ts
+  docs/PHASE_2B_PRESERVATION.json
+  PHASE_2B_REPORT.txt
+Modified:
+  frontend/src/App.tsx — lazy-load the existing account profile route.
+  frontend/src/pages/CompanyPage.tsx — load brief, pin reference, host workspace.
+  frontend/src/api/client.ts — reject unsupported integer precision safely.
+  frontend/src/components/profile/CompanyInformation.tsx — accept the shared
+    canonical summary type so brief facts remain visible if contacts fail.
+  frontend/src/components/AppShell.tsx — account workspace title/Phase 2B label.
+  frontend/src/pages/OverviewPage.tsx — update only milestone copy.
+  frontend/src/index.css — account styles were moved to scoped account.css;
+    original shell CSS content remains unchanged (line-ending-only workspace diff).
+  frontend/scripts/api.integration.mjs — extend existing live-client checks.
+  frontend/README.md — current architecture, semantics, routes and commands.
+  README.txt — current project milestone and account workspace scope.
+  backend/README.md — correct the outdated frontend milestone paragraph only.
+Existing tests were preserved. No dependency manifests, backend implementation,
+generated API contract, original intelligence modules or database assets changed.
+Ignored build, test, Python cache and temporary verification artifacts are not
+source deliverables. No source files were deleted.
+
+4. WORKSPACE DESIGN AND NAVIGATION
+Extended /accounts/:companyId within the original persistent shell. Seven
+URL-backed sections use tab=brief|purchases|activity|signals|identity|
+opportunities|evidence. Refresh, direct links and browser history retain the
+section/reference/pages. Return navigation preserves the directory query.
+The shared header displays canonical name, industry, size, location, lifecycle,
+verification and heuristic identity weight. Summary metrics use backend totals.
+Charcoal surfaces, restrained borders, purple accents, blue observed states and
+amber caution states extend the existing design. Account code/CSS and Recharts
+load in a separate route bundle; placeholders and the original overview remain.
+
+5. IMPLEMENTED SECTIONS
+Brief: actual description/profile, locations, identifiers, contacts, roles,
+capabilities, purchase/activity summaries, bounded signal/opportunity previews,
+backend totals, evidence availability and detail navigation. Missing capabilities
+and roles are records unavailable, not assertions of absence.
+Purchases: complete backend aggregates, most-recent completion, monthly Recharts
+bars with exact table alternatives, supplier/currency buckets, order pagination
+and expandable product/SKU/category/quantity/price/discount/subtotal/evidence.
+Activity: actual event timeline/order, all six event labels/icons, queries,
+products, confidence, evidence, event-type counts, product interests and sessions.
+Events and sessions have independent URL pagination.
+Business Signals: full signal metadata, source/reliability/verification,
+confidence/relevance, effective freshness, eligibility, lifecycle and evidence.
+Native expandable requirements retain validity/version/extraction and existing
+product-match explanations/eligibility/relationship confidence.
+Identity: canonical identity, identifiers, original linked records/aliases,
+link decisions, separate unresolved candidates and paginated match explanations,
+including stored components, GSTIN conflicts, similarity, anchors and review rules.
+Opportunities: actual stored scores, product details, confidence, evaluation and
+generation dates, gaps, legacy scope, catalogue owners, freshness, explainability,
+supporting signal/evidence contributions, stored sales suggestions and revisions.
+Evidence: paginated explorer and shared account/reference-scoped inspector.
+
+6. API INTEGRATION
+All seven existing /api/companies/{company_id} endpoints are integrated:
+brief, purchases, activity, signals, identity, opportunities and evidence.
+The original company profile supplies contacts and identifiers. Existing
+health/list/profile clients remain. VITE_API_BASE_URL retains its original
+http://127.0.0.1:8000/api default. Query strings use URLSearchParams.
+No new backend APIs, writes, generated intelligence or synthetic production
+fixtures were introduced. Client query types also retain supported seller and
+evidence filters; there is no invented supplier list or page-only filter UI.
+
+7. TYPESCRIPT MODEL COVERAGE
+Derived interfaces from the actual backend OpenAPI, following every reference
+reachable from the seven response schemas: 48 concrete definitions, represented
+by 41 exported interfaces including generic Page<T> and shared Reference (nine
+concrete Page variants use the generic). Known event/status/reference/scope enums,
+nullable fields, source/product/company relationships, nested requirements,
+reasons, revisions, evidence and freshness fields follow the backend models.
+New production code introduces no any or unsafe type assertions. The existing
+generic request boundary retains its pre-existing typed JSON cast.
+Route IDs remain strings. Unsafe integer responses fail explicitly instead of
+silently displaying rounded SQLite IDs or monetary values. The supported numeric
+display limit is JavaScript's safe integer range; requests preserve 64-bit ID text.
+
+8. REFERENCE-TIME HANDLING
+The initial brief obtains the effective current/configured reference. The URL is
+replaced with that exact aware as_of and originating reference_mode. A brief at
+the pin and every subsequent detailed/paginated/evidence request use that cutoff.
+An explicit API response does not relabel a configured demonstration reference.
+Deliberate aware as_of links are labelled explicit; naive timestamps are rejected.
+Reset clears the pin/pagination, obtains a new backend reference and invalidates
+workspace caches/inspector. Shell refresh reloads at the existing pin. Section
+responses are cached in bounded per-section maps, with cancellation and immediate
+key-based stale-result suppression. Company/reference changes remount the context.
+The UI explains event cutoffs versus latest stored identity, profile/lifecycle
+and catalogue knowledge. No exact historical reconstruction is claimed.
+
+9. MONEY AND SUPPLIER SEMANTICS
+Backend aggregates are used directly; previews/pages never determine totals.
+Only paid and fulfilled orders contribute to completion metrics. Draft/cancelled
+orders remain visible. Integer paise use INR Indian grouping and two decimal
+places, with integer-part/fraction formatting preserving paise near the safe
+integer limit. Response currencies remain distinct. Mixed-currency null totals
+are explained, supplier/currency buckets are separate, and unknown sellers remain
+unattributed. Monthly data uses actual returned observations without filled months.
+Purchase value is distinguished from revenue. No supplier filter/list is fabricated.
+
+10. SIGNAL FRESHNESS
+Displays freshness.effective_status and freshness.eligible independently of stored
+status and effective weight. A conflicting signal remains visibly ineligible even
+with positive effective weight. Source state, age, confirmation age and expiry are
+reported without inventing policy. Requirements retain returned eligibility and
+the caution to confirm specifications, quantities and budgets. Category matching
+is not claimed as technical compatibility. Synthetic source URLs are labelled
+fictional text; clickable source links permit only HTTP/HTTPS without credentials.
+
+11. OPPORTUNITY INTERPRETATION
+Scores are stored rankings out of 100, not purchase probabilities. Confidence and
+component contributions remain their original weights without invented scaling.
+Historical/future/inactive classifications remain visible and use is_current and
+freshness_note. Current at a stored cutoff is not verified present demand.
+Legacy recommendation — supplier unattributed is explicit; catalogue owners do
+not attribute historical scores. Revision evaluation and recording dates are
+distinct; equal cutoffs are not converted into a forecast. Sales actions are only
+stored suggestions. No generate/execute/approve/refresh recommendation action exists.
+
+12. EVIDENCE INSPECTOR
+Actual evidence buttons open a native modal drawer using the same company/as_of.
+The inspector shows metadata, source/reliability, dates, age, confidence,
+verification, freshness and returned provenance contexts, including explicit peer
+relationships. Loading, retryable errors and empty-context results are distinct.
+Redacted values/explanations stay withheld, even in a canary mock that sends text.
+There is no arbitrary cross-company traversal or existence disclosure. Close,
+Escape, explicit Tab/Shift+Tab wrapping, initial focus, focus restoration and
+responsive scrolling are implemented. Context changes discard the selection/data.
+Generic age is descriptive and never presented as an invented expiry policy.
+
+13. RESPONSIVE AND ACCESSIBILITY WORK
+Desktop analytical panels and horizontally scrolling tables, adaptive summary
+grids, long-name wrapping and a full-width mobile inspector. Screenshot review
+identified and corrected a narrow long-name header column on mobile. Native
+details/summary and expanded order buttons provide keyboard expansion. Focus
+styles, navigation labels, button names, loading/error announcements and native
+dialog semantics are retained. Charts have exact tabular alternatives and no
+decorative bar animation. Existing mobile sidebar and keyboard search survive.
+
+14. BACKEND REGRESSIONS
+Final backend run: 165 passed, 0 failed, 45.53 seconds. One pre-existing
+Starlette/HTTPX deprecation warning remains. No backend test or implementation was
+changed. A separate fresh live verification passed all 196 company/endpoint
+combinations across all 28 accounts, using each brief's reference for the six
+detailed endpoints. All requests were reads.
+
+15. FRONTEND LINT AND BUILD
+Final npm.cmd run lint: passed, exit 0.
+Final npm.cmd run build: passed, exit 0, including strict TypeScript.
+Vite production build: 1.89 seconds, no large-chunk warning. Main JavaScript is
+295.46 kB (94.17 kB gzip); the lazy account bundle is 462.45 kB (130.39 kB gzip).
+Account CSS is 9.07 kB; the original shell stylesheet remains separate.
+No new project dependencies were installed or dependency versions changed.
+
+16. API INTEGRATION TESTS
+19 passed, 0 failed. Original eight checks remain. New tests load the actual
+Vite-transformed clients and formatter, verify all seven endpoint/OpenAPI
+contracts, actual RoboTech totals, page metadata/distinct records, independent
+session pagination, identical explicit references, signal conflicts, legacy scope,
+redaction/scoped empty lookup, identifier preservation, aware timestamps,
+cancellation, unsupported integer rejection and exact monetary formatting.
+Verified live company 1: 9315000 paise completed value, three completed orders,
+12 observed events, two signals with differing eligibility, unresolved candidates,
+historical stored opportunities and redacted evidence. Values were checked against
+live responses before becoming fixture assertions.
+
+17. BROWSER TESTS
+Final npm.cmd run test:browser: 30 passed, 0 failed (3.0 minutes), Chromium.
+All original 12 Phase 1.5 browser regressions remain unchanged and pass alongside
+18 new account scenarios. Healthy seven-section navigation recorded no console
+errors; no unexpected JavaScript exceptions were recorded by the suite.
+Tests use actual synthetic records normally and isolated transport/response mocks
+for edge cases. Coverage includes all seven sections, directory/search regression,
+deep links/refresh/history, lazy fetch/cache, purchase totals/INR/expansion/paging,
+independent activity pages, conflict/eligibility, requirements, match explanations,
+unresolved separation, historical legacy opportunity scope/revisions, evidence
+redaction/focus/errors/empty lookup, reference pin/reset/configured mode, old
+company/tab responses, empty/null values, mixed currencies, unknown sellers,
+network/503 retry, actual request timeout, mobile long names and connection recovery.
+Development iterations corrected a real reverse-Tab focus issue and tightened
+test selectors, text comparisons and navigation synchronization. Strict Mode's
+cancelled initial request is distinguished from cache reuse. Fault scenarios
+intentionally emit failed HTTP/network requests; healthy navigation checks console
+errors and all browser tests check unexpected JavaScript exceptions.
+
+18. SCREENSHOTS REVIEWED
+Desktop: brief, purchases, signal requirements and evidence drawer.
+Mobile (390 x 844): long-name purchases, evidence drawer and original profile.
+Original overview screenshot also remains in the regression artifacts.
+Reviewed visual hierarchy, backend totals, exact INR, chart/table alignment,
+wrapping, focus indication, tab overflow, table scrolling and redaction. Evidence
+drawers are captured at viewport size because their modal/backdrop covers the
+viewport; analytical pages use full-page screenshots. Artifact locations are
+frontend/test-results/ and frontend/playwright-report/ (ignored generated files).
+
+19. AUTHORITATIVE DATABASE
+Before SHA-256:
+2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+After SHA-256:
+2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+SQLite mode=ro/query_only integrity_check: ok.
+foreign_key_check: no violations. user_version: 3.
+No authoritative database contents, records or schema changed.
+
+20. PROTECTED FILES
+All 31 recorded files have identical before/after SHA-256 values. The durable
+per-file inventory and SQLite results are in docs/PHASE_2B_PRESERVATION.json.
+Coverage includes the authoritative database, both migration backups, synthetic
+input, pathfinder request example, original nextrace Python sources/migrations,
+schema, data dictionary, ERD and queries. Existing unrelated work was preserved.
+
+21. REMAINING LIMITS
+No backend contract defect blocked implementation. Event-time filters retain
+latest stored identity/lifecycle/catalogue knowledge. Legacy recommendations lack
+supplier attribution; heuristic weights are uncalibrated. Section caches do not
+live-update: use shell refresh at the pin or reset for a new reference. Historical
+reference selection is via aware URL parameters, without a date-picker. Pagination
+uses practical fixed sizes rather than a new page-size setting. SQLite integers
+outside the safe JavaScript response range are rejected, documented and tested.
+Chromium/local development is verified; Firefox, WebKit, production hosting and
+large-dataset performance are not tested. The backend's existing materialization
+strategy is unchanged. Graph, full Trajectory, Territory, Lead Discovery, new
+Next-Need/Pathfinder generation, LLMs, authentication and ingestion are out of scope.
+
+22. EXACT RUN AND VERIFICATION COMMANDS
+Terminal 1, from repository root:
+  cd backend
+  ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+For backend reload during development, append --reload.
+Terminal 2, from repository root:
+  cd frontend
+  npm.cmd run dev
+Frontend: http://localhost:5173
+API: http://127.0.0.1:8000/api
+Swagger: http://127.0.0.1:8000/docs
+Account workspace: http://localhost:5173/accounts/1
+
+Backend tests, from root:
+  .\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+Frontend checks, from frontend/:
+  npm.cmd run lint
+  npm.cmd run build
+  npm.cmd run test:api
+  npm.cmd run test:browser
+API tests require both servers. Browser tests start/reuse the existing apps.
+Clean installation: follow both READMEs, use npm ci in frontend and install
+Chromium once with npx playwright install chromium. Existing dependencies were
+retained. Formatting used a temporary npm-exec Prettier tool, without adding any
+project dependency. Task-owned verification servers are stopped after checking.
+
+23. PHASE 2C READINESS
+READY for separately scoped Phase 2C work. The existing application now provides
+the complete read-only account workspace, typed source contract, consistent
+reference context, shared evidence inspection and tested regression foundation.
+No graph exploration was implemented. Phase 2C will need its own authorized
+interaction/API contract; the frontend does not invent graph endpoints or infer
+historical identity snapshots. All required Phase 2B verification passed.

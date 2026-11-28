@@ -1,11 +1,15 @@
 NexTrace — Industrial Opportunity Intelligence, database version 3
 
-Phase 2A adds seven typed, read-only Account Intelligence endpoints in backend/.
-docs/ACCOUNT_INTELLIGENCE_API.md is the Phase 2B request/response contract, with
-actual synthetic examples and temporal/supplier limitations. The frontend remains
-at Phase 1.5; expanded account pages and interactive graph work are not implemented.
+Phase 2B implements the complete Account Intelligence frontend on the existing
+Phase 2A read-only APIs. Open /accounts/:companyId to explore Brief, Purchases,
+Activity, Business Signals, Identity, Opportunities and Evidence. Reference times,
+section selection and independent pagination are URL-backed. Existing directory,
+search, contacts, locations, connection monitoring and placeholders remain.
+docs/ACCOUNT_INTELLIGENCE_API.md remains the authoritative backend contract.
+PHASE_2B_REPORT.txt records implementation, validation and preservation results.
+Interactive graph exploration remains outside this milestone.
 
-Phase 1.5 application: frontend/ contains the React/Vite workspace and backend/
+Application: frontend/ contains the React/Vite workspace and backend/
 contains the read-only FastAPI adapter. See their README.md files for installation,
 configuration, browser regression tests and run commands. The official product
 name is NexTrace — Industrial Opportunity Intelligence. The nextrace Python
@@ -147,4 +151,4 @@ The migration preservation report verifies equality of every original column val
 
 New schema objects are project_requirements, requirement_product_matches, identity_match_evidence and opportunity_revisions. Added columns are business_signals.expires_at, record_links.confidence_status, graph_edges.confidence_status, opportunities.is_product_gap, and opportunity_evidence.is_current/component. Additional indexes support company/type/date, expiry, confidence and new FK lookups.
 
-The original package supplied Python functions and CLI entry points. The Phase 1.5 application now includes a responsive React shell, Account Intelligence and read-only FastAPI company endpoints. Advanced intelligence routes, graph visualization, live external connectors, detailed technical product compatibility, entity split/reassignment and scheduled retention remain future work. Core functionality runs locally without an LLM or hosted service.
+The original package supplied Python functions and CLI entry points. The Phase 2B application includes the responsive React shell, all seven Account Intelligence sections and read-only FastAPI account endpoints. Graph visualization, live external connectors, detailed technical product compatibility, entity split/reassignment and scheduled retention remain future work. Core functionality runs locally without an LLM or hosted service.

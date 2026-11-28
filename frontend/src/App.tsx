@@ -1,9 +1,15 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { LoadingState } from './components/Feedback'
 import { AppShell } from './components/AppShell'
 import { AccountsPage } from './pages/AccountsPage'
-import { CompanyPage } from './pages/CompanyPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { PlaceholderPage, NotFoundPage } from './pages/PlaceholderPage'
+const CompanyPage = lazy(() =>
+  import('./pages/CompanyPage').then((module) => ({
+    default: module.CompanyPage,
+  })),
+)
 
 export default function App() {
   return (
@@ -12,7 +18,16 @@ export default function App() {
         <Route element={<AppShell />}>
           <Route index element={<OverviewPage />} />
           <Route path="accounts" element={<AccountsPage />} />
-          <Route path="accounts/:companyId" element={<CompanyPage />} />
+          <Route
+            path="accounts/:companyId"
+            element={
+              <Suspense
+                fallback={<LoadingState message="Opening account workspace…" />}
+              >
+                <CompanyPage />
+              </Suspense>
+            }
+          />
           <Route
             path="territory"
             element={<PlaceholderPage module="territory" />}

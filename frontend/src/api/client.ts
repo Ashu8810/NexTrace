@@ -44,7 +44,18 @@ export async function apiRequest<T>(
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       headers: { Accept: 'application/json' },
     })
-    const body: unknown = await response.json().catch(() => null)
+    const raw = await response.text()
+    let body: unknown = null
+    try {
+      body = JSON.parse(raw, (_key: string, value: unknown) => {
+        if (typeof value === 'number' && Number.isInteger(value) && !Number.isSafeInteger(value)) {
+          throw new ApiError('The API returned an integer outside JavaScript’s safe range. This record cannot be displayed without losing precision.')
+        }
+        return value
+      })
+    } catch (error) {
+      if (error instanceof ApiError) throw error
+    }
     if (!response.ok)
       throw new ApiError(errorMessage(body, response.status), response.status)
     if (body === null)

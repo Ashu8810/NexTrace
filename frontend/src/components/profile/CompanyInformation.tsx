@@ -1,9 +1,9 @@
 import { Building2, ArrowUpRight } from 'lucide-react'
-import type { CompanyDetail } from '../../api/types'
+import type { CompanySummary } from '../../api/types'
 import { dateLabel, websiteUrl } from '../../lib/format'
 import { Field } from './Field'
 
-export function CompanyInformation({ company }: { company: CompanyDetail }) {
+export function CompanyInformation({ company }: { company: CompanySummary }) {
   const website = websiteUrl(company.website)
   return (
     <section className="panel" id="company-profile">

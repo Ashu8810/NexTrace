@@ -79,7 +79,7 @@ export function AppShell() {
       : location.pathname.startsWith(item.to),
   )
   const title = location.pathname.startsWith('/accounts/')
-    ? 'Company profile'
+    ? 'Account workspace'
     : (active?.label ?? 'Page not found')
   const connected = connection.phase === 'connected'
   const connectionInfo = CONNECTION_LABELS[connection.phase]
@@ -256,7 +256,7 @@ export function AppShell() {
             NexTrace · {connectionInfo.label}
           </span>
           <span>
-            PHASE 1.5 <span className="footer-separator">/</span> ACCOUNT
+            PHASE 2B <span className="footer-separator">/</span> ACCOUNT
             INTELLIGENCE{' '}
             <a
               href={`${API_BASE_URL.replace(/\/api$/, '')}/docs`}

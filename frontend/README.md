@@ -1,19 +1,19 @@
-# NexTrace — Industrial Opportunity Intelligence (Phase 1.5)
+# NexTrace — Industrial Opportunity Intelligence (Phase 2B)
 
-Vite, React, TypeScript and Tailwind CSS v4. Uses the existing FastAPI backend;
-all company information comes from its existing SQLite V3 database.
+React, Vite, strict TypeScript and Tailwind CSS v4 extend the existing application.
+All account data comes from the read-only FastAPI adapter over SQLite V3.
 Verified development tools: Node 24 and Python 3.12.
 
-## Local development
+## Run locally
 
-Start FastAPI in one terminal, from the repository root:
+From the repository root, start the backend in one terminal:
 
 ```powershell
 cd backend
-..\.venv\Scripts\uvicorn.exe app.main:app --reload
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Start the frontend in a second terminal, from the repository root:
+In a second terminal, from the repository root:
 
 ```powershell
 cd frontend
@@ -21,134 +21,185 @@ npm ci
 npm run dev
 ```
 
-Open **http://localhost:5173**. Vite is pinned to this origin with `strictPort` so
-it does not silently move to a port unsupported by the backend's existing CORS.
-If PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm`.
+Open http://localhost:5173. Use `npm.cmd` if PowerShell blocks `npm.ps1`.
+Vite uses `strictPort` to retain the origin permitted by the backend CORS config.
+Production hosting needs an SPA fallback to `index.html` for React Router routes.
 
-## API configuration
+## Configuration and connection monitoring
 
-The default is `http://127.0.0.1:8000/api`. To change it, copy `.env.example` to
-`.env` and set `VITE_API_BASE_URL`, then restart Vite. Include the `/api` suffix.
-The backend must allow the frontend origin. Its configurable `CORS_ORIGINS`
-defaults to `http://localhost:5173,http://127.0.0.1:5173`. Vite environment values are public
-browser configuration; do not put secrets in them. No Vite proxy is needed.
+`VITE_API_BASE_URL` defaults to `http://127.0.0.1:8000/api`. Copy `.env.example`
+to `.env`, set the URL including `/api`, and restart Vite to override it.
+Vite environment variables are public browser configuration. The backend must
+allow the frontend origin through its existing `CORS_ORIGINS` setting.
 
-The shared `src/api/client.ts` handles JSON, HTTP validation errors, network
-failures, a 15-second timeout and cancellation. Interfaces in `src/api/types.ts`
-match the existing Pydantic schemas. `useApi` cancels requests on navigation and
-prevents results for an old query from replacing the current query's data.
+The shared client handles HTTP 404/422/503 errors, malformed JSON, network errors,
+a 15-second timeout and cancellation. Requests for superseded queries cannot
+replace newer results. Integer response values outside JavaScript's safe range
+are rejected with an explicit error rather than silently rounded. IDs in route
+paths remain strings, including SQLite IDs up to 9223372036854775807; displaying
+successful responses requires integers within ±9007199254740991. IDs are actual
+database identifiers, never directory positions.
 
-## Available pages
+Existing health polling continues about 30 seconds after each completed check.
+The shared shell distinguishes Connecting, Connected, Disconnected and Database
+unavailable, supports manual refresh and recovers automatically. The top search
+supports Ctrl/Cmd+K. Directory search, pagination and return-navigation state are
+preserved, including canonical/source names, GSTIN, domain and phone searches.
 
-| Route                                                              | Behavior                                                                                            |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| `/`                                                                | Real total company count, API/database connection status, and the first six accounts by database ID |
-| `/accounts`                                                        | Company search, paginated directory, row-count selection and links to profiles                      |
-| `/accounts/:companyId`                                             | Company profile, identifiers, locations, contacts and identity confidence                           |
-| `/territory`, `/leads`, `/next-need`, `/pathfinder`, `/trajectory` | Clearly labelled planned modules                                                                    |
+`VITE_WORKSPACE_DATA_MODE` retains `auto`, `demo`, `mixed` and `live`. Auto labels
+a complete directory as DEMO DATA only when all records are explicitly synthetic;
+incomplete samples do not establish workspace provenance. Individual synthetic
+companies and sources remain labelled. No demonstration records are embedded in
+production components.
 
-Search supports partial canonical/original source company names and exact
-normalized GSTIN, domain and phone identifiers, using the existing backend search.
-Input is trimmed, queries are safely encoded, and a new search resets pagination.
+## Routes and account workspace
 
-Search and pagination live in the URL, so browser navigation and shared links
-preserve them. Profiles return to the preceding directory query. The top search
-can be focused with Ctrl/Cmd+K. Refresh reloads health and the current page's data. Health monitoring also runs
-automatically about 30 seconds after each completed check. It distinguishes
-Connecting, Connected, Disconnected and Database unavailable; automatically
-recovers; prevents overlapping health requests; and cancels timers and requests
-on unmount. The first request is deferred so Strict Mode does not duplicate it.
-Unchanged health responses do not update React state. Sidebar, overview and footer
-share the same connection state.
-The sidebar becomes a navigation drawer on narrow screens; tables scroll within
-their panels when space is limited.
+| Route | Behavior |
+| --- | --- |
+| `/` | Existing overview, real company total, directory preview and API status |
+| `/accounts?q=...&page=...` | Existing search and paginated company directory |
+| `/accounts/:companyId?tab=brief` | Account brief, canonical profile, identifiers, locations, contacts, roles and capabilities |
+| `?tab=purchases` | Backend purchase aggregates, monthly Recharts analysis with an exact table alternative, supplier/currency buckets and expandable order lines |
+| `?tab=activity` | Observed event timeline, product interests and independently paginated sessions |
+| `?tab=signals` | Effective signal freshness/eligibility, sources, project requirements and existing product matches |
+| `?tab=identity` | Canonical identity, original source links, separate unresolved candidates and paginated match explanations |
+| `?tab=opportunities` | Stored product rankings, supporting evidence, reasons, components, suggested actions and revision dates |
+| `?tab=evidence` | Paginated evidence explorer and shared scoped inspector |
+| `/territory`, `/leads`, `/next-need`, `/pathfinder`, `/trajectory` | Existing planned-module placeholders |
 
-Only these existing endpoints are used:
+The account header and backend summary metrics remain across sections. Section
+selection and pagination use URL parameters, supporting deep links, reload and
+browser history. Pagination parameters are `purchase_page`, `event_page`,
+`session_page`, `signal_page`, `match_page`, `opportunity_page`, `evidence_page`.
+Activity events and sessions retain their own pages. Page sizes are 2 orders,
+5 events, 2 sessions, 5 signals/matches/opportunities, and 10 evidence records.
+The brief's signal and opportunity previews contain at most five records and
+retain backend collection totals.
 
-- `GET /api/health`
-- `GET /api/companies?q=...&page=...&page_size=...`
-- `GET /api/companies/{company_id}`
+The profile route loads the brief first. Only active detailed sections request
+data. Each section retains up to 20 successful query responses while the workspace
+is mounted. Leaving a section aborts its in-flight request; returning reuses its
+successful cached response. Company/reference changes and the shell refresh
+discard section caches. Per-section retry does not discard the account header.
+React Strict Mode may start and cancel a development-only first mount request.
+The account route and its chart code are split from the main shell bundle.
 
-There are no hardcoded company records, generated analytics, or charts. The API
-does not support sorting by latest update, so the overview list is explicitly a
-directory preview rather than “recent companies”. Missing values and relationships
-have explicit empty states. Verification labels, including synthetic records,
-remain visible. Identity confidence is an evidence weight, not a probability.
-Advanced intelligence services will require additional backend API routes in a
-later phase. Phase 1.5 only refines health, CORS and connection safety in the existing backend;
-no database or original intelligence-module changes are included.
+## API and TypeScript contract
 
-## Verification
+The original health/list/profile clients remain. `src/api/accountIntelligence.ts`
+adds typed GET clients for all seven `/api/companies/{company_id}` suffixes:
+`brief`, `purchases`, `activity`, `signals`, `identity`, `opportunities`, `evidence`.
+Queries use `URLSearchParams` and the existing request infrastructure. The client
+also accepts supported seller and evidence filters; there is no fabricated
+supplier list or page-only collection filter.
 
-```powershell
-npm run build
-npm run lint
-```
+`src/api/accountTypes.ts` was derived from the actual backend OpenAPI response
+schemas: all 48 reachable concrete response definitions are represented by 41
+interfaces, including the shared generic `Page<T>` and `Reference`. Known enums,
+nested records, source information, nullable fields and evidence IDs are retained.
+Confidence values use numeric evidence weights; dates are aware ISO strings.
+See [the API contract](../docs/ACCOUNT_INTELLIGENCE_API.md) and live `/docs`.
+No backend implementation or generated API contract was changed.
 
-With both development servers running, run live integration checks:
+## Reference time
 
-```powershell
-npm run test:api
-```
+On entry without `as_of`, the brief obtains the backend's effective reference:
+current UTC by default, or the configured `NEXTRACE_REFERENCE_TIME`. The frontend
+pins that exact timestamp in the URL, then passes explicit `as_of` on every
+detailed/paginated/evidence request. The originating `reference_mode` is retained
+as URL display metadata, so a configured demonstration reference never becomes
+labelled current simply because subsequent API responses say `explicit`.
 
-This uses Node's built-in test runner to load the real Vite-transformed request
-module and call FastAPI. It checks health/CORS, listing, search, pagination,
-details, empty results, 404/422 handling and request cancellation. It requires
-the existing populated dataset, performs only GET requests and does not mock
-responses. It does not perform browser rendering or interaction tests; those are covered
-by the separate Playwright suite.
+Reset reference clears the pin and section pagination, obtains a new backend
+reference, closes the inspector and invalidates section data. Shell refresh
+reloads data at the existing pin. A deliberate explicit cutoff can be linked as
+`/accounts/1?tab=signals&as_of=<URL-encoded-aware-ISO-timestamp>`; omit
+`reference_mode` when composing a new explicit cutoff. Naive timestamps are
+rejected. There is no historical date-picker or full Trajectory module.
+
+The reference is an event-time cutoff over the latest stored canonical identity,
+profile fields, lifecycle states and catalogue ownership. It does not reconstruct
+an exact historical or as-known-then company state. This limitation is displayed
+in the reference disclosure.
+
+## Interpretation and privacy
+
+- Monetary amounts are integer paise. INR uses Indian grouping and two decimal
+  places, preserving every paise even near the supported integer limit. Other
+  currencies retain their response currency. Different currencies are separated;
+  a null aggregate is explained. Only paid/fulfilled orders contribute to completed
+  metrics. Cancelled/draft orders remain visible. This is purchase value, not revenue.
+- Activity is observed engagement, not completed transactions or guaranteed intent.
+- Signals use `freshness.effective_status` and `freshness.eligible`, independently
+  of stored status or positive effective weight. Synthetic source URLs are labelled
+  as fictional text; other source links must use safe HTTP/HTTPS without credentials.
+  Requirement matches retain the backend explanations and are not technical approval.
+- Identity weights and opportunity confidence are uncalibrated heuristic weights.
+  Rejected/probable/unresolved records retain their distinctions. No merge/review
+  actions exist. Opportunity scores are rankings out of 100, not purchase probabilities.
+- Legacy recommendations have scope `legacy_single_supplier_unattributed` and
+  no supplier ID. Catalogue owners are displayed separately and do not retroactively
+  attribute scores. Historical/future/inactive evaluations remain visible and are
+  never labelled current. Component contributions are not rescaled to percentages.
+  Revisions show separate evaluation and recording dates, not a forecast.
+- Evidence buttons use actual IDs within the same account/reference. The native
+  modal drawer has loading/error/empty states, retry, close, Escape, focus wrapping
+  and focus restoration. Context changes unmount it. Redacted values and explanations
+  stay withheld even if a malformed/mock response contains text. Empty lookups reveal
+  nothing about evidence elsewhere. Returned provenance contexts identify explicit
+  relationships, including cited peer evidence. No cross-company traversal is added.
 
 ## Source organization
 
-- `src/components/`: shell, company table, pagination and shared feedback.
-- `src/pages/`: overview, directory, company profiles and planned modules.
-- `src/api/`: API client and backend response interfaces.
-- `src/hooks/`: request lifecycle and shared workspace context.
-- `src/lib/`: display formatting and safe external website URLs.
-- `src/index.css`: responsive dark interface, retaining the Tailwind v4 import.
+- `src/components/account/`: workspace header/navigation, seven sections, shared
+  facts/status/source/pagination/evidence controls, inspector and scoped CSS.
+- `src/components/profile/`: existing profile, contacts, identifiers and locations,
+  reused inside the brief and identity sections.
+- `src/hooks/useAccountIntelligence.ts`: cancellable section requests, bounded
+  cache, retry and URL pagination. Existing global hooks remain.
+- `src/lib/accountFormat.ts`: exact monetary display, UTC timestamps, confidence
+  weights and safe source URLs.
+- `tests/browser/account-intelligence.spec.ts`: new live/isolated-edge Chromium
+  scenarios; existing `workspace.spec.ts` is preserved.
 
-React Flow and Recharts remain installed for later phases but are not used to
-display placeholder analytics. Production hosting must provide an SPA fallback
-to `index.html` for React Router paths and configure a reachable API address.
+## Verification
 
-## Workspace demonstration metadata
-
-`VITE_WORKSPACE_DATA_MODE` defaults to `auto`. The persistent top-bar indicator
-shows DEMO DATA only when the entire returned directory fits within 100 records
-and every company is explicitly verified as `synthetic`. A complete mixture
-shows MIXED DATA. Incomplete, empty, failed or unclassified samples do not label
-the whole workspace synthetic. The tooltip explains that demo business records
-are fictional. Record-level verification labels remain unchanged.
-
-An owner may explicitly configure `demo`, `mixed` or `live` in `frontend/.env`
-when they know the workspace provenance. Use `live` for confirmed real datasets.
-Changing Vite configuration requires a dev-server restart/rebuild. Company
-descriptions are displayed exactly as supplied by the backend; stored descriptions
-and all identifiers remain untouched.
-
-## Browser regressions
+From the repository root:
 
 ```powershell
-# One-time browser installation, after npm ci:
-npx playwright install chromium
+.\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+```
+
+From `frontend/`, with both local servers running for API checks:
+
+```powershell
+npm run lint
+npm run build
+npm run test:api
 npm run test:browser
 ```
 
-Playwright starts the existing FastAPI/Vite apps if necessary and reuses running
-local servers. It covers overview data, company/name/identifier search, profiles,
-pagination/history, all seven navigation entries, direct route refresh, empty
-and error states, slow search cancellation, keyboard/mobile layouts and live
-health polling. Controlled transport failures and HTTP 503 faults test automatic
-disconnection and database-unavailable recovery; normal company responses come
-from the real existing backend. It never modifies the authoritative database.
-Reports, screenshots and retained failure traces go to ignored `playwright-report/`
-and `test-results/` directories. No user browser profile is used.
+One-time browser install after `npm ci`: `npx playwright install chromium`.
+Playwright starts existing FastAPI/Vite apps if needed and reuses healthy servers.
+API tests load the actual Vite-transformed clients and monetary utilities. They
+check all seven endpoints, OpenAPI responses, pinning, totals, independent paging,
+redaction, errors, cancellation and integer precision. `NEXTRACE_FRONTEND_URL`
+overrides the API-test frontend URL; legacy `NEXTRACK_FRONTEND_URL` is a fallback.
 
-The four official workflow modules are Account Intelligence, Territory
-Intelligence, Lead Discovery and Next-Need Intelligence. Pathfinder and Trajectory
-are additional differentiators. Only the existing Account Intelligence scope
-is implemented; the other five modules remain clearly labelled placeholders.
+Browser tests cover all seven sections, URL history/refresh, lazy loading/cache,
+purchase expansion/INR/paging, activity independence, freshness/conflicts,
+requirements, identity reasons/candidates, historical opportunities and supplier
+scope, evidence privacy/focus/errors, reference consistency/reset, empty data,
+request races/timeouts, connection recovery and responsive layouts. Normal data
+comes from existing synthetic records; rare edge cases are isolated response
+mocks and never modify the database. Screenshots/traces/reports are ignored under
+`test-results/` and `playwright-report/`. See `../PHASE_2B_REPORT.txt` for results.
 
-The live API test script accepts `NEXTRACE_FRONTEND_URL` as its preferred frontend
-server override. The previous `NEXTRACK_FRONTEND_URL` spelling is accepted only
-as a compatibility fallback when the preferred variable is unset.
+## Limits
+
+No new intelligence generation, graph exploration, authentication, external
+ingestion or database/schema mutations. Confidence, temporal and supplier limits
+come from the backend contract. Cached sections do not live-update independently;
+use shell refresh to reload at the pin or Reset reference to obtain a new cutoff.
+Chromium is the verified browser; Firefox/WebKit, deployment and large-dataset
+performance are not covered by this milestone.

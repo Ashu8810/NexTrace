@@ -200,10 +200,10 @@ connection closure and rejection of company writes. Preservation checks cover
 the original database, schema, synthetic input, intelligence modules and
 migration backups. All mutating fixtures use temporary SQLite backup copies.
 
-The frontend still exposes the Phase 1.5 Account Intelligence interface. Territory, Lead Discovery, Next-Need,
-Opportunity Pathfinder and Trajectory remain labelled placeholders. No Phase 2
-logic or schema migrations are included. See `../frontend/README.md` for browser
-regression commands.
+The Phase 2B frontend consumes the seven read-only Account Intelligence endpoints
+below. Territory, Lead Discovery, Next-Need, Opportunity Pathfinder and Trajectory
+remain labelled placeholders. No new intelligence generation or schema migrations
+are included. See `../frontend/README.md` for workspace behavior and browser checks.
 
 ## Phase 2A Account Intelligence contract
 
