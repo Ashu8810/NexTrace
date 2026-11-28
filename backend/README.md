@@ -74,6 +74,11 @@ The API never creates a database, seeds data, changes the schema, or runs migrat
 | GET | `/api/companies/{company_id}/identity` | Stored source links, identifiers, matches and candidate identities |
 | GET | `/api/companies/{company_id}/opportunities` | Stored legacy rankings, supplier limitations, actions and revisions |
 | GET | `/api/companies/{company_id}/evidence` | Paginated, privacy-filtered account provenance and scoped evidence lookup |
+| GET | `/api/companies/{company_id}/trajectory` | Complete Past, Present and stored Future summaries |
+| GET | `/api/companies/{company_id}/trajectory/timeline` | Typed recorded events, inclusive date filters and pagination |
+| GET | `/api/companies/{company_id}/trajectory/signals` | Latest signal lifecycle knowledge and persisted requirement versions |
+| GET | `/api/companies/{company_id}/trajectory/opportunities` | Independently paginated stored headers, retained revisions and suggestions |
+| GET | `/api/companies/{company_id}/trajectory/metadata` | Actual temporal coverage, timestamp meanings, filters and limits |
 | GET | `/api/companies/{company_id}/graph` | Bounded, typed account graph with filters and truncation |
 | GET | `/api/companies/{company_id}/graph/nodes/{node_id}/neighbors` | Bounded expansion within the same fixed account scope |
 | GET | `/api/companies/{company_id}/graph/nodes/{node_id}` | Entity-specific public node details |
@@ -292,3 +297,33 @@ unknown confidence, large IDs, no writes and connection closure. Exceptional
 fixtures modify isolated temporary database copies only. See
 `../PHASE_2C_1_REPORT.txt`, `../docs/KNOWLEDGE_GRAPH_VERIFICATION.json` and
 `../docs/PHASE_2C_1_PRESERVATION.json` for actual verification results.
+
+## Phase 3A Trajectory Intelligence backend
+
+The [trajectory contract](../docs/TRAJECTORY_INTELLIGENCE_API.md) documents all
+five additive GET routes, exact generated schemas, real HTTP examples and Phase
+3B integration. Pass the same aware `as_of` pin to account, trajectory, graph and
+evidence requests. This is an event cutoff over latest stored knowledge; retained
+snapshots and validity intervals provide only the history actually persisted.
+Stored prospective rankings are not forecasts or calibrated probabilities.
+
+IDs and monetary values use decimal strings. Timeline, signals, requirement
+versions, product headers, revisions and suggestions have bounded pagination.
+Unknown historical fields remain null. Existing evidence scope, graph membership,
+read-only connections and original intelligence policies are reused. No frontend,
+schema, database records, scoring, lifecycle transitions or intelligence refresh
+are added. Work-budget failures return 503 rather than incomplete success.
+
+From the repository root with the backend running:
+
+```powershell
+.\.venv\Scripts\python.exe backend/scripts/export_trajectory_contract.py --as-of 2026-11-28T00:00:00Z
+.\.venv\Scripts\python.exe backend/scripts/verify_trajectory_live.py
+.\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+```
+
+The 104 trajectory cases supplement all 253 previous backend cases. The existing
+strict OpenAPI inventory includes the five additive paths. Isolated database
+copies cover closed requirement versions, missing historical fields, large IDs,
+precision, privacy, budgets and read-only failures. See `../PHASE_3A_REPORT.txt`
+and `../docs/PHASE_3A_PRESERVATION.json` for executed checks and limitations.

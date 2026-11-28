@@ -1,0 +1,871 @@
+{
+  "captured_at": "2026-11-28T12:13:50+00:00",
+  "trajectory_endpoint_checks_passed": 140,
+  "evidence_lookup_checks_passed": 3272,
+  "graph_reference_checks_passed": 2463,
+  "graph_detail_http_checks_passed": 59,
+  "companies": [
+    {
+      "company_id": "1",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:07:54Z",
+      "timeline_items": 126,
+      "purchase_value_paise": "9315000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        },
+        {
+          "state": "conflicting",
+          "count": 1
+        }
+      ],
+      "revision_count": 19,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 145,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 117,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "5",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:07:54Z",
+      "timeline_items": 107,
+      "purchase_value_paise": "4860000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 16,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 132,
+      "redacted_evidence_checks": 92,
+      "graph_reference_checks": 102,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "9",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:07:54Z",
+      "timeline_items": 99,
+      "purchase_value_paise": "6360000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 126,
+      "redacted_evidence_checks": 92,
+      "graph_reference_checks": 98,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "13",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:07:54Z",
+      "timeline_items": 104,
+      "purchase_value_paise": "5940000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 127,
+      "redacted_evidence_checks": 92,
+      "graph_reference_checks": 103,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "17",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:08:57Z",
+      "timeline_items": 89,
+      "purchase_value_paise": "18750000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 129,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 88,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "21",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:09:00Z",
+      "timeline_items": 94,
+      "purchase_value_paise": "4320000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 127,
+      "redacted_evidence_checks": 94,
+      "graph_reference_checks": 93,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "25",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:09:03Z",
+      "timeline_items": 126,
+      "purchase_value_paise": "12300000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 21,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 133,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 116,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "29",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:09:11Z",
+      "timeline_items": 113,
+      "purchase_value_paise": "27945000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 16,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 133,
+      "redacted_evidence_checks": 89,
+      "graph_reference_checks": 108,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "33",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:09:53Z",
+      "timeline_items": 95,
+      "purchase_value_paise": "4050000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 16,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 129,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 90,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "37",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:09:54Z",
+      "timeline_items": 94,
+      "purchase_value_paise": "5300000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 127,
+      "redacted_evidence_checks": 94,
+      "graph_reference_checks": 93,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "41",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:10:02Z",
+      "timeline_items": 99,
+      "purchase_value_paise": "5940000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 127,
+      "redacted_evidence_checks": 93,
+      "graph_reference_checks": 98,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "45",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:10:11Z",
+      "timeline_items": 104,
+      "purchase_value_paise": "33750000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 129,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 103,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "49",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:10:46Z",
+      "timeline_items": 111,
+      "purchase_value_paise": "2430000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 18,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 130,
+      "redacted_evidence_checks": 94,
+      "graph_reference_checks": 104,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "53",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:10:46Z",
+      "timeline_items": 105,
+      "purchase_value_paise": "11070000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 15,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 131,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 101,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "57",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:10:55Z",
+      "timeline_items": 105,
+      "purchase_value_paise": "24840000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 16,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 132,
+      "redacted_evidence_checks": 89,
+      "graph_reference_checks": 100,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "61",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:11:06Z",
+      "timeline_items": 110,
+      "purchase_value_paise": "7290000",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 16,
+      "suggestion_count": 0,
+      "evidence_lookup_checks": 128,
+      "redacted_evidence_checks": 93,
+      "graph_reference_checks": 105,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "65",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:11:43Z",
+      "timeline_items": 77,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 125,
+      "redacted_evidence_checks": 96,
+      "graph_reference_checks": 76,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "69",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:11:43Z",
+      "timeline_items": 77,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 125,
+      "redacted_evidence_checks": 96,
+      "graph_reference_checks": 76,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "73",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:11:51Z",
+      "timeline_items": 104,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 21,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 133,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 94,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "77",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:12:01Z",
+      "timeline_items": 79,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 2,
+      "evidence_lookup_checks": 126,
+      "redacted_evidence_checks": 96,
+      "graph_reference_checks": 78,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "81",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:12:30Z",
+      "timeline_items": 77,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 129,
+      "redacted_evidence_checks": 91,
+      "graph_reference_checks": 76,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "85",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:12:32Z",
+      "timeline_items": 83,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 16,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 132,
+      "redacted_evidence_checks": 89,
+      "graph_reference_checks": 78,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "89",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:12:43Z",
+      "timeline_items": 83,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 16,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 128,
+      "redacted_evidence_checks": 93,
+      "graph_reference_checks": 78,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "93",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:12:48Z",
+      "timeline_items": 75,
+      "purchase_value_paise": "0",
+      "activity_count": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 12,
+      "suggestion_count": 1,
+      "evidence_lookup_checks": 125,
+      "redacted_evidence_checks": 96,
+      "graph_reference_checks": 74,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "677",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:13:19Z",
+      "timeline_items": 127,
+      "purchase_value_paise": "0",
+      "activity_count": 0,
+      "signal_states": [],
+      "revision_count": 2,
+      "suggestion_count": 30,
+      "evidence_lookup_checks": 86,
+      "redacted_evidence_checks": 9,
+      "graph_reference_checks": 125,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "680",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:13:22Z",
+      "timeline_items": 36,
+      "purchase_value_paise": "0",
+      "activity_count": 0,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 4,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 29,
+      "redacted_evidence_checks": 6,
+      "graph_reference_checks": 31,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "687",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:13:29Z",
+      "timeline_items": 35,
+      "purchase_value_paise": "0",
+      "activity_count": 0,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "revision_count": 4,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 22,
+      "redacted_evidence_checks": 5,
+      "graph_reference_checks": 30,
+      "graph_detail_http_checks": 2
+    },
+    {
+      "company_id": "693",
+      "trajectory_endpoint_checks": 5,
+      "as_of": "2026-11-28T12:13:32Z",
+      "timeline_items": 31,
+      "purchase_value_paise": "0",
+      "activity_count": 0,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        },
+        {
+          "state": "completed",
+          "count": 1
+        }
+      ],
+      "revision_count": 1,
+      "suggestion_count": 3,
+      "evidence_lookup_checks": 27,
+      "redacted_evidence_checks": 4,
+      "graph_reference_checks": 28,
+      "graph_detail_http_checks": 5
+    }
+  ],
+  "historical_reference_checks": [
+    {
+      "path_suffix": "",
+      "as_of": "2000-01-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/timeline",
+      "as_of": "2000-01-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/signals",
+      "as_of": "2000-01-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/opportunities",
+      "as_of": "2000-01-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/metadata",
+      "as_of": "2000-01-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "",
+      "as_of": "2026-11-20T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/timeline",
+      "as_of": "2026-11-20T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/signals",
+      "as_of": "2026-11-20T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/opportunities",
+      "as_of": "2026-11-20T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/metadata",
+      "as_of": "2026-11-20T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "",
+      "as_of": "2026-11-26T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/timeline",
+      "as_of": "2026-11-26T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/signals",
+      "as_of": "2026-11-26T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/opportunities",
+      "as_of": "2026-11-26T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/metadata",
+      "as_of": "2026-11-26T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "",
+      "as_of": "2027-03-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/timeline",
+      "as_of": "2027-03-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/signals",
+      "as_of": "2027-03-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/opportunities",
+      "as_of": "2027-03-01T00:00:00Z",
+      "passed": true
+    },
+    {
+      "path_suffix": "/metadata",
+      "as_of": "2027-03-01T00:00:00Z",
+      "passed": true
+    }
+  ],
+  "invalid_query_checks": [
+    {
+      "suffix": "",
+      "params": {
+        "as_of": "2026-11-28T00:00:00"
+      },
+      "status": 422
+    },
+    {
+      "suffix": "/timeline",
+      "params": {
+        "from": "2026-11-28T00:00:00Z",
+        "to": "2026-11-27T00:00:00Z"
+      },
+      "status": 422
+    },
+    {
+      "suffix": "/timeline",
+      "params": {
+        "event_kinds": "forecast_order"
+      },
+      "status": 422
+    },
+    {
+      "suffix": "/timeline",
+      "params": {
+        "page_size": 101
+      },
+      "status": 422
+    },
+    {
+      "suffix": "/signals",
+      "params": {
+        "signal_id": 633
+      },
+      "status": 404
+    },
+    {
+      "suffix": "/opportunities",
+      "params": {
+        "opportunity_id": 12
+      },
+      "status": 404
+    }
+  ],
+  "filtered_timeline_total": 4,
+  "benchmarks": [
+    {
+      "company_id": "1",
+      "suffix": "/",
+      "runs": 3,
+      "median_ms": 158.31,
+      "minimum_ms": 153.47,
+      "maximum_ms": 172.59,
+      "response_bytes": 4888
+    },
+    {
+      "company_id": "1",
+      "suffix": "/timeline",
+      "runs": 3,
+      "median_ms": 184.07,
+      "minimum_ms": 143.52,
+      "maximum_ms": 204.42,
+      "response_bytes": 25866
+    },
+    {
+      "company_id": "1",
+      "suffix": "/signals",
+      "runs": 3,
+      "median_ms": 154.99,
+      "minimum_ms": 137.97,
+      "maximum_ms": 155.25,
+      "response_bytes": 17090
+    },
+    {
+      "company_id": "1",
+      "suffix": "/opportunities",
+      "runs": 3,
+      "median_ms": 141.46,
+      "minimum_ms": 138.3,
+      "maximum_ms": 504.28,
+      "response_bytes": 45190
+    },
+    {
+      "company_id": "1",
+      "suffix": "/metadata",
+      "runs": 3,
+      "median_ms": 228.41,
+      "minimum_ms": 141.25,
+      "maximum_ms": 242.54,
+      "response_bytes": 7505
+    },
+    {
+      "company_id": "13",
+      "suffix": "/",
+      "runs": 3,
+      "median_ms": 140.6,
+      "minimum_ms": 136.29,
+      "maximum_ms": 146.1,
+      "response_bytes": 4870
+    },
+    {
+      "company_id": "13",
+      "suffix": "/timeline",
+      "runs": 3,
+      "median_ms": 135.61,
+      "minimum_ms": 134.44,
+      "maximum_ms": 146.42,
+      "response_bytes": 26998
+    },
+    {
+      "company_id": "13",
+      "suffix": "/signals",
+      "runs": 3,
+      "median_ms": 141.36,
+      "minimum_ms": 128.42,
+      "maximum_ms": 163.11,
+      "response_bytes": 3953
+    },
+    {
+      "company_id": "13",
+      "suffix": "/opportunities",
+      "runs": 3,
+      "median_ms": 141.55,
+      "minimum_ms": 132.11,
+      "maximum_ms": 324.29,
+      "response_bytes": 26422
+    },
+    {
+      "company_id": "13",
+      "suffix": "/metadata",
+      "runs": 3,
+      "median_ms": 134.12,
+      "minimum_ms": 132.2,
+      "maximum_ms": 135.98,
+      "response_bytes": 7508
+    },
+    {
+      "company_id": "677",
+      "suffix": "/",
+      "runs": 3,
+      "median_ms": 136.23,
+      "minimum_ms": 134.34,
+      "maximum_ms": 153.2,
+      "response_bytes": 4580
+    },
+    {
+      "company_id": "677",
+      "suffix": "/timeline",
+      "runs": 3,
+      "median_ms": 153.21,
+      "minimum_ms": 137.74,
+      "maximum_ms": 155.6,
+      "response_bytes": 28795
+    },
+    {
+      "company_id": "677",
+      "suffix": "/signals",
+      "runs": 3,
+      "median_ms": 136.52,
+      "minimum_ms": 127.35,
+      "maximum_ms": 331.97,
+      "response_bytes": 551
+    },
+    {
+      "company_id": "677",
+      "suffix": "/opportunities",
+      "runs": 3,
+      "median_ms": 149.65,
+      "minimum_ms": 142.44,
+      "maximum_ms": 188.02,
+      "response_bytes": 33143
+    },
+    {
+      "company_id": "677",
+      "suffix": "/metadata",
+      "runs": 3,
+      "median_ms": 153.63,
+      "minimum_ms": 150.39,
+      "maximum_ms": 156.3,
+      "response_bytes": 7511
+    }
+  ],
+  "existing_openapi": {
+    "existing_paths": 15,
+    "existing_schemas": 88,
+    "changed_paths": [],
+    "changed_schemas": [],
+    "new_paths": [
+      "/api/companies/{company_id}/trajectory",
+      "/api/companies/{company_id}/trajectory/metadata",
+      "/api/companies/{company_id}/trajectory/opportunities",
+      "/api/companies/{company_id}/trajectory/signals",
+      "/api/companies/{company_id}/trajectory/timeline"
+    ]
+  },
+  "performance_note": "Three sequential warm local HTTP GETs per endpoint/configuration after the concurrent company verification. Observations only, not production throughput or user-load guarantees."
+}

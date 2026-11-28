@@ -1,0 +1,3022 @@
+{
+  "captured_at": "2026-11-28T09:54:43+00:00",
+  "as_of": "2026-11-28T00:00:00Z",
+  "examples": {
+    "overview": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "recent_days": 30
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "company": {
+          "id": "1",
+          "legal_name": "RoboTech Industries Pvt Ltd",
+          "industry": "Robotics",
+          "company_size": "50-200",
+          "status": "active",
+          "verification_status": "synthetic",
+          "identity_confidence": 0.95
+        },
+        "coverage": {
+          "timeline_primary_time_range": {
+            "minimum": "2026-05-30T00:00:00Z",
+            "maximum": "2026-11-27T07:36:13Z"
+          },
+          "observed_event_time_range": {
+            "minimum": "2026-05-30T00:00:00Z",
+            "maximum": "2026-11-24T00:08:00Z"
+          },
+          "recording_time_range": {
+            "minimum": "2026-11-26T17:18:28Z",
+            "maximum": "2026-11-27T07:36:13Z"
+          },
+          "evaluation_time_range": {
+            "minimum": "2026-11-26T00:00:00Z",
+            "maximum": "2026-11-26T00:00:00Z"
+          },
+          "recording_note": "Recording range uses source-record imports, retained opportunity revision recordings, and stored suggestion evaluation recording times. Generation time remains separately labelled. Latest stored evaluation history can extend beyond as_of."
+        },
+        "past": {
+          "purchases": {
+            "order_count": 3,
+            "completed_order_count": 3,
+            "completed_value_paise": "9315000",
+            "currency": "INR",
+            "most_recent_completed_purchase": "2026-08-28T00:00:00Z",
+            "by_supplier_and_currency": [
+              {
+                "currency": "INR",
+                "seller_company_id": "677",
+                "completed_order_count": 3,
+                "completed_value_paise": "9315000"
+              }
+            ],
+            "monetary_unit": "paise",
+            "interpretation": "Only paid/fulfilled orders contribute completed value. Unknown sellers remain null; mixed currencies are never summed. Latest trusted identity links determine attribution."
+          },
+          "activity": {
+            "session_count": 4,
+            "event_count": 12,
+            "events_by_type": {
+              "quote_request": 1,
+              "view": 4,
+              "search": 4,
+              "add_to_cart": 3
+            },
+            "most_recent_event": "2026-11-24T00:08:00Z"
+          },
+          "timeline_item_count": 126,
+          "retained_revision_recording_events": 19
+        },
+        "present": {
+          "recent_activity": {
+            "window_days": 30,
+            "window_from": "2026-10-29T00:00:00Z",
+            "window_to": "2026-11-28T00:00:00Z",
+            "summary": {
+              "session_count": 4,
+              "event_count": 12,
+              "events_by_type": {
+                "quote_request": 1,
+                "view": 4,
+                "search": 4,
+                "add_to_cart": 3
+              },
+              "most_recent_event": "2026-11-24T00:08:00Z"
+            },
+            "interpretation": "An inclusive caller-selected observation window, not a policy defining current demand or purchase intent."
+          },
+          "signal_count": 2,
+          "signal_freshness_counts": [
+            {
+              "state": "active",
+              "count": 1
+            },
+            {
+              "state": "conflicting",
+              "count": 1
+            }
+          ],
+          "eligible_signal_count": 1,
+          "requirement_version_count": 5,
+          "active_requirement_version_count": 5,
+          "relationship_nature_counts": [
+            {
+              "state": "inferred",
+              "count": 25
+            },
+            {
+              "state": "observed",
+              "count": 52
+            },
+            {
+              "state": "structural",
+              "count": 12
+            }
+          ]
+        },
+        "future": {
+          "stored_product_opportunity_count": 5,
+          "product_opportunity_evaluation_states": [
+            {
+              "state": "historical_evaluation",
+              "count": 5
+            }
+          ],
+          "stored_revision_count": 19,
+          "stored_suggested_customer_count": 0,
+          "suggested_customer_evaluation_states": [],
+          "stored_project_product_match_count": 5,
+          "eligible_project_product_match_count": 4,
+          "interpretation": "Stored prospective inferences, not verified future events, forecasts, purchase probabilities or projected revenue. No evaluations were generated or refreshed."
+        },
+        "evidence": {
+          "evidence_ids": [
+            "1",
+            "2",
+            "49",
+            "50",
+            "101",
+            "125",
+            "126",
+            "182",
+            "183",
+            "184",
+            "212",
+            "213",
+            "214",
+            "215",
+            "216",
+            "217",
+            "243",
+            "244",
+            "245",
+            "246",
+            "247",
+            "254",
+            "255",
+            "256",
+            "257",
+            "358",
+            "359",
+            "360",
+            "361",
+            "362",
+            "363",
+            "364",
+            "365",
+            "366",
+            "367",
+            "368",
+            "369",
+            "654",
+            "655",
+            "702",
+            "703",
+            "704",
+            "705",
+            "706",
+            "707",
+            "708",
+            "709",
+            "710",
+            "711",
+            "712"
+          ],
+          "inspectable_count": 222,
+          "unavailable_count": 0,
+          "omitted_inspectable_count": 172,
+          "note": "Inspectable references are a bounded preview; use the existing account evidence interface."
+        },
+        "interpretation": "Past, Present and Future are complementary perspectives. The same order, signal or stored inference can contribute to several views; do not add their counts as independent business actions. Present means the selected reference.",
+        "limitations": [
+          "Event cutoffs do not reconstruct what was known then. Canonical identity, catalogue, profile, signal content, lifecycle and source availability are latest stored knowledge.",
+          "Additional observation/import/recording/confirmation/validity timestamps can be later than the reference. They are not substituted for business event dates.",
+          "Signal lifecycle transitions are not fully versioned. Requirement validity and retained recommendation snapshots are the historical versions actually persisted.",
+          "Current stored opportunity headers and retained evaluation history can include future cutoffs or recordings; these are labelled, not forecasts.",
+          "Zero or missing stored observations do not establish absence of business activity. Category matches are not verified technical compatibility.",
+          "Weights and stored ranking scores are not calibrated probabilities. Legacy product recommendations remain supplier unattributed."
+        ]
+      }
+    },
+    "chronological_timeline": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory/timeline",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "page_size": 3
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "timeline": {
+          "items": [
+            {
+              "id": "timeline:revision:272",
+              "event_kind": "opportunity_revision",
+              "title": "Retained opportunity snapshot \u00b7 6-axis educational robot arm",
+              "entity": {
+                "kind": "opportunity_revisions",
+                "id": "272"
+              },
+              "occurred_at": "2026-11-27T07:36:13Z",
+              "timestamp_meaning": "recorded_at",
+              "times": {
+                "business_event_at": null,
+                "observed_at": null,
+                "published_at": null,
+                "discovered_at": null,
+                "expires_at": null,
+                "imported_at": null,
+                "generated_at": "2026-11-27T07:29:50Z",
+                "recorded_at": "2026-11-27T07:36:13Z",
+                "evaluation_as_of": "2026-11-26T00:00:00Z",
+                "first_seen": null,
+                "last_seen": null,
+                "valid_from": null,
+                "valid_to": null,
+                "started_at": null,
+                "ended_at": null
+              },
+              "nature": "inferred",
+              "stored_status": "inferred",
+              "verification_status": "synthetic",
+              "confidence": 0.95,
+              "confidence_basis": "stored_evaluation",
+              "source": null,
+              "evidence": {
+                "evidence_ids": [
+                  "182",
+                  "183",
+                  "184",
+                  "212",
+                  "213",
+                  "214",
+                  "215",
+                  "216",
+                  "217",
+                  "243",
+                  "244",
+                  "245",
+                  "246",
+                  "247",
+                  "367",
+                  "368",
+                  "369"
+                ],
+                "inspectable_count": 17,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": null,
+              "workspace_section": "opportunities",
+              "details": {
+                "kind": "opportunity_revision",
+                "opportunity_id": "1",
+                "product": {
+                  "id": "97",
+                  "sku": "SYN-000",
+                  "name": "6-axis educational robot arm",
+                  "category": "Robotics"
+                },
+                "score": 37.67,
+                "evaluation_state": "historical_evaluation",
+                "evaluation_timing": "before_reference"
+              }
+            },
+            {
+              "id": "timeline:revision:273",
+              "event_kind": "opportunity_revision",
+              "title": "Retained opportunity snapshot \u00b7 24V PLC controller",
+              "entity": {
+                "kind": "opportunity_revisions",
+                "id": "273"
+              },
+              "occurred_at": "2026-11-27T07:36:13Z",
+              "timestamp_meaning": "recorded_at",
+              "times": {
+                "business_event_at": null,
+                "observed_at": null,
+                "published_at": null,
+                "discovered_at": null,
+                "expires_at": null,
+                "imported_at": null,
+                "generated_at": "2026-11-27T07:29:50Z",
+                "recorded_at": "2026-11-27T07:36:13Z",
+                "evaluation_as_of": "2026-11-26T00:00:00Z",
+                "first_seen": null,
+                "last_seen": null,
+                "valid_from": null,
+                "valid_to": null,
+                "started_at": null,
+                "ended_at": null
+              },
+              "nature": "inferred",
+              "stored_status": "inferred",
+              "verification_status": "synthetic",
+              "confidence": 0.4068,
+              "confidence_basis": "stored_evaluation",
+              "source": null,
+              "evidence": {
+                "evidence_ids": [
+                  "3194"
+                ],
+                "inspectable_count": 1,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": null,
+              "workspace_section": "opportunities",
+              "details": {
+                "kind": "opportunity_revision",
+                "opportunity_id": "81",
+                "product": {
+                  "id": "98",
+                  "sku": "SYN-001",
+                  "name": "24V PLC controller",
+                  "category": "Industrial automation"
+                },
+                "score": 12.21,
+                "evaluation_state": "historical_evaluation",
+                "evaluation_timing": "before_reference"
+              }
+            },
+            {
+              "id": "timeline:revision:274",
+              "event_kind": "opportunity_revision",
+              "title": "Retained opportunity snapshot \u00b7 Industrial inductive proximity sensor",
+              "entity": {
+                "kind": "opportunity_revisions",
+                "id": "274"
+              },
+              "occurred_at": "2026-11-27T07:36:13Z",
+              "timestamp_meaning": "recorded_at",
+              "times": {
+                "business_event_at": null,
+                "observed_at": null,
+                "published_at": null,
+                "discovered_at": null,
+                "expires_at": null,
+                "imported_at": null,
+                "generated_at": "2026-11-27T07:29:50Z",
+                "recorded_at": "2026-11-27T07:36:13Z",
+                "evaluation_as_of": "2026-11-26T00:00:00Z",
+                "first_seen": null,
+                "last_seen": null,
+                "valid_from": null,
+                "valid_to": null,
+                "started_at": null,
+                "ended_at": null
+              },
+              "nature": "inferred",
+              "stored_status": "inferred",
+              "verification_status": "synthetic",
+              "confidence": 0.95,
+              "confidence_basis": "stored_evaluation",
+              "source": null,
+              "evidence": {
+                "evidence_ids": [
+                  "182",
+                  "183",
+                  "184",
+                  "212",
+                  "213",
+                  "214",
+                  "215",
+                  "216",
+                  "217",
+                  "243",
+                  "244",
+                  "245",
+                  "246",
+                  "247",
+                  "358",
+                  "359",
+                  "360",
+                  "655",
+                  "703",
+                  "3196"
+                ],
+                "inspectable_count": 20,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": null,
+              "workspace_section": "opportunities",
+              "details": {
+                "kind": "opportunity_revision",
+                "opportunity_id": "2",
+                "product": {
+                  "id": "100",
+                  "sku": "SYN-003",
+                  "name": "Industrial inductive proximity sensor",
+                  "category": "Sensors"
+                },
+                "score": 55.45,
+                "evaluation_state": "historical_evaluation",
+                "evaluation_timing": "before_reference"
+              }
+            }
+          ],
+          "total": 126,
+          "page": 1,
+          "page_size": 3,
+          "total_pages": 42
+        },
+        "applied_filters": {
+          "from_time": null,
+          "to_time": "2026-11-28T00:00:00Z",
+          "event_kinds": []
+        },
+        "ordering": "occurred_at_desc_event_kind_asc_id_asc",
+        "interpretation": "Primary timestamps are cut off at as_of. Evaluation cutoffs and recording times are labelled separately. Related records can describe overlapping observations; this is not a count of distinct business actions."
+      }
+    },
+    "date_filtered_timeline": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory/timeline",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "from": "2026-11-18T00:00:00Z",
+        "to": "2026-11-26T00:00:00Z",
+        "event_kinds": [
+          "signal_published",
+          "signal_discovered",
+          "purchase"
+        ],
+        "page_size": 10
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "timeline": {
+          "items": [
+            {
+              "id": "timeline:signal_discovered:630",
+              "event_kind": "signal_discovered",
+              "title": "Signal discovery \u00b7 SYNTHETIC Warehouse automation project",
+              "entity": {
+                "kind": "business_signals",
+                "id": "630"
+              },
+              "occurred_at": "2026-11-23T00:00:00Z",
+              "timestamp_meaning": "discovered_at",
+              "times": {
+                "business_event_at": null,
+                "observed_at": null,
+                "published_at": "2026-11-18T00:00:00Z",
+                "discovered_at": "2026-11-23T00:00:00Z",
+                "expires_at": null,
+                "imported_at": null,
+                "generated_at": null,
+                "recorded_at": null,
+                "evaluation_as_of": null,
+                "first_seen": null,
+                "last_seen": "2026-11-25T00:00:00Z",
+                "valid_from": null,
+                "valid_to": null,
+                "started_at": null,
+                "ended_at": null
+              },
+              "nature": "observed",
+              "stored_status": "active",
+              "verification_status": "synthetic",
+              "confidence": 0.85,
+              "confidence_basis": "record",
+              "source": {
+                "id": "3",
+                "name": "Synthetic company announcements",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.8,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "654",
+                  "655",
+                  "3093",
+                  "3094",
+                  "3095",
+                  "3096",
+                  "3193",
+                  "3194",
+                  "3195",
+                  "3196"
+                ],
+                "inspectable_count": 10,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": {
+                "node_id": "entity:630",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "workspace_section": "signals",
+              "details": {
+                "kind": "signal",
+                "signal_type": "project",
+                "project_status": "unknown",
+                "freshness": {
+                  "effective_status": "active",
+                  "age_days": 10.0,
+                  "days_since_confirmation": 3.0,
+                  "source_status": "available",
+                  "effective_weight": 0.553693,
+                  "eligible": true
+                }
+              }
+            },
+            {
+              "id": "timeline:signal_discovered:654",
+              "event_kind": "signal_discovered",
+              "title": "Signal discovery \u00b7 SYNTHETIC project reportedly paused",
+              "entity": {
+                "kind": "business_signals",
+                "id": "654"
+              },
+              "occurred_at": "2026-11-23T00:00:00Z",
+              "timestamp_meaning": "discovered_at",
+              "times": {
+                "business_event_at": null,
+                "observed_at": null,
+                "published_at": "2026-11-18T00:00:00Z",
+                "discovered_at": "2026-11-23T00:00:00Z",
+                "expires_at": null,
+                "imported_at": null,
+                "generated_at": null,
+                "recorded_at": null,
+                "evaluation_as_of": null,
+                "first_seen": null,
+                "last_seen": "2026-11-25T00:00:00Z",
+                "valid_from": null,
+                "valid_to": null,
+                "started_at": null,
+                "ended_at": null
+              },
+              "nature": "observed",
+              "stored_status": "conflicting",
+              "verification_status": "synthetic",
+              "confidence": 0.65,
+              "confidence_basis": "record",
+              "source": {
+                "id": "4",
+                "name": "Synthetic trade bulletin",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.6,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "702",
+                  "703",
+                  "3189",
+                  "3190",
+                  "3191",
+                  "3192",
+                  "3214"
+                ],
+                "inspectable_count": 7,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": {
+                "node_id": "entity:654",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "workspace_section": "signals",
+              "details": {
+                "kind": "signal",
+                "signal_type": "project",
+                "project_status": "unknown",
+                "freshness": {
+                  "effective_status": "conflicting",
+                  "age_days": 10.0,
+                  "days_since_confirmation": 3.0,
+                  "source_status": "available",
+                  "effective_weight": 0.317559,
+                  "eligible": false
+                }
+              }
+            },
+            {
+              "id": "timeline:signal_published:630",
+              "event_kind": "signal_published",
+              "title": "Signal publication \u00b7 SYNTHETIC Warehouse automation project",
+              "entity": {
+                "kind": "business_signals",
+                "id": "630"
+              },
+              "occurred_at": "2026-11-18T00:00:00Z",
+              "timestamp_meaning": "published_at",
+              "times": {
+                "business_event_at": null,
+                "observed_at": null,
+                "published_at": "2026-11-18T00:00:00Z",
+                "discovered_at": "2026-11-23T00:00:00Z",
+                "expires_at": null,
+                "imported_at": null,
+                "generated_at": null,
+                "recorded_at": null,
+                "evaluation_as_of": null,
+                "first_seen": null,
+                "last_seen": "2026-11-25T00:00:00Z",
+                "valid_from": null,
+                "valid_to": null,
+                "started_at": null,
+                "ended_at": null
+              },
+              "nature": "observed",
+              "stored_status": "active",
+              "verification_status": "synthetic",
+              "confidence": 0.85,
+              "confidence_basis": "record",
+              "source": {
+                "id": "3",
+                "name": "Synthetic company announcements",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.8,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "654",
+                  "655",
+                  "3093",
+                  "3094",
+                  "3095",
+                  "3096",
+                  "3193",
+                  "3194",
+                  "3195",
+                  "3196"
+                ],
+                "inspectable_count": 10,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": {
+                "node_id": "entity:630",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "workspace_section": "signals",
+              "details": {
+                "kind": "signal",
+                "signal_type": "project",
+                "project_status": "unknown",
+                "freshness": {
+                  "effective_status": "active",
+                  "age_days": 10.0,
+                  "days_since_confirmation": 3.0,
+                  "source_status": "available",
+                  "effective_weight": 0.553693,
+                  "eligible": true
+                }
+              }
+            },
+            {
+              "id": "timeline:signal_published:654",
+              "event_kind": "signal_published",
+              "title": "Signal publication \u00b7 SYNTHETIC project reportedly paused",
+              "entity": {
+                "kind": "business_signals",
+                "id": "654"
+              },
+              "occurred_at": "2026-11-18T00:00:00Z",
+              "timestamp_meaning": "published_at",
+              "times": {
+                "business_event_at": null,
+                "observed_at": null,
+                "published_at": "2026-11-18T00:00:00Z",
+                "discovered_at": "2026-11-23T00:00:00Z",
+                "expires_at": null,
+                "imported_at": null,
+                "generated_at": null,
+                "recorded_at": null,
+                "evaluation_as_of": null,
+                "first_seen": null,
+                "last_seen": "2026-11-25T00:00:00Z",
+                "valid_from": null,
+                "valid_to": null,
+                "started_at": null,
+                "ended_at": null
+              },
+              "nature": "observed",
+              "stored_status": "conflicting",
+              "verification_status": "synthetic",
+              "confidence": 0.65,
+              "confidence_basis": "record",
+              "source": {
+                "id": "4",
+                "name": "Synthetic trade bulletin",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.6,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "702",
+                  "703",
+                  "3189",
+                  "3190",
+                  "3191",
+                  "3192",
+                  "3214"
+                ],
+                "inspectable_count": 7,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": {
+                "node_id": "entity:654",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "workspace_section": "signals",
+              "details": {
+                "kind": "signal",
+                "signal_type": "project",
+                "project_status": "unknown",
+                "freshness": {
+                  "effective_status": "conflicting",
+                  "age_days": 10.0,
+                  "days_since_confirmation": 3.0,
+                  "source_status": "available",
+                  "effective_weight": 0.317559,
+                  "eligible": false
+                }
+              }
+            }
+          ],
+          "total": 4,
+          "page": 1,
+          "page_size": 10,
+          "total_pages": 1
+        },
+        "applied_filters": {
+          "from_time": "2026-11-18T00:00:00Z",
+          "to_time": "2026-11-26T00:00:00Z",
+          "event_kinds": [
+            "purchase",
+            "signal_discovered",
+            "signal_published"
+          ]
+        },
+        "ordering": "occurred_at_desc_event_kind_asc_id_asc",
+        "interpretation": "Primary timestamps are cut off at as_of. Evaluation cutoffs and recording times are labelled separately. Related records can describe overlapping observations; this is not a count of distinct business actions."
+      }
+    },
+    "signal_lifecycle": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory/signals",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "page_size": 2,
+        "requirement_page_size": 2
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "signals": {
+          "items": [
+            {
+              "id": "654",
+              "title": "SYNTHETIC project reportedly paused",
+              "signal_type": "project",
+              "category": "Sensors",
+              "association": "direct",
+              "published_at": "2026-11-18T00:00:00Z",
+              "discovered_at": "2026-11-23T00:00:00Z",
+              "last_seen": "2026-11-25T00:00:00Z",
+              "expires_at": null,
+              "stored_status": "conflicting",
+              "project_status": "unknown",
+              "confidence": 0.65,
+              "relevance": 0.9,
+              "verification_status": "synthetic",
+              "freshness": {
+                "effective_status": "conflicting",
+                "age_days": 10.0,
+                "days_since_confirmation": 3.0,
+                "source_status": "available",
+                "effective_weight": 0.317559,
+                "eligible": false
+              },
+              "source": {
+                "id": "4",
+                "name": "Synthetic trade bulletin",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.6,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "702",
+                  "703",
+                  "3189",
+                  "3190",
+                  "3191",
+                  "3192",
+                  "3214"
+                ],
+                "inspectable_count": 7,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "observations": [
+                {
+                  "evidence_id": "3214",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "4",
+                    "name": "Synthetic trade bulletin",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.6,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3192",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "4",
+                    "name": "Synthetic trade bulletin",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.6,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3191",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "4",
+                    "name": "Synthetic trade bulletin",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.6,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3190",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "4",
+                    "name": "Synthetic trade bulletin",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.6,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3189",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "4",
+                    "name": "Synthetic trade bulletin",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.6,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "703",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "4",
+                    "name": "Synthetic trade bulletin",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.6,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "702",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-26T17:18:29Z",
+                  "last_seen": "2026-11-26T17:18:29Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "4",
+                    "name": "Synthetic trade bulletin",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.6,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                }
+              ],
+              "observations_omitted": 0,
+              "requirement_version_count": 1,
+              "graph": {
+                "node_id": "entity:654",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "lifecycle_transition_history_available": false,
+              "lifecycle_note": "Latest stored lifecycle and observation stamps only. Observation dates are not proven status-transition dates; no complete lifecycle transition history is persisted."
+            },
+            {
+              "id": "630",
+              "title": "SYNTHETIC Warehouse automation project",
+              "signal_type": "project",
+              "category": "Sensors",
+              "association": "direct",
+              "published_at": "2026-11-18T00:00:00Z",
+              "discovered_at": "2026-11-23T00:00:00Z",
+              "last_seen": "2026-11-25T00:00:00Z",
+              "expires_at": null,
+              "stored_status": "active",
+              "project_status": "unknown",
+              "confidence": 0.85,
+              "relevance": 0.9,
+              "verification_status": "synthetic",
+              "freshness": {
+                "effective_status": "active",
+                "age_days": 10.0,
+                "days_since_confirmation": 3.0,
+                "source_status": "available",
+                "effective_weight": 0.553693,
+                "eligible": true
+              },
+              "source": {
+                "id": "3",
+                "name": "Synthetic company announcements",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.8,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "654",
+                  "655",
+                  "3093",
+                  "3094",
+                  "3095",
+                  "3096",
+                  "3193",
+                  "3194",
+                  "3195",
+                  "3196"
+                ],
+                "inspectable_count": 10,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "observations": [
+                {
+                  "evidence_id": "3196",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3195",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3194",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3193",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3096",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3095",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3094",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "3093",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "655",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-23T00:00:00Z",
+                  "last_seen": "2026-11-25T00:00:00Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                },
+                {
+                  "evidence_id": "654",
+                  "observed_at": "2026-11-18T00:00:00Z",
+                  "first_seen": "2026-11-26T17:18:29Z",
+                  "last_seen": "2026-11-26T17:18:29Z",
+                  "verification_status": "synthetic",
+                  "source": {
+                    "id": "3",
+                    "name": "Synthetic company announcements",
+                    "kind": "synthetic",
+                    "status": "available",
+                    "reliability": 0.8,
+                    "purpose": "Hackathon customer intelligence demonstration"
+                  }
+                }
+              ],
+              "observations_omitted": 0,
+              "requirement_version_count": 4,
+              "graph": {
+                "node_id": "entity:630",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "lifecycle_transition_history_available": false,
+              "lifecycle_note": "Latest stored lifecycle and observation stamps only. Observation dates are not proven status-transition dates; no complete lifecycle transition history is persisted."
+            }
+          ],
+          "total": 2,
+          "page": 1,
+          "page_size": 2,
+          "total_pages": 1
+        },
+        "requirements": {
+          "items": [
+            {
+              "id": "676",
+              "signal_id": "654",
+              "category": "Sensors",
+              "extraction_method": "catalogue_rules_v1",
+              "relevance": 0.95,
+              "valid_from": "2026-11-23T00:00:00Z",
+              "valid_to": null,
+              "version_active_at_reference": true,
+              "closed_in_latest_store": false,
+              "evidence": {
+                "evidence_ids": [
+                  "3214"
+                ],
+                "inspectable_count": 1,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": {
+                "node_id": "entity:676",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "matches": [
+                {
+                  "id": "22",
+                  "product": {
+                    "id": "100",
+                    "sku": "SYN-003",
+                    "name": "Industrial inductive proximity sensor",
+                    "category": "Sensors"
+                  },
+                  "relevance": 0.95,
+                  "created_at": "2026-11-26T18:44:16Z",
+                  "stored_explanation": "Industrial inductive proximity sensor belongs to Sensors. Source classifies the requirement as Sensors. Catalogue specifications: {\"output\": \"NPN\", \"range_mm\": 8, \"rating\": \"IP67\", \"supply_v\": \"6-36\"}. Confirm technical suitability, quantity and budget with the customer.",
+                  "relationship_confidence_status": "uncertain",
+                  "eligible": false,
+                  "evidence": {
+                    "evidence_ids": [
+                      "3214"
+                    ],
+                    "inspectable_count": 1,
+                    "unavailable_count": 0,
+                    "omitted_inspectable_count": 0,
+                    "note": null
+                  },
+                  "graph": {
+                    "node_id": null,
+                    "edge_id": "edge:3173",
+                    "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+                  }
+                }
+              ],
+              "matches_total": 1,
+              "matches_omitted": 0,
+              "interpretation": "Stored extracted version and category matches, not confirmed technical compatibility. Validity endpoints describe the persisted extraction version, not invented project lifecycle transitions."
+            },
+            {
+              "id": "658",
+              "signal_id": "630",
+              "category": "Sensors",
+              "extraction_method": "catalogue_rules_v1",
+              "relevance": 0.9,
+              "valid_from": "2026-11-23T00:00:00Z",
+              "valid_to": null,
+              "version_active_at_reference": true,
+              "closed_in_latest_store": false,
+              "evidence": {
+                "evidence_ids": [
+                  "3196"
+                ],
+                "inspectable_count": 1,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "graph": {
+                "node_id": "entity:658",
+                "edge_id": null,
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "matches": [
+                {
+                  "id": "4",
+                  "product": {
+                    "id": "100",
+                    "sku": "SYN-003",
+                    "name": "Industrial inductive proximity sensor",
+                    "category": "Sensors"
+                  },
+                  "relevance": 0.9,
+                  "created_at": "2026-11-26T18:44:16Z",
+                  "stored_explanation": "Industrial inductive proximity sensor belongs to Sensors. Product terms in the source text: sensor. Catalogue specifications: {\"output\": \"NPN\", \"range_mm\": 8, \"rating\": \"IP67\", \"supply_v\": \"6-36\"}. Confirm technical suitability, quantity and budget with the customer.",
+                  "relationship_confidence_status": "probable",
+                  "eligible": true,
+                  "evidence": {
+                    "evidence_ids": [
+                      "3196"
+                    ],
+                    "inspectable_count": 1,
+                    "unavailable_count": 0,
+                    "omitted_inspectable_count": 0,
+                    "note": null
+                  },
+                  "graph": {
+                    "node_id": null,
+                    "edge_id": "edge:3137",
+                    "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+                  }
+                }
+              ],
+              "matches_total": 1,
+              "matches_omitted": 0,
+              "interpretation": "Stored extracted version and category matches, not confirmed technical compatibility. Validity endpoints describe the persisted extraction version, not invented project lifecycle transitions."
+            }
+          ],
+          "total": 5,
+          "page": 1,
+          "page_size": 2,
+          "total_pages": 3
+        },
+        "signal_id": null
+      }
+    },
+    "opportunity_evolution": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory/opportunities",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "page_size": 2,
+        "revision_page_size": 3
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "opportunities": {
+          "items": [
+            {
+              "id": "81",
+              "product": {
+                "id": "98",
+                "sku": "SYN-001",
+                "name": "24V PLC controller",
+                "category": "Industrial automation"
+              },
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "generated_at": "2026-11-27T07:29:50Z",
+              "generated_after_reference": false,
+              "score": 12.21,
+              "confidence": 0.4068,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.0,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "81",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 24V PLC controller fits its current requirements. Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "3194"
+                ],
+                "inspectable_count": 1,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "revision_count": 3,
+              "graph": {
+                "node_id": null,
+                "edge_id": "opportunity:81",
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "header_semantics": "Latest stored header, not the header as known at the selected reference. Catalogue ownership does not establish its historical supplier attribution."
+            },
+            {
+              "id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "generated_at": "2026-11-27T07:29:50Z",
+              "generated_after_reference": false,
+              "score": 25.7,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "364",
+                  "365",
+                  "366",
+                  "3193"
+                ],
+                "inspectable_count": 4,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "revision_count": 4,
+              "graph": {
+                "node_id": null,
+                "edge_id": "opportunity:4",
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "header_semantics": "Latest stored header, not the header as known at the selected reference. Catalogue ownership does not establish its historical supplier attribution."
+            }
+          ],
+          "total": 5,
+          "page": 1,
+          "page_size": 2,
+          "total_pages": 3
+        },
+        "revisions": {
+          "items": [
+            {
+              "id": "276",
+              "opportunity_id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "current_product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-27T07:36:13Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-27T07:29:50Z",
+              "score": 25.7,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "364",
+                  "365",
+                  "366",
+                  "3193"
+                ],
+                "inspectable_count": 4,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            },
+            {
+              "id": "275",
+              "opportunity_id": "3",
+              "product": {
+                "id": "101",
+                "sku": "SYN-004",
+                "name": "NEMA23 stepper motor",
+                "category": "Motors"
+              },
+              "current_product": {
+                "id": "101",
+                "sku": "SYN-004",
+                "name": "NEMA23 stepper motor",
+                "category": "Motors"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-27T07:36:13Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-27T07:29:50Z",
+              "score": 25.86,
+              "confidence": 0.546,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5747690033704436,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "3",
+                "action": "Ask RoboTech Industries Pvt Ltd whether NEMA23 stepper motor fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "361",
+                  "362",
+                  "363",
+                  "3195"
+                ],
+                "inspectable_count": 4,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            },
+            {
+              "id": "274",
+              "opportunity_id": "2",
+              "product": {
+                "id": "100",
+                "sku": "SYN-003",
+                "name": "Industrial inductive proximity sensor",
+                "category": "Sensors"
+              },
+              "current_product": {
+                "id": "100",
+                "sku": "SYN-003",
+                "name": "Industrial inductive proximity sensor",
+                "category": "Sensors"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-27T07:36:13Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-27T07:29:50Z",
+              "score": 55.45,
+              "confidence": 0.95,
+              "category": "medium",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": false,
+              "reasons": [
+                "Historical purchase context",
+                "Product browsing or enquiry",
+                "Fresh business signal",
+                "Same-industry high-value customer purchase",
+                "Project requirements match this catalogue product",
+                "Conflicting sources halve the project and external contributions"
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.7071067811865476,
+                "browsing": 0.8306392821321457,
+                "external": 0.285508,
+                "peers": 1.0,
+                "project": 0.256957
+              },
+              "sales_action": {
+                "id": "2",
+                "action": "Ask RoboTech Industries Pvt Ltd whether Industrial inductive proximity sensor fits its current requirements. Historical purchase context; Product browsing or enquiry; Fresh business signal; Same-industry high-value customer purchase; Project requirements match this catalogue product; Conflicting sources halve the project and external contributions",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "182",
+                  "183",
+                  "184",
+                  "212",
+                  "213",
+                  "214",
+                  "215",
+                  "216",
+                  "217",
+                  "243",
+                  "244",
+                  "245",
+                  "246",
+                  "247",
+                  "358",
+                  "359",
+                  "360",
+                  "655",
+                  "703",
+                  "3196"
+                ],
+                "inspectable_count": 20,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            }
+          ],
+          "total": 19,
+          "page": 1,
+          "page_size": 3,
+          "total_pages": 7
+        },
+        "suggested_customers": {
+          "items": [],
+          "total": 0,
+          "page": 1,
+          "page_size": 20,
+          "total_pages": 0
+        },
+        "opportunity_id": null,
+        "evaluation_states": [],
+        "revision_order": "evaluation_as_of_desc_recorded_at_desc_id_desc",
+        "interpretation": "These are independently paginated latest stored headers, retained recordings and supplier-scoped stored suggestions. They may include evaluations or recording dates after as_of, explicitly classified; this is not an as-known-then reconstruction. Scores rank stored inferences and are not probabilities."
+      }
+    },
+    "same_cutoff_retained_recordings": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory/opportunities",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "opportunity_id": "4",
+        "revision_page_size": 100
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "opportunities": {
+          "items": [
+            {
+              "id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "generated_at": "2026-11-27T07:29:50Z",
+              "generated_after_reference": false,
+              "score": 25.7,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "364",
+                  "365",
+                  "366",
+                  "3193"
+                ],
+                "inspectable_count": 4,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "revision_count": 4,
+              "graph": {
+                "node_id": null,
+                "edge_id": "opportunity:4",
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "header_semantics": "Latest stored header, not the header as known at the selected reference. Catalogue ownership does not establish its historical supplier attribution."
+            }
+          ],
+          "total": 1,
+          "page": 1,
+          "page_size": 20,
+          "total_pages": 1
+        },
+        "revisions": {
+          "items": [
+            {
+              "id": "276",
+              "opportunity_id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "current_product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-27T07:36:13Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-27T07:29:50Z",
+              "score": 25.7,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "364",
+                  "365",
+                  "366",
+                  "3193"
+                ],
+                "inspectable_count": 4,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            },
+            {
+              "id": "185",
+              "opportunity_id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "current_product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-27T07:36:12Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-26T18:49:19Z",
+              "score": 25.7,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": null,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "364",
+                  "365",
+                  "366",
+                  "3193"
+                ],
+                "inspectable_count": 4,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            },
+            {
+              "id": "85",
+              "opportunity_id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "current_product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-26T18:44:16Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-26T18:44:16Z",
+              "score": 25.7,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "364",
+                  "365",
+                  "366",
+                  "3193"
+                ],
+                "inspectable_count": 4,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            },
+            {
+              "id": "4",
+              "opportunity_id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "current_product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-26T18:44:14Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-26T17:18:29Z",
+              "score": 16.19,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": false,
+              "reasons": [
+                "Recent product interest"
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": null
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Recent product interest",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "364",
+                  "365",
+                  "366"
+                ],
+                "inspectable_count": 3,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            }
+          ],
+          "total": 4,
+          "page": 1,
+          "page_size": 100,
+          "total_pages": 1
+        },
+        "suggested_customers": {
+          "items": [],
+          "total": 0,
+          "page": 1,
+          "page_size": 20,
+          "total_pages": 0
+        },
+        "opportunity_id": "4",
+        "evaluation_states": [],
+        "revision_order": "evaluation_as_of_desc_recorded_at_desc_id_desc",
+        "interpretation": "These are independently paginated latest stored headers, retained recordings and supplier-scoped stored suggestions. They may include evaluations or recording dates after as_of, explicitly classified; this is not an as-known-then reconstruction. Scores rank stored inferences and are not probabilities."
+      }
+    },
+    "metadata": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory/metadata",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z"
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "coverage": {
+          "timeline_primary_time_range": {
+            "minimum": "2026-05-30T00:00:00Z",
+            "maximum": "2026-11-27T07:36:13Z"
+          },
+          "observed_event_time_range": {
+            "minimum": "2026-05-30T00:00:00Z",
+            "maximum": "2026-11-24T00:08:00Z"
+          },
+          "recording_time_range": {
+            "minimum": "2026-11-26T17:18:28Z",
+            "maximum": "2026-11-27T07:36:13Z"
+          },
+          "evaluation_time_range": {
+            "minimum": "2026-11-26T00:00:00Z",
+            "maximum": "2026-11-26T00:00:00Z"
+          },
+          "recording_note": "Recording range uses source-record imports, retained opportunity revision recordings, and stored suggestion evaluation recording times. Generation time remains separately labelled. Latest stored evaluation history can extend beyond as_of."
+        },
+        "event_kinds": [
+          {
+            "event_kind": "purchase",
+            "label": "Order recorded",
+            "timestamp_meaning": "order_date",
+            "applicable_count": 3
+          },
+          {
+            "event_kind": "session_started",
+            "label": "Browsing session started",
+            "timestamp_meaning": "started_at",
+            "applicable_count": 4
+          },
+          {
+            "event_kind": "view",
+            "label": "Product view",
+            "timestamp_meaning": "event_time",
+            "applicable_count": 4
+          },
+          {
+            "event_kind": "search",
+            "label": "Search",
+            "timestamp_meaning": "event_time",
+            "applicable_count": 4
+          },
+          {
+            "event_kind": "enquiry",
+            "label": "Enquiry",
+            "timestamp_meaning": "event_time",
+            "applicable_count": 0
+          },
+          {
+            "event_kind": "add_to_cart",
+            "label": "Added to cart",
+            "timestamp_meaning": "event_time",
+            "applicable_count": 3
+          },
+          {
+            "event_kind": "download",
+            "label": "Download",
+            "timestamp_meaning": "event_time",
+            "applicable_count": 0
+          },
+          {
+            "event_kind": "quote_request",
+            "label": "Quote request",
+            "timestamp_meaning": "event_time",
+            "applicable_count": 1
+          },
+          {
+            "event_kind": "source_record_observed",
+            "label": "Source identity record observed",
+            "timestamp_meaning": "observed_at",
+            "applicable_count": 2
+          },
+          {
+            "event_kind": "signal_published",
+            "label": "Signal publication",
+            "timestamp_meaning": "published_at",
+            "applicable_count": 2
+          },
+          {
+            "event_kind": "signal_discovered",
+            "label": "Signal discovery",
+            "timestamp_meaning": "discovered_at",
+            "applicable_count": 2
+          },
+          {
+            "event_kind": "relationship_first_seen",
+            "label": "Stored relationship first observation",
+            "timestamp_meaning": "first_seen",
+            "applicable_count": 72
+          },
+          {
+            "event_kind": "requirement_version_started",
+            "label": "Extracted requirement version begins",
+            "timestamp_meaning": "valid_from",
+            "applicable_count": 5
+          },
+          {
+            "event_kind": "requirement_version_closed",
+            "label": "Extracted requirement version closes",
+            "timestamp_meaning": "valid_to",
+            "applicable_count": 0
+          },
+          {
+            "event_kind": "opportunity_evaluation",
+            "label": "Latest stored product evaluation cutoff",
+            "timestamp_meaning": "evaluation_as_of",
+            "applicable_count": 5
+          },
+          {
+            "event_kind": "opportunity_revision",
+            "label": "Opportunity snapshot retained",
+            "timestamp_meaning": "recorded_at",
+            "applicable_count": 19
+          },
+          {
+            "event_kind": "suggested_customer_evaluation",
+            "label": "Stored suggested-customer evaluation cutoff",
+            "timestamp_meaning": "evaluation_as_of",
+            "applicable_count": 0
+          }
+        ],
+        "evaluation_states": [
+          "at_evaluation_cutoff",
+          "historical_evaluation",
+          "future_evaluation",
+          "inactive",
+          "unknown"
+        ],
+        "filters": [
+          {
+            "parameter": "from",
+            "applies_to": "timeline",
+            "interpretation": "Inclusive aware primary-time lower bound; must be no later than to."
+          },
+          {
+            "parameter": "to",
+            "applies_to": "timeline",
+            "interpretation": "Inclusive aware primary-time upper bound; defaults to as_of and cannot exceed it."
+          },
+          {
+            "parameter": "event_kinds",
+            "applies_to": "timeline",
+            "interpretation": "Repeated supported kinds form a union; absent means all supported kinds."
+          },
+          {
+            "parameter": "page/page_size",
+            "applies_to": "all paginated primary collections",
+            "interpretation": "Full applicable totals before slicing; out-of-range pages are empty."
+          },
+          {
+            "parameter": "recent_days",
+            "applies_to": "overview present activity",
+            "interpretation": "Inclusive caller-selected observation window, not a definition of demand."
+          },
+          {
+            "parameter": "signal_id",
+            "applies_to": "signals and requirement versions",
+            "interpretation": "Exact ID within this account/reference signal scope."
+          },
+          {
+            "parameter": "requirement_page/requirement_page_size",
+            "applies_to": "requirement versions",
+            "interpretation": "Independent pagination; all applicable versions, including closed ones."
+          },
+          {
+            "parameter": "opportunity_id",
+            "applies_to": "product headers and revisions",
+            "interpretation": "Exact legacy product opportunity scope; excludes unrelated suggested-customer collection."
+          },
+          {
+            "parameter": "evaluation_states",
+            "applies_to": "headers, revisions and suggestions",
+            "interpretation": "Repeated relative stored evaluation classifications; lifecycle remains separate."
+          },
+          {
+            "parameter": "revision_page/revision_page_size",
+            "applies_to": "retained snapshots",
+            "interpretation": "Independent pagination, ordered by evaluation cutoff, recording time, then ID descending."
+          },
+          {
+            "parameter": "suggestion_page/suggestion_page_size",
+            "applies_to": "stored suggested customers",
+            "interpretation": "Independent pagination; no new Pathfinder evaluation or broadened evidence access."
+          }
+        ],
+        "limits": {
+          "default_page_size": 20,
+          "maximum_page_size": 100,
+          "maximum_page": 2147483647,
+          "default_recent_days": 30,
+          "minimum_recent_days": 1,
+          "maximum_recent_days": 365,
+          "minimum_query_time": "1990-01-01T00:00:00Z",
+          "maximum_query_time": "2100-12-31T23:59:59Z",
+          "maximum_account_collection": 1000,
+          "maximum_relevant_edges": 10000,
+          "maximum_evidence_work": 10000,
+          "maximum_timeline_items": 20000,
+          "maximum_revision_payload_bytes": 64000,
+          "maximum_account_revision_payload_bytes": 2000000,
+          "maximum_evidence_preview": 50,
+          "maximum_observation_preview": 20,
+          "maximum_match_preview": 20,
+          "maximum_reason_preview": 20
+        },
+        "graph_api": "/api/companies/1/graph",
+        "graph_note": "Use the existing graph endpoints with this exact as_of. Returned graph references were checked against its permitted root-connected projection. Revisions have no graph record and return no invented graph reference.",
+        "evidence_api": "/api/companies/1/evidence",
+        "evidence_note": "Only inspectable decimal-string IDs are offered. Pass evidence_id and the same as_of to the existing scoped/redacted evidence endpoint. Its numeric response contract retains JavaScript safe-integer limitations. Unavailable IDs are never disclosed.",
+        "as_known_then_reconstruction": false,
+        "comparison_supported": false,
+        "comparison_note": "A cross-reference comparison endpoint is deferred. Event availability could be compared, but complete historical states and uniform historical scoring-method versions are not persisted. No score change is advertised as a probability change.",
+        "limitations": [
+          "Event cutoffs do not reconstruct what was known then. Canonical identity, catalogue, profile, signal content, lifecycle and source availability are latest stored knowledge.",
+          "Additional observation/import/recording/confirmation/validity timestamps can be later than the reference. They are not substituted for business event dates.",
+          "Signal lifecycle transitions are not fully versioned. Requirement validity and retained recommendation snapshots are the historical versions actually persisted.",
+          "Current stored opportunity headers and retained evaluation history can include future cutoffs or recordings; these are labelled, not forecasts.",
+          "Zero or missing stored observations do not establish absence of business activity. Category matches are not verified technical compatibility.",
+          "Weights and stored ranking scores are not calibrated probabilities. Legacy product recommendations remain supplier unattributed."
+        ]
+      }
+    },
+    "future_evaluation_at_historical_reference": {
+      "method": "GET",
+      "path": "/api/companies/1/trajectory/opportunities",
+      "query": {
+        "as_of": "2000-01-01T00:00:00Z",
+        "page_size": 1,
+        "revision_page_size": 1
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2000-01-01T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "opportunities": {
+          "items": [
+            {
+              "id": "81",
+              "product": {
+                "id": "98",
+                "sku": "SYN-001",
+                "name": "24V PLC controller",
+                "category": "Industrial automation"
+              },
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "generated_at": "2026-11-27T07:29:50Z",
+              "generated_after_reference": true,
+              "score": 12.21,
+              "confidence": 0.4068,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "future_evaluation",
+              "evaluation_timing": "after_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.0,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "81",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 24V PLC controller fits its current requirements. Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [],
+                "inspectable_count": 0,
+                "unavailable_count": 1,
+                "omitted_inspectable_count": 0,
+                "note": "Some stored evidence is unavailable in this account/reference provenance scope."
+              },
+              "revision_count": 3,
+              "graph": {
+                "node_id": null,
+                "edge_id": "opportunity:81",
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "header_semantics": "Latest stored header, not the header as known at the selected reference. Catalogue ownership does not establish its historical supplier attribution."
+            }
+          ],
+          "total": 5,
+          "page": 1,
+          "page_size": 1,
+          "total_pages": 5
+        },
+        "revisions": {
+          "items": [
+            {
+              "id": "276",
+              "opportunity_id": "4",
+              "product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "current_product": {
+                "id": "102",
+                "sku": "SYN-005",
+                "name": "48V brushless motor driver",
+                "category": "Controllers"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-27T07:36:13Z",
+              "recorded_after_reference": true,
+              "generated_at": "2026-11-27T07:29:50Z",
+              "score": 25.7,
+              "confidence": 0.5398,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "future_evaluation",
+              "evaluation_timing": "after_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Product browsing or enquiry",
+                "Project requirements match this catalogue product",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.5681672182959445,
+                "external": 0.0,
+                "peers": 0.0,
+                "project": 0.428262
+              },
+              "sales_action": {
+                "id": "4",
+                "action": "Ask RoboTech Industries Pvt Ltd whether 48V brushless motor driver fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [],
+                "inspectable_count": 0,
+                "unavailable_count": 4,
+                "omitted_inspectable_count": 0,
+                "note": "Some stored evidence is unavailable in this account/reference provenance scope."
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            }
+          ],
+          "total": 19,
+          "page": 1,
+          "page_size": 1,
+          "total_pages": 19
+        },
+        "suggested_customers": {
+          "items": [],
+          "total": 0,
+          "page": 1,
+          "page_size": 20,
+          "total_pages": 0
+        },
+        "opportunity_id": null,
+        "evaluation_states": [],
+        "revision_order": "evaluation_as_of_desc_recorded_at_desc_id_desc",
+        "interpretation": "These are independently paginated latest stored headers, retained recordings and supplier-scoped stored suggestions. They may include evaluations or recording dates after as_of, explicitly classified; this is not an as-known-then reconstruction. Scores rank stored inferences and are not probabilities."
+      }
+    },
+    "supplier_stored_suggestions": {
+      "method": "GET",
+      "path": "/api/companies/677/trajectory/opportunities",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "page_size": 1,
+        "revision_page_size": 1,
+        "suggestion_page_size": 2
+      },
+      "response": {
+        "company_id": "677",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "opportunities": {
+          "items": [
+            {
+              "id": "92",
+              "product": {
+                "id": "100",
+                "sku": "SYN-003",
+                "name": "Industrial inductive proximity sensor",
+                "category": "Sensors"
+              },
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "generated_at": "2026-11-27T07:29:51Z",
+              "generated_after_reference": false,
+              "score": 14.25,
+              "confidence": 0.95,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Same-industry high-value customer purchase",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.0,
+                "external": 0.0,
+                "peers": 1.0,
+                "project": 0.0
+              },
+              "sales_action": {
+                "id": "92",
+                "action": "Ask Synthetic NexTrace Component Supply whether Industrial inductive proximity sensor fits its current requirements. Same-industry high-value customer purchase; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "182",
+                  "183",
+                  "184",
+                  "212",
+                  "213",
+                  "214",
+                  "215",
+                  "216",
+                  "217",
+                  "243",
+                  "244",
+                  "245",
+                  "246",
+                  "247"
+                ],
+                "inspectable_count": 14,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "revision_count": 1,
+              "graph": {
+                "node_id": null,
+                "edge_id": "opportunity:92",
+                "interpretation": "Resolves in the existing account graph at this same company/reference; not a historical graph snapshot."
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "header_semantics": "Latest stored header, not the header as known at the selected reference. Catalogue ownership does not establish its historical supplier attribution."
+            }
+          ],
+          "total": 2,
+          "page": 1,
+          "page_size": 1,
+          "total_pages": 2
+        },
+        "revisions": {
+          "items": [
+            {
+              "id": "172",
+              "opportunity_id": "92",
+              "product": {
+                "id": "100",
+                "sku": "SYN-003",
+                "name": "Industrial inductive proximity sensor",
+                "category": "Sensors"
+              },
+              "current_product": {
+                "id": "100",
+                "sku": "SYN-003",
+                "name": "Industrial inductive proximity sensor",
+                "category": "Sensors"
+              },
+              "product_note": "Product identity comes from the retained payload only when available within the permitted catalogue. Product attributes are latest stored values. Missing/inaccessible historical identity remains null; current_product separately describes the latest header.",
+              "evaluation_as_of": "2026-11-26T00:00:00Z",
+              "recorded_at": "2026-11-27T07:29:51Z",
+              "recorded_after_reference": false,
+              "generated_at": "2026-11-27T07:29:51Z",
+              "score": 14.25,
+              "confidence": 0.95,
+              "category": "low",
+              "stored_status": "inferred",
+              "evaluation_state": "historical_evaluation",
+              "evaluation_timing": "before_reference",
+              "is_product_gap": true,
+              "reasons": [
+                "Same-industry high-value customer purchase",
+                "Potential product gap; no completed purchase found. Confirm the requirement with the customer."
+              ],
+              "reasons_omitted": 0,
+              "components": {
+                "history": 0.0,
+                "browsing": 0.0,
+                "external": 0.0,
+                "peers": 1.0,
+                "project": 0.0
+              },
+              "sales_action": {
+                "id": "92",
+                "action": "Ask Synthetic NexTrace Component Supply whether Industrial inductive proximity sensor fits its current requirements. Same-industry high-value customer purchase; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+                "status": "suggested"
+              },
+              "evidence": {
+                "evidence_ids": [
+                  "182",
+                  "183",
+                  "184",
+                  "212",
+                  "213",
+                  "214",
+                  "215",
+                  "216",
+                  "217",
+                  "243",
+                  "244",
+                  "245",
+                  "246",
+                  "247"
+                ],
+                "inspectable_count": 14,
+                "unavailable_count": 0,
+                "omitted_inspectable_count": 0,
+                "note": null
+              },
+              "supplier_company_id": null,
+              "supplier_scope": "legacy_single_supplier_unattributed",
+              "snapshot_note": "A retained snapshot. Several recordings can share one evaluation cutoff. Missing historical fields stay null. No score delta, interpolation or forecasting is inferred."
+            }
+          ],
+          "total": 2,
+          "page": 1,
+          "page_size": 1,
+          "total_pages": 2
+        },
+        "suggested_customers": {
+          "items": [
+            {
+              "relationship": {
+                "id": "edge:3335",
+                "source": "entity:677",
+                "target": "entity:693",
+                "relationship_type": "SUGGESTED_CUSTOMER",
+                "directed": true,
+                "relationship_kind": "suggested",
+                "relationship_nature": "inferred",
+                "origin": "stored_graph_edge",
+                "confidence": 0.5259,
+                "confidence_status": "uncertain",
+                "status": "active",
+                "first_seen": "2026-11-27T00:00:00Z",
+                "last_seen": "2026-11-27T00:00:00Z",
+                "valid_to": null,
+                "temporal_state": "applicable",
+                "freshness": null,
+                "freshness_status": "historical_evaluation",
+                "eligible": null,
+                "requirement_version_active": null,
+                "explanation": null,
+                "evidence_ids": [],
+                "unavailable_evidence_count": 1,
+                "evidence_note": "Some stored evidence is unavailable in this account/reference provenance scope.",
+                "evidence_source": null,
+                "recommendation": {
+                  "id": "750",
+                  "evaluation_id": "3",
+                  "score": 49.14,
+                  "rank": 10,
+                  "as_of": "2026-11-27T00:00:00Z",
+                  "recorded_at": "2026-11-27T07:33:19Z",
+                  "supplier_scope": null
+                }
+              },
+              "related_company": {
+                "id": "693",
+                "legal_name": "Synthetic Deccan Industrial Devices",
+                "industry": "Electronics manufacturing",
+                "company_size": "50-200",
+                "status": "active",
+                "verification_status": "synthetic",
+                "identity_confidence": 0.95
+              },
+              "interpretation": "An existing stored Pathfinder suggestion in this account's permitted graph, never an observed customer. Restricted provenance is not widened."
+            },
+            {
+              "relationship": {
+                "id": "edge:3334",
+                "source": "entity:677",
+                "target": "entity:81",
+                "relationship_type": "SUGGESTED_CUSTOMER",
+                "directed": true,
+                "relationship_kind": "suggested",
+                "relationship_nature": "inferred",
+                "origin": "stored_graph_edge",
+                "confidence": 0.5302,
+                "confidence_status": "uncertain",
+                "status": "active",
+                "first_seen": "2026-11-27T00:00:00Z",
+                "last_seen": "2026-11-27T00:00:00Z",
+                "valid_to": null,
+                "temporal_state": "applicable",
+                "freshness": null,
+                "freshness_status": "historical_evaluation",
+                "eligible": null,
+                "requirement_version_active": null,
+                "explanation": null,
+                "evidence_ids": [],
+                "unavailable_evidence_count": 1,
+                "evidence_note": "Some stored evidence is unavailable in this account/reference provenance scope.",
+                "evidence_source": null,
+                "recommendation": {
+                  "id": "749",
+                  "evaluation_id": "3",
+                  "score": 50.68,
+                  "rank": 9,
+                  "as_of": "2026-11-27T00:00:00Z",
+                  "recorded_at": "2026-11-27T07:33:19Z",
+                  "supplier_scope": null
+                }
+              },
+              "related_company": {
+                "id": "81",
+                "legal_name": "Rotorcove Drones Pvt Ltd",
+                "industry": "3D printing",
+                "company_size": "50-200",
+                "status": "active",
+                "verification_status": "synthetic",
+                "identity_confidence": 0.95
+              },
+              "interpretation": "An existing stored Pathfinder suggestion in this account's permitted graph, never an observed customer. Restricted provenance is not widened."
+            }
+          ],
+          "total": 30,
+          "page": 1,
+          "page_size": 2,
+          "total_pages": 15
+        },
+        "opportunity_id": null,
+        "evaluation_states": [],
+        "revision_order": "evaluation_as_of_desc_recorded_at_desc_id_desc",
+        "interpretation": "These are independently paginated latest stored headers, retained recordings and supplier-scoped stored suggestions. They may include evaluations or recording dates after as_of, explicitly classified; this is not an as-known-then reconstruction. Scores rank stored inferences and are not probabilities."
+      }
+    },
+    "torquevale_overview": {
+      "method": "GET",
+      "path": "/api/companies/13/trajectory",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z"
+      },
+      "response": {
+        "company_id": "13",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "company": {
+          "id": "13",
+          "legal_name": "Torquevale Components Pvt Ltd",
+          "industry": "Automotive components",
+          "company_size": "50-200",
+          "status": "active",
+          "verification_status": "synthetic",
+          "identity_confidence": 0.95
+        },
+        "coverage": {
+          "timeline_primary_time_range": {
+            "minimum": "2026-05-30T00:00:00Z",
+            "maximum": "2026-11-27T07:36:13Z"
+          },
+          "observed_event_time_range": {
+            "minimum": "2026-05-30T00:00:00Z",
+            "maximum": "2026-11-24T00:08:00Z"
+          },
+          "recording_time_range": {
+            "minimum": "2026-11-26T17:18:28Z",
+            "maximum": "2026-11-27T07:36:13Z"
+          },
+          "evaluation_time_range": {
+            "minimum": "2026-11-26T00:00:00Z",
+            "maximum": "2026-11-26T00:00:00Z"
+          },
+          "recording_note": "Recording range uses source-record imports, retained opportunity revision recordings, and stored suggestion evaluation recording times. Generation time remains separately labelled. Latest stored evaluation history can extend beyond as_of."
+        },
+        "past": {
+          "purchases": {
+            "order_count": 6,
+            "completed_order_count": 5,
+            "completed_value_paise": "5940000",
+            "currency": "INR",
+            "most_recent_completed_purchase": "2026-11-14T00:00:00Z",
+            "by_supplier_and_currency": [
+              {
+                "currency": "INR",
+                "seller_company_id": "677",
+                "completed_order_count": 5,
+                "completed_value_paise": "5940000"
+              }
+            ],
+            "monetary_unit": "paise",
+            "interpretation": "Only paid/fulfilled orders contribute completed value. Unknown sellers remain null; mixed currencies are never summed. Latest trusted identity links determine attribution."
+          },
+          "activity": {
+            "session_count": 4,
+            "event_count": 12,
+            "events_by_type": {
+              "quote_request": 1,
+              "view": 4,
+              "search": 4,
+              "add_to_cart": 3
+            },
+            "most_recent_event": "2026-11-24T00:08:00Z"
+          },
+          "timeline_item_count": 104,
+          "retained_revision_recording_events": 12
+        },
+        "present": {
+          "recent_activity": {
+            "window_days": 30,
+            "window_from": "2026-10-29T00:00:00Z",
+            "window_to": "2026-11-28T00:00:00Z",
+            "summary": {
+              "session_count": 4,
+              "event_count": 12,
+              "events_by_type": {
+                "quote_request": 1,
+                "view": 4,
+                "search": 4,
+                "add_to_cart": 3
+              },
+              "most_recent_event": "2026-11-24T00:08:00Z"
+            },
+            "interpretation": "An inclusive caller-selected observation window, not a policy defining current demand or purchase intent."
+          },
+          "signal_count": 1,
+          "signal_freshness_counts": [
+            {
+              "state": "active",
+              "count": 1
+            }
+          ],
+          "eligible_signal_count": 1,
+          "requirement_version_count": 0,
+          "active_requirement_version_count": 0,
+          "relationship_nature_counts": [
+            {
+              "state": "inferred",
+              "count": 5
+            },
+            {
+              "state": "observed",
+              "count": 61
+            },
+            {
+              "state": "structural",
+              "count": 12
+            }
+          ]
+        },
+        "future": {
+          "stored_product_opportunity_count": 3,
+          "product_opportunity_evaluation_states": [
+            {
+              "state": "historical_evaluation",
+              "count": 3
+            }
+          ],
+          "stored_revision_count": 12,
+          "stored_suggested_customer_count": 0,
+          "suggested_customer_evaluation_states": [],
+          "stored_project_product_match_count": 0,
+          "eligible_project_product_match_count": 0,
+          "interpretation": "Stored prospective inferences, not verified future events, forecasts, purchase probabilities or projected revenue. No evaluations were generated or refreshed."
+        },
+        "evidence": {
+          "evidence_ids": [
+            "7",
+            "8",
+            "55",
+            "56",
+            "104",
+            "131",
+            "132",
+            "194",
+            "195",
+            "196",
+            "197",
+            "198",
+            "199",
+            "266",
+            "267",
+            "268",
+            "269",
+            "394",
+            "395",
+            "396",
+            "397",
+            "398",
+            "399",
+            "400",
+            "401",
+            "402",
+            "403",
+            "404",
+            "405",
+            "660",
+            "661",
+            "710",
+            "711",
+            "760",
+            "761",
+            "812",
+            "813",
+            "854",
+            "855",
+            "856",
+            "857",
+            "858",
+            "859",
+            "860",
+            "861",
+            "862",
+            "863",
+            "864",
+            "865",
+            "866"
+          ],
+          "inspectable_count": 203,
+          "unavailable_count": 0,
+          "omitted_inspectable_count": 153,
+          "note": "Inspectable references are a bounded preview; use the existing account evidence interface."
+        },
+        "interpretation": "Past, Present and Future are complementary perspectives. The same order, signal or stored inference can contribute to several views; do not add their counts as independent business actions. Present means the selected reference.",
+        "limitations": [
+          "Event cutoffs do not reconstruct what was known then. Canonical identity, catalogue, profile, signal content, lifecycle and source availability are latest stored knowledge.",
+          "Additional observation/import/recording/confirmation/validity timestamps can be later than the reference. They are not substituted for business event dates.",
+          "Signal lifecycle transitions are not fully versioned. Requirement validity and retained recommendation snapshots are the historical versions actually persisted.",
+          "Current stored opportunity headers and retained evaluation history can include future cutoffs or recordings; these are labelled, not forecasts.",
+          "Zero or missing stored observations do not establish absence of business activity. Category matches are not verified technical compatibility.",
+          "Weights and stored ranking scores are not calibrated probabilities. Legacy product recommendations remain supplier unattributed."
+        ]
+      }
+    },
+    "compatible_graph_node": {
+      "method": "GET",
+      "path": "/api/companies/1/graph/nodes/entity%3A233",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z"
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "node": {
+          "id": "entity:233",
+          "entity_id": "233",
+          "entity_kind": "activity_events",
+          "label": "Quote Request",
+          "description": null,
+          "is_root": false,
+          "verification_status": "synthetic",
+          "status": null,
+          "confidence": null,
+          "evidence_ids": [
+            "360"
+          ],
+          "unavailable_evidence_count": 0,
+          "evidence_note": null,
+          "can_expand": true,
+          "workspace_section": "activity"
+        },
+        "details": {
+          "entity_kind": "activity_events",
+          "event_type": "quote_request",
+          "event_time": "2026-11-24T00:08:00Z",
+          "search_query": null,
+          "product_id": "100"
+        },
+        "source": {
+          "id": "2",
+          "name": "Synthetic website export",
+          "kind": "synthetic",
+          "status": "available",
+          "reliability": 0.85,
+          "purpose": "Hackathon customer intelligence demonstration"
+        }
+      }
+    },
+    "compatible_graph_relationship": {
+      "method": "GET",
+      "path": "/api/companies/1/graph/edges/edge%3A3189",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z"
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "edge": {
+          "id": "edge:3189",
+          "source": "entity:97",
+          "target": "entity:699",
+          "relationship_type": "PRODUCT_IN_CATEGORY",
+          "directed": true,
+          "relationship_kind": "observed",
+          "relationship_nature": "observed",
+          "origin": "stored_graph_edge",
+          "confidence": 0.95,
+          "confidence_status": "probable",
+          "status": "superseded",
+          "first_seen": "2026-11-26T17:18:29Z",
+          "last_seen": "2026-11-26T17:18:29Z",
+          "valid_to": "2026-11-27T07:38:28Z",
+          "temporal_state": "historical",
+          "freshness": null,
+          "freshness_status": null,
+          "eligible": null,
+          "requirement_version_active": null,
+          "explanation": null,
+          "evidence_ids": [],
+          "unavailable_evidence_count": 1,
+          "evidence_note": "Some stored evidence is unavailable in this account/reference provenance scope.",
+          "evidence_source": null,
+          "recommendation": null
+        }
+      }
+    },
+    "shared_redacted_evidence_lookup": {
+      "method": "GET",
+      "path": "/api/companies/1/evidence",
+      "query": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "evidence_id": "257"
+      },
+      "response": {
+        "company_id": 1,
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "evidence": {
+          "items": [
+            {
+              "id": 257,
+              "entity_id": 242,
+              "entity_kind": "sessions",
+              "source": {
+                "id": 2,
+                "name": "Synthetic website export",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.85,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "attribute_name": "record",
+              "value": null,
+              "explanation": null,
+              "redacted": true,
+              "confidence": 0.95,
+              "verification_status": "synthetic",
+              "observed_at": "2026-11-26T17:18:29Z",
+              "first_seen": "2026-11-26T17:18:29Z",
+              "last_seen": "2026-11-26T17:18:29Z",
+              "age_days": 1.28,
+              "freshness_status": "age_only_no_generic_expiry_policy",
+              "contexts": [
+                "account_entity",
+                "stored_relationship"
+              ]
+            }
+          ],
+          "total": 1,
+          "page": 1,
+          "page_size": 20,
+          "total_pages": 1
+        },
+        "interpretation": "Evidence is bounded by explicit account provenance links, including cited peer evidence. Non-allowlisted observation values/text are redacted. Generic evidence age is descriptive, not a verification claim."
+      }
+    }
+  },
+  "comparison": "Deferred; no comparison endpoint was implemented.",
+  "requirement_version_note": "The authoritative data has no closed requirement versions. Isolated-copy tests cover persisted version closures; no example was fabricated."
+}

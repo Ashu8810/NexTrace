@@ -1,5 +1,11 @@
 NexTrace — Industrial Opportunity Intelligence, database version 3
 
+Phase 3A adds five read-only Trajectory Intelligence endpoints for recorded
+history, reference-time intelligence and stored prospective opportunities.
+No trajectory frontend or new prediction/scoring engine is introduced.
+docs/TRAJECTORY_INTELLIGENCE_API.md is the Phase 3B integration contract;
+PHASE_3A_REPORT.txt records tests, live verification and preservation results.
+
 Phase 2C.2 adds Account Constellation, the eighth Account Intelligence section.
 Open /accounts/1?tab=graph, or use Open Knowledge Graph in the account brief.
 The lazy-loaded React Flow canvas provides custom stars, a persistent interactive

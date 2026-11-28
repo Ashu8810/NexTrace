@@ -200,4 +200,10 @@ def test_swagger_and_openapi(client):
         "/api/companies/{company_id}/graph/nodes/{node_id}",
         "/api/companies/{company_id}/graph/nodes/{node_id}/neighbors",
         "/api/companies/{company_id}/graph/edges/{edge_id}",
+    } | {
+        "/api/companies/{company_id}/trajectory",
+        "/api/companies/{company_id}/trajectory/timeline",
+        "/api/companies/{company_id}/trajectory/signals",
+        "/api/companies/{company_id}/trajectory/opportunities",
+        "/api/companies/{company_id}/trajectory/metadata",
     }
