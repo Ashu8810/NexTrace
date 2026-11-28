@@ -194,4 +194,10 @@ def test_swagger_and_openapi(client):
     assert set(paths) == {"/api/health", "/api/companies", "/api/companies/{company_id}"} | {
         f"/api/companies/{{company_id}}/{section}" for section in
         ("brief", "purchases", "activity", "signals", "identity", "opportunities", "evidence")
+    } | {
+        "/api/companies/{company_id}/graph",
+        "/api/companies/{company_id}/graph/metadata",
+        "/api/companies/{company_id}/graph/nodes/{node_id}",
+        "/api/companies/{company_id}/graph/nodes/{node_id}/neighbors",
+        "/api/companies/{company_id}/graph/edges/{edge_id}",
     }

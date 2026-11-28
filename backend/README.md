@@ -74,6 +74,11 @@ The API never creates a database, seeds data, changes the schema, or runs migrat
 | GET | `/api/companies/{company_id}/identity` | Stored source links, identifiers, matches and candidate identities |
 | GET | `/api/companies/{company_id}/opportunities` | Stored legacy rankings, supplier limitations, actions and revisions |
 | GET | `/api/companies/{company_id}/evidence` | Paginated, privacy-filtered account provenance and scoped evidence lookup |
+| GET | `/api/companies/{company_id}/graph` | Bounded, typed account graph with filters and truncation |
+| GET | `/api/companies/{company_id}/graph/nodes/{node_id}/neighbors` | Bounded expansion within the same fixed account scope |
+| GET | `/api/companies/{company_id}/graph/nodes/{node_id}` | Entity-specific public node details |
+| GET | `/api/companies/{company_id}/graph/edges/{edge_id}` | Actual relationship direction, state and evidence availability |
+| GET | `/api/companies/{company_id}/graph/metadata` | Semantic legend, filters and exact scoped counts |
 
 Listing accepts `q` (optional, 1–200 characters, whitespace trimmed), `page`
 (default 1, 1–2147483647) and `page_size` (default 20, 1–100). Without `q`, all
@@ -243,3 +248,47 @@ appendix. It does not modify the database. Backend tests include schema validity
 all seven routes, scoped evidence resolution, safe errors, nullable fields,
 historical/freshness states, exact money, concurrent requests, connection cleanup
 and blocked mutation/evaluation calls. Tests that modify data use temporary copies.
+
+## Phase 2C.1 Knowledge Graph backend
+
+See [the Knowledge Graph API contract](../docs/KNOWLEDGE_GRAPH_API.md) for the five
+GET routes, every public schema, complete live examples and the React Flow mapping
+for Phase 2C.2. This phase adds no graph frontend. Existing account APIs and the
+Phase 2B workspace remain unchanged.
+
+The request-local NetworkX MultiDiGraph adapter uses stored entity/edge IDs and
+direction within a fixed account allowlist. It preserves parallel edges and
+separates stored relationship kind, observed/inferred/structural nature,
+confidence state, lifecycle, temporal state and available evidence. Related
+companies are public-summary leaves; shared products/sources/evidence never open
+other accounts' private graphs. Node and edge inspection enforce the same scope.
+
+Graph references and IDs are decimal/prefixed strings to preserve SQLite integer
+precision. The shared account reference dependency accepts aware `as_of`, configured
+`NEXTRACE_REFERENCE_TIME`, or current UTC. Pass the Phase 2B pinned reference to
+graph expansion, details and the unchanged account evidence endpoint. This is an
+event cutoff with latest stored identity/lifecycle/catalogue knowledge, not an
+exact historical graph snapshot. Unavailable Pathfinder evidence is counted but
+does not relax the existing evidence policy.
+
+Default depth/nodes/edges: 1 / 60 / 120. Maximums: 3 / 200 / 400. Filters apply
+before traversal; the root is always retained and disconnected remnants are
+removed. Work-budget excess returns an explicit 503. There is no persistent graph
+cache, new materialization, database write, identity resolution or ranking refresh.
+Only existing opportunity and activity/product foreign keys receive explicitly
+labelled response-only projections.
+
+With the backend running, from repository root, capture schemas and examples:
+
+```powershell
+.\.venv\Scripts\python.exe backend/scripts/export_graph_contract.py
+```
+
+The existing backend test command now includes 88 graph cases in addition to all
+165 previous cases. The original OpenAPI route-inventory assertion was extended
+with the five additive graph routes. Tests cover scope/privacy, exact stable IDs,
+parallel edges/cycles, limits, filtering, dates, all offered evidence references,
+unknown confidence, large IDs, no writes and connection closure. Exceptional
+fixtures modify isolated temporary database copies only. See
+`../PHASE_2C_1_REPORT.txt`, `../docs/KNOWLEDGE_GRAPH_VERIFICATION.json` and
+`../docs/PHASE_2C_1_PRESERVATION.json` for actual verification results.

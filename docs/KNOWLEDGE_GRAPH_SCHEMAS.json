@@ -1,0 +1,2926 @@
+{
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/companies/{company_id}/graph": {
+      "get": {
+        "tags": [
+          "Knowledge Graph"
+        ],
+        "summary": "Read a bounded account graph without materialization",
+        "operationId": "graph_api_companies__company_id__graph_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC.",
+              "title": "As Of"
+            },
+            "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC."
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 3,
+              "minimum": 1,
+              "default": 1,
+              "title": "Depth"
+            }
+          },
+          {
+            "name": "max_nodes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 60,
+              "title": "Max Nodes"
+            }
+          },
+          {
+            "name": "max_edges",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 400,
+              "minimum": 1,
+              "default": 120,
+              "title": "Max Edges"
+            }
+          },
+          {
+            "name": "node_types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "companies",
+                      "company_records",
+                      "contacts",
+                      "locations",
+                      "orders",
+                      "sessions",
+                      "activity_events",
+                      "business_signals",
+                      "project_requirements",
+                      "company_capabilities",
+                      "products",
+                      "product_categories"
+                    ],
+                    "type": "string"
+                  },
+                  "maxItems": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node Types"
+            }
+          },
+          {
+            "name": "relationship_types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Relationship Types"
+            }
+          },
+          {
+            "name": "relationship_natures",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "observed",
+                      "inferred",
+                      "structural"
+                    ],
+                    "type": "string"
+                  },
+                  "maxItems": 3
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Relationship Natures"
+            }
+          },
+          {
+            "name": "confidence_states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "verified",
+                      "probable",
+                      "uncertain",
+                      "rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "maxItems": 4
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confidence States"
+            }
+          },
+          {
+            "name": "lifecycle_states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lifecycle States"
+            }
+          },
+          {
+            "name": "freshness_states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 10
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Freshness States"
+            }
+          },
+          {
+            "name": "min_confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Confidence"
+            }
+          },
+          {
+            "name": "eligible",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Eligible"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Company or graph item not found in account context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query/identifier, unsupported filter or incompatible expansion limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or scoped projection budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/graph/metadata": {
+      "get": {
+        "tags": [
+          "Knowledge Graph"
+        ],
+        "summary": "Read semantic legend and filter applicability",
+        "operationId": "metadata_api_companies__company_id__graph_metadata_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC.",
+              "title": "As Of"
+            },
+            "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetadataResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Company or graph item not found in account context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query/identifier, unsupported filter or incompatible expansion limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or scoped projection budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/graph/nodes/{node_id}/neighbors": {
+      "get": {
+        "tags": [
+          "Knowledge Graph"
+        ],
+        "summary": "Expand a permitted node within the same account scope",
+        "operationId": "neighbors_api_companies__company_id__graph_nodes__node_id__neighbors_get",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC.",
+              "title": "As Of"
+            },
+            "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC."
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 3,
+              "minimum": 1,
+              "default": 1,
+              "title": "Depth"
+            }
+          },
+          {
+            "name": "max_nodes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 60,
+              "title": "Max Nodes"
+            }
+          },
+          {
+            "name": "max_edges",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 400,
+              "minimum": 1,
+              "default": 120,
+              "title": "Max Edges"
+            }
+          },
+          {
+            "name": "node_types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "companies",
+                      "company_records",
+                      "contacts",
+                      "locations",
+                      "orders",
+                      "sessions",
+                      "activity_events",
+                      "business_signals",
+                      "project_requirements",
+                      "company_capabilities",
+                      "products",
+                      "product_categories"
+                    ],
+                    "type": "string"
+                  },
+                  "maxItems": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node Types"
+            }
+          },
+          {
+            "name": "relationship_types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Relationship Types"
+            }
+          },
+          {
+            "name": "relationship_natures",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "observed",
+                      "inferred",
+                      "structural"
+                    ],
+                    "type": "string"
+                  },
+                  "maxItems": 3
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Relationship Natures"
+            }
+          },
+          {
+            "name": "confidence_states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "verified",
+                      "probable",
+                      "uncertain",
+                      "rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "maxItems": 4
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confidence States"
+            }
+          },
+          {
+            "name": "lifecycle_states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lifecycle States"
+            }
+          },
+          {
+            "name": "freshness_states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 10
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Freshness States"
+            }
+          },
+          {
+            "name": "min_confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Confidence"
+            }
+          },
+          {
+            "name": "eligible",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Eligible"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Company or graph item not found in account context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query/identifier, unsupported filter or incompatible expansion limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or scoped projection budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/graph/nodes/{node_id}": {
+      "get": {
+        "tags": [
+          "Knowledge Graph"
+        ],
+        "summary": "Read typed, privacy-filtered graph node details",
+        "operationId": "node_api_companies__company_id__graph_nodes__node_id__get",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC.",
+              "title": "As Of"
+            },
+            "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodeResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Company or graph item not found in account context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query/identifier, unsupported filter or incompatible expansion limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or scoped projection budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/graph/edges/{edge_id}": {
+      "get": {
+        "tags": [
+          "Knowledge Graph"
+        ],
+        "summary": "Read a scoped relationship and its provenance",
+        "operationId": "edge_api_companies__company_id__graph_edges__edge_id__get",
+        "parameters": [
+          {
+            "name": "edge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "title": "Edge Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC.",
+              "title": "As Of"
+            },
+            "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Company or graph item not found in account context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query/identifier, unsupported filter or incompatible expansion limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or scoped projection budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "GraphResponse": {
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "current",
+              "configured",
+              "explicit"
+            ],
+            "title": "Reference Mode"
+          },
+          "identity_semantics": {
+            "type": "string",
+            "title": "Identity Semantics",
+            "default": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot."
+          },
+          "temporal_semantics": {
+            "type": "string",
+            "title": "Temporal Semantics",
+            "default": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction."
+          },
+          "root_node_id": {
+            "type": "string",
+            "title": "Root Node Id"
+          },
+          "center_node_id": {
+            "type": "string",
+            "title": "Center Node Id"
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth"
+          },
+          "max_nodes": {
+            "type": "integer",
+            "title": "Max Nodes"
+          },
+          "max_edges": {
+            "type": "integer",
+            "title": "Max Edges"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "applied_filters": {
+            "$ref": "#/components/schemas/AppliedFilters"
+          },
+          "returned_node_count": {
+            "type": "integer",
+            "title": "Returned Node Count"
+          },
+          "returned_edge_count": {
+            "type": "integer",
+            "title": "Returned Edge Count"
+          },
+          "available_node_count": {
+            "type": "integer",
+            "title": "Available Node Count"
+          },
+          "available_edge_count": {
+            "type": "integer",
+            "title": "Available Edge Count"
+          },
+          "truncation": {
+            "$ref": "#/components/schemas/Truncation"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/GraphMetadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "as_of",
+          "reference_mode",
+          "root_node_id",
+          "center_node_id",
+          "depth",
+          "max_nodes",
+          "max_edges",
+          "nodes",
+          "edges",
+          "applied_filters",
+          "returned_node_count",
+          "returned_edge_count",
+          "available_node_count",
+          "available_edge_count",
+          "truncation",
+          "metadata"
+        ],
+        "title": "GraphResponse"
+      },
+      "GraphNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "entity_kind": {
+            "type": "string",
+            "enum": [
+              "companies",
+              "company_records",
+              "contacts",
+              "locations",
+              "orders",
+              "sessions",
+              "activity_events",
+              "business_signals",
+              "project_requirements",
+              "company_capabilities",
+              "products",
+              "product_categories"
+            ],
+            "title": "Entity Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_root": {
+            "type": "boolean",
+            "title": "Is Root"
+          },
+          "verification_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Status"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "unavailable_evidence_count": {
+            "type": "integer",
+            "title": "Unavailable Evidence Count"
+          },
+          "evidence_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Note"
+          },
+          "can_expand": {
+            "type": "boolean",
+            "title": "Can Expand"
+          },
+          "workspace_section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace Section"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "entity_id",
+          "entity_kind",
+          "label",
+          "description",
+          "is_root",
+          "verification_status",
+          "status",
+          "confidence",
+          "evidence_ids",
+          "unavailable_evidence_count",
+          "evidence_note",
+          "can_expand",
+          "workspace_section"
+        ],
+        "title": "GraphNode"
+      },
+      "GraphEdge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "relationship_type": {
+            "type": "string",
+            "title": "Relationship Type"
+          },
+          "directed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Directed",
+            "default": true
+          },
+          "relationship_kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "observed",
+                  "suggested"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relationship Kind"
+          },
+          "relationship_nature": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "inferred",
+              "structural"
+            ],
+            "title": "Relationship Nature"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "stored_graph_edge",
+              "stored_opportunity_projection",
+              "foreign_key_projection"
+            ],
+            "title": "Origin"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "confidence_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "probable",
+                  "uncertain",
+                  "rejected"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Status"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "first_seen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Seen"
+          },
+          "last_seen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "temporal_state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "applicable",
+                  "historical",
+                  "future"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temporal State"
+          },
+          "freshness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignalFreshness"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freshness_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Freshness Status"
+          },
+          "eligible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligible"
+          },
+          "requirement_version_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requirement Version Active"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "unavailable_evidence_count": {
+            "type": "integer",
+            "title": "Unavailable Evidence Count"
+          },
+          "evidence_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Note"
+          },
+          "evidence_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recommendation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvaluationReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target",
+          "relationship_type",
+          "relationship_kind",
+          "relationship_nature",
+          "origin",
+          "confidence",
+          "confidence_status",
+          "status",
+          "first_seen",
+          "last_seen",
+          "valid_to",
+          "temporal_state",
+          "freshness",
+          "freshness_status",
+          "eligible",
+          "requirement_version_active",
+          "explanation",
+          "evidence_ids",
+          "unavailable_evidence_count",
+          "evidence_note",
+          "evidence_source",
+          "recommendation"
+        ],
+        "title": "GraphEdge"
+      },
+      "SignalFreshness": {
+        "properties": {
+          "effective_status": {
+            "type": "string",
+            "title": "Effective Status"
+          },
+          "age_days": {
+            "type": "number",
+            "title": "Age Days"
+          },
+          "days_since_confirmation": {
+            "type": "number",
+            "title": "Days Since Confirmation"
+          },
+          "source_status": {
+            "type": "string",
+            "title": "Source Status"
+          },
+          "effective_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Effective Weight"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          }
+        },
+        "type": "object",
+        "required": [
+          "effective_status",
+          "age_days",
+          "days_since_confirmation",
+          "source_status",
+          "effective_weight",
+          "eligible"
+        ],
+        "title": "SignalFreshness"
+      },
+      "GraphSource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "reliability": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Reliability"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "status",
+          "reliability",
+          "purpose"
+        ],
+        "title": "GraphSource"
+      },
+      "EvaluationReference": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "evaluation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "supplier_scope": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "legacy_single_supplier_unattributed"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "evaluation_id",
+          "score",
+          "rank",
+          "as_of",
+          "recorded_at",
+          "supplier_scope"
+        ],
+        "title": "EvaluationReference"
+      },
+      "AppliedFilters": {
+        "properties": {
+          "node_types": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "companies",
+                "company_records",
+                "contacts",
+                "locations",
+                "orders",
+                "sessions",
+                "activity_events",
+                "business_signals",
+                "project_requirements",
+                "company_capabilities",
+                "products",
+                "product_categories"
+              ]
+            },
+            "type": "array",
+            "title": "Node Types"
+          },
+          "relationship_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relationship Types"
+          },
+          "relationship_natures": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "observed",
+                "inferred",
+                "structural"
+              ]
+            },
+            "type": "array",
+            "title": "Relationship Natures"
+          },
+          "confidence_states": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "probable",
+                "uncertain",
+                "rejected"
+              ]
+            },
+            "type": "array",
+            "title": "Confidence States"
+          },
+          "lifecycle_states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lifecycle States"
+          },
+          "freshness_states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Freshness States"
+          },
+          "min_confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Confidence"
+          },
+          "eligible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligible"
+          }
+        },
+        "type": "object",
+        "title": "AppliedFilters"
+      },
+      "Truncation": {
+        "properties": {
+          "nodes_omitted": {
+            "type": "integer",
+            "title": "Nodes Omitted"
+          },
+          "edges_omitted": {
+            "type": "integer",
+            "title": "Edges Omitted"
+          },
+          "node_limit_reached": {
+            "type": "boolean",
+            "title": "Node Limit Reached"
+          },
+          "edge_limit_reached": {
+            "type": "boolean",
+            "title": "Edge Limit Reached"
+          },
+          "depth_limited": {
+            "type": "boolean",
+            "title": "Depth Limited"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nodes_omitted",
+          "edges_omitted",
+          "node_limit_reached",
+          "edge_limit_reached",
+          "depth_limited",
+          "has_more"
+        ],
+        "title": "Truncation"
+      },
+      "GraphMetadata": {
+        "properties": {
+          "graph_type": {
+            "type": "string",
+            "const": "MultiDiGraph",
+            "title": "Graph Type",
+            "default": "MultiDiGraph"
+          },
+          "node_types": {
+            "items": {
+              "$ref": "#/components/schemas/EntityLegend"
+            },
+            "type": "array",
+            "title": "Node Types"
+          },
+          "relationship_types": {
+            "items": {
+              "$ref": "#/components/schemas/RelationshipLegend"
+            },
+            "type": "array",
+            "title": "Relationship Types"
+          },
+          "confidence_states": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "probable",
+                "uncertain",
+                "rejected"
+              ]
+            },
+            "type": "array",
+            "title": "Confidence States"
+          },
+          "lifecycle_states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lifecycle States"
+          },
+          "freshness_states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Freshness States"
+          },
+          "filters": {
+            "items": {
+              "$ref": "#/components/schemas/FilterDefinition"
+            },
+            "type": "array",
+            "title": "Filters"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/GraphLimits"
+          },
+          "scope_node_count": {
+            "type": "integer",
+            "title": "Scope Node Count"
+          },
+          "scope_edge_count": {
+            "type": "integer",
+            "title": "Scope Edge Count"
+          },
+          "counts_are": {
+            "type": "string",
+            "const": "exact_within_permitted_account_projection",
+            "title": "Counts Are",
+            "default": "exact_within_permitted_account_projection"
+          },
+          "scope_note": {
+            "type": "string",
+            "title": "Scope Note"
+          },
+          "temporal_note": {
+            "type": "string",
+            "title": "Temporal Note"
+          },
+          "confidence_note": {
+            "type": "string",
+            "title": "Confidence Note",
+            "default": "Heuristic evidence weights, not calibrated probabilities. Unknown confidence remains null."
+          },
+          "unsupported_relationship_count": {
+            "type": "integer",
+            "title": "Unsupported Relationship Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node_types",
+          "relationship_types",
+          "confidence_states",
+          "lifecycle_states",
+          "freshness_states",
+          "filters",
+          "scope_node_count",
+          "scope_edge_count",
+          "scope_note",
+          "temporal_note",
+          "unsupported_relationship_count"
+        ],
+        "title": "GraphMetadata"
+      },
+      "EntityLegend": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "enum": [
+              "companies",
+              "company_records",
+              "contacts",
+              "locations",
+              "orders",
+              "sessions",
+              "activity_events",
+              "business_signals",
+              "project_requirements",
+              "company_capabilities",
+              "products",
+              "product_categories"
+            ],
+            "title": "Entity Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "available_count": {
+            "type": "integer",
+            "title": "Available Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_kind",
+          "label",
+          "available_count"
+        ],
+        "title": "EntityLegend"
+      },
+      "RelationshipLegend": {
+        "properties": {
+          "relationship_type": {
+            "type": "string",
+            "title": "Relationship Type"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "relationship_nature": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "inferred",
+              "structural"
+            ],
+            "title": "Relationship Nature"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "stored_graph_edge",
+              "stored_opportunity_projection",
+              "foreign_key_projection"
+            ],
+            "title": "Origin"
+          },
+          "available_count": {
+            "type": "integer",
+            "title": "Available Count"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relationship_type",
+          "label",
+          "relationship_nature",
+          "origin",
+          "available_count",
+          "interpretation"
+        ],
+        "title": "RelationshipLegend"
+      },
+      "FilterDefinition": {
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "title": "Parameter"
+          },
+          "applies_to": {
+            "type": "string",
+            "title": "Applies To"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "parameter",
+          "applies_to",
+          "interpretation"
+        ],
+        "title": "FilterDefinition"
+      },
+      "GraphLimits": {
+        "properties": {
+          "default_depth": {
+            "type": "integer",
+            "title": "Default Depth",
+            "default": 1
+          },
+          "maximum_depth": {
+            "type": "integer",
+            "title": "Maximum Depth",
+            "default": 3
+          },
+          "default_max_nodes": {
+            "type": "integer",
+            "title": "Default Max Nodes",
+            "default": 60
+          },
+          "maximum_nodes": {
+            "type": "integer",
+            "title": "Maximum Nodes",
+            "default": 200
+          },
+          "default_max_edges": {
+            "type": "integer",
+            "title": "Default Max Edges",
+            "default": 120
+          },
+          "maximum_edges": {
+            "type": "integer",
+            "title": "Maximum Edges",
+            "default": 400
+          },
+          "account_collection_budget": {
+            "type": "integer",
+            "title": "Account Collection Budget",
+            "default": 1000
+          },
+          "stored_edge_scan_budget": {
+            "type": "integer",
+            "title": "Stored Edge Scan Budget",
+            "default": 10000
+          },
+          "evidence_budget": {
+            "type": "integer",
+            "title": "Evidence Budget",
+            "default": 10000
+          }
+        },
+        "type": "object",
+        "title": "GraphLimits"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GraphValidationError": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ValidationIssue"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "GraphValidationError"
+      },
+      "ValidationIssue": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "input": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ctx": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/JsonValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ctx"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationIssue"
+      },
+      "JsonValue": {},
+      "MetadataResponse": {
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "current",
+              "configured",
+              "explicit"
+            ],
+            "title": "Reference Mode"
+          },
+          "identity_semantics": {
+            "type": "string",
+            "title": "Identity Semantics",
+            "default": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot."
+          },
+          "temporal_semantics": {
+            "type": "string",
+            "title": "Temporal Semantics",
+            "default": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction."
+          },
+          "root_node_id": {
+            "type": "string",
+            "title": "Root Node Id"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/GraphMetadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "as_of",
+          "reference_mode",
+          "root_node_id",
+          "metadata"
+        ],
+        "title": "MetadataResponse"
+      },
+      "NodeResponse": {
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "current",
+              "configured",
+              "explicit"
+            ],
+            "title": "Reference Mode"
+          },
+          "identity_semantics": {
+            "type": "string",
+            "title": "Identity Semantics",
+            "default": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot."
+          },
+          "temporal_semantics": {
+            "type": "string",
+            "title": "Temporal Semantics",
+            "default": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction."
+          },
+          "node": {
+            "$ref": "#/components/schemas/GraphNode"
+          },
+          "details": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompanyDetails"
+              },
+              {
+                "$ref": "#/components/schemas/RecordDetails"
+              },
+              {
+                "$ref": "#/components/schemas/ContactDetails"
+              },
+              {
+                "$ref": "#/components/schemas/LocationDetails"
+              },
+              {
+                "$ref": "#/components/schemas/ProductDetails"
+              },
+              {
+                "$ref": "#/components/schemas/OrderDetails"
+              },
+              {
+                "$ref": "#/components/schemas/SessionDetails"
+              },
+              {
+                "$ref": "#/components/schemas/ActivityDetails"
+              },
+              {
+                "$ref": "#/components/schemas/SignalDetails"
+              },
+              {
+                "$ref": "#/components/schemas/RequirementDetails"
+              },
+              {
+                "$ref": "#/components/schemas/CapabilityDetails"
+              },
+              {
+                "$ref": "#/components/schemas/CategoryDetails"
+              }
+            ],
+            "title": "Details",
+            "discriminator": {
+              "propertyName": "entity_kind",
+              "mapping": {
+                "activity_events": "#/components/schemas/ActivityDetails",
+                "business_signals": "#/components/schemas/SignalDetails",
+                "companies": "#/components/schemas/CompanyDetails",
+                "company_capabilities": "#/components/schemas/CapabilityDetails",
+                "company_records": "#/components/schemas/RecordDetails",
+                "contacts": "#/components/schemas/ContactDetails",
+                "locations": "#/components/schemas/LocationDetails",
+                "orders": "#/components/schemas/OrderDetails",
+                "product_categories": "#/components/schemas/CategoryDetails",
+                "products": "#/components/schemas/ProductDetails",
+                "project_requirements": "#/components/schemas/RequirementDetails",
+                "sessions": "#/components/schemas/SessionDetails"
+              }
+            }
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "as_of",
+          "reference_mode",
+          "node",
+          "details",
+          "source"
+        ],
+        "title": "NodeResponse"
+      },
+      "CompanyDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "companies",
+            "title": "Entity Kind",
+            "default": "companies"
+          },
+          "context": {
+            "type": "string",
+            "enum": [
+              "focal_company",
+              "related_company_public_summary"
+            ],
+            "title": "Context"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "company_size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Size"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context",
+          "industry",
+          "company_size",
+          "website",
+          "updated_at"
+        ],
+        "title": "CompanyDetails"
+      },
+      "RecordDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "company_records",
+            "title": "Entity Kind",
+            "default": "company_records"
+          },
+          "gstin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gstin"
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain"
+          },
+          "pin_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pin Code"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "imported_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Imported At"
+          },
+          "link_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Method"
+          },
+          "link_confidence_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "probable",
+                  "uncertain",
+                  "rejected"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Confidence Status"
+          },
+          "candidate_state": {
+            "type": "string",
+            "enum": [
+              "linked_source_record",
+              "unresolved_candidate"
+            ],
+            "title": "Candidate State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "gstin",
+          "domain",
+          "pin_code",
+          "observed_at",
+          "imported_at",
+          "link_method",
+          "link_confidence_status",
+          "candidate_state"
+        ],
+        "title": "RecordDetails"
+      },
+      "ContactDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "contacts",
+            "title": "Entity Kind",
+            "default": "contacts"
+          },
+          "designation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Designation"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          }
+        },
+        "type": "object",
+        "required": [
+          "designation",
+          "purpose"
+        ],
+        "title": "ContactDetails"
+      },
+      "LocationDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "locations",
+            "title": "Entity Kind",
+            "default": "locations"
+          },
+          "address_type": {
+            "type": "string",
+            "title": "Address Type"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "pin_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pin Code"
+          },
+          "is_primary": {
+            "type": "boolean",
+            "title": "Is Primary"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "address_type",
+          "city",
+          "district",
+          "state",
+          "country",
+          "pin_code",
+          "is_primary",
+          "observed_at"
+        ],
+        "title": "LocationDetails"
+      },
+      "ProductDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "products",
+            "title": "Entity Kind",
+            "default": "products"
+          },
+          "sku": {
+            "type": "string",
+            "title": "Sku"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "subcategory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "stock_status": {
+            "type": "string",
+            "title": "Stock Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku",
+          "category",
+          "subcategory",
+          "brand",
+          "stock_status"
+        ],
+        "title": "ProductDetails"
+      },
+      "OrderDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "orders",
+            "title": "Entity Kind",
+            "default": "orders"
+          },
+          "order_number": {
+            "type": "string",
+            "title": "Order Number"
+          },
+          "order_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Order Date"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "total_paise": {
+            "type": "string",
+            "title": "Total Paise"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "seller_company_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Company Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_number",
+          "order_date",
+          "observed_at",
+          "total_paise",
+          "currency",
+          "seller_company_id"
+        ],
+        "title": "OrderDetails"
+      },
+      "SessionDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "sessions",
+            "title": "Entity Kind",
+            "default": "sessions"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "ended_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ended At"
+          },
+          "resolution_status": {
+            "type": "string",
+            "title": "Resolution Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started_at",
+          "ended_at",
+          "resolution_status"
+        ],
+        "title": "SessionDetails"
+      },
+      "ActivityDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "activity_events",
+            "title": "Entity Kind",
+            "default": "activity_events"
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "view",
+              "search",
+              "enquiry",
+              "add_to_cart",
+              "download",
+              "quote_request"
+            ],
+            "title": "Event Type"
+          },
+          "event_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Event Time"
+          },
+          "search_query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Query"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_type",
+          "event_time",
+          "search_query",
+          "product_id"
+        ],
+        "title": "ActivityDetails"
+      },
+      "SignalDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "business_signals",
+            "title": "Entity Kind",
+            "default": "business_signals"
+          },
+          "signal_type": {
+            "type": "string",
+            "title": "Signal Type"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "discovered_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Discovered At"
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Seen"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "project_status": {
+            "type": "string",
+            "title": "Project Status"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/SignalFreshness"
+          }
+        },
+        "type": "object",
+        "required": [
+          "signal_type",
+          "category",
+          "published_at",
+          "discovered_at",
+          "last_seen",
+          "expires_at",
+          "project_status",
+          "source_url",
+          "freshness"
+        ],
+        "title": "SignalDetails"
+      },
+      "RequirementDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "project_requirements",
+            "title": "Entity Kind",
+            "default": "project_requirements"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "extraction_method": {
+            "type": "string",
+            "title": "Extraction Method"
+          },
+          "relevance": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Relevance"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "version_active": {
+            "type": "boolean",
+            "title": "Version Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "extraction_method",
+          "relevance",
+          "valid_from",
+          "valid_to",
+          "version_active"
+        ],
+        "title": "RequirementDetails"
+      },
+      "CapabilityDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "company_capabilities",
+            "title": "Entity Kind",
+            "default": "company_capabilities"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "last_verified": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Verified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "state",
+          "last_verified"
+        ],
+        "title": "CapabilityDetails"
+      },
+      "CategoryDetails": {
+        "properties": {
+          "entity_kind": {
+            "type": "string",
+            "const": "product_categories",
+            "title": "Entity Kind",
+            "default": "product_categories"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "CategoryDetails"
+      },
+      "EdgeResponse": {
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "current",
+              "configured",
+              "explicit"
+            ],
+            "title": "Reference Mode"
+          },
+          "identity_semantics": {
+            "type": "string",
+            "title": "Identity Semantics",
+            "default": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot."
+          },
+          "temporal_semantics": {
+            "type": "string",
+            "title": "Temporal Semantics",
+            "default": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction."
+          },
+          "edge": {
+            "$ref": "#/components/schemas/GraphEdge"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "as_of",
+          "reference_mode",
+          "edge"
+        ],
+        "title": "EdgeResponse"
+      }
+    }
+  }
+}

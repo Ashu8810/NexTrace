@@ -1,0 +1,2107 @@
+{
+  "company": "RoboTech Industries Pvt Ltd",
+  "as_of": "2026-11-28T04:55:56Z",
+  "examples": {
+    "company_graph": {
+      "path": "/api/companies/1/graph",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z",
+        "max_nodes": 4,
+        "max_edges": 5
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "root_node_id": "entity:1",
+        "center_node_id": "entity:1",
+        "depth": 1,
+        "max_nodes": 4,
+        "max_edges": 5,
+        "nodes": [
+          {
+            "id": "entity:1",
+            "entity_id": "1",
+            "entity_kind": "companies",
+            "label": "RoboTech Industries Pvt Ltd",
+            "description": "Fictional robotics business for the NexTrace demonstration.",
+            "is_root": true,
+            "verification_status": "synthetic",
+            "status": "active",
+            "confidence": 0.95,
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": true,
+            "workspace_section": "brief"
+          },
+          {
+            "id": "entity:2",
+            "entity_id": "2",
+            "entity_kind": "locations",
+            "label": "registered \u00b7 Bengaluru \u00b7 Karnataka",
+            "description": null,
+            "is_root": false,
+            "verification_status": "synthetic",
+            "status": null,
+            "confidence": 0.95,
+            "evidence_ids": [
+              "125"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": false,
+            "workspace_section": "brief"
+          },
+          {
+            "id": "entity:3",
+            "entity_id": "3",
+            "entity_kind": "locations",
+            "label": "warehouse \u00b7 Bengaluru \u00b7 Karnataka",
+            "description": null,
+            "is_root": false,
+            "verification_status": "synthetic",
+            "status": null,
+            "confidence": 0.95,
+            "evidence_ids": [
+              "126"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": false,
+            "workspace_section": "brief"
+          },
+          {
+            "id": "entity:4",
+            "entity_id": "4",
+            "entity_kind": "contacts",
+            "label": "Business contact #4",
+            "description": null,
+            "is_root": false,
+            "verification_status": "synthetic",
+            "status": null,
+            "confidence": 0.95,
+            "evidence_ids": [
+              "101"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": false,
+            "workspace_section": "brief"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge:49",
+            "source": "entity:1",
+            "target": "entity:4",
+            "relationship_type": "COMPANY_HAS_CONTACT",
+            "directed": true,
+            "relationship_kind": "observed",
+            "relationship_nature": "observed",
+            "origin": "stored_graph_edge",
+            "confidence": 0.95,
+            "confidence_status": "probable",
+            "status": "active",
+            "first_seen": "2026-11-26T17:18:29Z",
+            "last_seen": "2026-11-26T17:18:29Z",
+            "valid_to": null,
+            "temporal_state": "applicable",
+            "freshness": null,
+            "freshness_status": null,
+            "eligible": null,
+            "requirement_version_active": null,
+            "explanation": null,
+            "evidence_ids": [
+              "101"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "evidence_source": {
+              "id": "1",
+              "name": "Synthetic ERP",
+              "kind": "synthetic",
+              "status": "available",
+              "reliability": 0.95,
+              "purpose": "Hackathon customer intelligence demonstration"
+            },
+            "recommendation": null
+          },
+          {
+            "id": "edge:73",
+            "source": "entity:1",
+            "target": "entity:2",
+            "relationship_type": "COMPANY_LOCATED_AT",
+            "directed": true,
+            "relationship_kind": "observed",
+            "relationship_nature": "observed",
+            "origin": "stored_graph_edge",
+            "confidence": 0.95,
+            "confidence_status": "probable",
+            "status": "active",
+            "first_seen": "2026-11-26T00:00:00Z",
+            "last_seen": "2026-11-26T00:00:00Z",
+            "valid_to": null,
+            "temporal_state": "applicable",
+            "freshness": null,
+            "freshness_status": null,
+            "eligible": null,
+            "requirement_version_active": null,
+            "explanation": "Synthetic source row supporting this relationship",
+            "evidence_ids": [
+              "125"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "evidence_source": {
+              "id": "1",
+              "name": "Synthetic ERP",
+              "kind": "synthetic",
+              "status": "available",
+              "reliability": 0.95,
+              "purpose": "Hackathon customer intelligence demonstration"
+            },
+            "recommendation": null
+          },
+          {
+            "id": "edge:74",
+            "source": "entity:1",
+            "target": "entity:3",
+            "relationship_type": "COMPANY_LOCATED_AT",
+            "directed": true,
+            "relationship_kind": "observed",
+            "relationship_nature": "observed",
+            "origin": "stored_graph_edge",
+            "confidence": 0.95,
+            "confidence_status": "probable",
+            "status": "active",
+            "first_seen": "2026-11-26T00:00:00Z",
+            "last_seen": "2026-11-26T00:00:00Z",
+            "valid_to": null,
+            "temporal_state": "applicable",
+            "freshness": null,
+            "freshness_status": null,
+            "eligible": null,
+            "requirement_version_active": null,
+            "explanation": "Synthetic source row supporting this relationship",
+            "evidence_ids": [
+              "126"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "evidence_source": {
+              "id": "1",
+              "name": "Synthetic ERP",
+              "kind": "synthetic",
+              "status": "available",
+              "reliability": 0.95,
+              "purpose": "Hackathon customer intelligence demonstration"
+            },
+            "recommendation": null
+          }
+        ],
+        "applied_filters": {
+          "node_types": [],
+          "relationship_types": [],
+          "relationship_natures": [],
+          "confidence_states": [],
+          "lifecycle_states": [],
+          "freshness_states": [],
+          "min_confidence": null,
+          "eligible": null
+        },
+        "returned_node_count": 4,
+        "returned_edge_count": 3,
+        "available_node_count": 21,
+        "available_edge_count": 42,
+        "truncation": {
+          "nodes_omitted": 17,
+          "edges_omitted": 39,
+          "node_limit_reached": true,
+          "edge_limit_reached": false,
+          "depth_limited": true,
+          "has_more": true
+        },
+        "metadata": {
+          "graph_type": "MultiDiGraph",
+          "node_types": [
+            {
+              "entity_kind": "companies",
+              "label": "Company",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "company_records",
+              "label": "Source identity record",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "contacts",
+              "label": "Business contact (minimal)",
+              "available_count": 1
+            },
+            {
+              "entity_kind": "locations",
+              "label": "Business location",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "orders",
+              "label": "Order",
+              "available_count": 3
+            },
+            {
+              "entity_kind": "sessions",
+              "label": "Browsing session (minimal)",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "activity_events",
+              "label": "Observed activity",
+              "available_count": 12
+            },
+            {
+              "entity_kind": "business_signals",
+              "label": "Business signal / project",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "project_requirements",
+              "label": "Extracted project requirement",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "company_capabilities",
+              "label": "Company capability",
+              "available_count": 0
+            },
+            {
+              "entity_kind": "products",
+              "label": "Product",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "product_categories",
+              "label": "Product category",
+              "available_count": 5
+            }
+          ],
+          "relationship_types": [
+            {
+              "relationship_type": "COMPANY_HAS_RECORD",
+              "label": "Has source record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored canonical/source link; not a fresh identity decision."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CONTACT",
+              "label": "Has business contact",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 1,
+              "interpretation": "Minimal contact node; no email, phone or personal name."
+            },
+            {
+              "relationship_type": "COMPANY_LOCATED_AT",
+              "label": "Located at",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored source-attributed business location."
+            },
+            {
+              "relationship_type": "COMPANY_PLACED_ORDER",
+              "label": "Placed order",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored order attribution; order status remains separate from completion."
+            },
+            {
+              "relationship_type": "CUSTOMER_OF",
+              "label": "Customer of",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored directed commercial relationship; parallel order provenance remains distinct."
+            },
+            {
+              "relationship_type": "ORDER_CONTAINS_PRODUCT",
+              "label": "Order contains product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 6,
+              "interpretation": "Stored order/product relationship."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SESSION",
+              "label": "Has browsing session",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 4,
+              "interpretation": "Observed session; no private device/network data."
+            },
+            {
+              "relationship_type": "SESSION_HAS_EVENT",
+              "label": "Session contains event",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed event within a scoped session."
+            },
+            {
+              "relationship_type": "COMPANY_INTERESTED_IN_PRODUCT",
+              "label": "Observed product engagement",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed engagement, not guaranteed buying intent."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SIGNAL",
+              "label": "Has business signal",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Observation of a signal; freshness and eligibility are independent."
+            },
+            {
+              "relationship_type": "COMPANY_ASSOCIATED_WITH_PROJECT",
+              "label": "Associated with project",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Explicit stored project association under the existing account policy."
+            },
+            {
+              "relationship_type": "IDENTITY_CANDIDATE",
+              "label": "Identity match candidate",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 10,
+              "interpretation": "Stored identity inference; rejected/uncertain candidates are not aliases."
+            },
+            {
+              "relationship_type": "SIGNAL_HAS_REQUIREMENT",
+              "label": "Has extracted requirement",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored deterministic extraction, not a confirmed specification."
+            },
+            {
+              "relationship_type": "REQUIREMENT_MATCHES_PRODUCT",
+              "label": "Requirement matches product category",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored category match; confirm technical suitability, quantity and budget."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CAPABILITY",
+              "label": "Has capability record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored capability observation; denied/conflicting states remain visible."
+            },
+            {
+              "relationship_type": "OFFERS_PRODUCT",
+              "label": "Offers product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored catalogue ownership; not historical recommendation supplier attribution."
+            },
+            {
+              "relationship_type": "PRODUCT_IN_CATEGORY",
+              "label": "Product in category",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Persisted category relationship, including its recorded lifecycle."
+            },
+            {
+              "relationship_type": "SUGGESTED_CUSTOMER",
+              "label": "Suggested customer",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored Pathfinder suggestion; never an observed CUSTOMER_OF relationship."
+            },
+            {
+              "relationship_type": "STORED_OPPORTUNITY",
+              "label": "Stored product opportunity",
+              "relationship_nature": "inferred",
+              "origin": "stored_opportunity_projection",
+              "available_count": 5,
+              "interpretation": "Projection of an existing legacy opportunity row; supplier unattributed; score is not a probability."
+            },
+            {
+              "relationship_type": "ACTIVITY_REFERENCES_PRODUCT",
+              "label": "Activity references product",
+              "relationship_nature": "structural",
+              "origin": "foreign_key_projection",
+              "available_count": 12,
+              "interpretation": "Projection of activity_events.product_id; no invented confidence or relationship evidence."
+            }
+          ],
+          "confidence_states": [
+            "verified",
+            "probable",
+            "uncertain",
+            "rejected"
+          ],
+          "lifecycle_states": [
+            "active",
+            "inferred",
+            "superseded"
+          ],
+          "freshness_states": [
+            "active",
+            "conflicting",
+            "expired",
+            "stale",
+            "completed",
+            "not_yet_observed",
+            "at_evaluation_cutoff",
+            "historical_evaluation",
+            "future_evaluation",
+            "inactive"
+          ],
+          "filters": [
+            {
+              "parameter": "node_types",
+              "applies_to": "Nodes before traversal",
+              "interpretation": "Only allowed kinds can connect paths; the focal company is always retained."
+            },
+            {
+              "parameter": "relationship_types",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact persisted or explicitly documented projection types; repeated parameters form a union."
+            },
+            {
+              "parameter": "relationship_natures",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Observed, inferred or structural semantics; does not overwrite stored relationship_kind."
+            },
+            {
+              "parameter": "min_confidence",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Unknown weights are excluded when a threshold is supplied, even if zero. No unknown weight is assigned zero."
+            },
+            {
+              "parameter": "confidence_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact stored states; unknown/null states are excluded when filtering."
+            },
+            {
+              "parameter": "lifecycle_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Actual stored statuses present in this scoped projection; metadata lists valid values."
+            },
+            {
+              "parameter": "freshness_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Only signal/requirement or evaluation rules have freshness. Null/undefined freshness is excluded."
+            },
+            {
+              "parameter": "eligible",
+              "applies_to": "Signal/requirement edges before traversal",
+              "interpretation": "Signal freshness, requirement version, edge validity/lifecycle and rejection state apply together; unknown eligibility is excluded."
+            }
+          ],
+          "limits": {
+            "default_depth": 1,
+            "maximum_depth": 3,
+            "default_max_nodes": 60,
+            "maximum_nodes": 200,
+            "default_max_edges": 120,
+            "maximum_edges": 400,
+            "account_collection_budget": 1000,
+            "stored_edge_scan_budget": 10000,
+            "evidence_budget": 10000
+          },
+          "scope_node_count": 45,
+          "scope_edge_count": 89,
+          "counts_are": "exact_within_permitted_account_projection",
+          "scope_note": "Fixed account allowlist, not global traversal. Related companies are public summary leaves. Shared products, categories and evidence never recruit other accounts or their private records. Only the root-connected permitted projection is inspectable. Local MVP: no production authentication or tenant authorization.",
+          "temporal_note": "Observed edge first_seen and applicable entity event dates are cut off at as_of. Ended relationships remain historical. Stored evaluation headers remain visible with their relative cutoff classification. Identity, lifecycle and catalogue knowledge are latest stored values, not a historical graph snapshot.",
+          "confidence_note": "Heuristic evidence weights, not calibrated probabilities. Unknown confidence remains null.",
+          "unsupported_relationship_count": 0
+        }
+      }
+    },
+    "node_expansion": {
+      "path": "/api/companies/1/graph/nodes/entity:630/neighbors",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z",
+        "depth": 1,
+        "max_nodes": 4,
+        "max_edges": 5
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "root_node_id": "entity:1",
+        "center_node_id": "entity:630",
+        "depth": 1,
+        "max_nodes": 4,
+        "max_edges": 5,
+        "nodes": [
+          {
+            "id": "entity:1",
+            "entity_id": "1",
+            "entity_kind": "companies",
+            "label": "RoboTech Industries Pvt Ltd",
+            "description": "Fictional robotics business for the NexTrace demonstration.",
+            "is_root": true,
+            "verification_status": "synthetic",
+            "status": "active",
+            "confidence": 0.95,
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": true,
+            "workspace_section": "brief"
+          },
+          {
+            "id": "entity:630",
+            "entity_id": "630",
+            "entity_kind": "business_signals",
+            "label": "SYNTHETIC Warehouse automation project",
+            "description": "Fictional Sensors requirement for a simulated business activity.",
+            "is_root": false,
+            "verification_status": "synthetic",
+            "status": "active",
+            "confidence": 0.85,
+            "evidence_ids": [
+              "654",
+              "655",
+              "3093",
+              "3094",
+              "3095",
+              "3096",
+              "3193",
+              "3194",
+              "3195",
+              "3196"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": true,
+            "workspace_section": "signals"
+          },
+          {
+            "id": "entity:655",
+            "entity_id": "655",
+            "entity_kind": "project_requirements",
+            "label": "Controllers requirement",
+            "description": "Rule infers possible Controllers requirements from \"warehouse automation\"",
+            "is_root": false,
+            "verification_status": "synthetic",
+            "status": null,
+            "confidence": null,
+            "evidence_ids": [
+              "3193"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": true,
+            "workspace_section": "signals"
+          },
+          {
+            "id": "entity:656",
+            "entity_id": "656",
+            "entity_kind": "project_requirements",
+            "label": "Industrial automation requirement",
+            "description": "Rule infers possible Industrial automation requirements from \"warehouse automation\"",
+            "is_root": false,
+            "verification_status": "synthetic",
+            "status": null,
+            "confidence": null,
+            "evidence_ids": [
+              "3194"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": true,
+            "workspace_section": "signals"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge:1017",
+            "source": "entity:1",
+            "target": "entity:630",
+            "relationship_type": "COMPANY_HAS_SIGNAL",
+            "directed": true,
+            "relationship_kind": "observed",
+            "relationship_nature": "observed",
+            "origin": "stored_graph_edge",
+            "confidence": 0.85,
+            "confidence_status": "probable",
+            "status": "active",
+            "first_seen": "2026-11-18T00:00:00Z",
+            "last_seen": "2026-11-18T00:00:00Z",
+            "valid_to": null,
+            "temporal_state": "applicable",
+            "freshness": {
+              "effective_status": "active",
+              "age_days": 10.21,
+              "days_since_confirmation": 3.21,
+              "source_status": "available",
+              "effective_weight": 0.551943,
+              "eligible": true
+            },
+            "freshness_status": "active",
+            "eligible": true,
+            "requirement_version_active": null,
+            "explanation": "Synthetic source row supporting this relationship",
+            "evidence_ids": [
+              "654"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "evidence_source": {
+              "id": "3",
+              "name": "Synthetic company announcements",
+              "kind": "synthetic",
+              "status": "available",
+              "reliability": 0.8,
+              "purpose": "Hackathon customer intelligence demonstration"
+            },
+            "recommendation": null
+          },
+          {
+            "id": "edge:3130",
+            "source": "entity:630",
+            "target": "entity:655",
+            "relationship_type": "SIGNAL_HAS_REQUIREMENT",
+            "directed": true,
+            "relationship_kind": "observed",
+            "relationship_nature": "inferred",
+            "origin": "stored_graph_edge",
+            "confidence": 0.6375,
+            "confidence_status": "uncertain",
+            "status": "active",
+            "first_seen": "2026-11-18T00:00:00Z",
+            "last_seen": "2026-11-25T00:00:00Z",
+            "valid_to": null,
+            "temporal_state": "applicable",
+            "freshness": {
+              "effective_status": "active",
+              "age_days": 10.21,
+              "days_since_confirmation": 3.21,
+              "source_status": "available",
+              "effective_weight": 0.551943,
+              "eligible": true
+            },
+            "freshness_status": "active",
+            "eligible": true,
+            "requirement_version_active": true,
+            "explanation": "SYNTHETIC Warehouse automation project. Rule infers possible Controllers requirements from \"warehouse automation\". Source text: Fictional Sensors requirement for a simulated business activity.",
+            "evidence_ids": [
+              "3193"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "evidence_source": {
+              "id": "3",
+              "name": "Synthetic company announcements",
+              "kind": "synthetic",
+              "status": "available",
+              "reliability": 0.8,
+              "purpose": "Hackathon customer intelligence demonstration"
+            },
+            "recommendation": null
+          },
+          {
+            "id": "edge:3132",
+            "source": "entity:630",
+            "target": "entity:656",
+            "relationship_type": "SIGNAL_HAS_REQUIREMENT",
+            "directed": true,
+            "relationship_kind": "observed",
+            "relationship_nature": "inferred",
+            "origin": "stored_graph_edge",
+            "confidence": 0.6375,
+            "confidence_status": "uncertain",
+            "status": "active",
+            "first_seen": "2026-11-18T00:00:00Z",
+            "last_seen": "2026-11-25T00:00:00Z",
+            "valid_to": null,
+            "temporal_state": "applicable",
+            "freshness": {
+              "effective_status": "active",
+              "age_days": 10.21,
+              "days_since_confirmation": 3.21,
+              "source_status": "available",
+              "effective_weight": 0.551943,
+              "eligible": true
+            },
+            "freshness_status": "active",
+            "eligible": true,
+            "requirement_version_active": true,
+            "explanation": "SYNTHETIC Warehouse automation project. Rule infers possible Industrial automation requirements from \"warehouse automation\". Source text: Fictional Sensors requirement for a simulated business activity.",
+            "evidence_ids": [
+              "3194"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "evidence_source": {
+              "id": "3",
+              "name": "Synthetic company announcements",
+              "kind": "synthetic",
+              "status": "available",
+              "reliability": 0.8,
+              "purpose": "Hackathon customer intelligence demonstration"
+            },
+            "recommendation": null
+          }
+        ],
+        "applied_filters": {
+          "node_types": [],
+          "relationship_types": [],
+          "relationship_natures": [],
+          "confidence_states": [],
+          "lifecycle_states": [],
+          "freshness_states": [],
+          "min_confidence": null,
+          "eligible": null
+        },
+        "returned_node_count": 4,
+        "returned_edge_count": 3,
+        "available_node_count": 6,
+        "available_edge_count": 5,
+        "truncation": {
+          "nodes_omitted": 2,
+          "edges_omitted": 2,
+          "node_limit_reached": true,
+          "edge_limit_reached": false,
+          "depth_limited": true,
+          "has_more": true
+        },
+        "metadata": {
+          "graph_type": "MultiDiGraph",
+          "node_types": [
+            {
+              "entity_kind": "companies",
+              "label": "Company",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "company_records",
+              "label": "Source identity record",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "contacts",
+              "label": "Business contact (minimal)",
+              "available_count": 1
+            },
+            {
+              "entity_kind": "locations",
+              "label": "Business location",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "orders",
+              "label": "Order",
+              "available_count": 3
+            },
+            {
+              "entity_kind": "sessions",
+              "label": "Browsing session (minimal)",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "activity_events",
+              "label": "Observed activity",
+              "available_count": 12
+            },
+            {
+              "entity_kind": "business_signals",
+              "label": "Business signal / project",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "project_requirements",
+              "label": "Extracted project requirement",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "company_capabilities",
+              "label": "Company capability",
+              "available_count": 0
+            },
+            {
+              "entity_kind": "products",
+              "label": "Product",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "product_categories",
+              "label": "Product category",
+              "available_count": 5
+            }
+          ],
+          "relationship_types": [
+            {
+              "relationship_type": "COMPANY_HAS_RECORD",
+              "label": "Has source record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored canonical/source link; not a fresh identity decision."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CONTACT",
+              "label": "Has business contact",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 1,
+              "interpretation": "Minimal contact node; no email, phone or personal name."
+            },
+            {
+              "relationship_type": "COMPANY_LOCATED_AT",
+              "label": "Located at",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored source-attributed business location."
+            },
+            {
+              "relationship_type": "COMPANY_PLACED_ORDER",
+              "label": "Placed order",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored order attribution; order status remains separate from completion."
+            },
+            {
+              "relationship_type": "CUSTOMER_OF",
+              "label": "Customer of",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored directed commercial relationship; parallel order provenance remains distinct."
+            },
+            {
+              "relationship_type": "ORDER_CONTAINS_PRODUCT",
+              "label": "Order contains product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 6,
+              "interpretation": "Stored order/product relationship."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SESSION",
+              "label": "Has browsing session",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 4,
+              "interpretation": "Observed session; no private device/network data."
+            },
+            {
+              "relationship_type": "SESSION_HAS_EVENT",
+              "label": "Session contains event",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed event within a scoped session."
+            },
+            {
+              "relationship_type": "COMPANY_INTERESTED_IN_PRODUCT",
+              "label": "Observed product engagement",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed engagement, not guaranteed buying intent."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SIGNAL",
+              "label": "Has business signal",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Observation of a signal; freshness and eligibility are independent."
+            },
+            {
+              "relationship_type": "COMPANY_ASSOCIATED_WITH_PROJECT",
+              "label": "Associated with project",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Explicit stored project association under the existing account policy."
+            },
+            {
+              "relationship_type": "IDENTITY_CANDIDATE",
+              "label": "Identity match candidate",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 10,
+              "interpretation": "Stored identity inference; rejected/uncertain candidates are not aliases."
+            },
+            {
+              "relationship_type": "SIGNAL_HAS_REQUIREMENT",
+              "label": "Has extracted requirement",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored deterministic extraction, not a confirmed specification."
+            },
+            {
+              "relationship_type": "REQUIREMENT_MATCHES_PRODUCT",
+              "label": "Requirement matches product category",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored category match; confirm technical suitability, quantity and budget."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CAPABILITY",
+              "label": "Has capability record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored capability observation; denied/conflicting states remain visible."
+            },
+            {
+              "relationship_type": "OFFERS_PRODUCT",
+              "label": "Offers product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored catalogue ownership; not historical recommendation supplier attribution."
+            },
+            {
+              "relationship_type": "PRODUCT_IN_CATEGORY",
+              "label": "Product in category",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Persisted category relationship, including its recorded lifecycle."
+            },
+            {
+              "relationship_type": "SUGGESTED_CUSTOMER",
+              "label": "Suggested customer",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored Pathfinder suggestion; never an observed CUSTOMER_OF relationship."
+            },
+            {
+              "relationship_type": "STORED_OPPORTUNITY",
+              "label": "Stored product opportunity",
+              "relationship_nature": "inferred",
+              "origin": "stored_opportunity_projection",
+              "available_count": 5,
+              "interpretation": "Projection of an existing legacy opportunity row; supplier unattributed; score is not a probability."
+            },
+            {
+              "relationship_type": "ACTIVITY_REFERENCES_PRODUCT",
+              "label": "Activity references product",
+              "relationship_nature": "structural",
+              "origin": "foreign_key_projection",
+              "available_count": 12,
+              "interpretation": "Projection of activity_events.product_id; no invented confidence or relationship evidence."
+            }
+          ],
+          "confidence_states": [
+            "verified",
+            "probable",
+            "uncertain",
+            "rejected"
+          ],
+          "lifecycle_states": [
+            "active",
+            "inferred",
+            "superseded"
+          ],
+          "freshness_states": [
+            "active",
+            "conflicting",
+            "expired",
+            "stale",
+            "completed",
+            "not_yet_observed",
+            "at_evaluation_cutoff",
+            "historical_evaluation",
+            "future_evaluation",
+            "inactive"
+          ],
+          "filters": [
+            {
+              "parameter": "node_types",
+              "applies_to": "Nodes before traversal",
+              "interpretation": "Only allowed kinds can connect paths; the focal company is always retained."
+            },
+            {
+              "parameter": "relationship_types",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact persisted or explicitly documented projection types; repeated parameters form a union."
+            },
+            {
+              "parameter": "relationship_natures",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Observed, inferred or structural semantics; does not overwrite stored relationship_kind."
+            },
+            {
+              "parameter": "min_confidence",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Unknown weights are excluded when a threshold is supplied, even if zero. No unknown weight is assigned zero."
+            },
+            {
+              "parameter": "confidence_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact stored states; unknown/null states are excluded when filtering."
+            },
+            {
+              "parameter": "lifecycle_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Actual stored statuses present in this scoped projection; metadata lists valid values."
+            },
+            {
+              "parameter": "freshness_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Only signal/requirement or evaluation rules have freshness. Null/undefined freshness is excluded."
+            },
+            {
+              "parameter": "eligible",
+              "applies_to": "Signal/requirement edges before traversal",
+              "interpretation": "Signal freshness, requirement version, edge validity/lifecycle and rejection state apply together; unknown eligibility is excluded."
+            }
+          ],
+          "limits": {
+            "default_depth": 1,
+            "maximum_depth": 3,
+            "default_max_nodes": 60,
+            "maximum_nodes": 200,
+            "default_max_edges": 120,
+            "maximum_edges": 400,
+            "account_collection_budget": 1000,
+            "stored_edge_scan_budget": 10000,
+            "evidence_budget": 10000
+          },
+          "scope_node_count": 45,
+          "scope_edge_count": 89,
+          "counts_are": "exact_within_permitted_account_projection",
+          "scope_note": "Fixed account allowlist, not global traversal. Related companies are public summary leaves. Shared products, categories and evidence never recruit other accounts or their private records. Only the root-connected permitted projection is inspectable. Local MVP: no production authentication or tenant authorization.",
+          "temporal_note": "Observed edge first_seen and applicable entity event dates are cut off at as_of. Ended relationships remain historical. Stored evaluation headers remain visible with their relative cutoff classification. Identity, lifecycle and catalogue knowledge are latest stored values, not a historical graph snapshot.",
+          "confidence_note": "Heuristic evidence weights, not calibrated probabilities. Unknown confidence remains null.",
+          "unsupported_relationship_count": 0
+        }
+      }
+    },
+    "node_details": {
+      "path": "/api/companies/1/graph/nodes/entity:630",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z"
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "node": {
+          "id": "entity:630",
+          "entity_id": "630",
+          "entity_kind": "business_signals",
+          "label": "SYNTHETIC Warehouse automation project",
+          "description": "Fictional Sensors requirement for a simulated business activity.",
+          "is_root": false,
+          "verification_status": "synthetic",
+          "status": "active",
+          "confidence": 0.85,
+          "evidence_ids": [
+            "654",
+            "655",
+            "3093",
+            "3094",
+            "3095",
+            "3096",
+            "3193",
+            "3194",
+            "3195",
+            "3196"
+          ],
+          "unavailable_evidence_count": 0,
+          "evidence_note": null,
+          "can_expand": true,
+          "workspace_section": "signals"
+        },
+        "details": {
+          "entity_kind": "business_signals",
+          "signal_type": "project",
+          "category": "Sensors",
+          "published_at": "2026-11-18T00:00:00Z",
+          "discovered_at": "2026-11-23T00:00:00Z",
+          "last_seen": "2026-11-25T00:00:00Z",
+          "expires_at": null,
+          "project_status": "unknown",
+          "source_url": "https://signals.example/SIG-0",
+          "freshness": {
+            "effective_status": "active",
+            "age_days": 10.21,
+            "days_since_confirmation": 3.21,
+            "source_status": "available",
+            "effective_weight": 0.551943,
+            "eligible": true
+          }
+        },
+        "source": {
+          "id": "3",
+          "name": "Synthetic company announcements",
+          "kind": "synthetic",
+          "status": "available",
+          "reliability": 0.8,
+          "purpose": "Hackathon customer intelligence demonstration"
+        }
+      }
+    },
+    "relationship_details": {
+      "path": "/api/companies/1/graph/edges/edge:1017",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z"
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "edge": {
+          "id": "edge:1017",
+          "source": "entity:1",
+          "target": "entity:630",
+          "relationship_type": "COMPANY_HAS_SIGNAL",
+          "directed": true,
+          "relationship_kind": "observed",
+          "relationship_nature": "observed",
+          "origin": "stored_graph_edge",
+          "confidence": 0.85,
+          "confidence_status": "probable",
+          "status": "active",
+          "first_seen": "2026-11-18T00:00:00Z",
+          "last_seen": "2026-11-18T00:00:00Z",
+          "valid_to": null,
+          "temporal_state": "applicable",
+          "freshness": {
+            "effective_status": "active",
+            "age_days": 10.21,
+            "days_since_confirmation": 3.21,
+            "source_status": "available",
+            "effective_weight": 0.551943,
+            "eligible": true
+          },
+          "freshness_status": "active",
+          "eligible": true,
+          "requirement_version_active": null,
+          "explanation": "Synthetic source row supporting this relationship",
+          "evidence_ids": [
+            "654"
+          ],
+          "unavailable_evidence_count": 0,
+          "evidence_note": null,
+          "evidence_source": {
+            "id": "3",
+            "name": "Synthetic company announcements",
+            "kind": "synthetic",
+            "status": "available",
+            "reliability": 0.8,
+            "purpose": "Hackathon customer intelligence demonstration"
+          },
+          "recommendation": null
+        }
+      }
+    },
+    "filtered_graph": {
+      "path": "/api/companies/1/graph",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z",
+        "relationship_types": [
+          "COMPANY_HAS_SIGNAL"
+        ],
+        "freshness_states": [
+          "conflicting"
+        ]
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "root_node_id": "entity:1",
+        "center_node_id": "entity:1",
+        "depth": 1,
+        "max_nodes": 60,
+        "max_edges": 120,
+        "nodes": [
+          {
+            "id": "entity:1",
+            "entity_id": "1",
+            "entity_kind": "companies",
+            "label": "RoboTech Industries Pvt Ltd",
+            "description": "Fictional robotics business for the NexTrace demonstration.",
+            "is_root": true,
+            "verification_status": "synthetic",
+            "status": "active",
+            "confidence": 0.95,
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": false,
+            "workspace_section": "brief"
+          },
+          {
+            "id": "entity:654",
+            "entity_id": "654",
+            "entity_kind": "business_signals",
+            "label": "SYNTHETIC project reportedly paused",
+            "description": "Fictional source disputes project activity.",
+            "is_root": false,
+            "verification_status": "synthetic",
+            "status": "conflicting",
+            "confidence": 0.65,
+            "evidence_ids": [
+              "702",
+              "703",
+              "3189",
+              "3190",
+              "3191",
+              "3192",
+              "3214"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "can_expand": false,
+            "workspace_section": "signals"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge:1041",
+            "source": "entity:1",
+            "target": "entity:654",
+            "relationship_type": "COMPANY_HAS_SIGNAL",
+            "directed": true,
+            "relationship_kind": "observed",
+            "relationship_nature": "observed",
+            "origin": "stored_graph_edge",
+            "confidence": 0.65,
+            "confidence_status": "probable",
+            "status": "active",
+            "first_seen": "2026-11-18T00:00:00Z",
+            "last_seen": "2026-11-18T00:00:00Z",
+            "valid_to": null,
+            "temporal_state": "applicable",
+            "freshness": {
+              "effective_status": "conflicting",
+              "age_days": 10.21,
+              "days_since_confirmation": 3.21,
+              "source_status": "available",
+              "effective_weight": 0.316556,
+              "eligible": false
+            },
+            "freshness_status": "conflicting",
+            "eligible": false,
+            "requirement_version_active": null,
+            "explanation": "Synthetic source row supporting this relationship",
+            "evidence_ids": [
+              "702"
+            ],
+            "unavailable_evidence_count": 0,
+            "evidence_note": null,
+            "evidence_source": {
+              "id": "4",
+              "name": "Synthetic trade bulletin",
+              "kind": "synthetic",
+              "status": "available",
+              "reliability": 0.6,
+              "purpose": "Hackathon customer intelligence demonstration"
+            },
+            "recommendation": null
+          }
+        ],
+        "applied_filters": {
+          "node_types": [],
+          "relationship_types": [
+            "COMPANY_HAS_SIGNAL"
+          ],
+          "relationship_natures": [],
+          "confidence_states": [],
+          "lifecycle_states": [],
+          "freshness_states": [
+            "conflicting"
+          ],
+          "min_confidence": null,
+          "eligible": null
+        },
+        "returned_node_count": 2,
+        "returned_edge_count": 1,
+        "available_node_count": 2,
+        "available_edge_count": 1,
+        "truncation": {
+          "nodes_omitted": 0,
+          "edges_omitted": 0,
+          "node_limit_reached": false,
+          "edge_limit_reached": false,
+          "depth_limited": false,
+          "has_more": false
+        },
+        "metadata": {
+          "graph_type": "MultiDiGraph",
+          "node_types": [
+            {
+              "entity_kind": "companies",
+              "label": "Company",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "company_records",
+              "label": "Source identity record",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "contacts",
+              "label": "Business contact (minimal)",
+              "available_count": 1
+            },
+            {
+              "entity_kind": "locations",
+              "label": "Business location",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "orders",
+              "label": "Order",
+              "available_count": 3
+            },
+            {
+              "entity_kind": "sessions",
+              "label": "Browsing session (minimal)",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "activity_events",
+              "label": "Observed activity",
+              "available_count": 12
+            },
+            {
+              "entity_kind": "business_signals",
+              "label": "Business signal / project",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "project_requirements",
+              "label": "Extracted project requirement",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "company_capabilities",
+              "label": "Company capability",
+              "available_count": 0
+            },
+            {
+              "entity_kind": "products",
+              "label": "Product",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "product_categories",
+              "label": "Product category",
+              "available_count": 5
+            }
+          ],
+          "relationship_types": [
+            {
+              "relationship_type": "COMPANY_HAS_RECORD",
+              "label": "Has source record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored canonical/source link; not a fresh identity decision."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CONTACT",
+              "label": "Has business contact",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 1,
+              "interpretation": "Minimal contact node; no email, phone or personal name."
+            },
+            {
+              "relationship_type": "COMPANY_LOCATED_AT",
+              "label": "Located at",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored source-attributed business location."
+            },
+            {
+              "relationship_type": "COMPANY_PLACED_ORDER",
+              "label": "Placed order",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored order attribution; order status remains separate from completion."
+            },
+            {
+              "relationship_type": "CUSTOMER_OF",
+              "label": "Customer of",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored directed commercial relationship; parallel order provenance remains distinct."
+            },
+            {
+              "relationship_type": "ORDER_CONTAINS_PRODUCT",
+              "label": "Order contains product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 6,
+              "interpretation": "Stored order/product relationship."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SESSION",
+              "label": "Has browsing session",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 4,
+              "interpretation": "Observed session; no private device/network data."
+            },
+            {
+              "relationship_type": "SESSION_HAS_EVENT",
+              "label": "Session contains event",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed event within a scoped session."
+            },
+            {
+              "relationship_type": "COMPANY_INTERESTED_IN_PRODUCT",
+              "label": "Observed product engagement",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed engagement, not guaranteed buying intent."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SIGNAL",
+              "label": "Has business signal",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Observation of a signal; freshness and eligibility are independent."
+            },
+            {
+              "relationship_type": "COMPANY_ASSOCIATED_WITH_PROJECT",
+              "label": "Associated with project",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Explicit stored project association under the existing account policy."
+            },
+            {
+              "relationship_type": "IDENTITY_CANDIDATE",
+              "label": "Identity match candidate",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 10,
+              "interpretation": "Stored identity inference; rejected/uncertain candidates are not aliases."
+            },
+            {
+              "relationship_type": "SIGNAL_HAS_REQUIREMENT",
+              "label": "Has extracted requirement",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored deterministic extraction, not a confirmed specification."
+            },
+            {
+              "relationship_type": "REQUIREMENT_MATCHES_PRODUCT",
+              "label": "Requirement matches product category",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored category match; confirm technical suitability, quantity and budget."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CAPABILITY",
+              "label": "Has capability record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored capability observation; denied/conflicting states remain visible."
+            },
+            {
+              "relationship_type": "OFFERS_PRODUCT",
+              "label": "Offers product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored catalogue ownership; not historical recommendation supplier attribution."
+            },
+            {
+              "relationship_type": "PRODUCT_IN_CATEGORY",
+              "label": "Product in category",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Persisted category relationship, including its recorded lifecycle."
+            },
+            {
+              "relationship_type": "SUGGESTED_CUSTOMER",
+              "label": "Suggested customer",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored Pathfinder suggestion; never an observed CUSTOMER_OF relationship."
+            },
+            {
+              "relationship_type": "STORED_OPPORTUNITY",
+              "label": "Stored product opportunity",
+              "relationship_nature": "inferred",
+              "origin": "stored_opportunity_projection",
+              "available_count": 5,
+              "interpretation": "Projection of an existing legacy opportunity row; supplier unattributed; score is not a probability."
+            },
+            {
+              "relationship_type": "ACTIVITY_REFERENCES_PRODUCT",
+              "label": "Activity references product",
+              "relationship_nature": "structural",
+              "origin": "foreign_key_projection",
+              "available_count": 12,
+              "interpretation": "Projection of activity_events.product_id; no invented confidence or relationship evidence."
+            }
+          ],
+          "confidence_states": [
+            "verified",
+            "probable",
+            "uncertain",
+            "rejected"
+          ],
+          "lifecycle_states": [
+            "active",
+            "inferred",
+            "superseded"
+          ],
+          "freshness_states": [
+            "active",
+            "conflicting",
+            "expired",
+            "stale",
+            "completed",
+            "not_yet_observed",
+            "at_evaluation_cutoff",
+            "historical_evaluation",
+            "future_evaluation",
+            "inactive"
+          ],
+          "filters": [
+            {
+              "parameter": "node_types",
+              "applies_to": "Nodes before traversal",
+              "interpretation": "Only allowed kinds can connect paths; the focal company is always retained."
+            },
+            {
+              "parameter": "relationship_types",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact persisted or explicitly documented projection types; repeated parameters form a union."
+            },
+            {
+              "parameter": "relationship_natures",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Observed, inferred or structural semantics; does not overwrite stored relationship_kind."
+            },
+            {
+              "parameter": "min_confidence",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Unknown weights are excluded when a threshold is supplied, even if zero. No unknown weight is assigned zero."
+            },
+            {
+              "parameter": "confidence_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact stored states; unknown/null states are excluded when filtering."
+            },
+            {
+              "parameter": "lifecycle_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Actual stored statuses present in this scoped projection; metadata lists valid values."
+            },
+            {
+              "parameter": "freshness_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Only signal/requirement or evaluation rules have freshness. Null/undefined freshness is excluded."
+            },
+            {
+              "parameter": "eligible",
+              "applies_to": "Signal/requirement edges before traversal",
+              "interpretation": "Signal freshness, requirement version, edge validity/lifecycle and rejection state apply together; unknown eligibility is excluded."
+            }
+          ],
+          "limits": {
+            "default_depth": 1,
+            "maximum_depth": 3,
+            "default_max_nodes": 60,
+            "maximum_nodes": 200,
+            "default_max_edges": 120,
+            "maximum_edges": 400,
+            "account_collection_budget": 1000,
+            "stored_edge_scan_budget": 10000,
+            "evidence_budget": 10000
+          },
+          "scope_node_count": 45,
+          "scope_edge_count": 89,
+          "counts_are": "exact_within_permitted_account_projection",
+          "scope_note": "Fixed account allowlist, not global traversal. Related companies are public summary leaves. Shared products, categories and evidence never recruit other accounts or their private records. Only the root-connected permitted projection is inspectable. Local MVP: no production authentication or tenant authorization.",
+          "temporal_note": "Observed edge first_seen and applicable entity event dates are cut off at as_of. Ended relationships remain historical. Stored evaluation headers remain visible with their relative cutoff classification. Identity, lifecycle and catalogue knowledge are latest stored values, not a historical graph snapshot.",
+          "confidence_note": "Heuristic evidence weights, not calibrated probabilities. Unknown confidence remains null.",
+          "unsupported_relationship_count": 0
+        }
+      }
+    },
+    "evidence_inspection": {
+      "path": "/api/companies/1/evidence",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z",
+        "evidence_id": 257
+      },
+      "response": {
+        "company_id": 1,
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "evidence": {
+          "items": [
+            {
+              "id": 257,
+              "entity_id": 242,
+              "entity_kind": "sessions",
+              "source": {
+                "id": 2,
+                "name": "Synthetic website export",
+                "kind": "synthetic",
+                "status": "available",
+                "reliability": 0.85,
+                "purpose": "Hackathon customer intelligence demonstration"
+              },
+              "attribute_name": "record",
+              "value": null,
+              "explanation": null,
+              "redacted": true,
+              "confidence": 0.95,
+              "verification_status": "synthetic",
+              "observed_at": "2026-11-26T17:18:29Z",
+              "first_seen": "2026-11-26T17:18:29Z",
+              "last_seen": "2026-11-26T17:18:29Z",
+              "age_days": 1.48,
+              "freshness_status": "age_only_no_generic_expiry_policy",
+              "contexts": [
+                "account_entity",
+                "stored_relationship"
+              ]
+            }
+          ],
+          "total": 1,
+          "page": 1,
+          "page_size": 20,
+          "total_pages": 1
+        },
+        "interpretation": "Evidence is bounded by explicit account provenance links, including cited peer evidence. Non-allowlisted observation values/text are redacted. Generic evidence age is descriptive, not a verification claim."
+      }
+    },
+    "metadata": {
+      "path": "/api/companies/1/graph/metadata",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z"
+      },
+      "response": {
+        "company_id": "1",
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "root_node_id": "entity:1",
+        "metadata": {
+          "graph_type": "MultiDiGraph",
+          "node_types": [
+            {
+              "entity_kind": "companies",
+              "label": "Company",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "company_records",
+              "label": "Source identity record",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "contacts",
+              "label": "Business contact (minimal)",
+              "available_count": 1
+            },
+            {
+              "entity_kind": "locations",
+              "label": "Business location",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "orders",
+              "label": "Order",
+              "available_count": 3
+            },
+            {
+              "entity_kind": "sessions",
+              "label": "Browsing session (minimal)",
+              "available_count": 4
+            },
+            {
+              "entity_kind": "activity_events",
+              "label": "Observed activity",
+              "available_count": 12
+            },
+            {
+              "entity_kind": "business_signals",
+              "label": "Business signal / project",
+              "available_count": 2
+            },
+            {
+              "entity_kind": "project_requirements",
+              "label": "Extracted project requirement",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "company_capabilities",
+              "label": "Company capability",
+              "available_count": 0
+            },
+            {
+              "entity_kind": "products",
+              "label": "Product",
+              "available_count": 5
+            },
+            {
+              "entity_kind": "product_categories",
+              "label": "Product category",
+              "available_count": 5
+            }
+          ],
+          "relationship_types": [
+            {
+              "relationship_type": "COMPANY_HAS_RECORD",
+              "label": "Has source record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored canonical/source link; not a fresh identity decision."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CONTACT",
+              "label": "Has business contact",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 1,
+              "interpretation": "Minimal contact node; no email, phone or personal name."
+            },
+            {
+              "relationship_type": "COMPANY_LOCATED_AT",
+              "label": "Located at",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Stored source-attributed business location."
+            },
+            {
+              "relationship_type": "COMPANY_PLACED_ORDER",
+              "label": "Placed order",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored order attribution; order status remains separate from completion."
+            },
+            {
+              "relationship_type": "CUSTOMER_OF",
+              "label": "Customer of",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 3,
+              "interpretation": "Stored directed commercial relationship; parallel order provenance remains distinct."
+            },
+            {
+              "relationship_type": "ORDER_CONTAINS_PRODUCT",
+              "label": "Order contains product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 6,
+              "interpretation": "Stored order/product relationship."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SESSION",
+              "label": "Has browsing session",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 4,
+              "interpretation": "Observed session; no private device/network data."
+            },
+            {
+              "relationship_type": "SESSION_HAS_EVENT",
+              "label": "Session contains event",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed event within a scoped session."
+            },
+            {
+              "relationship_type": "COMPANY_INTERESTED_IN_PRODUCT",
+              "label": "Observed product engagement",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 12,
+              "interpretation": "Observed engagement, not guaranteed buying intent."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_SIGNAL",
+              "label": "Has business signal",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 2,
+              "interpretation": "Observation of a signal; freshness and eligibility are independent."
+            },
+            {
+              "relationship_type": "COMPANY_ASSOCIATED_WITH_PROJECT",
+              "label": "Associated with project",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Explicit stored project association under the existing account policy."
+            },
+            {
+              "relationship_type": "IDENTITY_CANDIDATE",
+              "label": "Identity match candidate",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 10,
+              "interpretation": "Stored identity inference; rejected/uncertain candidates are not aliases."
+            },
+            {
+              "relationship_type": "SIGNAL_HAS_REQUIREMENT",
+              "label": "Has extracted requirement",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored deterministic extraction, not a confirmed specification."
+            },
+            {
+              "relationship_type": "REQUIREMENT_MATCHES_PRODUCT",
+              "label": "Requirement matches product category",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Stored category match; confirm technical suitability, quantity and budget."
+            },
+            {
+              "relationship_type": "COMPANY_HAS_CAPABILITY",
+              "label": "Has capability record",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored capability observation; denied/conflicting states remain visible."
+            },
+            {
+              "relationship_type": "OFFERS_PRODUCT",
+              "label": "Offers product",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored catalogue ownership; not historical recommendation supplier attribution."
+            },
+            {
+              "relationship_type": "PRODUCT_IN_CATEGORY",
+              "label": "Product in category",
+              "relationship_nature": "observed",
+              "origin": "stored_graph_edge",
+              "available_count": 5,
+              "interpretation": "Persisted category relationship, including its recorded lifecycle."
+            },
+            {
+              "relationship_type": "SUGGESTED_CUSTOMER",
+              "label": "Suggested customer",
+              "relationship_nature": "inferred",
+              "origin": "stored_graph_edge",
+              "available_count": 0,
+              "interpretation": "Stored Pathfinder suggestion; never an observed CUSTOMER_OF relationship."
+            },
+            {
+              "relationship_type": "STORED_OPPORTUNITY",
+              "label": "Stored product opportunity",
+              "relationship_nature": "inferred",
+              "origin": "stored_opportunity_projection",
+              "available_count": 5,
+              "interpretation": "Projection of an existing legacy opportunity row; supplier unattributed; score is not a probability."
+            },
+            {
+              "relationship_type": "ACTIVITY_REFERENCES_PRODUCT",
+              "label": "Activity references product",
+              "relationship_nature": "structural",
+              "origin": "foreign_key_projection",
+              "available_count": 12,
+              "interpretation": "Projection of activity_events.product_id; no invented confidence or relationship evidence."
+            }
+          ],
+          "confidence_states": [
+            "verified",
+            "probable",
+            "uncertain",
+            "rejected"
+          ],
+          "lifecycle_states": [
+            "active",
+            "inferred",
+            "superseded"
+          ],
+          "freshness_states": [
+            "active",
+            "conflicting",
+            "expired",
+            "stale",
+            "completed",
+            "not_yet_observed",
+            "at_evaluation_cutoff",
+            "historical_evaluation",
+            "future_evaluation",
+            "inactive"
+          ],
+          "filters": [
+            {
+              "parameter": "node_types",
+              "applies_to": "Nodes before traversal",
+              "interpretation": "Only allowed kinds can connect paths; the focal company is always retained."
+            },
+            {
+              "parameter": "relationship_types",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact persisted or explicitly documented projection types; repeated parameters form a union."
+            },
+            {
+              "parameter": "relationship_natures",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Observed, inferred or structural semantics; does not overwrite stored relationship_kind."
+            },
+            {
+              "parameter": "min_confidence",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Unknown weights are excluded when a threshold is supplied, even if zero. No unknown weight is assigned zero."
+            },
+            {
+              "parameter": "confidence_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Exact stored states; unknown/null states are excluded when filtering."
+            },
+            {
+              "parameter": "lifecycle_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Actual stored statuses present in this scoped projection; metadata lists valid values."
+            },
+            {
+              "parameter": "freshness_states",
+              "applies_to": "Edges before traversal",
+              "interpretation": "Only signal/requirement or evaluation rules have freshness. Null/undefined freshness is excluded."
+            },
+            {
+              "parameter": "eligible",
+              "applies_to": "Signal/requirement edges before traversal",
+              "interpretation": "Signal freshness, requirement version, edge validity/lifecycle and rejection state apply together; unknown eligibility is excluded."
+            }
+          ],
+          "limits": {
+            "default_depth": 1,
+            "maximum_depth": 3,
+            "default_max_nodes": 60,
+            "maximum_nodes": 200,
+            "default_max_edges": 120,
+            "maximum_edges": 400,
+            "account_collection_budget": 1000,
+            "stored_edge_scan_budget": 10000,
+            "evidence_budget": 10000
+          },
+          "scope_node_count": 45,
+          "scope_edge_count": 89,
+          "counts_are": "exact_within_permitted_account_projection",
+          "scope_note": "Fixed account allowlist, not global traversal. Related companies are public summary leaves. Shared products, categories and evidence never recruit other accounts or their private records. Only the root-connected permitted projection is inspectable. Local MVP: no production authentication or tenant authorization.",
+          "temporal_note": "Observed edge first_seen and applicable entity event dates are cut off at as_of. Ended relationships remain historical. Stored evaluation headers remain visible with their relative cutoff classification. Identity, lifecycle and catalogue knowledge are latest stored values, not a historical graph snapshot.",
+          "confidence_note": "Heuristic evidence weights, not calibrated probabilities. Unknown confidence remains null.",
+          "unsupported_relationship_count": 0
+        }
+      }
+    },
+    "suggested_customer_unavailable_evidence": {
+      "path": "/api/companies/677/graph/edges/edge:3306",
+      "query": {
+        "as_of": "2026-11-28T04:55:56Z"
+      },
+      "response": {
+        "company_id": "677",
+        "as_of": "2026-11-28T04:55:56Z",
+        "reference_mode": "explicit",
+        "identity_semantics": "Latest stored canonical identity; as_of is an event-time cutoff, not a historical identity snapshot.",
+        "temporal_semantics": "Event dates are filtered at as_of. Profile fields, lifecycle states and knowledge are the latest stored values; this is not an as-known-then reconstruction.",
+        "edge": {
+          "id": "edge:3306",
+          "source": "entity:677",
+          "target": "entity:89",
+          "relationship_type": "SUGGESTED_CUSTOMER",
+          "directed": true,
+          "relationship_kind": "suggested",
+          "relationship_nature": "inferred",
+          "origin": "stored_graph_edge",
+          "confidence": 0.3305,
+          "confidence_status": "uncertain",
+          "status": "active",
+          "first_seen": "2026-11-26T00:00:00Z",
+          "last_seen": "2026-11-26T00:00:00Z",
+          "valid_to": null,
+          "temporal_state": "applicable",
+          "freshness": null,
+          "freshness_status": "historical_evaluation",
+          "eligible": null,
+          "requirement_version_active": null,
+          "explanation": null,
+          "evidence_ids": [],
+          "unavailable_evidence_count": 1,
+          "evidence_note": "Some stored evidence is unavailable in this account/reference provenance scope.",
+          "evidence_source": null,
+          "recommendation": {
+            "id": "721",
+            "evaluation_id": "1",
+            "score": 96.02,
+            "rank": 1,
+            "as_of": "2026-11-26T00:00:00Z",
+            "recorded_at": "2026-11-27T07:28:08Z",
+            "supplier_scope": null
+          }
+        }
+      }
+    }
+  }
+}

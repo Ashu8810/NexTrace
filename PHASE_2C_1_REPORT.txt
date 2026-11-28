@@ -1,0 +1,348 @@
+NEXTRACE — PHASE 2C.1: KNOWLEDGE GRAPH BACKEND
+Verified 2026-11-28 (Asia/Calcutta). Backend milestone only.
+
+1. EXISTING IMPLEMENTATION INSPECTED
+Inspected README.txt, PATHFINDER_GUIDE.txt, data_dictionary.txt, schema.sql,
+queries.sql, erd.mmd, the Phase 1.5/2A/2B reports, the Account Intelligence API
+contract and Phase 2B preservation inventory. Inspected original graph/models,
+analytics, identity, provenance, projects, freshness, temporal, Pathfinder and DB
+modules; backend routes/schemas/services/tests; the frontend account workspace,
+evidence inspector/context and account request hook. Actual SQLite kinds,
+relationship/confidence/lifecycle groups and representative account graphs were
+queried read-only before implementation. No frontend interface was added.
+
+2. BASELINE
+Initial Git status contained only pre-existing unrelated untracked reports,
+backups and the existing refinement artifact. These were preserved.
+Backend: 165 passed, one existing Starlette/HTTPX deprecation warning (46.44 s).
+Frontend lint and strict TypeScript/Vite build passed before changes.
+SQLite integrity_check=ok, foreign_key_check returned no rows, version=3.
+All 31 files were fingerprinted against the Phase 2B inventory before editing.
+The authoritative SQLite SHA-256 matched the provided value.
+
+3. ORIGINAL GRAPH ARCHITECTURE AND SAFE REUSE
+nextrace.graph.build_graph constructs a NetworkX MultiDiGraph. Nodes use actual
+entities.id integer keys. GraphEdge source/target IDs determine direction, and
+GraphEdge.id keys retain parallel evidence-backed relationships. It is read-only,
+but loads every entity, applies global relationship projection and filters out
+some rejected/ineligible historical relations. neighborhood calls that builder
+then follows unbounded descendants; sales_route_graph also starts globally.
+Those functions are unsuitable as a privacy/boundedness boundary for these APIs.
+The thin adapter therefore reuses the actual ORM models, stored edge identities,
+direction and keys, NetworkX type, AccountContext provenance and signal_state
+policy, without calling a global builder or inventing a replacement graph engine.
+Original materialize/review/identity/provenance/project/ranking/Pathfinder mutators
+and db.connect (which can migrate/change journal mode) are never invoked.
+
+4. IMPLEMENTED ROUTES
+All are GET-only under /api/companies/{company_id}/graph:
+  empty suffix                         GraphResponse
+  /nodes/{node_id}/neighbors            GraphResponse
+  /nodes/{node_id}                      NodeResponse
+  /edges/{edge_id}                      EdgeResponse
+  /metadata                            MetadataResponse
+The routes share the existing Phase 2A AccountContext/reference dependency and
+existing request sessions/SQLAlchemy error handler. No new application or graph
+database was introduced. The original API version/health contract is unchanged.
+
+5. CREATED/MODIFIED FILES
+Created:
+  backend/app/routes/knowledge_graph.py
+  backend/app/schemas/knowledge_graph.py
+  backend/app/services/graph_projection.py
+  backend/app/services/graph_nodes.py
+  backend/app/services/graph_semantics.py
+  backend/app/services/graph_service.py
+  backend/scripts/export_graph_contract.py
+  backend/scripts/verify_graph_live.py
+  backend/tests/test_knowledge_graph.py
+  docs/KNOWLEDGE_GRAPH_API.md
+  docs/KNOWLEDGE_GRAPH_SCHEMAS.json
+  docs/knowledge_graph_examples.json
+  docs/KNOWLEDGE_GRAPH_VERIFICATION.json
+  docs/PHASE_2C_1_PRESERVATION.json
+  PHASE_2C_1_REPORT.txt
+Modified:
+  backend/app/main.py — register the five additive graph GET routes.
+  backend/tests/test_api.py — extend its exact OpenAPI route inventory with the
+    five new paths; all previous paths/assertions and all 165 test cases remain.
+  backend/README.md — routes, semantics, commands and verification references.
+  README.txt — current Phase 2C.1 backend and Phase 2C.2 frontend boundary.
+No frontend source, original nextrace module, dependency manifest, schema,
+migration, backup, original contract or authoritative database was changed.
+
+6. SERVER-SIDE ACCOUNT SCOPE
+The fixed allowlist starts with the focal canonical company; its original linked
+records and already-permitted unlinked non-rejected identity candidates; minimal
+contacts; applicable locations/capabilities; trusted-link orders; sessions/events;
+direct or accepted explicitly associated signals; requirements; and products
+referenced by those records, existing opportunities or the focal catalogue.
+Actual product category entities can be retained. Another canonical company's
+linked source identity is never recruited through an identity candidate.
+Direct stored CUSTOMER_OF/SUGGESTED_CUSTOMER edges can recruit a peer company,
+but only as a public-summary leaf. They never recruit its private graph.
+Shared products/categories/sources/evidence cannot discover other accounts or
+their contacts/identities/orders/sessions. Only the root-connected permitted
+projection is inspectable. Node/edge/expansion requests enforce this same scope
+independently of client filters, returned preview IDs or guessed identifiers.
+There is no production authentication or multi-tenant authorization in this MVP.
+
+7. IDENTIFIERS AND TYPED PUBLIC MODELS
+Graph node: entity:<actual registry ID>.
+Persisted edge: edge:<actual GraphEdge ID>.
+Existing opportunity projection: opportunity:<actual Opportunity ID>.
+Activity/product FK projection: activity_product:<actual ActivityEvent ID>.
+IDs, graph company_id, evidence/source/evaluation references and integer paise in
+order details are strings. This preserves values beyond JavaScript's safe integer
+limit. Repeated labels never collapse distinct entities. Existing Account
+Intelligence endpoints retain their original numeric-ID contracts.
+Pydantic models include safe node/edge summaries, a discriminated union for 12
+entity-specific detail types, evaluation/source references, filters, metadata,
+limits, truncation and validation errors. Null remains null. The generated bundle
+contains all 32 referenced public schemas and all five exact path definitions.
+No unrestricted raw row dictionaries are returned. Both FastAPI validation arrays
+and safe business-validation strings are represented in the 422 schema.
+
+8. ENTITY KINDS AND LEGEND
+Supported kinds are companies, company_records, contacts, locations, orders,
+sessions, activity_events, business_signals, project_requirements,
+company_capabilities, products and product_categories. The metadata retains these
+actual underlying kinds and human labels. Sources/evidence are safe metadata or
+inspector references, without traversal nodes. Prospect requests/recommendations
+are not exposed as standalone graph nodes. Legacy opportunity rows are not entity
+registry rows, so they are represented by existing inferred recommendation edges.
+No stars, colours, coordinates, glow, animations or importance metrics are stored
+or generated in the backend. The contract provides a future React Flow mapping.
+
+9. RELATIONSHIPS AND PROJECTIONS
+The 18 supported persisted type names retain their distinctions: COMPANY_HAS_RECORD,
+COMPANY_HAS_CONTACT, COMPANY_LOCATED_AT, COMPANY_PLACED_ORDER, CUSTOMER_OF,
+ORDER_CONTAINS_PRODUCT, COMPANY_HAS_SESSION, SESSION_HAS_EVENT,
+COMPANY_INTERESTED_IN_PRODUCT, COMPANY_HAS_SIGNAL, COMPANY_ASSOCIATED_WITH_PROJECT,
+IDENTITY_CANDIDATE, SIGNAL_HAS_REQUIREMENT, REQUIREMENT_MATCHES_PRODUCT,
+COMPANY_HAS_CAPABILITY, OFFERS_PRODUCT, PRODUCT_IN_CATEGORY and SUGGESTED_CUSTOMER.
+Seventeen of these have actual rows in the supplied dataset; the existing account
+and project logic also supports explicit COMPANY_ASSOCIATED_WITH_PROJECT links.
+STORED_OPPORTUNITY is a response-only company/product projection of an existing
+Opportunity row, retaining its score/confidence/evaluation/provenance. It does not
+generate a recommendation or infer a supplier. ACTIVITY_REFERENCES_PRODUCT is a
+structural projection of activity_events.product_id, with no invented confidence,
+confidence status, lifecycle, eligibility or relationship evidence.
+Nothing is connected solely by common industry, name similarity, category text or
+visual proximity. No reciprocal commercial edge is generated. Actual reverse or
+parallel stored edges remain independently identifiable.
+
+10. INDEPENDENT SEMANTIC DIMENSIONS
+relationship_kind preserves the original observed/suggested stored field; it is
+null for response-only projections. relationship_nature separately identifies
+observed/inferred/structural semantics. Original identity/project rule writers
+store inferred rule relationships under kind=observed; that field is preserved
+without hiding their rule-derived nature. Suggestions remain SUGGESTED_CUSTOMER,
+never CUSTOMER_OF, and never acquire verified confidence.
+Confidence state retains verified/probable/uncertain/rejected; signal/capability
+conflict is represented in its actual freshness/state dimension, not a fabricated
+graph confidence enum. Stored lifecycle and temporal validity remain separate.
+Weights are uncalibrated, scores are rankings, degree is not business importance.
+
+11. FILTERS AND ROOT CONNECTIVITY
+Validated depth=1..3, max_nodes=1..200, max_edges=1..400. Defaults are 1/60/120.
+Repeated filters support node kind, exact relationship type, relationship nature,
+minimum edge confidence, confidence state, actual scoped lifecycle state,
+supported signal/evaluation freshness state and defined eligibility.
+Unknown query parameters/unsupported values return 422, never an unrestricted
+graph. Filter values form unions within a field and intersections across fields.
+Filters apply before traversal; disconnected remnants are removed. No unfiltered
+path exceptions are smuggled into the result. The focal company is always kept,
+including when its category is excluded. Unknown confidence is excluded when a
+threshold is supplied, even zero; it is never silently assigned weight zero.
+Null freshness/eligibility/state is excluded when that field is filtered.
+Filter applicability and valid dynamic lifecycle values are exposed in metadata.
+
+12. EXPANSION, DETERMINISM AND TRUNCATION
+Neighbour traversal considers both directions while retaining original directed
+edges. BFS neighbours are ordered by actual node ID; connector and remaining
+edges use stable origin/ID ordering. Cycles are bounded and parallel edges remain
+separate. Expansion retains the focal root plus its deterministic connecting path
+to the anchor under the active filters; that path counts against limits. Incompatible
+filters or insufficient path limits return 422. No edge has a missing endpoint.
+Returned and available radius/path counts are exact. Metadata counts describe the
+full root-connected permitted projection before display filters, never the global
+database. Omitted counts, limit/depth flags, has_more and per-node can_expand make
+bounded results explicit. Unknown stored relationship types are excluded with an
+explicit unsupported_relationship_count, rather than being silently relabelled.
+No opaque continuation cursor is introduced; expand nodes/increase limits. A
+pathological parallel bundle exceeding 400 edges would need future pagination.
+
+13. REFERENCE TIME AND ELIGIBILITY
+All routes use explicit aware as_of, otherwise configured NEXTRACE_REFERENCE_TIME,
+otherwise real current UTC. Output is normalized to UTC seconds with Z and retains
+current/configured/explicit mode. The Phase 2B pinned reference can be passed to
+neighbourhoods, expansion, details and the existing evidence endpoint.
+Applicable entity events use the account cutoff. Observed edges first seen later
+are omitted; ended edges remain visible as historical with original validity and
+lifecycle values. Graph validity/evaluation comparisons use aware instants, so
+equivalent Z and +00:00 values cannot incorrectly hide a relationship.
+Signal/requirement freshness reuses signal_state. Defined edge eligibility also
+respects relationship validity/lifecycle, requirement version closure and rejection.
+A fresh signal alone cannot make an ended/inactive edge eligible. Conflicting
+signals can retain positive weight while being ineligible. Other relationship
+eligibility remains null; no generic TTL is invented.
+Stored evaluation headers retain historical/future/at-cutoff/inactive labels. A
+matching cutoff is not verified demand; legacy supplier attribution remains absent.
+Identity/profile/lifecycle/catalogue knowledge is latest stored knowledge, not an
+exact historical graph snapshot or as-known-then reconstruction. No dates change.
+
+14. EVIDENCE AND PRIVACY
+All inspectable node/edge IDs are intersected with AccountContext.evidence_rows.
+Known explicit capability/requirement evidence is included when permitted, as
+well as evidence directly owned by a node. Every offered ID in the RoboTech and
+supplier test graphs is verified against the unchanged company/evidence endpoint
+at the same reference. Redacted evidence stays redacted.
+Unavailable references have a count and generic note, without revealing IDs,
+inventing evidence or loosening policy. Existing Pathfinder suggestion evidence
+falls outside the current account provenance policy; the graph preserves the
+suggestion with its safe evaluation reference and marks evidence unavailable.
+Edge explanations reuse the Phase 2A public attribute/kind allowlist. Contact and
+session explanations are withheld. Raw contact names/email/phone, source raw
+payloads/reference credentials, session device/IP/user-agent and unrestricted
+activity JSON are absent. Explicit peer evidence remains bounded by the existing
+policy and never grants graph traversal to that peer's private entities.
+
+15. RELIABILITY AND WORK BOUNDS
+Projection is request-local, with bulk-loaded public node/source/evidence data,
+not per-node SQL hydration. Tests assert fewer than 100 statements for the complete
+RoboTech projection, SELECT/PRAGMA-only SQL, request connection closure and concurrent
+scope/reference isolation. Existing NullPool/read-only guards remain unchanged.
+Per-account collection budget=1,000, relevant stored-edge budget=10,000 and
+evidence/reference budget=10,000. Excess returns an explicit safe 503 rather than
+an unbounded global graph or misleading partial scope. There is no persistent
+graph cache. Original account materialization within these guards suits the MVP;
+larger datasets need SQL batching/pagination, not a new database.
+
+16. FINAL BACKEND TESTS
+253 passed, 0 failed, 99.61 seconds. All 165 original cases remain plus 88 graph
+cases. One pre-existing Starlette/HTTPX deprecation warning remains.
+Coverage includes roots/IDs/endpoints, exact stored SQL relationships, direction,
+parallel/reverse edges, cycles, isolated companies, deterministic fixed references,
+default/absolute bounds, dense 200-node/400-edge fixtures, connectivity/truncation,
+all filters and unknown weights, stable expansion, actual product/project matches,
+observed/inferred/suggested distinctions, conflicts and lifecycle, date offsets,
+historical/future evaluations, all offered evidence references, redaction/private
+canaries, guessed/shared-entity traversal, large IDs, read-only mutation guards,
+connection closure, concurrency, database failure and work-budget errors.
+Exceptional fixtures use isolated temporary SQLite copies only.
+Development fixes included aware timestamp comparison, ended/inactive signal-edge
+eligibility and additive route-inventory expectations. No protected module changed.
+
+17. FRONTEND AND ORIGINAL-CONTRACT REGRESSIONS
+Final npm.cmd run lint: passed.
+Final npm.cmd run build: passed, strict TypeScript/Vite, 2.22 seconds.
+Existing npm.cmd run test:api: 19 passed, 0 failed.
+Existing npm.cmd run test:browser: 30 Chromium tests passed, 0 failed (2.7 min).
+No frontend source/test/dependency files were changed. Original search, listings,
+account tabs, evidence inspection, reference pinning and connection behavior survive.
+All pre-existing OpenAPI paths and component schemas were compared with the saved
+Phase 2B OpenAPI snapshot and match exactly; graph definitions are additive.
+No new graph frontend or graph screenshots are claimed.
+
+18. LIVE API VERIFICATION
+The real non-reloading FastAPI backend and real Vite frontend were started.
+All 28 existing companies passed:
+  196 Account Intelligence checks (seven endpoints each).
+  168 graph checks (default graph, maximum graph, metadata, root node details,
+    root expansion and representative edge details for each account).
+Public models, exact reference/company context, root presence, unique nodes and
+valid edge endpoints were checked. Swagger/OpenAPI were exercised by tests and
+the live exporter. All verification requests were GETs.
+backend/scripts/verify_graph_live.py reproduces the live checks/measurements.
+
+19. MEASURED PERFORMANCE AND PAYLOADS
+Five sequential local HTTP requests per configuration, with each company's brief
+reference pinned, warm server/SQLite caches, no persistent graph cache. These are
+observations on this workspace, not production throughput or user-load benchmarks.
+
+Company 1 — RoboTech Industries Pvt Ltd:
+  Default: median 92.99 ms, 52,932 bytes, 21 nodes / 42 edges.
+  Maximum settings: median 90.57 ms, 100,037 bytes, 45 nodes / 89 edges.
+Company 13 — Torquevale Components Pvt Ltd:
+  Default: median 101.33 ms, 59,527 bytes, 21 nodes / 51 edges.
+  Maximum settings: median 150.58 ms, 84,379 bytes, 36 nodes / 78 edges.
+Company 677 — Synthetic NexTrace Component Supply:
+  Default: median 115.77 ms, 120,564 bytes, 39 nodes / 115 edges.
+  Maximum settings: median 111.63 ms, 129,803 bytes, 48 nodes / 124 edges.
+Default graphs indicate additional depth availability; maximum settings exhaust
+these permitted projections. The actual dataset does not fill absolute caps;
+isolated dense fixtures separately verify the 200/400 caps.
+The final observed range was 72.80–351.59 ms. An earlier development observation
+reached 1,965.06 ms; prior observations are retained in the verification JSON.
+Local timing varies and is not an SLA. Complete runs, sizes and truncation are in
+docs/KNOWLEDGE_GRAPH_VERIFICATION.json.
+
+20. CONTRACT AND REAL EXAMPLES
+docs/KNOWLEDGE_GRAPH_API.md documents architecture, five paths, exact identifier
+namespaces, 12 entity kinds, 18 persisted and two projected relationship types,
+independent legend dimensions, scope, filters, bounds/truncation, evidence,
+time semantics, nullable fields, errors and future React Flow mapping.
+docs/KNOWLEDGE_GRAPH_SCHEMAS.json captures all 32 referenced public schemas.
+docs/knowledge_graph_examples.json and the contract appendix contain eight full
+real HTTP responses: company graph, expansion, node details, relationship details,
+filtered graph, redacted evidence, metadata and a stored supplier suggestion with
+unavailable evidence. The live exporter used the brief's effective reference,
+not a hardcoded demonstration timestamp. It issues GETs and writes documentation
+only; no example records were fabricated or inserted into the authoritative DB.
+RoboTech demonstrates conflicts, requirements, legacy opportunities, parallel
+provenance and unresolved candidates. Company 677 demonstrates observed customers
+alongside 30 actual stored suggestions, with uncertainty and unavailable evidence.
+
+21. DATABASE AND PROTECTED-FILE VERIFICATION
+Authoritative data/nextrace.sqlite SHA-256 before and after:
+2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+All 31 inventory files remain byte-for-byte unchanged. SQLite integrity_check=ok;
+foreign_key_check has no violations; schema user_version=3. The durable before/
+after hashes are in docs/PHASE_2C_1_PRESERVATION.json. This includes original
+intelligence modules, schema/migrations, backups, synthetic input, Pathfinder
+example and original protected documentation/query files. Existing unrelated
+untracked work was preserved. No records, graph edges, evidence or evaluations
+were created/updated in the authoritative database.
+
+22. REMAINING LIMITS AND PHASE 2C.2 READINESS
+READY for a separately scoped constellation frontend. Metadata supplies semantic
+labels/filters rather than backend styling. Stable IDs support React Flow merges;
+existing evidence URLs and reference semantics support the shared inspector.
+The current inspector accepts numeric IDs, so Phase 2C.2 should safely adapt
+decimal evidence strings (or extend its prop type); unsafe numbers must not round.
+No opaque continuation cursor is needed by supplied graphs. Pathological parallel
+bundles over 400 edges need a future pagination extension. Oversized account scopes
+fail explicitly at work budgets. Production-scale load, production hosting,
+authentication/tenant authorization and large-data SQL batching remain outside scope.
+Pathfinder evidence access must not be silently widened in the frontend. Historical
+identity reconstruction, graph mutation/review, recommendation generation,
+Trajectory, Territory, Lead Discovery, new Pathfinder evaluation, LLMs and external
+ingestion were not implemented. No existing backend defect blocked this milestone.
+
+23. EXACT RUN AND VERIFICATION COMMANDS
+Terminal 1, from repository root:
+  cd backend
+  ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Append --reload for normal backend development.
+Terminal 2, from repository root:
+  cd frontend
+  npm.cmd run dev
+Frontend: http://localhost:5173
+API: http://127.0.0.1:8000/api
+Swagger: http://127.0.0.1:8000/docs
+Example: http://127.0.0.1:8000/api/companies/1/graph
+
+From repository root:
+  .\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+  .\.venv\Scripts\python.exe backend/scripts/export_graph_contract.py
+  .\.venv\Scripts\python.exe backend/scripts/verify_graph_live.py
+The two scripts require the real backend running and perform GETs only.
+From frontend/:
+  npm.cmd run lint
+  npm.cmd run build
+  npm.cmd run test:api
+  npm.cmd run test:browser
+API integration requires both local servers; Playwright starts/reuses the existing
+apps. Existing dependency versions and configuration variables remain unchanged.
+Task-owned verification servers are stopped after final verification.

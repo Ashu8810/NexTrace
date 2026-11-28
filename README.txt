@@ -1,5 +1,12 @@
 NexTrace — Industrial Opportunity Intelligence, database version 3
 
+Phase 2C.1 adds the read-only Knowledge Graph backend: company-centred graph,
+scoped node expansion, node/relationship inspection and metadata/legend APIs.
+docs/KNOWLEDGE_GRAPH_API.md is the Phase 2C.2 integration contract, with real
+HTTP examples, exact schemas, scope, filter, evidence and temporal semantics.
+PHASE_2C_1_REPORT.txt records validation, measured performance and preservation.
+The constellation graph frontend remains a subsequent milestone.
+
 Phase 2B implements the complete Account Intelligence frontend on the existing
 Phase 2A read-only APIs. Open /accounts/:companyId to explore Brief, Purchases,
 Activity, Business Signals, Identity, Opportunities and Evidence. Reference times,
@@ -7,7 +14,8 @@ section selection and independent pagination are URL-backed. Existing directory,
 search, contacts, locations, connection monitoring and placeholders remain.
 docs/ACCOUNT_INTELLIGENCE_API.md remains the authoritative backend contract.
 PHASE_2B_REPORT.txt records implementation, validation and preservation results.
-Interactive graph exploration remains outside this milestone.
+The interactive graph frontend remains a subsequent milestone; the graph APIs
+are available in Phase 2C.1 without changing the Phase 2B interface.
 
 Application: frontend/ contains the React/Vite workspace and backend/
 contains the read-only FastAPI adapter. See their README.md files for installation,
@@ -85,7 +93,7 @@ Ingestion and graph freshness
 
 Use nextrace.ingest.ingest_batch(engine, source_id, table, payloads, as_of=None, policy=None). Supported tables are company_records, orders, sessions, activity_events and business_signals. Payload keys follow models.py. A source external_key identifies records, orders, sessions and signals. Events use session_id plus external_key. A new order payload must include items with product_id, line_number, quantity, unit_price_paise, discount_paise and subtotal_paise. Header and lines commit together. A replay reuses existing IDs and creates no duplicate order or activity. A conflicting replay of an immutable order/event fails for explicit reconciliation. Source account records and signals can change with an audit log. Older observations are rejected for explicit historical reconciliation. Batches roll back atomically and failed run status survives. WAL and a 20-second busy timeout support modest concurrent local access.
 
-The importer resolves new raw company records and refreshes relationships for affected entities. Session changes refresh event-interest edges. Pass as_of to ingest_batch to refresh recommendations within the same successful transaction. Existing callers may continue importing without an automatic recommendation refresh, then call refresh_opportunities explicitly. set_source_status(session, source_id, status, as_of, policy=None) changes availability and refreshes the derived recommendations. Build the NetworkX projection on demand with build_graph(session), or update the application's cached graph from changed graph_edges. Incremental persistent updates do not require rebuilding the database. The demo uses a full in-memory projection per graph request, appropriate for this dataset. Matching scans linked records and should use candidate blocking at larger scales.
+The importer resolves new raw company records and refreshes relationships for affected entities. Session changes refresh event-interest edges. Pass as_of to ingest_batch to refresh recommendations within the same successful transaction. Existing callers may continue importing without an automatic recommendation refresh, then call refresh_opportunities explicitly. set_source_status(session, source_id, status, as_of, policy=None) changes availability and refreshes the derived recommendations. Build the NetworkX projection on demand with build_graph(session), or update the application's cached graph from changed graph_edges. Incremental persistent updates do not require rebuilding the database. The original Python graph helpers use a global in-memory projection. Phase 2C.1 HTTP graph requests use the scoped, bounded adapter documented in docs/KNOWLEDGE_GRAPH_API.md. Matching scans linked records and should use candidate blocking at larger scales.
 
     from sqlalchemy.orm import Session
     from nextrace.db import connect
