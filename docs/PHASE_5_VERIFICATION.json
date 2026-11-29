@@ -1,0 +1,285 @@
+{
+  "captured_at": "2026-11-29T05:36:28.811821+00:00",
+  "runs": [
+    {
+      "command": "python -m pytest backend/tests -q",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/backend.log",
+      "log_sha256": "78b296f56f23dc6383fb6c16c39f0977b8b8575b18b0315c4c7ed6ca6da55a98",
+      "tail": [
+        "........................................................................ [ 69%]",
+        "........................................................................ [ 86%]",
+        ".........................................................                [100%]",
+        "============================== warnings summary ===============================",
+        ".venv\\Lib\\site-packages\\fastapi\\testclient.py:1",
+        "  D:\\Users\\Jasvitha\\BMSIT\\3rd_Sem\\codered\\nextrace\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "    from starlette.testclient import TestClient as TestClient  # noqa",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "417 passed, 1 warning in 945.37s (0:15:45)"
+      ]
+    },
+    {
+      "command": "npm run test:api",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/existing-api.log",
+      "log_sha256": "3e67223583fd23b8c7189277b9092f10179118cfebbbd5bca8592430acd8832d",
+      "tail": [
+        "\u2714 historical references retain future recordings and empty timelines without creating forecasts (408.965ms)",
+        "\u2714 all five trajectory clients verify all 28 accounts with actual shared-pin responses (33204.6695ms)",
+        "\u2139 tests 42",
+        "\u2139 suites 0",
+        "\u2139 pass 42",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 46155.6447"
+      ]
+    },
+    {
+      "command": "node --test scripts/territory.integration.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/territory-api.log",
+      "log_sha256": "294aa7c11b1dbc5fd78ee1c0258a2aed55f7f6de1faee3930a4dd59c10a2747b",
+      "tail": [
+        "\u2714 restricted map is explicit local-only response and is absent from default server (1035.5284ms)",
+        "\u2714 territory remains GET-only (9.411ms)",
+        "\u2139 tests 10",
+        "\u2139 suites 0",
+        "\u2139 pass 10",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 21935.287"
+      ]
+    },
+    {
+      "command": "node --test scripts/leads.integration.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/leads-api.log",
+      "log_sha256": "ba1abd079ec25b0bff1bc788d7e49a0d311f81fc107ecd5a2e0c42e43525c4a7",
+      "tail": [
+        "\u2714 out-of-catalogue and unsafe inputs fail explicitly (260.1945ms)",
+        "\u2714 GET-only API preserves exact money and string identities (542.3959ms)",
+        "\u2139 tests 10",
+        "\u2139 suites 0",
+        "\u2139 pass 10",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 4670.5284"
+      ]
+    },
+    {
+      "command": "python -m pytest enhancement/tests -q",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/tooling.log",
+      "log_sha256": "4815a3cafed69ccde978b10a7422ebf21bfc259393b96d250bdf63430eeddbf8",
+      "tail": [
+        "............                                                             [100%]",
+        "12 passed in 11.34s"
+      ]
+    },
+    {
+      "command": "npx playwright test",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/existing-browser.log",
+      "log_sha256": "b6f61565ec499c560f5e78f3e5fa99f9b433b0dcd26082dd469c26c7965523d1",
+      "tail": [
+        "  ok 62 tests\\browser\\workspace.spec.ts:186:1 \u203a all planned modules support direct navigation and refresh (1.7s)",
+        "  ok 63 tests\\browser\\workspace.spec.ts:207:1 \u203a implemented territory and trajectory pages support navigation, refresh and actual account drill-down (8.6s)",
+        "  ok 64 tests\\browser\\workspace.spec.ts:264:1 \u203a automatic polling detects disconnection, database failure and recovery (984ms)",
+        "  ok 65 tests\\browser\\workspace.spec.ts:306:1 \u203a manual refresh cannot overlap an in-flight health request (969ms)",
+        "  ok 66 tests\\browser\\workspace.spec.ts:332:1 \u203a a delayed old search cannot replace the current results (1.2s)",
+        "  ok 67 tests\\browser\\workspace.spec.ts:370:1 \u203a mobile navigation, keyboard search and profile content remain usable (3.0s)",
+        "  ok 68 tests\\browser\\workspace.spec.ts:410:1 \u203a an incomplete directory sample never labels a future workspace fully synthetic (1.3s)",
+        "  ok 69 tests\\browser\\workspace.spec.ts:434:1 \u203a a stalled health request times out and reports disconnection (15.9s)",
+        "",
+        "  69 passed (7.4m)"
+      ]
+    },
+    {
+      "command": "npx playwright test --config playwright.territory.config.ts",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/territory-browser.log",
+      "log_sha256": "02e71b5c16b796a4e01d31de44d978c22c993ebb812c4679be5eada5dd646a97",
+      "tail": [
+        "  ok  7 tests\\territory\\territory.spec.ts:76:1 \u203a disabled local map never substitutes a boundary (7.3s)",
+        "  ok  8 tests\\territory\\territory.spec.ts:84:1 \u203a rapid supplier changes ignore late aggregate responses (11.6s)",
+        "  ok  9 tests\\territory\\territory.spec.ts:100:1 \u203a reference changes propagate to aggregates and account links (8.9s)",
+        "  ok 10 tests\\territory\\territory.spec.ts:108:1 \u203a account mini-map shows actual location types and links to the atlas (3.9s)",
+        "  ok 11 tests\\territory\\territory.spec.ts:117:1 \u203a constellation/geographic switching retains the existing graph viewport and inspector (10.2s)",
+        "  ok 12 tests\\territory\\territory.spec.ts:131:1 \u203a trajectory geographic observations reuse scoped evidence inspection (4.4s)",
+        "  ok 13 tests\\territory\\territory.spec.ts:143:1 \u203a standalone trajectory entry searches and reuses the existing account workspace (875ms)",
+        "  ok 14 tests\\territory\\territory.spec.ts:153:1 \u203a mobile atlas and geographic views fit the viewport (11.4s)",
+        "",
+        "  14 passed (2.0m)"
+      ]
+    },
+    {
+      "command": "npx playwright test --config playwright.leads.config.ts",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/leads-browser.log",
+      "log_sha256": "68a1188b096d4f20bf16b7743c14a27e30338c6b229088dedb3dcd77c8db66a4",
+      "tail": [
+        "  ok  4 tests\\leads\\leads.spec.ts:43:1 \u203a geographic industry filters and empty searches are truthful (6.1s)",
+        "  ok  5 tests\\leads\\leads.spec.ts:55:1 \u203a selected lead explains inferred requirements and opens existing scoped evidence (3.8s)",
+        "  ok  6 tests\\leads\\leads.spec.ts:68:1 \u203a overlapping relationships and insufficient support are clearly distinguished (4.0s)",
+        "  ok  7 tests\\leads\\leads.spec.ts:79:1 \u203a pagination sorting and account territory links preserve scope and reference (5.6s)",
+        "  ok  8 tests\\leads\\leads.spec.ts:96:1 \u203a historical reference changes remove future observations and selected detail (3.6s)",
+        "  ok  9 tests\\leads\\leads.spec.ts:105:1 \u203a rapid supplier changes cannot display a late prior response (5.8s)",
+        "  ok 10 tests\\leads\\leads.spec.ts:121:1 \u203a request failures retry with real data and supplier changes dismiss old evidence (8.6s)",
+        "  ok 11 tests\\leads\\leads.spec.ts:139:1 \u203a mobile discovery and selected inspection fit the viewport (6.0s)",
+        "",
+        "  11 passed (59.6s)"
+      ]
+    },
+    {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/lint.log",
+      "log_sha256": "601f9e3ca7e712ad7113a0ab259819cc4f3e8e072b804d7f8da7206c8f10f6c0",
+      "tail": [
+        "",
+        "> nextrace-frontend@0.0.0 lint",
+        "> eslint .",
+        ""
+      ]
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/build.log",
+      "log_sha256": "50b8267be18700e912260ef1d236973884cc48cd5d03de56ed962d54bc3f50d3",
+      "tail": [
+        "    \u256d\u2500[ node_modules/react-compiler-runtime/dist/index.js:14:1 ]",
+        "    \u2502",
+        " 14 \u2502 \"use no memo\";",
+        "    \u2502 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500  ",
+        "    \u2502        \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 module level directive may not be preserved",
+        "    \u2502 ",
+        "    \u2502 Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives",
+        "\u2500\u2500\u2500\u2500\u256f",
+        "",
+        "\u2713 built in 1.27s"
+      ]
+    },
+    {
+      "command": "node scripts/generate-lead-types.mjs --check",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/types.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    },
+    {
+      "command": "node scripts/capture-phase5.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/capture.log",
+      "log_sha256": "fda81f626d6a7c2f63d182c472c9128bcf6e30157adcad0cdbaaeb22732daf14",
+      "tail": [
+        "Captured four actual Lead Discovery views, no page errors, no restricted map geometry"
+      ]
+    },
+    {
+      "command": "python backend/scripts/verify_phase5_http.py",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase5/http.log",
+      "log_sha256": "583d936ac3e45c4877fe7ac7983f8894a89db80236dc55239b19672cc7b88eb7",
+      "tail": [
+        "Supplier: 680 metrics: {'companies_considered': 109, 'relevant_companies': 89, 'relationship_only_companies': 0, 'insufficient_evidence_companies': 20, 'completed_customers': 19, 'competitor_customers': 69, 'engaged_companies': 80, 'applicable_requirement_companies': 12, 'stored_suggestion_companies': 12, 'unconfirmed_customers': 40}",
+        "Supplier: 693 metrics: {'companies_considered': 109, 'relevant_companies': 86, 'relationship_only_companies': 1, 'insufficient_evidence_companies': 22, 'completed_customers': 14, 'competitor_customers': 69, 'engaged_companies': 78, 'applicable_requirement_companies': 14, 'stored_suggestion_companies': 12, 'unconfirmed_customers': 40}",
+        "1 Fictional Demo RoboTech Industries supported ['completed_customer', 'competitor_customer', 'unconfirmed_customer', 'engagement'] events: 11 requirements: 0",
+        "13 Fictional Demo Torquevale Components supported ['completed_customer', 'competitor_customer', 'unconfirmed_customer', 'engagement', 'project_requirement'] events: 28 requirements: 4",
+        "17 Fictional Demo Skyloom Drone Systems supported ['engagement', 'project_requirement'] events: 12 requirements: 3",
+        "21 Fictional Demo Bayfield Warehouse Systems supported ['engagement', 'stored_suggestion'] events: 20 requirements: 0",
+        "29 Fictional Demo Meadow Circuit Works insufficient_evidence ['insufficient_evidence'] events: 0 requirements: 0",
+        "41 Fictional Demo Prismrail Devices supported ['completed_customer', 'unconfirmed_customer', 'engagement'] events: 11 requirements: 0",
+        "49 Fictional Demo Aerovale Systems insufficient_evidence ['insufficient_evidence'] events: 0 requirements: 0",
+        "65 Fictional Demo Servofern Robotics supported ['completed_customer', 'competitor_customer', 'engagement'] events: 1 requirements: 0"
+      ]
+    }
+  ],
+  "final_pass_counts": {
+    "backend": 417,
+    "existing_api": 42,
+    "territory_http": 10,
+    "leads_http": 10,
+    "existing_chromium": 69,
+    "territory_chromium": 14,
+    "leads_chromium": 11,
+    "dataset_tooling": 12
+  },
+  "remaining_failures": [],
+  "live_http": {
+    "original": {
+      "requests": 7,
+      "successful": 7,
+      "latency_ms": {
+        "median": 63.94,
+        "p95": 157.12,
+        "max": 370.32
+      },
+      "max_response_bytes": 67105
+    },
+    "enhanced": {
+      "requests": 28,
+      "successful": 28,
+      "latency_ms": {
+        "median": 786.74,
+        "p95": 1159.59,
+        "max": 1241.09
+      },
+      "max_response_bytes": 82659
+    }
+  },
+  "live_http_requests": 35,
+  "legacy_score_audit": {
+    "active_headers": 1725,
+    "classifications": {
+      "low": 1619,
+      "medium": 102,
+      "high": 4
+    },
+    "median": 12.28,
+    "p95": 31.8,
+    "maximum": 62.69,
+    "positive_components": {
+      "history": 1110,
+      "browsing": 1073,
+      "external": 363,
+      "peers": 1431,
+      "project": 221
+    },
+    "interpretation": "Protected fixed-weight legacy formula multiplies identity confidence without renormalizing absent/decayed components. Scores remain supplier-unattributed and do not gate Lead Discovery."
+  },
+  "screenshots": [
+    {
+      "path": "docs/phase5-screenshots/01-lead-discovery-workspace.png",
+      "sha256": "555c25d29091c1861c3cc271391c4f8432e091ab7894b2b174f5db21d8bcc6a8"
+    },
+    {
+      "path": "docs/phase5-screenshots/02-supplier-product-results.png",
+      "sha256": "877d7daca10fe00e58144abf98c4e70ccfd11fae8d747c419447435f279fc5ef"
+    },
+    {
+      "path": "docs/phase5-screenshots/03-selected-lead-reasons.png",
+      "sha256": "b01c3c462e9c3af35f3189c5985c26d81d5b4d3e512b761e2553980f05030ff0"
+    },
+    {
+      "path": "docs/phase5-screenshots/04-scoped-evidence-inspection.png",
+      "sha256": "63530976a21c723dc93f814bf5fb9bbcd3b92dbf0ef75ca7923a1fc9adaabb41"
+    }
+  ],
+  "visual_review": "All four actual enhanced-data screenshots visually reviewed. No restricted map geometry is included.",
+  "initial_failures_and_resolution": [
+    "New precision-test fixture violated the existing line-arithmetic CHECK; corrected fixture values without changing constraints.",
+    "New retry test used Retry rather than the existing Try again label; corrected the locator.",
+    "React compiler rejected JSON parse-based callback memoization; filters now follow the existing memoized-query pattern.",
+    "Contended geography/screenshot runs timed out; incomplete/failed initial runs were superseded by complete serial browser/capture runs without relaxing assertions.",
+    "First complete existing Chromium run: 68 passed, one context-teardown timeout in stalled trajectory test; superseded by complete serial rerun."
+  ],
+  "preservation_manifest": "docs/PHASE_5_PRESERVATION.json"
+}

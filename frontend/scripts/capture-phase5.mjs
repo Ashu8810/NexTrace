@@ -1,0 +1,25 @@
+import { chromium } from '@playwright/test'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+const output = fileURLToPath(new URL('../../docs/phase5-screenshots/', import.meta.url))
+await mkdir(output, { recursive: true })
+const browser = await chromium.launch()
+const page = await browser.newPage({ viewport: { width: 1600, height: 1400 }, deviceScaleFactor: 1 })
+const errors = []; page.on('pageerror', e => errors.push(e.message))
+const base = 'http://127.0.0.1:5174/leads?as_of=2026-11-28T00%3A00%3A00Z&supplier_id=677'
+await page.goto(base)
+await page.locator('.lead-result').first().waitFor()
+await page.screenshot({ path: output + '01-lead-discovery-workspace.png' })
+await page.goto(base + '&product_ids=97&product_ids=1083')
+await page.locator('.lead-result').first().waitFor()
+await page.screenshot({ path: output + '02-supplier-product-results.png' })
+await page.goto(base + '&q=Skyloom&lead=17')
+await page.getByTestId('lead-inspection').getByRole('heading', { name: 'Fictional Demo Skyloom Drone Systems' }).waitFor()
+await page.screenshot({ path: output + '03-selected-lead-reasons.png' })
+await page.getByTestId('lead-inspection').locator('.lead-evidence-list button').first().click()
+await page.getByRole('dialog').locator('.evidence-detail').first().waitFor()
+await page.screenshot({ path: output + '04-scoped-evidence-inspection.png' })
+await writeFile(output + 'capture-results.json', JSON.stringify({ viewport: { width: 1600, height: 1400 }, screenshots: 4, errors, restricted_geometry_included: false }, null, 2))
+await browser.close()
+if (errors.length) throw new Error(errors.join('\n'))
+console.log('Captured four actual Lead Discovery views, no page errors, no restricted map geometry')

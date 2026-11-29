@@ -187,7 +187,6 @@ test('all planned modules support direct navigation and refresh', async ({
   page,
 }) => {
   const modules = [
-    ['/leads', 'Lead Discovery'],
     ['/next-need', 'Next-Need Intelligence'],
     ['/pathfinder', 'Opportunity Pathfinder'],
   ]

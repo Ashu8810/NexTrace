@@ -1,0 +1,293 @@
+{
+  "captured_at": "2026-11-29T05:34:48.475126+00:00",
+  "reference": "2026-11-28T00:00:00+00:00",
+  "transport": "Actual sequential localhost HTTP; includes download/JSON and concurrent regression CPU contention, not a performance guarantee.",
+  "summary": {
+    "original": {
+      "requests": 7,
+      "successful": 7,
+      "latency_ms": {
+        "median": 63.94,
+        "p95": 157.12,
+        "max": 370.32
+      },
+      "max_response_bytes": 67105
+    },
+    "enhanced": {
+      "requests": 28,
+      "successful": 28,
+      "latency_ms": {
+        "median": 786.74,
+        "p95": 1159.59,
+        "max": 1241.09
+      },
+      "max_response_bytes": 82659
+    }
+  },
+  "requests": [
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 20118,
+      "latency_ms": 1018.0
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 2203,
+      "latency_ms": 743.69
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 80517,
+      "latency_ms": 752.28
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=680",
+      "status": 200,
+      "bytes": 19957,
+      "latency_ms": 1163.78
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=680",
+      "status": 200,
+      "bytes": 2194,
+      "latency_ms": 768.3
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=680",
+      "status": 200,
+      "bytes": 82659,
+      "latency_ms": 728.09
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=693",
+      "status": 200,
+      "bytes": 19995,
+      "latency_ms": 735.75
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=693",
+      "status": 200,
+      "bytes": 2194,
+      "latency_ms": 728.0
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=693",
+      "status": 200,
+      "bytes": 80117,
+      "latency_ms": 880.84
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/1?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 7745,
+      "latency_ms": 1241.09
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/13?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 8214,
+      "latency_ms": 1034.17
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/17?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 6001,
+      "latency_ms": 916.67
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/21?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 8259,
+      "latency_ms": 1159.59
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/29?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 4251,
+      "latency_ms": 829.79
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/41?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 7482,
+      "latency_ms": 876.0
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/49?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 3907,
+      "latency_ms": 955.26
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/65?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 5223,
+      "latency_ms": 1105.21
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&product_ids=97",
+      "status": 200,
+      "bytes": 39233,
+      "latency_ms": 743.54
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&product_ids=1083",
+      "status": 200,
+      "bytes": 51919,
+      "latency_ms": 791.0
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&product_ids=97&product_ids=1083",
+      "status": 200,
+      "bytes": 53618,
+      "latency_ms": 745.05
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&categories=Sensors",
+      "status": 200,
+      "bytes": 60311,
+      "latency_ms": 908.36
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&industry=Aerospace",
+      "status": 200,
+      "bytes": 3654,
+      "latency_ms": 819.73
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&state_id=IN-STATE-LGD-33&city_id=IN-CITY-Q1352",
+      "status": 200,
+      "bytes": 19324,
+      "latency_ms": 720.6
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&q=no-such-fictional-account",
+      "status": 200,
+      "bytes": 256,
+      "latency_ms": 782.48
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads?as_of=2020-01-01T00%3A00%3A00Z&supplier_id=677",
+      "status": 200,
+      "bytes": 256,
+      "latency_ms": 267.07
+    },
+    {
+      "dataset": "original",
+      "path": "/api/leads/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 10047,
+      "latency_ms": 370.32
+    },
+    {
+      "dataset": "original",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 2156,
+      "latency_ms": 63.78
+    },
+    {
+      "dataset": "original",
+      "path": "/api/leads?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 67105,
+      "latency_ms": 63.94
+    },
+    {
+      "dataset": "original",
+      "path": "/api/leads/13?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677&population=all",
+      "status": 200,
+      "bytes": 5542,
+      "latency_ms": 157.12
+    },
+    {
+      "dataset": "original",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 2161,
+      "latency_ms": 52.83
+    },
+    {
+      "dataset": "original",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 2161,
+      "latency_ms": 65.99
+    },
+    {
+      "dataset": "original",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 2161,
+      "latency_ms": 41.58
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 2203,
+      "latency_ms": 367.35
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 2203,
+      "latency_ms": 318.72
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/leads/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 2203,
+      "latency_ms": 294.05
+    }
+  ],
+  "legacy_score_audit": {
+    "active_headers": 1725,
+    "classifications": {
+      "low": 1619,
+      "medium": 102,
+      "high": 4
+    },
+    "median": 12.28,
+    "p95": 31.8,
+    "maximum": 62.69,
+    "positive_components": {
+      "history": 1110,
+      "browsing": 1073,
+      "external": 363,
+      "peers": 1431,
+      "project": 221
+    },
+    "interpretation": "Protected fixed-weight legacy formula multiplies identity confidence without renormalizing absent/decayed components. Scores remain supplier-unattributed and do not gate Lead Discovery."
+  }
+}

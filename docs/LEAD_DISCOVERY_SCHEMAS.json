@@ -1,0 +1,2290 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexTrace \u2014 Industrial Opportunity Intelligence",
+    "description": "Read-only company intelligence over the existing NexTrace SQLite workspace.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/leads/metadata": {
+      "get": {
+        "tags": [
+          "Lead Discovery"
+        ],
+        "summary": "Metadata",
+        "operationId": "metadata_api_leads_metadata_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "competitor_customer",
+                "engagement",
+                "project_requirement",
+                "stored_suggestion",
+                "unconfirmed_customer",
+                "insufficient_evidence"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevant",
+                "all"
+              ],
+              "type": "string",
+              "default": "relevant",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevance",
+                "name",
+                "engagement",
+                "stored_score"
+              ],
+              "type": "string",
+              "default": "relevance",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadMetadata"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/overview": {
+      "get": {
+        "tags": [
+          "Lead Discovery"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_api_leads_overview_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "competitor_customer",
+                "engagement",
+                "project_requirement",
+                "stored_suggestion",
+                "unconfirmed_customer",
+                "insufficient_evidence"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevant",
+                "all"
+              ],
+              "type": "string",
+              "default": "relevant",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevance",
+                "name",
+                "engagement",
+                "stored_score"
+              ],
+              "type": "string",
+              "default": "relevance",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadOverview"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads": {
+      "get": {
+        "tags": [
+          "Lead Discovery"
+        ],
+        "summary": "Leads",
+        "operationId": "leads_api_leads_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "competitor_customer",
+                "engagement",
+                "project_requirement",
+                "stored_suggestion",
+                "unconfirmed_customer",
+                "insufficient_evidence"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevant",
+                "all"
+              ],
+              "type": "string",
+              "default": "relevant",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevance",
+                "name",
+                "engagement",
+                "stored_score"
+              ],
+              "type": "string",
+              "default": "relevance",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/{company_id}": {
+      "get": {
+        "tags": [
+          "Lead Discovery"
+        ],
+        "summary": "Detail",
+        "operationId": "detail_api_leads__company_id__get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "competitor_customer",
+                "engagement",
+                "project_requirement",
+                "stored_suggestion",
+                "unconfirmed_customer",
+                "insufficient_evidence"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevant",
+                "all"
+              ],
+              "type": "string",
+              "default": "relevant",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "relevance",
+                "name",
+                "engagement",
+                "stored_score"
+              ],
+              "type": "string",
+              "default": "relevance",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Choice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "Choice"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GeographicPlace": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "country",
+              "state",
+              "city"
+            ],
+            "title": "Level"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country_id": {
+            "type": "string",
+            "title": "Country Id"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "state_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Id"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "city_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City Id"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "lgd_state_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lgd State Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "coordinate_basis": {
+            "type": "string",
+            "title": "Coordinate Basis",
+            "default": "unavailable"
+          },
+          "coordinate_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Source"
+          },
+          "coordinate_precision_degrees": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Precision Degrees"
+          },
+          "qualification": {
+            "type": "string",
+            "title": "Qualification",
+            "default": "Current stored presence; not verified event or premises geography."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "level",
+          "name",
+          "country_id",
+          "country"
+        ],
+        "title": "GeographicPlace"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LeadDetail": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "company": {
+            "$ref": "#/components/schemas/LeadSummary"
+          },
+          "supporting_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/LeadReason"
+            },
+            "type": "array",
+            "title": "Supporting Reasons"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/LeadSignal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/LeadRequirement"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "supplier_id",
+          "effective_product_ids",
+          "company",
+          "supporting_reasons",
+          "signals",
+          "requirements",
+          "evidence_ids",
+          "interpretation"
+        ],
+        "title": "LeadDetail"
+      },
+      "LeadMetadata": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "suppliers": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "industries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "States"
+          },
+          "cities": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Cities"
+          },
+          "relationships": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relationships"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "supplier_id",
+          "effective_product_ids",
+          "suppliers",
+          "products",
+          "categories",
+          "industries",
+          "states",
+          "cities",
+          "relationships",
+          "interpretation"
+        ],
+        "title": "LeadMetadata"
+      },
+      "LeadMetrics": {
+        "properties": {
+          "companies_considered": {
+            "type": "integer",
+            "title": "Companies Considered"
+          },
+          "relevant_companies": {
+            "type": "integer",
+            "title": "Relevant Companies"
+          },
+          "relationship_only_companies": {
+            "type": "integer",
+            "title": "Relationship Only Companies"
+          },
+          "insufficient_evidence_companies": {
+            "type": "integer",
+            "title": "Insufficient Evidence Companies"
+          },
+          "completed_customers": {
+            "type": "integer",
+            "title": "Completed Customers"
+          },
+          "competitor_customers": {
+            "type": "integer",
+            "title": "Competitor Customers"
+          },
+          "engaged_companies": {
+            "type": "integer",
+            "title": "Engaged Companies"
+          },
+          "applicable_requirement_companies": {
+            "type": "integer",
+            "title": "Applicable Requirement Companies"
+          },
+          "stored_suggestion_companies": {
+            "type": "integer",
+            "title": "Stored Suggestion Companies"
+          },
+          "unconfirmed_customers": {
+            "type": "integer",
+            "title": "Unconfirmed Customers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "companies_considered",
+          "relevant_companies",
+          "relationship_only_companies",
+          "insufficient_evidence_companies",
+          "completed_customers",
+          "competitor_customers",
+          "engaged_companies",
+          "applicable_requirement_companies",
+          "stored_suggestion_companies",
+          "unconfirmed_customers"
+        ],
+        "title": "LeadMetrics"
+      },
+      "LeadNavigation": {
+        "properties": {
+          "account": {
+            "type": "string",
+            "title": "Account"
+          },
+          "graph": {
+            "type": "string",
+            "title": "Graph"
+          },
+          "trajectory": {
+            "type": "string",
+            "title": "Trajectory"
+          },
+          "territory": {
+            "type": "string",
+            "title": "Territory"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account",
+          "graph",
+          "trajectory",
+          "territory"
+        ],
+        "title": "LeadNavigation"
+      },
+      "LeadOverview": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/LeadQuery"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/LeadMetrics"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "supplier_id",
+          "effective_product_ids",
+          "filters",
+          "metrics",
+          "interpretation"
+        ],
+        "title": "LeadOverview"
+      },
+      "LeadPage": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LeadSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "supplier_id",
+          "effective_product_ids",
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "total_pages"
+        ],
+        "title": "LeadPage"
+      },
+      "LeadProduct": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "event_count": {
+            "type": "integer",
+            "title": "Event Count"
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "competitor_completed_order_count": {
+            "type": "integer",
+            "title": "Competitor Completed Order Count"
+          },
+          "requirement_match_count": {
+            "type": "integer",
+            "title": "Requirement Match Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "event_count",
+          "completed_order_count",
+          "competitor_completed_order_count",
+          "requirement_match_count"
+        ],
+        "title": "LeadProduct"
+      },
+      "LeadQuery": {
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 19
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "product_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 19
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Product Ids"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Categories"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "state_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Id"
+          },
+          "city_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City Id"
+          },
+          "q": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "all",
+              "completed_customer",
+              "recorded_order_only",
+              "competitor_customer",
+              "engagement",
+              "project_requirement",
+              "stored_suggestion",
+              "unconfirmed_customer",
+              "insufficient_evidence"
+            ],
+            "title": "Relationship",
+            "default": "all"
+          },
+          "population": {
+            "type": "string",
+            "enum": [
+              "relevant",
+              "all"
+            ],
+            "title": "Population",
+            "default": "relevant"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "name",
+              "engagement",
+              "stored_score"
+            ],
+            "title": "Sort",
+            "default": "relevance"
+          },
+          "page": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Page",
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Page Size",
+            "default": 20
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "LeadQuery"
+      },
+      "LeadReason": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "inferred"
+            ],
+            "title": "Nature"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "text",
+          "nature",
+          "evidence_ids"
+        ],
+        "title": "LeadReason"
+      },
+      "LeadRequirement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "signal_id": {
+            "type": "string",
+            "title": "Signal Id"
+          },
+          "product_id": {
+            "type": "string",
+            "title": "Product Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "relevance": {
+            "type": "number",
+            "title": "Relevance"
+          },
+          "nature": {
+            "type": "string",
+            "const": "inferred",
+            "title": "Nature",
+            "default": "inferred"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "signal_id",
+          "product_id",
+          "category",
+          "reason",
+          "relevance",
+          "evidence_ids"
+        ],
+        "title": "LeadRequirement"
+      },
+      "LeadSignal": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "effective_status": {
+            "type": "string",
+            "title": "Effective Status"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "source_status": {
+            "type": "string",
+            "title": "Source Status"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "category",
+          "published_at",
+          "effective_status",
+          "eligible",
+          "confidence",
+          "source_status",
+          "evidence_ids"
+        ],
+        "title": "LeadSignal"
+      },
+      "LeadSummary": {
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "legal_name": {
+            "type": "string",
+            "title": "Legal Name"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "verification_status": {
+            "type": "string",
+            "title": "Verification Status"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "classifications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Classifications"
+          },
+          "relevance": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "relationship_only",
+              "insufficient_evidence"
+            ],
+            "title": "Relevance"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "relevant_products": {
+            "items": {
+              "$ref": "#/components/schemas/LeadProduct"
+            },
+            "type": "array",
+            "title": "Relevant Products"
+          },
+          "event_count": {
+            "type": "integer",
+            "title": "Event Count"
+          },
+          "eligible_signal_count": {
+            "type": "integer",
+            "title": "Eligible Signal Count"
+          },
+          "requirement_match_count": {
+            "type": "integer",
+            "title": "Requirement Match Count"
+          },
+          "selected_supplier_completed_orders": {
+            "type": "integer",
+            "title": "Selected Supplier Completed Orders"
+          },
+          "competitor_completed_orders": {
+            "type": "integer",
+            "title": "Competitor Completed Orders"
+          },
+          "unknown_seller_order_count": {
+            "type": "integer",
+            "title": "Unknown Seller Order Count"
+          },
+          "matching_completed_orders": {
+            "type": "integer",
+            "title": "Matching Completed Orders"
+          },
+          "matching_competitor_orders": {
+            "type": "integer",
+            "title": "Matching Competitor Orders"
+          },
+          "purchase_totals": {
+            "items": {
+              "$ref": "#/components/schemas/MoneyTotal"
+            },
+            "type": "array",
+            "title": "Purchase Totals"
+          },
+          "stored_scores": {
+            "items": {
+              "$ref": "#/components/schemas/StoredLeadScore"
+            },
+            "type": "array",
+            "title": "Stored Scores"
+          },
+          "ranking_method": {
+            "type": "string",
+            "title": "Ranking Method",
+            "default": "Evidence groups and deterministic ordering; no new numerical lead score"
+          },
+          "navigation": {
+            "$ref": "#/components/schemas/LeadNavigation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "legal_name",
+          "industry",
+          "verification_status",
+          "locations",
+          "classifications",
+          "relevance",
+          "reasons",
+          "relevant_products",
+          "event_count",
+          "eligible_signal_count",
+          "requirement_match_count",
+          "selected_supplier_completed_orders",
+          "competitor_completed_orders",
+          "unknown_seller_order_count",
+          "matching_completed_orders",
+          "matching_competitor_orders",
+          "purchase_totals",
+          "stored_scores",
+          "navigation"
+        ],
+        "title": "LeadSummary"
+      },
+      "MoneyTotal": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "completed_value_paise": {
+            "type": "string",
+            "title": "Completed Value Paise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "completed_order_count",
+          "completed_value_paise"
+        ],
+        "title": "MoneyTotal"
+      },
+      "StoredLeadScore": {
+        "properties": {
+          "recommendation_id": {
+            "type": "string",
+            "title": "Recommendation Id"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "evaluation_id": {
+            "type": "string",
+            "title": "Evaluation Id"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "evaluated_as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Evaluated As Of"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "scoring_method": {
+            "type": "string",
+            "title": "Scoring Method"
+          },
+          "request_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Request Product Ids"
+          },
+          "matching_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matching Product Ids"
+          },
+          "qualification": {
+            "type": "string",
+            "title": "Qualification"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recommendation_id",
+          "request_id",
+          "evaluation_id",
+          "rank",
+          "score",
+          "confidence",
+          "evaluated_as_of",
+          "recorded_at",
+          "scoring_method",
+          "request_product_ids",
+          "matching_product_ids",
+          "qualification"
+        ],
+        "title": "StoredLeadScore"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

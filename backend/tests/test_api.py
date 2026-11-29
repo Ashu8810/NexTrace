@@ -216,8 +216,9 @@ def test_swagger_and_openapi(client):
     } | {"/api/companies/{company_id}/geography"}
     assert len(original_paths) == 20
     assert len(territory_paths) == 7
-    assert len(paths) == 27
-    assert set(paths) == original_paths | territory_paths
+    lead_paths = {'/api/leads', '/api/leads/metadata', '/api/leads/overview', '/api/leads/{company_id}'}
+    assert len(paths) == 31
+    assert set(paths) == original_paths | territory_paths | lead_paths
     assert all(set(path) == {"get"} for path in paths.values())
 
     # Pin the complete pre-Phase-4 contract, including responses, validation,
@@ -250,3 +251,10 @@ def test_swagger_and_openapi(client):
         "$ref": "#/components/schemas/AccountGeography"
     }
     assert {"200", "404"} <= set(paths["/api/territories/map"]["get"]["responses"])
+    phase4 = json.loads((PROJECT_ROOT / 'docs/PHASE_4_BASELINE_OPENAPI.json').read_text(encoding='utf8'))
+    assert len(phase4['paths']) == 27
+    assert len(phase4['components']['schemas']) == 157
+    for path, specification in phase4['paths'].items():
+        assert paths[path] == specification, f'Phase 4 path contract changed: {path}'
+    for name, specification in phase4['components']['schemas'].items():
+        assert document['components']['schemas'][name] == specification, f'Phase 4 schema changed: {name}'

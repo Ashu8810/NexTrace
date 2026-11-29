@@ -8,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from .config import Settings
 from .database import create_readonly_engine
-from .routes import account_intelligence, companies, health, knowledge_graph, trajectory, territories
+from .routes import account_intelligence, companies, health, knowledge_graph, trajectory, territories, leads
 
 logger = logging.getLogger(__name__)
 
@@ -57,6 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(knowledge_graph.router, prefix="/api")
     application.include_router(trajectory.router, prefix="/api")
     application.include_router(territories.router, prefix="/api")
+    application.include_router(leads.router, prefix="/api")
     return application
 
 

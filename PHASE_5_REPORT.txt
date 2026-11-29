@@ -1,0 +1,187 @@
+NexTrace — Phase 5: Complete Lead Discovery
+Implementation and final verification — 29 November 2026 (Asia/Calcutta)
+
+DELIVERED
+Completed the combined backend/frontend milestone at /leads. The existing sidebar
+now opens live supplier-catalogue discovery, not a placeholder. No Phase 6 workflow,
+new numerical scoring engine, persisted evaluation, migration, ingestion, dependency,
+authentication, deployment, Git staging, commit or push was introduced.
+
+GET /api/leads/metadata — actual supplier/catalogue/geographic/filter choices
+GET /api/leads/overview — complete considered-company and relationship counts
+GET /api/leads — bounded, sorted, paginated company results
+GET /api/leads/{company_id} — selected-company reasons, products, requirements,
+signals, retained supplier inference, focal evidence and workspace navigation
+
+All 27 existing path definitions and 157 Phase 4 schemas remain identical.
+The API test now verifies exactly 31 paths while retaining both the original
+20-path/138-schema and Phase 4 27-path/157-schema compatibility assertions.
+
+DISCOVERY AND CLASSIFICATION
+Actual current offerings constrain supplier/product/category selection. Multiple
+products and categories form a union inside that supplier catalogue; no selection
+means its full catalogue. Industry/state/city/search/relationship filters apply.
+Supplier changes reset incompatible catalogue choices. Pagination/sorting, pinned
+UTC reference, loading/error/retry/empty states and stale-response cancellation work.
+A selected-account panel shows supporting reasons, product observations, eligible
+and ineligible signals, inferred requirements, stored scores, evidence and links.
+
+Default results require selected-product support: a completed known-supplier
+purchase, observed engagement, applicable requirement, or retained matching
+supplier-specific suggestion. Missing purchases alone never qualify a company.
+Unsupported and relationship-only companies can be explicitly reviewed via all
+accounts. Overview counts cover considered candidates before that population
+restriction; totals are complete and independent of pagination.
+
+Completed selected-supplier customers, recorded order-only context, competing
+supplier customers, engagement, requirements, retained suggestions, unconfirmed
+seller attribution and insufficient support are distinct overlapping labels.
+Only paid/fulfilled orders on trusted canonical links establish completed
+transactions. Relationship labels use complete product history; matching-product
+counts remain separate. Selected-supplier value uses matching line subtotals,
+exact decimal-string paise and separate currencies. Unknown sellers do not prove
+absence of an existing relationship. Browsing is not demand; category matches
+are inferred possibilities requiring confirmation of technical suitability.
+
+ENGINE REUSE AND RANKING LIMITATIONS
+Reviewed analytics, pathfinder, projects, freshness, provenance, models and graph.
+The original analytics.leads is read-only but excludes any supplier order, excludes
+unknown-seller histories, requires peer and fresh external support, and is not
+catalogue scoped. Its legacy score remains supplier-unattributed. It would miss
+actual engaged accounts 17 and 21. It is not reused as the sole complete selector.
+The adapter reuses Territory bulk attribution, original signal_state/requirement
+eligibility and the existing AccountContext evidence allowlist. No intelligence
+engine source was modified or replaced with a new scoring formula.
+
+Default ordering groups requirement/engagement/stored-suggestion/completed-customer
+support, then stable company name/ID. No new score or aggregate confidence exists.
+Stored Pathfinder score/rank/confidence remain unchanged and explicitly refer to
+their whole retained supplier request snapshot, not the selected subset. Latest
+applicable evaluation per request uses business cutoff, recording time and ID.
+Later recording time is displayed separately. No persisted evaluation is executed.
+Legacy score audit: 1725 active headers; {'low': 1619, 'medium': 102, 'high': 4}; median 12.28, p95 31.8, maximum 62.69.
+Fixed weights multiplied by identity confidence do not renormalize absent/decayed
+components, explaining low concentration. Thresholds and scores are unchanged;
+low legacy classifications do not gate this discovery workflow.
+
+ACTUAL ENHANCED DEMONSTRATION — 2026-11-28T00:00:00Z
+Supplier 677: {'companies_considered': 109, 'relevant_companies': 91, 'relationship_only_companies': 0, 'insufficient_evidence_companies': 18, 'completed_customers': 64, 'competitor_customers': 59, 'engaged_companies': 82, 'applicable_requirement_companies': 14, 'stored_suggestion_companies': 12, 'unconfirmed_customers': 40}
+Supplier 680: {'companies_considered': 109, 'relevant_companies': 89, 'relationship_only_companies': 0, 'insufficient_evidence_companies': 20, 'completed_customers': 19, 'competitor_customers': 69, 'engaged_companies': 80, 'applicable_requirement_companies': 12, 'stored_suggestion_companies': 12, 'unconfirmed_customers': 40}
+Supplier 693: {'companies_considered': 109, 'relevant_companies': 86, 'relationship_only_companies': 1, 'insufficient_evidence_companies': 22, 'completed_customers': 14, 'competitor_customers': 69, 'engaged_companies': 78, 'applicable_requirement_companies': 14, 'stored_suggestion_companies': 12, 'unconfirmed_customers': 40}
+Company 1 — Fictional Demo RoboTech Industries: supported; completed_customer, competitor_customer, unconfirmed_customer, engagement; 11 selected-product events, 0 applicable matches, 12 selected-supplier completed orders, 3 other-supplier completed orders.
+Company 13 — Fictional Demo Torquevale Components: supported; completed_customer, competitor_customer, unconfirmed_customer, engagement, project_requirement; 28 selected-product events, 4 applicable matches, 10 selected-supplier completed orders, 3 other-supplier completed orders.
+Company 17 — Fictional Demo Skyloom Drone Systems: supported; engagement, project_requirement; 12 selected-product events, 3 applicable matches, 0 selected-supplier completed orders, 0 other-supplier completed orders.
+Company 21 — Fictional Demo Bayfield Warehouse Systems: supported; engagement, stored_suggestion; 20 selected-product events, 0 applicable matches, 0 selected-supplier completed orders, 0 other-supplier completed orders.
+Company 29 — Fictional Demo Meadow Circuit Works: insufficient_evidence; insufficient_evidence; 0 selected-product events, 0 applicable matches, 0 selected-supplier completed orders, 0 other-supplier completed orders.
+Company 41 — Fictional Demo Prismrail Devices: supported; completed_customer, unconfirmed_customer, engagement; 11 selected-product events, 0 applicable matches, 5 selected-supplier completed orders, 0 other-supplier completed orders.
+Company 49 — Fictional Demo Aerovale Systems: insufficient_evidence; insufficient_evidence; 0 selected-product events, 0 applicable matches, 0 selected-supplier completed orders, 0 other-supplier completed orders.
+Company 65 — Fictional Demo Servofern Robotics: supported; completed_customer, competitor_customer, engagement; 1 selected-product events, 0 applicable matches, 1 selected-supplier completed orders, 8 other-supplier completed orders.
+These are live API records, not reused fixture labels. Company 65 is both an
+existing 677 customer and a competing-supplier customer. Company 41 conflicting
+projects do not support requirements. Accounts 29 and 49 lack actionable context
+and are excluded by default. Account 21 engagement/suggestion is separate from
+its expired signal. Product 97/1083, a multi-product union, Sensors, Aerospace,
+Tamil Nadu/Chennai, historical cutoff and unmatched search examples are retained.
+
+EVIDENCE, GEOGRAPHY AND PRIVACY
+Only selected detail constructs account provenance; summaries never load all
+candidate graphs. Every offered evidence ID intersects the existing account/time
+allowlist. The unchanged native evidence modal handles redaction/focus/closure.
+No raw identity, contact, device, IP or arbitrary source payload was added.
+Territory links preserve supplier/geography/industry/reference and a single
+product where representable. Multi-product unions open broader catalogue context.
+No new mapping framework, map asset import or local-map opt-in default was added.
+Restricted SOI source/display geometry and Phase 4 map screenshots remain ignored,
+untracked and unstaged. The four Phase 5 captures show no restricted geometry.
+
+Bounded Territory tables remain in use; additionally at most 200 effective products
+and 20 stored score records/company are supported. Selected detail has explicit
+evidence/revision/graph/identity table work guards and returns at most 50 signals,
+100 requirement matches and 100 scoped evidence references. Exceeded work is 503.
+Current identity/catalogue/source/location knowledge is not a full historical
+reconstruction. No stock, exact factory position or conversion probability is inferred.
+
+FINAL TEST RESULTS
+Backend: 417 passed (388 baseline plus 29 new lead cases).
+Existing API integration: 42 passed. Territory HTTP: 10 passed. Lead HTTP: 10 passed.
+Complete existing Chromium: 69 passed. Territory/geography: 14 passed.
+New Lead Discovery Chromium: 11 passed. Enhanced dataset tooling: 12 passed.
+ESLint, strict TypeScript production build and generated lead contract --check passed.
+All final command exit codes are zero. Remaining failures: none.
+Initial failures were investigated, not removed: a new fixture violated existing
+line arithmetic; a new test used the wrong retry label; React compiler rejected
+initial manual memoization. These were corrected. Contended/incomplete browser
+and capture runs and one old context-teardown timeout were superseded by complete
+serial runs without weakening unrelated assertions. Historical logs are retained.
+Existing TestClient/httpx deprecation and dependency module-directive warnings remain.
+
+PERFORMANCE AND PRESERVATION
+Actual sequential HTTP requests: 35, all status 200. Actual sequential localhost HTTP; includes download/JSON and concurrent regression CPU contention, not a performance guarantee.
+{"original": {"requests": 7, "successful": 7, "latency_ms": {"median": 63.94, "p95": 157.12, "max": 370.32}, "max_response_bytes": 67105}, "enhanced": {"requests": 28, "successful": 28, "latency_ms": {"median": 786.74, "p95": 1159.59, "max": 1241.09}, "max_response_bytes": 82659}}
+These local samples include response transfer/JSON and are not throughput guarantees.
+data/nextrace.sqlite SHA-256 unchanged: 2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+data/nextrace_demo.sqlite SHA-256 unchanged: a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a
+Both integrity checks: ok. Foreign-key violations: zero. Schema version: 3.
+Original/enhanced schema definitions are identical. All 31 protected originals
+and all unrelated incoming working files remain byte-identical. The staged diff
+is unchanged. The existing API suite generated an old Phase 3B artifact; its exact
+incoming bytes were restored. Only five existing implementation/test files changed:
+backend/app/main.py
+backend/tests/test_api.py
+frontend/src/App.tsx
+frontend/src/components/AppShell.tsx
+frontend/tests/browser/workspace.spec.ts
+
+The incoming enhanced dataset/reference selection is restored on port 8000,
+with ordinary frontend 5173 running. Owned 8002/8003/5174 verification services
+are stopped. Permanent .env/defaults, both databases, engine and migrations are unchanged.
+
+LOCAL STARTUP — POWERSHELL FROM REPOSITORY ROOT
+The restored application is available at http://localhost:5173/leads .
+For a fresh backend after stopping the intended old development process:
+  $env:NEXTRACE_DATABASE_PATH = (Resolve-Path .\data\nextrace_demo.sqlite).Path
+  $env:NEXTRACE_REFERENCE_TIME = '2026-11-28T00:00:00+00:00'
+  .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+In another terminal: cd frontend; npm run dev
+A separate enhanced demo uses backend 8002 and frontend/scripts/preview-enhanced.mjs
+on 5174 with VITE_API_BASE_URL=http://127.0.0.1:8002/api and matching CORS origins.
+Only the existing geographic demo needs explicit NEXTRACE_LOCAL_MAP=1 rights opt-in;
+Lead Discovery itself needs no national geometry.
+
+For fixture-specific existing API/browser checks, temporarily use original
+data/nextrace.sqlite on 8000 with no reference override (current UTC). New enhanced
+Lead/territory tests use 8002/5174; original comparison HTTP uses original 8003.
+Do not change permanent defaults or substitute demo values into fixture assertions.
+
+COMMANDS EXECUTED
+python -m pytest backend/tests -q
+npm run test:api
+node --test scripts/territory.integration.mjs
+node --test scripts/leads.integration.mjs
+python -m pytest enhancement/tests -q
+npx playwright test
+npx playwright test --config playwright.territory.config.ts
+npx playwright test --config playwright.leads.config.ts
+npm run lint
+npm run build
+node scripts/generate-lead-types.mjs --check
+node scripts/capture-phase5.mjs
+python backend/scripts/verify_phase5_http.py
+
+ARTIFACTS
+docs/LEAD_DISCOVERY_API.md; docs/LEAD_DISCOVERY_SCHEMAS.json;
+docs/LEAD_DISCOVERY_HTTP_EXAMPLES.json; docs/PHASE_4_BASELINE_OPENAPI.json;
+docs/PHASE_5_HTTP_VERIFICATION.json; docs/PHASE_5_VERIFICATION.json;
+docs/PHASE_5_PRESERVATION.json; docs/phase5-screenshots/01-lead-discovery-workspace.png;
+docs/phase5-screenshots/02-supplier-product-results.png;
+docs/phase5-screenshots/03-selected-lead-reasons.png;
+docs/phase5-screenshots/04-scoped-evidence-inspection.png.
+All four are actual enhanced-data browser captures and were visually reviewed.
+Logs/baseline/initial failures: backend/.pytest_cache/phase5 (local ignored QA state).
+
+READINESS AND LIMITS
+The read-only supplier-catalogue workflow is ready as the Phase 6 foundation.
+Full Next-Need and Pathfinder workflows remain unfinished placeholders. No Phase 6
+implementation began. Catalogue/history limits, inferred technical compatibility,
+full-request stored score scope, data/work budgets, no authentication/deployment,
+and existing map redistribution restrictions remain explicit.
