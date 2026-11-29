@@ -1,0 +1,2616 @@
+{
+  "catalogue": {
+    "categories": {
+      "3D printing": 1,
+      "Controllers": 1,
+      "Drones": 1,
+      "Electronic components": 1,
+      "Industrial automation": 1,
+      "Motors": 1,
+      "Power systems": 1,
+      "Robotics": 1,
+      "Sensors": 1
+    },
+    "offerings_per_supplier": {
+      "677": 9
+    },
+    "prices_paise": {
+      "count": 9,
+      "distinct": 9,
+      "max": 950000,
+      "mean": 395000,
+      "min": 85000,
+      "p50": 290000,
+      "p90": 790000
+    },
+    "stock": {
+      "in_stock": 9
+    },
+    "subcategories": {
+      "<NULL>": 9
+    },
+    "suppliers_per_product": {
+      "97": 1,
+      "98": 1,
+      "99": 1,
+      "100": 1,
+      "101": 1,
+      "102": 1,
+      "103": 1,
+      "104": 1,
+      "105": 1
+    },
+    "unique_skus": 9,
+    "unique_technical_specification_sets_ignoring_demo_metadata": 9
+  },
+  "companies": {
+    "capabilities": {
+      "SYNTH-QUALITY-9001": 1,
+      "South India": 3,
+      "warehouse automation": 2
+    },
+    "distinct_capability_combinations": 4,
+    "distinct_full_profiles": 28,
+    "distinct_role_combinations": 6,
+    "duplicate_normalized_names": 0,
+    "identity_confidence": {
+      "0.95": 28
+    },
+    "industries": {
+      "3D printing": 3,
+      "Automotive components": 3,
+      "Drone technology": 3,
+      "Electronics manufacturing": 5,
+      "Industrial automation": 5,
+      "Robotics": 5,
+      "Warehousing and logistics": 4
+    },
+    "industry_size_combinations": [
+      {
+        "count": 3,
+        "industry": "3D printing",
+        "size": "50-200"
+      },
+      {
+        "count": 3,
+        "industry": "Automotive components",
+        "size": "50-200"
+      },
+      {
+        "count": 3,
+        "industry": "Drone technology",
+        "size": "50-200"
+      },
+      {
+        "count": 5,
+        "industry": "Electronics manufacturing",
+        "size": "50-200"
+      },
+      {
+        "count": 5,
+        "industry": "Industrial automation",
+        "size": "50-200"
+      },
+      {
+        "count": 5,
+        "industry": "Robotics",
+        "size": "50-200"
+      },
+      {
+        "count": 4,
+        "industry": "Warehousing and logistics",
+        "size": "50-200"
+      }
+    ],
+    "repeated_full_profiles": 0,
+    "roles": {
+      "customer": 3,
+      "distributor": 1,
+      "industrial_service_provider": 1,
+      "manufacturer": 1,
+      "supplier": 1,
+      "system_integrator": 2
+    },
+    "sizes": {
+      "50-200": 28
+    },
+    "unique_names": 28
+  },
+  "database": "nextrace.sqlite",
+  "engagement": {
+    "devices": {
+      "mobile": 104
+    },
+    "distinct_session_patterns": 3,
+    "event_types": {
+      "add_to_cart": 72,
+      "quote_request": 24,
+      "search": 96,
+      "view": 104
+    },
+    "resolution": {
+      "resolved": 96,
+      "unresolved": 8
+    },
+    "session_duration_seconds": {
+      "count": 104,
+      "distinct": 2,
+      "max": 720.0,
+      "mean": 687.6923,
+      "min": 300.0,
+      "p50": 720.0,
+      "p90": 720.0
+    },
+    "top_session_patterns": [
+      {
+        "count": 72,
+        "events": [
+          "search",
+          "view",
+          "add_to_cart"
+        ]
+      },
+      {
+        "count": 24,
+        "events": [
+          "search",
+          "view",
+          "quote_request"
+        ]
+      },
+      {
+        "count": 8,
+        "events": [
+          "view"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "confidence": {
+      "0.0": 8,
+      "0.0135": 10,
+      "0.0139": 4,
+      "0.0143": 4,
+      "0.0152": 4,
+      "0.0156": 2,
+      "0.0167": 4,
+      "0.0192": 4,
+      "0.0227": 4,
+      "0.0238": 4,
+      "0.025": 8,
+      "0.0263": 6,
+      "0.0286": 2,
+      "0.0294": 2,
+      "0.0303": 2,
+      "0.0341": 2,
+      "0.0349": 6,
+      "0.0357": 18,
+      "0.0366": 4,
+      "0.037": 4,
+      "0.0385": 4,
+      "0.0395": 8,
+      "0.04": 4,
+      "0.0405": 18,
+      "0.0417": 44,
+      "0.0429": 14,
+      "0.0435": 12,
+      "0.0441": 8,
+      "0.0444": 6,
+      "0.0455": 30,
+      "0.0465": 10,
+      "0.0476": 32,
+      "0.0484": 2,
+      "0.0488": 14,
+      "0.05": 20,
+      "0.0513": 30,
+      "0.0526": 40,
+      "0.0541": 30,
+      "0.0543": 4,
+      "0.0544": 2,
+      "0.0556": 38,
+      "0.0571": 12,
+      "0.0581": 26,
+      "0.0588": 34,
+      "0.0595": 20,
+      "0.0606": 16,
+      "0.061": 14,
+      "0.0612": 2,
+      "0.0625": 26,
+      "0.0638": 6,
+      "0.0641": 40,
+      "0.0645": 10,
+      "0.0652": 14,
+      "0.0657": 4,
+      "0.0658": 24,
+      "0.0667": 12,
+      "0.0676": 72,
+      "0.0682": 10,
+      "0.069": 2,
+      "0.0694": 26,
+      "0.0698": 10,
+      "0.07": 4,
+      "0.0705": 10,
+      "0.0714": 52,
+      "0.0732": 20,
+      "0.0735": 22,
+      "0.0745": 6,
+      "0.075": 38,
+      "0.0755": 2,
+      "0.0758": 36,
+      "0.0769": 10,
+      "0.0778": 4,
+      "0.0781": 28,
+      "0.0788": 4,
+      "0.0789": 44,
+      "0.0795": 10,
+      "0.0806": 22,
+      "0.0811": 22,
+      "0.0814": 10,
+      "0.0826": 10,
+      "0.0833": 46,
+      "0.0851": 4,
+      "0.0854": 20,
+      "0.0856": 4,
+      "0.0857": 30,
+      "0.0868": 4,
+      "0.087": 4,
+      "0.0875": 20,
+      "0.0882": 10,
+      "0.0889": 10,
+      "0.0893": 6,
+      "0.0897": 56,
+      "0.0909": 56,
+      "0.0921": 32,
+      "0.0925": 6,
+      "0.093": 6,
+      "0.0938": 16,
+      "0.0941": 4,
+      "0.0946": 32,
+      "0.0952": 4,
+      "0.0958": 4,
+      "0.0972": 24,
+      "0.0976": 12,
+      "0.0978": 6,
+      "0.0982": 2,
+      "0.1": 38,
+      "0.1014": 2,
+      "0.1023": 4,
+      "0.1026": 24,
+      "0.1029": 12,
+      "0.1034": 4,
+      "0.1047": 4,
+      "0.1053": 20,
+      "0.1061": 6,
+      "0.1071": 4,
+      "0.1081": 6,
+      "0.1087": 4,
+      "0.1089": 6,
+      "0.1098": 10,
+      "0.1106": 12,
+      "0.1111": 2,
+      "0.1114": 6,
+      "0.1133": 8,
+      "0.1143": 28,
+      "0.1154": 14,
+      "0.117": 6,
+      "0.1184": 20,
+      "0.119": 2,
+      "0.1209": 4,
+      "0.1212": 2,
+      "0.1216": 16,
+      "0.1221": 2,
+      "0.123": 4,
+      "0.1246": 4,
+      "0.125": 12,
+      "0.1272": 4,
+      "0.1286": 6,
+      "0.13": 10,
+      "0.1316": 10,
+      "0.1324": 6,
+      "0.1351": 6,
+      "0.1371": 4,
+      "0.1389": 6,
+      "0.141": 2,
+      "0.1463": 4,
+      "0.1476": 6,
+      "0.15": 4,
+      "0.1512": 4,
+      "0.1538": 4,
+      "0.1585": 6,
+      "0.1667": 4,
+      "0.1689": 6,
+      "0.1771": 6,
+      "0.1778": 6,
+      "0.1795": 4,
+      "0.1828": 4,
+      "0.1967": 8,
+      "0.2045": 10,
+      "0.2327": 4,
+      "0.28": 2,
+      "0.2912": 3,
+      "0.294": 1,
+      "0.2959": 1,
+      "0.3305": 1,
+      "0.38": 2,
+      "0.4076": 1,
+      "0.5259": 1,
+      "0.5269": 2,
+      "0.5285": 2,
+      "0.5302": 4,
+      "0.5595": 1,
+      "0.565": 1,
+      "0.568": 2,
+      "0.6174999999999999": 1,
+      "0.6375": 12,
+      "0.65": 6,
+      "0.6741": 2,
+      "0.6874": 2,
+      "0.75": 6,
+      "0.765": 9,
+      "0.8011": 2,
+      "0.8079": 4,
+      "0.81": 12,
+      "0.85": 144,
+      "0.88": 3,
+      "0.9": 415,
+      "0.95": 653,
+      "1.0": 69
+    },
+    "source_groups": {
+      "announcements": 1,
+      "bulletin": 1,
+      "erp": 1,
+      "nextrace-derived": 1,
+      "pathfinder-demo-fixture": 1,
+      "web": 1
+    },
+    "source_reliability": {
+      "0.6": 1,
+      "0.8": 1,
+      "0.85": 2,
+      "0.95": 1,
+      "1.0": 1
+    },
+    "source_status": {
+      "available": 6
+    },
+    "verification": {
+      "inferred": 30,
+      "synthetic": 3378
+    }
+  },
+  "foreign_key_violations": [],
+  "foreign_keys": {
+    "activity_events": [
+      {
+        "from": "product_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "products",
+        "to": "id"
+      },
+      {
+        "from": "session_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sessions",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "business_signals": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      },
+      {
+        "from": "location_id",
+        "id": 3,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "locations",
+        "to": "id"
+      }
+    ],
+    "change_log": [
+      {
+        "from": "entity_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "companies": [
+      {
+        "from": "id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "company_capabilities": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "company_identifiers": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      }
+    ],
+    "company_offerings": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "product_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "products",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      }
+    ],
+    "company_records": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "company_roles": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      }
+    ],
+    "contacts": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "entities": [],
+    "evidence": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "entity_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "graph_edges": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "target_entity_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      },
+      {
+        "from": "source_entity_id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      },
+      {
+        "from": "recommendation_id",
+        "id": 3,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "prospect_recommendations",
+        "to": "id"
+      }
+    ],
+    "identity_match_evidence": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "match_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "identity_matches",
+        "to": "id"
+      }
+    ],
+    "identity_matches": [
+      {
+        "from": "record_b",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "company_records",
+        "to": "id"
+      },
+      {
+        "from": "record_a",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "company_records",
+        "to": "id"
+      }
+    ],
+    "ingestion_runs": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      }
+    ],
+    "locations": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "opportunities": [
+      {
+        "from": "product_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "products",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      }
+    ],
+    "opportunity_evidence": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "opportunity_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "opportunities",
+        "to": "id"
+      }
+    ],
+    "opportunity_revisions": [
+      {
+        "from": "opportunity_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "opportunities",
+        "to": "id"
+      }
+    ],
+    "order_items": [
+      {
+        "from": "product_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "products",
+        "to": "id"
+      },
+      {
+        "from": "order_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "orders",
+        "to": "id"
+      }
+    ],
+    "orders": [
+      {
+        "from": "shipping_location_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "locations",
+        "to": "id"
+      },
+      {
+        "from": "billing_location_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "locations",
+        "to": "id"
+      },
+      {
+        "from": "source_id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "record_id",
+        "id": 3,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "company_records",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 4,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      },
+      {
+        "from": "seller_company_id",
+        "id": 5,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      }
+    ],
+    "privacy_requests": [],
+    "product_categories": [
+      {
+        "from": "id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "products": [
+      {
+        "from": "id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      },
+      {
+        "from": "category_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "product_categories",
+        "to": "id"
+      }
+    ],
+    "project_requirements": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "signal_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "business_signals",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "prospect_evaluations": [
+      {
+        "from": "request_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "prospect_requests",
+        "to": "id"
+      }
+    ],
+    "prospect_recommendation_evidence": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "recommendation_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "prospect_recommendations",
+        "to": "id"
+      }
+    ],
+    "prospect_recommendations": [
+      {
+        "from": "company_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "evaluation_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "prospect_evaluations",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "prospect_request_companies": [
+      {
+        "from": "company_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "request_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "prospect_requests",
+        "to": "id"
+      }
+    ],
+    "prospect_request_products": [
+      {
+        "from": "product_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "products",
+        "to": "id"
+      },
+      {
+        "from": "request_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "prospect_requests",
+        "to": "id"
+      }
+    ],
+    "prospect_requests": [
+      {
+        "from": "requesting_company_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "record_links": [
+      {
+        "from": "company_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "record_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "company_records",
+        "to": "id"
+      }
+    ],
+    "requirement_product_matches": [
+      {
+        "from": "evidence_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "evidence",
+        "to": "id"
+      },
+      {
+        "from": "product_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "products",
+        "to": "id"
+      },
+      {
+        "from": "requirement_id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "project_requirements",
+        "to": "id"
+      }
+    ],
+    "sales_actions": [
+      {
+        "from": "opportunity_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "opportunities",
+        "to": "id"
+      }
+    ],
+    "sessions": [
+      {
+        "from": "source_id",
+        "id": 0,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "sources",
+        "to": "id"
+      },
+      {
+        "from": "contact_id",
+        "id": 1,
+        "match": "NONE",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "contacts",
+        "to": "id"
+      },
+      {
+        "from": "company_id",
+        "id": 2,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "companies",
+        "to": "id"
+      },
+      {
+        "from": "id",
+        "id": 3,
+        "match": "NONE",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "seq": 0,
+        "table": "entities",
+        "to": "id"
+      }
+    ],
+    "sources": []
+  },
+  "geography": {
+    "city": {
+      "Ahmedabad": 6,
+      "Bengaluru": 8,
+      "Chennai": 7,
+      "Coimbatore": 6,
+      "Hyderabad": 7,
+      "Mumbai": 6,
+      "New Delhi": 6,
+      "Pune": 6
+    },
+    "country": {
+      "India": 52
+    },
+    "district": {
+      "Ahmedabad": 6,
+      "Bengaluru": 2,
+      "Bengaluru Urban": 6,
+      "Chennai": 7,
+      "Coimbatore": 6,
+      "Hyderabad": 7,
+      "Mumbai City": 6,
+      "New Delhi": 6,
+      "Pune": 6
+    },
+    "pin_code": {
+      "110001": 6,
+      "380001": 6,
+      "400001": 6,
+      "411001": 6,
+      "500001": 7,
+      "560001": 8,
+      "600001": 7,
+      "641001": 6
+    },
+    "state": {
+      "Delhi": 6,
+      "Gujarat": 6,
+      "Karnataka": 8,
+      "Maharashtra": 12,
+      "Tamil Nadu": 13,
+      "Telangana": 7
+    }
+  },
+  "graph": {
+    "company_degrees": {
+      "count": 28,
+      "distinct": 11,
+      "max": 113,
+      "mean": 29.7143,
+      "min": 8,
+      "p50": 28.5,
+      "p90": 34
+    },
+    "confidence": {
+      "0.0135": 10,
+      "0.0139": 4,
+      "0.0143": 4,
+      "0.0152": 4,
+      "0.0156": 2,
+      "0.0167": 4,
+      "0.0192": 4,
+      "0.0227": 4,
+      "0.0238": 4,
+      "0.025": 8,
+      "0.0263": 6,
+      "0.0286": 2,
+      "0.0294": 2,
+      "0.0303": 2,
+      "0.0341": 2,
+      "0.0349": 6,
+      "0.0357": 18,
+      "0.0366": 4,
+      "0.037": 4,
+      "0.0385": 4,
+      "0.0395": 8,
+      "0.04": 4,
+      "0.0405": 18,
+      "0.0417": 44,
+      "0.0429": 14,
+      "0.0435": 12,
+      "0.0441": 8,
+      "0.0444": 6,
+      "0.0455": 30,
+      "0.0465": 10,
+      "0.0476": 32,
+      "0.0484": 2,
+      "0.0488": 14,
+      "0.05": 20,
+      "0.0513": 30,
+      "0.0526": 40,
+      "0.0541": 30,
+      "0.0543": 4,
+      "0.0544": 2,
+      "0.0556": 38,
+      "0.0571": 12,
+      "0.0581": 26,
+      "0.0588": 34,
+      "0.0595": 20,
+      "0.0606": 16,
+      "0.061": 14,
+      "0.0612": 2,
+      "0.0625": 26,
+      "0.0638": 6,
+      "0.0641": 40,
+      "0.0645": 10,
+      "0.0652": 14,
+      "0.0657": 4,
+      "0.0658": 24,
+      "0.0667": 12,
+      "0.0676": 72,
+      "0.0682": 10,
+      "0.069": 2,
+      "0.0694": 26,
+      "0.0698": 10,
+      "0.07": 4,
+      "0.0705": 10,
+      "0.0714": 52,
+      "0.0732": 20,
+      "0.0735": 22,
+      "0.0745": 6,
+      "0.075": 38,
+      "0.0755": 2,
+      "0.0758": 36,
+      "0.0769": 10,
+      "0.0778": 4,
+      "0.0781": 28,
+      "0.0788": 4,
+      "0.0789": 44,
+      "0.0795": 10,
+      "0.0806": 22,
+      "0.0811": 22,
+      "0.0814": 10,
+      "0.0826": 10,
+      "0.0833": 46,
+      "0.0851": 4,
+      "0.0854": 20,
+      "0.0856": 4,
+      "0.0857": 30,
+      "0.0868": 4,
+      "0.087": 4,
+      "0.0875": 20,
+      "0.0882": 10,
+      "0.0889": 10,
+      "0.0893": 6,
+      "0.0897": 56,
+      "0.0909": 56,
+      "0.0921": 32,
+      "0.0925": 6,
+      "0.093": 6,
+      "0.0938": 16,
+      "0.0941": 4,
+      "0.0946": 32,
+      "0.0952": 4,
+      "0.0958": 4,
+      "0.0972": 24,
+      "0.0976": 12,
+      "0.0978": 6,
+      "0.0982": 2,
+      "0.1": 38,
+      "0.1014": 2,
+      "0.1023": 4,
+      "0.1026": 24,
+      "0.1029": 12,
+      "0.1034": 4,
+      "0.1047": 4,
+      "0.1053": 20,
+      "0.1061": 6,
+      "0.1071": 4,
+      "0.1081": 6,
+      "0.1087": 4,
+      "0.1089": 6,
+      "0.1098": 10,
+      "0.1106": 12,
+      "0.1111": 2,
+      "0.1114": 6,
+      "0.1133": 8,
+      "0.1143": 28,
+      "0.1154": 14,
+      "0.117": 6,
+      "0.1184": 20,
+      "0.119": 2,
+      "0.1209": 4,
+      "0.1212": 2,
+      "0.1216": 16,
+      "0.1221": 2,
+      "0.123": 4,
+      "0.1246": 4,
+      "0.125": 12,
+      "0.1272": 4,
+      "0.1286": 6,
+      "0.13": 10,
+      "0.1316": 10,
+      "0.1324": 6,
+      "0.1351": 6,
+      "0.1371": 4,
+      "0.1389": 6,
+      "0.141": 2,
+      "0.1463": 4,
+      "0.1476": 6,
+      "0.15": 4,
+      "0.1512": 4,
+      "0.1538": 4,
+      "0.1585": 6,
+      "0.1667": 4,
+      "0.1689": 6,
+      "0.1771": 6,
+      "0.1778": 6,
+      "0.1795": 4,
+      "0.1828": 4,
+      "0.1967": 8,
+      "0.2045": 10,
+      "0.2327": 4,
+      "0.28": 2,
+      "0.2912": 3,
+      "0.294": 1,
+      "0.2959": 1,
+      "0.3305": 1,
+      "0.38": 2,
+      "0.4076": 1,
+      "0.5259": 1,
+      "0.5269": 2,
+      "0.5285": 2,
+      "0.5302": 4,
+      "0.5595": 1,
+      "0.565": 1,
+      "0.568": 2,
+      "0.6174999999999999": 2,
+      "0.6375": 24,
+      "0.65": 1,
+      "0.6741": 2,
+      "0.6874": 2,
+      "0.75": 2,
+      "0.765": 18,
+      "0.8011": 2,
+      "0.8079": 4,
+      "0.81": 24,
+      "0.85": 27,
+      "0.88": 5,
+      "0.9": 18,
+      "0.95": 1013,
+      "1.0": 131
+    },
+    "degrees": {
+      "count": 750,
+      "distinct": 26,
+      "max": 152,
+      "mean": 8.8933,
+      "min": 0,
+      "p50": 1.0,
+      "p90": 25
+    },
+    "directed_multigraph_density": 0.0059368,
+    "relationships": {
+      "COMPANY_HAS_CAPABILITY": 6,
+      "COMPANY_HAS_CONTACT": 24,
+      "COMPANY_HAS_RECORD": 52,
+      "COMPANY_HAS_SESSION": 96,
+      "COMPANY_HAS_SIGNAL": 29,
+      "COMPANY_INTERESTED_IN_PRODUCT": 288,
+      "COMPANY_LOCATED_AT": 52,
+      "COMPANY_PLACED_ORDER": 72,
+      "CUSTOMER_OF": 72,
+      "IDENTITY_CANDIDATE": 2088,
+      "OFFERS_PRODUCT": 9,
+      "ORDER_CONTAINS_PRODUCT": 144,
+      "PRODUCT_IN_CATEGORY": 9,
+      "REQUIREMENT_MATCHES_PRODUCT": 34,
+      "SESSION_HAS_EVENT": 296,
+      "SIGNAL_HAS_REQUIREMENT": 34,
+      "SUGGESTED_CUSTOMER": 30
+    },
+    "semantics": {
+      "observed": 3305,
+      "suggested": 30
+    }
+  },
+  "identity": {
+    "candidates": {
+      "accepted": 24,
+      "needs_review": 9,
+      "rejected": 1011
+    },
+    "links": {
+      "probable": 52
+    },
+    "methods": {
+      "explicit_synthetic_fixture_account": 4,
+      "synthetic_source_account_key": 24,
+      "weighted_rules_v1": 24
+    },
+    "scores": {
+      "count": 1044,
+      "distinct": 162,
+      "max": 1.0,
+      "mean": 0.1011,
+      "min": 0.0135,
+      "p50": 0.07735,
+      "p90": 0.1216
+    },
+    "unlinked_records": 4
+  },
+  "integrity": [
+    "ok"
+  ],
+  "logical_sha256": "3ca576aa4ee2a112ec969ba77b3e619c7fcb29ce937e74a1055edddf404c2c7a",
+  "missing_or_empty": {
+    "activity_events": {
+      "details": 0,
+      "event_time": 0,
+      "event_type": 0,
+      "external_key": 0,
+      "id": 0,
+      "product_id": 0,
+      "search_query": 200,
+      "session_id": 0
+    },
+    "business_signals": {
+      "category": 0,
+      "company_id": 0,
+      "confidence": 0,
+      "description": 0,
+      "discovered_at": 0,
+      "expires_at": 29,
+      "external_key": 0,
+      "id": 0,
+      "last_seen": 0,
+      "location_id": 26,
+      "project_status": 0,
+      "published_at": 0,
+      "relevance": 0,
+      "signal_type": 0,
+      "source_id": 0,
+      "source_url": 0,
+      "status": 0,
+      "title": 0
+    },
+    "companies": {
+      "company_size": 0,
+      "description": 0,
+      "id": 0,
+      "identity_confidence": 0,
+      "industry": 0,
+      "legal_name": 0,
+      "normalized_name": 0,
+      "status": 0,
+      "updated_at": 0,
+      "verification_status": 0,
+      "website": 0
+    },
+    "company_capabilities": {
+      "company_id": 0,
+      "confidence": 0,
+      "details": 6,
+      "evidence_id": 0,
+      "id": 0,
+      "kind": 0,
+      "last_verified": 0,
+      "name": 0,
+      "state": 0
+    },
+    "company_identifiers": {
+      "company_id": 0,
+      "first_seen": 0,
+      "id": 0,
+      "kind": 0,
+      "last_seen": 0,
+      "normalized_value": 0,
+      "original_value": 0,
+      "source_id": 0,
+      "verified": 0
+    },
+    "company_offerings": {
+      "company_id": 0,
+      "evidence_id": 0,
+      "last_verified": 0,
+      "product_id": 0
+    },
+    "company_records": {
+      "domain": 0,
+      "external_key": 0,
+      "gstin": 2,
+      "id": 0,
+      "imported_at": 0,
+      "normalized_name": 0,
+      "observed_at": 0,
+      "phone": 8,
+      "pin_code": 5,
+      "raw_address": 8,
+      "raw_email": 0,
+      "raw_gstin": 2,
+      "raw_name": 0,
+      "raw_phone": 8,
+      "source_id": 0
+    },
+    "company_roles": {
+      "company_id": 0,
+      "confidence": 0,
+      "evidence_id": 0,
+      "id": 0,
+      "last_verified": 0,
+      "role": 0
+    },
+    "contacts": {
+      "company_id": 0,
+      "confidence": 0,
+      "designation": 0,
+      "full_name": 0,
+      "id": 0,
+      "phone": 0,
+      "purpose": 0,
+      "retain_until": 0,
+      "source_id": 0,
+      "work_email": 0
+    },
+    "entities": {
+      "created_at": 0,
+      "id": 0,
+      "kind": 0
+    },
+    "evidence": {
+      "attribute_name": 0,
+      "confidence": 0,
+      "entity_id": 0,
+      "first_seen": 0,
+      "id": 0,
+      "last_seen": 0,
+      "observed_at": 0,
+      "observed_value": 0,
+      "source_id": 0,
+      "supporting_text": 0,
+      "verification_status": 0
+    },
+    "graph_edges": {
+      "confidence": 0,
+      "confidence_status": 0,
+      "evidence_id": 0,
+      "first_seen": 0,
+      "id": 0,
+      "last_seen": 0,
+      "recommendation_id": 3305,
+      "relationship_kind": 0,
+      "relationship_type": 0,
+      "source_entity_id": 0,
+      "status": 0,
+      "target_entity_id": 0,
+      "valid_to": 3326
+    },
+    "identity_match_evidence": {
+      "evidence_id": 0,
+      "match_id": 0
+    },
+    "identity_matches": {
+      "created_at": 0,
+      "id": 0,
+      "reasons": 0,
+      "record_a": 0,
+      "record_b": 0,
+      "reviewed_at": 1044,
+      "score": 0,
+      "status": 0
+    },
+    "ingestion_runs": {
+      "completed_at": 0,
+      "error": 1,
+      "id": 0,
+      "processed": 0,
+      "source_id": 0,
+      "started_at": 0,
+      "status": 0
+    },
+    "locations": {
+      "address_line": 0,
+      "address_type": 0,
+      "city": 0,
+      "company_id": 0,
+      "confidence": 0,
+      "country": 0,
+      "district": 0,
+      "id": 0,
+      "is_primary": 0,
+      "latitude": 52,
+      "longitude": 52,
+      "observed_at": 0,
+      "pin_code": 0,
+      "source_id": 0,
+      "state": 0
+    },
+    "opportunities": {
+      "as_of": 0,
+      "category": 0,
+      "company_id": 0,
+      "components": 0,
+      "confidence": 0,
+      "generated_at": 0,
+      "id": 0,
+      "is_product_gap": 0,
+      "product_id": 0,
+      "reasons": 0,
+      "score": 0,
+      "status": 0
+    },
+    "opportunity_evidence": {
+      "component": 0,
+      "contribution": 0,
+      "evidence_id": 0,
+      "explanation": 0,
+      "is_current": 0,
+      "opportunity_id": 0
+    },
+    "opportunity_revisions": {
+      "as_of": 0,
+      "fingerprint": 0,
+      "id": 0,
+      "opportunity_id": 0,
+      "payload": 0,
+      "recorded_at": 0
+    },
+    "order_items": {
+      "discount_paise": 0,
+      "id": 0,
+      "line_number": 0,
+      "order_id": 0,
+      "product_id": 0,
+      "quantity": 0,
+      "subtotal_paise": 0,
+      "unit_price_paise": 0
+    },
+    "orders": {
+      "billing_location_id": 0,
+      "currency": 0,
+      "external_key": 0,
+      "id": 0,
+      "invoice_gstin": 56,
+      "observed_at": 0,
+      "order_date": 0,
+      "order_number": 0,
+      "record_id": 0,
+      "seller_company_id": 0,
+      "shipping_location_id": 0,
+      "source_id": 0,
+      "status": 0,
+      "total_paise": 0
+    },
+    "product_categories": {
+      "id": 0,
+      "name": 0
+    },
+    "products": {
+      "brand": 0,
+      "category": 0,
+      "category_id": 0,
+      "description": 0,
+      "hsn_code": 8,
+      "id": 0,
+      "name": 0,
+      "sku": 0,
+      "specifications": 0,
+      "stock_status": 0,
+      "subcategory": 9,
+      "unit_price_paise": 0
+    },
+    "project_requirements": {
+      "category": 0,
+      "content_hash": 0,
+      "evidence_id": 0,
+      "extraction_method": 0,
+      "id": 0,
+      "relevance": 0,
+      "requirement_text": 0,
+      "signal_id": 0,
+      "valid_from": 0,
+      "valid_to": 34
+    },
+    "prospect_evaluations": {
+      "as_of": 0,
+      "evaluated_at": 0,
+      "evaluation_key": 0,
+      "exclusions": 0,
+      "freshness_policy": 0,
+      "id": 0,
+      "request_id": 0,
+      "request_snapshot": 0,
+      "scoring_method": 0,
+      "weights": 0
+    },
+    "prospect_recommendation_evidence": {
+      "evidence_id": 0,
+      "factor": 0,
+      "recommendation_id": 0
+    },
+    "prospect_recommendations": {
+      "business_potential": 0,
+      "company_id": 0,
+      "confidence": 0,
+      "evaluation_id": 0,
+      "explanation": 0,
+      "factors": 0,
+      "freshness": 0,
+      "id": 0,
+      "limitations": 0,
+      "missing_information": 0,
+      "rank": 0,
+      "score": 0,
+      "strengths": 0
+    },
+    "prospect_requests": {
+      "created_at": 0,
+      "desired_profiles": 0,
+      "excluded_criteria": 0,
+      "external_key": 0,
+      "id": 0,
+      "objective": 0,
+      "product_categories": 0,
+      "requesting_company_id": 0,
+      "required_criteria": 0,
+      "search_filters": 0,
+      "target_industries": 0,
+      "target_regions": 0
+    },
+    "record_links": {
+      "company_id": 0,
+      "confidence": 0,
+      "confidence_status": 0,
+      "decided_at": 0,
+      "explanation": 0,
+      "method": 0,
+      "record_id": 0
+    },
+    "requirement_product_matches": {
+      "created_at": 0,
+      "evidence_id": 0,
+      "explanation": 0,
+      "id": 0,
+      "product_id": 0,
+      "relevance": 0,
+      "requirement_id": 0
+    },
+    "sales_actions": {
+      "action": 0,
+      "id": 0,
+      "opportunity_id": 0,
+      "status": 0
+    },
+    "sessions": {
+      "company_id": 8,
+      "confidence": 0,
+      "contact_id": 8,
+      "device_identifier": 0,
+      "device_type": 0,
+      "domain": 0,
+      "ended_at": 0,
+      "external_key": 0,
+      "id": 0,
+      "purpose": 0,
+      "resolution_reason": 8,
+      "resolution_status": 0,
+      "retain_until": 0,
+      "source_id": 0,
+      "source_ip": 0,
+      "started_at": 0,
+      "user_agent": 0
+    },
+    "sources": {
+      "collected_at": 0,
+      "id": 0,
+      "independence_group": 0,
+      "kind": 0,
+      "name": 0,
+      "purpose": 0,
+      "reference": 0,
+      "reliability": 0,
+      "status": 0
+    }
+  },
+  "opportunities": {
+    "active_categories": {
+      "high": 3,
+      "low": 69,
+      "medium": 29
+    },
+    "active_scores": {
+      "count": 101,
+      "distinct": 56,
+      "max": 68.23,
+      "mean": 25.5993,
+      "min": 6.94,
+      "p50": 17.8,
+      "p90": 51.05
+    },
+    "categories": {
+      "high": 3,
+      "low": 69,
+      "medium": 29
+    },
+    "confidence": {
+      "0.2596": 1,
+      "0.3542": 3,
+      "0.3709": 2,
+      "0.3885": 3,
+      "0.4068": 1,
+      "0.4626": 1,
+      "0.5097": 3,
+      "0.5398": 12,
+      "0.546": 24,
+      "0.5664": 1,
+      "0.5933": 2,
+      "0.7035": 1,
+      "0.754": 1,
+      "0.7657": 1,
+      "0.7891": 7,
+      "0.8207": 2,
+      "0.8464": 2,
+      "0.9071": 2,
+      "0.95": 32
+    },
+    "revision_cutoffs": {
+      "2026-11-26T00:00:00+00:00": 361
+    },
+    "same_cutoff_multiple_recordings": 90,
+    "scores": {
+      "count": 101,
+      "distinct": 56,
+      "max": 68.23,
+      "mean": 25.5993,
+      "min": 6.94,
+      "p50": 17.8,
+      "p90": 51.05
+    },
+    "statuses": {
+      "inferred": 101
+    },
+    "top_current": [
+      {
+        "category": "high",
+        "company_id": 25,
+        "confidence": 0.95,
+        "product_id": 101,
+        "score": 68.23
+      },
+      {
+        "category": "high",
+        "company_id": 5,
+        "confidence": 0.95,
+        "product_id": 100,
+        "score": 63.12
+      },
+      {
+        "category": "high",
+        "company_id": 29,
+        "confidence": 0.95,
+        "product_id": 100,
+        "score": 62.56
+      },
+      {
+        "category": "medium",
+        "company_id": 53,
+        "confidence": 0.95,
+        "product_id": 101,
+        "score": 57.76
+      },
+      {
+        "category": "medium",
+        "company_id": 1,
+        "confidence": 0.95,
+        "product_id": 100,
+        "score": 55.45
+      },
+      {
+        "category": "medium",
+        "company_id": 45,
+        "confidence": 0.95,
+        "product_id": 102,
+        "score": 54.96
+      },
+      {
+        "category": "medium",
+        "company_id": 73,
+        "confidence": 0.95,
+        "product_id": 102,
+        "score": 53.81
+      },
+      {
+        "category": "medium",
+        "company_id": 57,
+        "confidence": 0.95,
+        "product_id": 100,
+        "score": 53.58
+      },
+      {
+        "category": "medium",
+        "company_id": 17,
+        "confidence": 0.95,
+        "product_id": 102,
+        "score": 51.74
+      },
+      {
+        "category": "medium",
+        "company_id": 33,
+        "confidence": 0.95,
+        "product_id": 100,
+        "score": 51.56
+      },
+      {
+        "category": "medium",
+        "company_id": 49,
+        "confidence": 0.7891,
+        "product_id": 100,
+        "score": 51.05
+      },
+      {
+        "category": "medium",
+        "company_id": 680,
+        "confidence": 0.95,
+        "product_id": 100,
+        "score": 41.94
+      },
+      {
+        "category": "medium",
+        "company_id": 45,
+        "confidence": 0.95,
+        "product_id": 103,
+        "score": 41.78
+      },
+      {
+        "category": "medium",
+        "company_id": 29,
+        "confidence": 0.95,
+        "product_id": 97,
+        "score": 41.41
+      },
+      {
+        "category": "medium",
+        "company_id": 13,
+        "confidence": 0.9071,
+        "product_id": 100,
+        "score": 40.96
+      }
+    ]
+  },
+  "orders": {
+    "amounts_paise": {
+      "count": 72,
+      "distinct": 28,
+      "max": 8750000,
+      "mean": 2580694.4444,
+      "min": 530000,
+      "p50": 1845000.0,
+      "p90": 6210000
+    },
+    "discounts_paise": {
+      "count": 144,
+      "distinct": 1,
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "p50": 0.0,
+      "p90": 0
+    },
+    "gap_distribution_days": {
+      "25.0": 56
+    },
+    "purchase_gaps_days": {
+      "count": 56,
+      "distinct": 1,
+      "max": 25.0,
+      "mean": 25.0,
+      "min": 25.0,
+      "p50": 25.0,
+      "p90": 25.0
+    },
+    "quantities": {
+      "count": 144,
+      "distinct": 6,
+      "max": 7,
+      "mean": 4.4167,
+      "min": 2,
+      "p50": 4.0,
+      "p90": 7
+    },
+    "sellers": {
+      "677": 72
+    },
+    "statuses": {
+      "cancelled": 1,
+      "fulfilled": 71
+    }
+  },
+  "pathfinder": {
+    "confidence": {
+      "count": 30,
+      "distinct": 16,
+      "max": 0.8079,
+      "mean": 0.5592,
+      "min": 0.2912,
+      "p50": 0.5302,
+      "p90": 0.8079
+    },
+    "evaluation_cutoffs": {
+      "2026-11-26T00:00:00+00:00": 1,
+      "2026-11-27T00:00:00+00:00": 2
+    },
+    "scores": {
+      "count": 30,
+      "distinct": 17,
+      "max": 96.02,
+      "mean": 67.9773,
+      "min": 45.63,
+      "p50": 66.07,
+      "p90": 89.92
+    }
+  },
+  "per_company_count_distributions": {
+    "capabilities": {
+      "0": 25,
+      "1": 1,
+      "2": 1,
+      "3": 1
+    },
+    "events": {
+      "0": 4,
+      "12": 24
+    },
+    "locations": {
+      "1": 4,
+      "2": 24
+    },
+    "opportunities": {
+      "1": 1,
+      "2": 1,
+      "3": 12,
+      "4": 10,
+      "5": 2,
+      "6": 2
+    },
+    "orders": {
+      "0": 12,
+      "3": 4,
+      "4": 4,
+      "5": 4,
+      "6": 4
+    },
+    "sessions": {
+      "0": 4,
+      "4": 24
+    },
+    "signals": {
+      "0": 1,
+      "1": 25,
+      "2": 2
+    }
+  },
+  "per_company_count_stats": {
+    "capabilities": {
+      "count": 28,
+      "distinct": 4,
+      "max": 3,
+      "mean": 0.2143,
+      "min": 0,
+      "p50": 0.0,
+      "p90": 0
+    },
+    "events": {
+      "count": 28,
+      "distinct": 2,
+      "max": 12,
+      "mean": 10.2857,
+      "min": 0,
+      "p50": 12.0,
+      "p90": 12
+    },
+    "locations": {
+      "count": 28,
+      "distinct": 2,
+      "max": 2,
+      "mean": 1.8571,
+      "min": 1,
+      "p50": 2.0,
+      "p90": 2
+    },
+    "opportunities": {
+      "count": 28,
+      "distinct": 6,
+      "max": 6,
+      "mean": 3.6071,
+      "min": 1,
+      "p50": 3.5,
+      "p90": 5
+    },
+    "orders": {
+      "count": 28,
+      "distinct": 5,
+      "max": 6,
+      "mean": 2.5714,
+      "min": 0,
+      "p50": 3.0,
+      "p90": 6
+    },
+    "sessions": {
+      "count": 28,
+      "distinct": 2,
+      "max": 4,
+      "mean": 3.4286,
+      "min": 0,
+      "p50": 4.0,
+      "p90": 4
+    },
+    "signals": {
+      "count": 28,
+      "distinct": 3,
+      "max": 2,
+      "mean": 1.0357,
+      "min": 0,
+      "p50": 1.0,
+      "p90": 1
+    }
+  },
+  "per_company_counts": {
+    "capabilities": {
+      "1": 0,
+      "13": 0,
+      "17": 0,
+      "21": 0,
+      "25": 0,
+      "29": 0,
+      "33": 0,
+      "37": 0,
+      "41": 0,
+      "45": 0,
+      "49": 0,
+      "5": 0,
+      "53": 0,
+      "57": 0,
+      "61": 0,
+      "65": 0,
+      "677": 0,
+      "680": 3,
+      "687": 2,
+      "69": 0,
+      "693": 1,
+      "73": 0,
+      "77": 0,
+      "81": 0,
+      "85": 0,
+      "89": 0,
+      "9": 0,
+      "93": 0
+    },
+    "events": {
+      "1": 12,
+      "13": 12,
+      "17": 12,
+      "21": 12,
+      "25": 12,
+      "29": 12,
+      "33": 12,
+      "37": 12,
+      "41": 12,
+      "45": 12,
+      "49": 12,
+      "5": 12,
+      "53": 12,
+      "57": 12,
+      "61": 12,
+      "65": 12,
+      "677": 0,
+      "680": 0,
+      "687": 0,
+      "69": 12,
+      "693": 0,
+      "73": 12,
+      "77": 12,
+      "81": 12,
+      "85": 12,
+      "89": 12,
+      "9": 12,
+      "93": 12
+    },
+    "locations": {
+      "1": 2,
+      "13": 2,
+      "17": 2,
+      "21": 2,
+      "25": 2,
+      "29": 2,
+      "33": 2,
+      "37": 2,
+      "41": 2,
+      "45": 2,
+      "49": 2,
+      "5": 2,
+      "53": 2,
+      "57": 2,
+      "61": 2,
+      "65": 2,
+      "677": 1,
+      "680": 1,
+      "687": 1,
+      "69": 2,
+      "693": 1,
+      "73": 2,
+      "77": 2,
+      "81": 2,
+      "85": 2,
+      "89": 2,
+      "9": 2,
+      "93": 2
+    },
+    "opportunities": {
+      "1": 5,
+      "13": 3,
+      "17": 3,
+      "21": 3,
+      "25": 6,
+      "29": 4,
+      "33": 4,
+      "37": 3,
+      "41": 3,
+      "45": 3,
+      "49": 5,
+      "5": 4,
+      "53": 4,
+      "57": 4,
+      "61": 4,
+      "65": 3,
+      "677": 2,
+      "680": 4,
+      "687": 4,
+      "69": 3,
+      "693": 1,
+      "73": 6,
+      "77": 3,
+      "81": 3,
+      "85": 4,
+      "89": 4,
+      "9": 3,
+      "93": 3
+    },
+    "orders": {
+      "1": 3,
+      "13": 6,
+      "17": 3,
+      "21": 4,
+      "25": 5,
+      "29": 6,
+      "33": 3,
+      "37": 4,
+      "41": 5,
+      "45": 6,
+      "49": 3,
+      "5": 4,
+      "53": 4,
+      "57": 5,
+      "61": 6,
+      "65": 0,
+      "677": 0,
+      "680": 0,
+      "687": 0,
+      "69": 0,
+      "693": 0,
+      "73": 0,
+      "77": 0,
+      "81": 0,
+      "85": 0,
+      "89": 0,
+      "9": 5,
+      "93": 0
+    },
+    "sessions": {
+      "1": 4,
+      "13": 4,
+      "17": 4,
+      "21": 4,
+      "25": 4,
+      "29": 4,
+      "33": 4,
+      "37": 4,
+      "41": 4,
+      "45": 4,
+      "49": 4,
+      "5": 4,
+      "53": 4,
+      "57": 4,
+      "61": 4,
+      "65": 4,
+      "677": 0,
+      "680": 0,
+      "687": 0,
+      "69": 4,
+      "693": 0,
+      "73": 4,
+      "77": 4,
+      "81": 4,
+      "85": 4,
+      "89": 4,
+      "9": 4,
+      "93": 4
+    },
+    "signals": {
+      "1": 2,
+      "13": 1,
+      "17": 1,
+      "21": 1,
+      "25": 1,
+      "29": 1,
+      "33": 1,
+      "37": 1,
+      "41": 1,
+      "45": 1,
+      "49": 1,
+      "5": 1,
+      "53": 1,
+      "57": 1,
+      "61": 1,
+      "65": 1,
+      "677": 0,
+      "680": 1,
+      "687": 1,
+      "69": 1,
+      "693": 2,
+      "73": 1,
+      "77": 1,
+      "81": 1,
+      "85": 1,
+      "89": 1,
+      "9": 1,
+      "93": 1
+    }
+  },
+  "schema_sha256": "61e8058fb6ef6e2e0156b55c8f065ea13f399a088afe5e16d28e720cdd80b2cf",
+  "schema_version": 3,
+  "sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+  "signals": {
+    "category": {
+      "Controllers": 3,
+      "Motors": 3,
+      "Sensors": 23
+    },
+    "confidence": {
+      "0.65": 1,
+      "0.75": 1,
+      "0.85": 24,
+      "0.9": 3
+    },
+    "project_status": {
+      "active": 2,
+      "completed": 1,
+      "unknown": 26
+    },
+    "relevance": {
+      "0.8": 1,
+      "0.9": 25,
+      "0.95": 3
+    },
+    "signal_type": {
+      "hiring": 4,
+      "import_export": 4,
+      "news": 5,
+      "project": 7,
+      "tender": 5,
+      "website_update": 4
+    },
+    "status": {
+      "active": 28,
+      "conflicting": 1
+    }
+  },
+  "table_counts": {
+    "activity_events": 296,
+    "business_signals": 29,
+    "change_log": 0,
+    "companies": 28,
+    "company_capabilities": 6,
+    "company_identifiers": 72,
+    "company_offerings": 9,
+    "company_records": 56,
+    "company_roles": 9,
+    "contacts": 24,
+    "entities": 750,
+    "evidence": 3408,
+    "graph_edges": 3335,
+    "identity_match_evidence": 2088,
+    "identity_matches": 1044,
+    "ingestion_runs": 1,
+    "locations": 52,
+    "opportunities": 101,
+    "opportunity_evidence": 736,
+    "opportunity_revisions": 361,
+    "order_items": 144,
+    "orders": 72,
+    "privacy_requests": 0,
+    "product_categories": 9,
+    "products": 9,
+    "project_requirements": 34,
+    "prospect_evaluations": 3,
+    "prospect_recommendation_evidence": 1322,
+    "prospect_recommendations": 30,
+    "prospect_request_companies": 0,
+    "prospect_request_products": 0,
+    "prospect_requests": 1,
+    "record_links": 52,
+    "requirement_product_matches": 34,
+    "sales_actions": 101,
+    "sessions": 104,
+    "sources": 6
+  },
+  "temporal": {
+    "activity_events.event_time": {
+      "distinct": 13,
+      "max": "2026-11-25T00:02:00+00:00",
+      "min": "2026-11-21T00:01:00+00:00",
+      "months": {
+        "2026-11": 296
+      }
+    },
+    "business_signals.published_at": {
+      "distinct": 26,
+      "max": "2026-11-22T00:00:00+00:00",
+      "min": "2026-10-26T00:00:00+00:00",
+      "months": {
+        "2026-10": 6,
+        "2026-11": 23
+      }
+    },
+    "opportunity_revisions.as_of": {
+      "distinct": 1,
+      "max": "2026-11-26T00:00:00+00:00",
+      "min": "2026-11-26T00:00:00+00:00",
+      "months": {
+        "2026-11": 361
+      }
+    },
+    "opportunity_revisions.recorded_at": {
+      "distinct": 5,
+      "max": "2026-11-27T07:36:13+00:00",
+      "min": "2026-11-26T18:44:14+00:00",
+      "months": {
+        "2026-11": 361
+      }
+    },
+    "orders.order_date": {
+      "distinct": 72,
+      "max": "2026-11-26T00:00:00+00:00",
+      "min": "2026-07-09T00:00:00+00:00",
+      "months": {
+        "2026-07": 16,
+        "2026-08": 20,
+        "2026-09": 18,
+        "2026-10": 13,
+        "2026-11": 5
+      }
+    },
+    "prospect_evaluations.as_of": {
+      "distinct": 2,
+      "max": "2026-11-27T00:00:00+00:00",
+      "min": "2026-11-26T00:00:00+00:00",
+      "months": {
+        "2026-11": 3
+      }
+    },
+    "sessions.started_at": {
+      "distinct": 5,
+      "max": "2026-11-25T00:00:00+00:00",
+      "min": "2026-11-21T00:00:00+00:00",
+      "months": {
+        "2026-11": 104
+      }
+    }
+  }
+}

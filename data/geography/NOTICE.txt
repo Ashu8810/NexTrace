@@ -1,0 +1,40 @@
+NexTrace geographic reference assets, retrieved 28 November 2026
+
+PUBLIC GEOGRAPHY IS SEPARATE FROM FICTIONAL COMMERCIAL DATA.
+No real business purchases, browsing, premises or company registrations are
+represented by the synthetic account-to-city assignments.
+
+restricted-soi/ is NOT an unrestricted open-data bundle.
+Source: Survey of India, Government of India.
+The original outline ZIP and its vertex-preserving GeoJSON conversion are kept
+for the local educational/internal demonstration. Read soi-notice.pdf before
+reuse: the notice permits specified individual/internal/educational/research/
+website purposes and expressly prohibits commercial usage. SOI retains copyright
+and IPR. Do not apply GODL, CC0 or a repository code license to these map files.
+No general permission for onward redistribution or commercial deployment is
+asserted. Obtain the appropriate permission before such use.
+
+The source outline is in LCC WGS84 with its exact WKT retained. The conversion
+uses that WKT and always_xy=True to EPSG:4326, with longitude,latitude order.
+Every vertex, polygon and ring is retained; no simplification, buffering,
+repair, manual tracing or territorial editing is performed.
+This outline has no state/UT polygons. Those remain a documented sourcing gap.
+
+cities.json / cities.geojson use Wikidata structured coordinate facts under
+CC0-1.0. Representative city points are neither surveyed city centres nor
+facility positions. Angular source precision is not positional accuracy.
+Wikidata revision IDs, statement GUIDs and alternatives are retained separately.
+
+states-ut.json uses the LGD public State/UT listing, attributed to the Local
+Government Directory, Ministry of Panchayati Raj, Government of India.
+LGD copyright policy permits accurate, non-misleading reproduction with prominent
+source acknowledgement; third-party copyrighted material is excluded.
+Codes are LGD codes, NOT GST codes. No unverified district/local-body codes are
+invented. District names are curated; their identifiers remain null.
+
+Industrial contexts are brief, attributed public facts from the official sources
+in sources.json. They are historical context rather than a current statistical
+census, an exhaustive specialization list, or evidence about a fictional firm.
+No Udyam totals or real-company records are imported.
+
+See sources.json, boundary-validation.json and docs/GEOGRAPHIC_DATA_SOURCES.md.

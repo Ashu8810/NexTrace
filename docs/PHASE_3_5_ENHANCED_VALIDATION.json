@@ -1,0 +1,2719 @@
+{
+  "checks": {
+    "activity_events.event_time_not_future": true,
+    "all_account_work_budgets": true,
+    "all_http_requests": true,
+    "all_stored_dates_aware_utc": true,
+    "business_signals.confidence_range": true,
+    "business_signals.discovered_at_not_future": true,
+    "business_signals.last_seen_not_future": true,
+    "business_signals.published_at_not_future": true,
+    "business_signals.relevance_range": true,
+    "candidate_unchanged_after_reads": true,
+    "companies.identity_confidence_range": true,
+    "company_capabilities.confidence_range": true,
+    "company_roles.confidence_range": true,
+    "contacts.confidence_range": true,
+    "entity_registry": true,
+    "event_windows": true,
+    "evidence_time_order": true,
+    "foreign_keys": true,
+    "geographic_assignments": true,
+    "graph_edges.confidence_range": true,
+    "graph_endpoints": true,
+    "graph_time_order": true,
+    "identity_label_cases": true,
+    "identity_link_explanation": true,
+    "identity_matches.score_range": true,
+    "location_ownership": true,
+    "locations.confidence_range": true,
+    "manifest_logical_hash": true,
+    "no_invented_street_addresses": true,
+    "no_real_person_phone": true,
+    "no_self_selling": true,
+    "nonactionable_1011": true,
+    "nonactionable_1024": true,
+    "nonactionable_1037": true,
+    "nonactionable_1063": true,
+    "nonactionable_1076": true,
+    "nonactionable_49": true,
+    "opportunities_have_evidence": true,
+    "order_currency": true,
+    "order_item_arithmetic": true,
+    "order_totals": true,
+    "orders.order_date_not_future": true,
+    "original_hash": true,
+    "original_workflows_readonly": true,
+    "project_requirements.relevance_range": true,
+    "prospect_recommendations.confidence_range": true,
+    "prospect_recommendations.score_range": true,
+    "read_only_engine_enforced": true,
+    "record_links.confidence_range": true,
+    "record_links_have_entity": true,
+    "requirement_product_matches.relevance_range": true,
+    "requirement_versions": true,
+    "reserved_company_domains": true,
+    "reserved_contact_domains": true,
+    "same_v3_schema": true,
+    "sector_purchase_consistency": true,
+    "seller_catalogue": true,
+    "sessions.confidence_range": true,
+    "sessions.ended_at_not_future": true,
+    "sources.reliability_range": true,
+    "sqlite_integrity": true,
+    "suggested_relationship_semantics": true,
+    "synthetic_commercial_sources": true,
+    "synthetic_identifiers": true,
+    "synthetic_names": true
+  },
+  "database": "D:\\Users\\Jasvitha\\BMSIT\\3rd_Sem\\codered\\nextrace\\data\\nextrace_demo.sqlite",
+  "details": {
+    "account_work_budgets": [
+      {
+        "company_id": 1,
+        "elapsed_ms": 351.77,
+        "passed": true,
+        "projection_edges": 314,
+        "projection_nodes": 131,
+        "timeline_events": 356
+      },
+      {
+        "company_id": 5,
+        "elapsed_ms": 216.0,
+        "passed": true,
+        "projection_edges": 185,
+        "projection_nodes": 89,
+        "timeline_events": 208
+      },
+      {
+        "company_id": 9,
+        "elapsed_ms": 255.87,
+        "passed": true,
+        "projection_edges": 127,
+        "projection_nodes": 62,
+        "timeline_events": 142
+      },
+      {
+        "company_id": 13,
+        "elapsed_ms": 277.46,
+        "passed": true,
+        "projection_edges": 390,
+        "projection_nodes": 169,
+        "timeline_events": 449
+      },
+      {
+        "company_id": 17,
+        "elapsed_ms": 168.44,
+        "passed": true,
+        "projection_edges": 187,
+        "projection_nodes": 83,
+        "timeline_events": 207
+      },
+      {
+        "company_id": 21,
+        "elapsed_ms": 279.01,
+        "passed": true,
+        "projection_edges": 306,
+        "projection_nodes": 140,
+        "timeline_events": 339
+      },
+      {
+        "company_id": 25,
+        "elapsed_ms": 163.08,
+        "passed": true,
+        "projection_edges": 52,
+        "projection_nodes": 34,
+        "timeline_events": 61
+      },
+      {
+        "company_id": 29,
+        "elapsed_ms": 145.57,
+        "passed": true,
+        "projection_edges": 36,
+        "projection_nodes": 25,
+        "timeline_events": 39
+      },
+      {
+        "company_id": 33,
+        "elapsed_ms": 189.54,
+        "passed": true,
+        "projection_edges": 303,
+        "projection_nodes": 132,
+        "timeline_events": 350
+      },
+      {
+        "company_id": 37,
+        "elapsed_ms": 212.29,
+        "passed": true,
+        "projection_edges": 146,
+        "projection_nodes": 70,
+        "timeline_events": 168
+      },
+      {
+        "company_id": 41,
+        "elapsed_ms": 239.01,
+        "passed": true,
+        "projection_edges": 288,
+        "projection_nodes": 119,
+        "timeline_events": 323
+      },
+      {
+        "company_id": 45,
+        "elapsed_ms": 189.65,
+        "passed": true,
+        "projection_edges": 141,
+        "projection_nodes": 75,
+        "timeline_events": 160
+      },
+      {
+        "company_id": 49,
+        "elapsed_ms": 91.53,
+        "passed": true,
+        "projection_edges": 3,
+        "projection_nodes": 4,
+        "timeline_events": 5
+      },
+      {
+        "company_id": 53,
+        "elapsed_ms": 155.61,
+        "passed": true,
+        "projection_edges": 179,
+        "projection_nodes": 80,
+        "timeline_events": 219
+      },
+      {
+        "company_id": 57,
+        "elapsed_ms": 315.3,
+        "passed": true,
+        "projection_edges": 101,
+        "projection_nodes": 59,
+        "timeline_events": 113
+      },
+      {
+        "company_id": 61,
+        "elapsed_ms": 129.47,
+        "passed": true,
+        "projection_edges": 103,
+        "projection_nodes": 57,
+        "timeline_events": 116
+      },
+      {
+        "company_id": 65,
+        "elapsed_ms": 145.08,
+        "passed": true,
+        "projection_edges": 147,
+        "projection_nodes": 69,
+        "timeline_events": 170
+      },
+      {
+        "company_id": 69,
+        "elapsed_ms": 166.61,
+        "passed": true,
+        "projection_edges": 148,
+        "projection_nodes": 78,
+        "timeline_events": 166
+      },
+      {
+        "company_id": 73,
+        "elapsed_ms": 183.74,
+        "passed": true,
+        "projection_edges": 224,
+        "projection_nodes": 104,
+        "timeline_events": 251
+      },
+      {
+        "company_id": 77,
+        "elapsed_ms": 298.08,
+        "passed": true,
+        "projection_edges": 82,
+        "projection_nodes": 41,
+        "timeline_events": 97
+      },
+      {
+        "company_id": 81,
+        "elapsed_ms": 123.33,
+        "passed": true,
+        "projection_edges": 58,
+        "projection_nodes": 31,
+        "timeline_events": 65
+      },
+      {
+        "company_id": 85,
+        "elapsed_ms": 327.09,
+        "passed": true,
+        "projection_edges": 367,
+        "projection_nodes": 146,
+        "timeline_events": 424
+      },
+      {
+        "company_id": 89,
+        "elapsed_ms": 292.38,
+        "passed": true,
+        "projection_edges": 165,
+        "projection_nodes": 78,
+        "timeline_events": 191
+      },
+      {
+        "company_id": 93,
+        "elapsed_ms": 399.85,
+        "passed": true,
+        "projection_edges": 230,
+        "projection_nodes": 100,
+        "timeline_events": 260
+      },
+      {
+        "company_id": 677,
+        "elapsed_ms": 452.69,
+        "passed": true,
+        "projection_edges": 497,
+        "projection_nodes": 115,
+        "timeline_events": 499
+      },
+      {
+        "company_id": 680,
+        "elapsed_ms": 212.58,
+        "passed": true,
+        "projection_edges": 125,
+        "projection_nodes": 68,
+        "timeline_events": 127
+      },
+      {
+        "company_id": 687,
+        "elapsed_ms": 170.13,
+        "passed": true,
+        "projection_edges": 194,
+        "projection_nodes": 91,
+        "timeline_events": 236
+      },
+      {
+        "company_id": 693,
+        "elapsed_ms": 194.16,
+        "passed": true,
+        "projection_edges": 99,
+        "projection_nodes": 70,
+        "timeline_events": 101
+      },
+      {
+        "company_id": 1001,
+        "elapsed_ms": 355.87,
+        "passed": true,
+        "projection_edges": 93,
+        "projection_nodes": 46,
+        "timeline_events": 110
+      },
+      {
+        "company_id": 1002,
+        "elapsed_ms": 240.98,
+        "passed": true,
+        "projection_edges": 230,
+        "projection_nodes": 106,
+        "timeline_events": 260
+      },
+      {
+        "company_id": 1003,
+        "elapsed_ms": 493.5,
+        "passed": true,
+        "projection_edges": 178,
+        "projection_nodes": 89,
+        "timeline_events": 200
+      },
+      {
+        "company_id": 1004,
+        "elapsed_ms": 679.58,
+        "passed": true,
+        "projection_edges": 343,
+        "projection_nodes": 155,
+        "timeline_events": 383
+      },
+      {
+        "company_id": 1005,
+        "elapsed_ms": 375.31,
+        "passed": true,
+        "projection_edges": 99,
+        "projection_nodes": 49,
+        "timeline_events": 114
+      },
+      {
+        "company_id": 1006,
+        "elapsed_ms": 157.29,
+        "passed": true,
+        "projection_edges": 61,
+        "projection_nodes": 47,
+        "timeline_events": 63
+      },
+      {
+        "company_id": 1007,
+        "elapsed_ms": 361.46,
+        "passed": true,
+        "projection_edges": 365,
+        "projection_nodes": 153,
+        "timeline_events": 416
+      },
+      {
+        "company_id": 1008,
+        "elapsed_ms": 343.65,
+        "passed": true,
+        "projection_edges": 261,
+        "projection_nodes": 115,
+        "timeline_events": 292
+      },
+      {
+        "company_id": 1009,
+        "elapsed_ms": 140.28,
+        "passed": true,
+        "projection_edges": 141,
+        "projection_nodes": 69,
+        "timeline_events": 159
+      },
+      {
+        "company_id": 1010,
+        "elapsed_ms": 161.54,
+        "passed": true,
+        "projection_edges": 153,
+        "projection_nodes": 78,
+        "timeline_events": 170
+      },
+      {
+        "company_id": 1011,
+        "elapsed_ms": 160.56,
+        "passed": true,
+        "projection_edges": 3,
+        "projection_nodes": 4,
+        "timeline_events": 5
+      },
+      {
+        "company_id": 1012,
+        "elapsed_ms": 312.52,
+        "passed": true,
+        "projection_edges": 269,
+        "projection_nodes": 121,
+        "timeline_events": 314
+      },
+      {
+        "company_id": 1013,
+        "elapsed_ms": 200.42,
+        "passed": true,
+        "projection_edges": 220,
+        "projection_nodes": 103,
+        "timeline_events": 246
+      },
+      {
+        "company_id": 1014,
+        "elapsed_ms": 201.3,
+        "passed": true,
+        "projection_edges": 102,
+        "projection_nodes": 55,
+        "timeline_events": 121
+      },
+      {
+        "company_id": 1015,
+        "elapsed_ms": 185.43,
+        "passed": true,
+        "projection_edges": 168,
+        "projection_nodes": 82,
+        "timeline_events": 190
+      },
+      {
+        "company_id": 1016,
+        "elapsed_ms": 246.22,
+        "passed": true,
+        "projection_edges": 133,
+        "projection_nodes": 71,
+        "timeline_events": 148
+      },
+      {
+        "company_id": 1017,
+        "elapsed_ms": 151.74,
+        "passed": true,
+        "projection_edges": 67,
+        "projection_nodes": 54,
+        "timeline_events": 69
+      },
+      {
+        "company_id": 1018,
+        "elapsed_ms": 114.22,
+        "passed": true,
+        "projection_edges": 69,
+        "projection_nodes": 42,
+        "timeline_events": 82
+      },
+      {
+        "company_id": 1019,
+        "elapsed_ms": 111.92,
+        "passed": true,
+        "projection_edges": 40,
+        "projection_nodes": 25,
+        "timeline_events": 44
+      },
+      {
+        "company_id": 1020,
+        "elapsed_ms": 239.25,
+        "passed": true,
+        "projection_edges": 365,
+        "projection_nodes": 151,
+        "timeline_events": 415
+      },
+      {
+        "company_id": 1021,
+        "elapsed_ms": 221.35,
+        "passed": true,
+        "projection_edges": 153,
+        "projection_nodes": 75,
+        "timeline_events": 177
+      },
+      {
+        "company_id": 1022,
+        "elapsed_ms": 302.57,
+        "passed": true,
+        "projection_edges": 172,
+        "projection_nodes": 79,
+        "timeline_events": 198
+      },
+      {
+        "company_id": 1023,
+        "elapsed_ms": 255.18,
+        "passed": true,
+        "projection_edges": 118,
+        "projection_nodes": 63,
+        "timeline_events": 133
+      },
+      {
+        "company_id": 1024,
+        "elapsed_ms": 135.5,
+        "passed": true,
+        "projection_edges": 4,
+        "projection_nodes": 5,
+        "timeline_events": 6
+      },
+      {
+        "company_id": 1025,
+        "elapsed_ms": 294.8,
+        "passed": true,
+        "projection_edges": 244,
+        "projection_nodes": 107,
+        "timeline_events": 285
+      },
+      {
+        "company_id": 1026,
+        "elapsed_ms": 134.25,
+        "passed": true,
+        "projection_edges": 134,
+        "projection_nodes": 75,
+        "timeline_events": 158
+      },
+      {
+        "company_id": 1027,
+        "elapsed_ms": 199.08,
+        "passed": true,
+        "projection_edges": 111,
+        "projection_nodes": 56,
+        "timeline_events": 124
+      },
+      {
+        "company_id": 1028,
+        "elapsed_ms": 193.18,
+        "passed": true,
+        "projection_edges": 81,
+        "projection_nodes": 55,
+        "timeline_events": 83
+      },
+      {
+        "company_id": 1029,
+        "elapsed_ms": 507.52,
+        "passed": true,
+        "projection_edges": 212,
+        "projection_nodes": 97,
+        "timeline_events": 234
+      },
+      {
+        "company_id": 1030,
+        "elapsed_ms": 176.62,
+        "passed": true,
+        "projection_edges": 290,
+        "projection_nodes": 136,
+        "timeline_events": 323
+      },
+      {
+        "company_id": 1031,
+        "elapsed_ms": 123.43,
+        "passed": true,
+        "projection_edges": 65,
+        "projection_nodes": 38,
+        "timeline_events": 74
+      },
+      {
+        "company_id": 1032,
+        "elapsed_ms": 126.2,
+        "passed": true,
+        "projection_edges": 33,
+        "projection_nodes": 22,
+        "timeline_events": 37
+      },
+      {
+        "company_id": 1033,
+        "elapsed_ms": 354.8,
+        "passed": true,
+        "projection_edges": 352,
+        "projection_nodes": 148,
+        "timeline_events": 405
+      },
+      {
+        "company_id": 1034,
+        "elapsed_ms": 216.99,
+        "passed": true,
+        "projection_edges": 219,
+        "projection_nodes": 106,
+        "timeline_events": 256
+      },
+      {
+        "company_id": 1035,
+        "elapsed_ms": 204.3,
+        "passed": true,
+        "projection_edges": 191,
+        "projection_nodes": 88,
+        "timeline_events": 218
+      },
+      {
+        "company_id": 1036,
+        "elapsed_ms": 270.37,
+        "passed": true,
+        "projection_edges": 174,
+        "projection_nodes": 84,
+        "timeline_events": 196
+      },
+      {
+        "company_id": 1037,
+        "elapsed_ms": 111.83,
+        "passed": true,
+        "projection_edges": 7,
+        "projection_nodes": 5,
+        "timeline_events": 9
+      },
+      {
+        "company_id": 1038,
+        "elapsed_ms": 172.23,
+        "passed": true,
+        "projection_edges": 232,
+        "projection_nodes": 104,
+        "timeline_events": 274
+      },
+      {
+        "company_id": 1039,
+        "elapsed_ms": 171.55,
+        "passed": true,
+        "projection_edges": 63,
+        "projection_nodes": 48,
+        "timeline_events": 65
+      },
+      {
+        "company_id": 1040,
+        "elapsed_ms": 181.59,
+        "passed": true,
+        "projection_edges": 132,
+        "projection_nodes": 68,
+        "timeline_events": 147
+      },
+      {
+        "company_id": 1041,
+        "elapsed_ms": 233.56,
+        "passed": true,
+        "projection_edges": 193,
+        "projection_nodes": 88,
+        "timeline_events": 215
+      },
+      {
+        "company_id": 1042,
+        "elapsed_ms": 101.78,
+        "passed": true,
+        "projection_edges": 84,
+        "projection_nodes": 47,
+        "timeline_events": 94
+      },
+      {
+        "company_id": 1043,
+        "elapsed_ms": 198.96,
+        "passed": true,
+        "projection_edges": 338,
+        "projection_nodes": 154,
+        "timeline_events": 380
+      },
+      {
+        "company_id": 1044,
+        "elapsed_ms": 123.12,
+        "passed": true,
+        "projection_edges": 90,
+        "projection_nodes": 46,
+        "timeline_events": 103
+      },
+      {
+        "company_id": 1045,
+        "elapsed_ms": 145.87,
+        "passed": true,
+        "projection_edges": 50,
+        "projection_nodes": 30,
+        "timeline_events": 55
+      },
+      {
+        "company_id": 1046,
+        "elapsed_ms": 276.22,
+        "passed": true,
+        "projection_edges": 332,
+        "projection_nodes": 139,
+        "timeline_events": 380
+      },
+      {
+        "company_id": 1047,
+        "elapsed_ms": 204.03,
+        "passed": true,
+        "projection_edges": 181,
+        "projection_nodes": 81,
+        "timeline_events": 203
+      },
+      {
+        "company_id": 1048,
+        "elapsed_ms": 185.85,
+        "passed": true,
+        "projection_edges": 133,
+        "projection_nodes": 65,
+        "timeline_events": 159
+      },
+      {
+        "company_id": 1049,
+        "elapsed_ms": 190.55,
+        "passed": true,
+        "projection_edges": 150,
+        "projection_nodes": 74,
+        "timeline_events": 168
+      },
+      {
+        "company_id": 1050,
+        "elapsed_ms": 138.21,
+        "passed": true,
+        "projection_edges": 91,
+        "projection_nodes": 60,
+        "timeline_events": 93
+      },
+      {
+        "company_id": 1051,
+        "elapsed_ms": 202.03,
+        "passed": true,
+        "projection_edges": 251,
+        "projection_nodes": 112,
+        "timeline_events": 292
+      },
+      {
+        "company_id": 1052,
+        "elapsed_ms": 158.82,
+        "passed": true,
+        "projection_edges": 114,
+        "projection_nodes": 61,
+        "timeline_events": 128
+      },
+      {
+        "company_id": 1053,
+        "elapsed_ms": 241.2,
+        "passed": true,
+        "projection_edges": 152,
+        "projection_nodes": 74,
+        "timeline_events": 171
+      },
+      {
+        "company_id": 1054,
+        "elapsed_ms": 213.58,
+        "passed": true,
+        "projection_edges": 225,
+        "projection_nodes": 106,
+        "timeline_events": 260
+      },
+      {
+        "company_id": 1055,
+        "elapsed_ms": 141.05,
+        "passed": true,
+        "projection_edges": 107,
+        "projection_nodes": 56,
+        "timeline_events": 119
+      },
+      {
+        "company_id": 1056,
+        "elapsed_ms": 259.08,
+        "passed": true,
+        "projection_edges": 245,
+        "projection_nodes": 118,
+        "timeline_events": 278
+      },
+      {
+        "company_id": 1057,
+        "elapsed_ms": 163.76,
+        "passed": true,
+        "projection_edges": 91,
+        "projection_nodes": 47,
+        "timeline_events": 106
+      },
+      {
+        "company_id": 1058,
+        "elapsed_ms": 113.45,
+        "passed": true,
+        "projection_edges": 52,
+        "projection_nodes": 32,
+        "timeline_events": 56
+      },
+      {
+        "company_id": 1059,
+        "elapsed_ms": 242.36,
+        "passed": true,
+        "projection_edges": 362,
+        "projection_nodes": 147,
+        "timeline_events": 417
+      },
+      {
+        "company_id": 1060,
+        "elapsed_ms": 244.45,
+        "passed": true,
+        "projection_edges": 268,
+        "projection_nodes": 119,
+        "timeline_events": 308
+      },
+      {
+        "company_id": 1061,
+        "elapsed_ms": 123.86,
+        "passed": true,
+        "projection_edges": 64,
+        "projection_nodes": 47,
+        "timeline_events": 66
+      },
+      {
+        "company_id": 1062,
+        "elapsed_ms": 130.09,
+        "passed": true,
+        "projection_edges": 166,
+        "projection_nodes": 82,
+        "timeline_events": 184
+      },
+      {
+        "company_id": 1063,
+        "elapsed_ms": 82.07,
+        "passed": true,
+        "projection_edges": 12,
+        "projection_nodes": 7,
+        "timeline_events": 14
+      },
+      {
+        "company_id": 1064,
+        "elapsed_ms": 256.43,
+        "passed": true,
+        "projection_edges": 277,
+        "projection_nodes": 118,
+        "timeline_events": 321
+      },
+      {
+        "company_id": 1065,
+        "elapsed_ms": 126.99,
+        "passed": true,
+        "projection_edges": 139,
+        "projection_nodes": 66,
+        "timeline_events": 154
+      },
+      {
+        "company_id": 1066,
+        "elapsed_ms": 120.77,
+        "passed": true,
+        "projection_edges": 91,
+        "projection_nodes": 49,
+        "timeline_events": 103
+      },
+      {
+        "company_id": 1067,
+        "elapsed_ms": 146.13,
+        "passed": true,
+        "projection_edges": 204,
+        "projection_nodes": 102,
+        "timeline_events": 236
+      },
+      {
+        "company_id": 1068,
+        "elapsed_ms": 213.83,
+        "passed": true,
+        "projection_edges": 177,
+        "projection_nodes": 88,
+        "timeline_events": 194
+      },
+      {
+        "company_id": 1069,
+        "elapsed_ms": 124.08,
+        "passed": true,
+        "projection_edges": 277,
+        "projection_nodes": 125,
+        "timeline_events": 305
+      },
+      {
+        "company_id": 1070,
+        "elapsed_ms": 106.92,
+        "passed": true,
+        "projection_edges": 70,
+        "projection_nodes": 40,
+        "timeline_events": 78
+      },
+      {
+        "company_id": 1071,
+        "elapsed_ms": 83.89,
+        "passed": true,
+        "projection_edges": 26,
+        "projection_nodes": 19,
+        "timeline_events": 29
+      },
+      {
+        "company_id": 1072,
+        "elapsed_ms": 123.32,
+        "passed": true,
+        "projection_edges": 69,
+        "projection_nodes": 52,
+        "timeline_events": 71
+      },
+      {
+        "company_id": 1073,
+        "elapsed_ms": 184.45,
+        "passed": true,
+        "projection_edges": 149,
+        "projection_nodes": 71,
+        "timeline_events": 167
+      },
+      {
+        "company_id": 1074,
+        "elapsed_ms": 174.58,
+        "passed": true,
+        "projection_edges": 287,
+        "projection_nodes": 120,
+        "timeline_events": 326
+      },
+      {
+        "company_id": 1075,
+        "elapsed_ms": 147.28,
+        "passed": true,
+        "projection_edges": 164,
+        "projection_nodes": 86,
+        "timeline_events": 188
+      },
+      {
+        "company_id": 1076,
+        "elapsed_ms": 85.12,
+        "passed": true,
+        "projection_edges": 3,
+        "projection_nodes": 4,
+        "timeline_events": 5
+      },
+      {
+        "company_id": 1077,
+        "elapsed_ms": 274.39,
+        "passed": true,
+        "projection_edges": 222,
+        "projection_nodes": 98,
+        "timeline_events": 264
+      },
+      {
+        "company_id": 1078,
+        "elapsed_ms": 226.67,
+        "passed": true,
+        "projection_edges": 216,
+        "projection_nodes": 104,
+        "timeline_events": 244
+      },
+      {
+        "company_id": 1079,
+        "elapsed_ms": 154.27,
+        "passed": true,
+        "projection_edges": 121,
+        "projection_nodes": 59,
+        "timeline_events": 135
+      },
+      {
+        "company_id": 1080,
+        "elapsed_ms": 184.47,
+        "passed": true,
+        "projection_edges": 196,
+        "projection_nodes": 93,
+        "timeline_events": 228
+      },
+      {
+        "company_id": 1081,
+        "elapsed_ms": 199.79,
+        "passed": true,
+        "projection_edges": 101,
+        "projection_nodes": 53,
+        "timeline_events": 113
+      },
+      {
+        "company_id": 1082,
+        "elapsed_ms": 250.39,
+        "passed": true,
+        "projection_edges": 271,
+        "projection_nodes": 126,
+        "timeline_events": 305
+      }
+    ],
+    "http": {
+      "account_cases": {
+        "competitor_customer": 65,
+        "completed_project": 37,
+        "conflicting_project": 41,
+        "dormant": 9,
+        "engagement_only": 21,
+        "expanding": 13,
+        "new_customer": 5,
+        "no_actionable_evidence": 49,
+        "orders_only": 25,
+        "recurring": 1,
+        "relevant_prospect": 17,
+        "sparse": 29,
+        "supplier": 677,
+        "uncertain_identity": 45
+      },
+      "latency_ms": {
+        "max": 759.96,
+        "median": 115.385,
+        "p95": 328.5
+      },
+      "max_response_bytes": 402375,
+      "request_count": 270,
+      "requests": [
+        {
+          "latency_ms": 78.04,
+          "path": "/api/health",
+          "response_bytes": 56,
+          "status": 200
+        },
+        {
+          "latency_ms": 29.77,
+          "path": "/api/companies?page_size=100",
+          "response_bytes": 48405,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.52,
+          "path": "/api/companies?page_size=100&page=2",
+          "response_bytes": 4976,
+          "status": 200
+        },
+        {
+          "latency_ms": 13.89,
+          "path": "/api/companies?q=RoboTech",
+          "response_bytes": 518,
+          "status": 200
+        },
+        {
+          "latency_ms": 17.52,
+          "path": "/api/companies/1?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1889,
+          "status": 200
+        },
+        {
+          "latency_ms": 759.96,
+          "path": "/api/companies/1/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 8425,
+          "status": 200
+        },
+        {
+          "latency_ms": 179.36,
+          "path": "/api/companies/1/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 15292,
+          "status": 200
+        },
+        {
+          "latency_ms": 99.14,
+          "path": "/api/companies/1/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 12807,
+          "status": 200
+        },
+        {
+          "latency_ms": 216.69,
+          "path": "/api/companies/1/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 18127,
+          "status": 200
+        },
+        {
+          "latency_ms": 131.47,
+          "path": "/api/companies/1/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 12308,
+          "status": 200
+        },
+        {
+          "latency_ms": 134.13,
+          "path": "/api/companies/1/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 63439,
+          "status": 200
+        },
+        {
+          "latency_ms": 213.91,
+          "path": "/api/companies/1/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 15531,
+          "status": 200
+        },
+        {
+          "latency_ms": 196.77,
+          "path": "/api/companies/1/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 138272,
+          "status": 200
+        },
+        {
+          "latency_ms": 165.71,
+          "path": "/api/companies/1/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9304,
+          "status": 200
+        },
+        {
+          "latency_ms": 412.06,
+          "path": "/api/companies/1/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5332,
+          "status": 200
+        },
+        {
+          "latency_ms": 287.58,
+          "path": "/api/companies/1/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29717,
+          "status": 200
+        },
+        {
+          "latency_ms": 281.32,
+          "path": "/api/companies/1/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 32390,
+          "status": 200
+        },
+        {
+          "latency_ms": 143.32,
+          "path": "/api/companies/1/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 72070,
+          "status": 200
+        },
+        {
+          "latency_ms": 242.63,
+          "path": "/api/companies/1/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7510,
+          "status": 200
+        },
+        {
+          "latency_ms": 186.83,
+          "path": "/api/companies/1/graph/nodes/entity%3A1?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1053,
+          "status": 200
+        },
+        {
+          "latency_ms": 232.92,
+          "path": "/api/companies/1/graph/nodes/entity%3A1/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 327097,
+          "status": 200
+        },
+        {
+          "latency_ms": 146.17,
+          "path": "/api/companies/1/graph/edges/edge%3A1?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1194,
+          "status": 200
+        },
+        {
+          "latency_ms": 150.97,
+          "path": "/api/companies/1/evidence?evidence_id=16896&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1339,
+          "status": 200
+        },
+        {
+          "latency_ms": 34.27,
+          "path": "/api/companies/5?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1560,
+          "status": 200
+        },
+        {
+          "latency_ms": 474.56,
+          "path": "/api/companies/5/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6369,
+          "status": 200
+        },
+        {
+          "latency_ms": 89.97,
+          "path": "/api/companies/5/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 3899,
+          "status": 200
+        },
+        {
+          "latency_ms": 109.69,
+          "path": "/api/companies/5/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 12201,
+          "status": 200
+        },
+        {
+          "latency_ms": 89.24,
+          "path": "/api/companies/5/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 2565,
+          "status": 200
+        },
+        {
+          "latency_ms": 81.64,
+          "path": "/api/companies/5/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11880,
+          "status": 200
+        },
+        {
+          "latency_ms": 148.8,
+          "path": "/api/companies/5/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 69334,
+          "status": 200
+        },
+        {
+          "latency_ms": 86.46,
+          "path": "/api/companies/5/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14249,
+          "status": 200
+        },
+        {
+          "latency_ms": 113.97,
+          "path": "/api/companies/5/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 110174,
+          "status": 200
+        },
+        {
+          "latency_ms": 106.55,
+          "path": "/api/companies/5/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9298,
+          "status": 200
+        },
+        {
+          "latency_ms": 278.22,
+          "path": "/api/companies/5/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5145,
+          "status": 200
+        },
+        {
+          "latency_ms": 174.04,
+          "path": "/api/companies/5/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29752,
+          "status": 200
+        },
+        {
+          "latency_ms": 142.0,
+          "path": "/api/companies/5/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7704,
+          "status": 200
+        },
+        {
+          "latency_ms": 177.08,
+          "path": "/api/companies/5/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 81261,
+          "status": 200
+        },
+        {
+          "latency_ms": 193.52,
+          "path": "/api/companies/5/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7508,
+          "status": 200
+        },
+        {
+          "latency_ms": 175.74,
+          "path": "/api/companies/5/graph/nodes/entity%3A5?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1052,
+          "status": 200
+        },
+        {
+          "latency_ms": 227.93,
+          "path": "/api/companies/5/graph/nodes/entity%3A5/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 192790,
+          "status": 200
+        },
+        {
+          "latency_ms": 154.83,
+          "path": "/api/companies/5/graph/edges/edge%3A5?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1194,
+          "status": 200
+        },
+        {
+          "latency_ms": 85.89,
+          "path": "/api/companies/5/evidence?evidence_id=17059&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1340,
+          "status": 200
+        },
+        {
+          "latency_ms": 32.47,
+          "path": "/api/companies/9?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1568,
+          "status": 200
+        },
+        {
+          "latency_ms": 336.28,
+          "path": "/api/companies/9/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6128,
+          "status": 200
+        },
+        {
+          "latency_ms": 84.17,
+          "path": "/api/companies/9/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5272,
+          "status": 200
+        },
+        {
+          "latency_ms": 91.01,
+          "path": "/api/companies/9/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9807,
+          "status": 200
+        },
+        {
+          "latency_ms": 74.85,
+          "path": "/api/companies/9/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1529,
+          "status": 200
+        },
+        {
+          "latency_ms": 87.23,
+          "path": "/api/companies/9/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11917,
+          "status": 200
+        },
+        {
+          "latency_ms": 108.78,
+          "path": "/api/companies/9/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 56581,
+          "status": 200
+        },
+        {
+          "latency_ms": 334.54,
+          "path": "/api/companies/9/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 13962,
+          "status": 200
+        },
+        {
+          "latency_ms": 123.31,
+          "path": "/api/companies/9/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 82436,
+          "status": 200
+        },
+        {
+          "latency_ms": 85.15,
+          "path": "/api/companies/9/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9296,
+          "status": 200
+        },
+        {
+          "latency_ms": 342.67,
+          "path": "/api/companies/9/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5106,
+          "status": 200
+        },
+        {
+          "latency_ms": 153.88,
+          "path": "/api/companies/9/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29966,
+          "status": 200
+        },
+        {
+          "latency_ms": 88.45,
+          "path": "/api/companies/9/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4169,
+          "status": 200
+        },
+        {
+          "latency_ms": 87.61,
+          "path": "/api/companies/9/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 66410,
+          "status": 200
+        },
+        {
+          "latency_ms": 100.31,
+          "path": "/api/companies/9/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7505,
+          "status": 200
+        },
+        {
+          "latency_ms": 109.26,
+          "path": "/api/companies/9/graph/nodes/entity%3A9?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1058,
+          "status": 200
+        },
+        {
+          "latency_ms": 92.79,
+          "path": "/api/companies/9/graph/nodes/entity%3A9/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 135938,
+          "status": 200
+        },
+        {
+          "latency_ms": 125.51,
+          "path": "/api/companies/9/graph/edges/edge%3A7?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1194,
+          "status": 200
+        },
+        {
+          "latency_ms": 124.8,
+          "path": "/api/companies/9/evidence?evidence_id=17007&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1340,
+          "status": 200
+        },
+        {
+          "latency_ms": 24.76,
+          "path": "/api/companies/13?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1574,
+          "status": 200
+        },
+        {
+          "latency_ms": 589.13,
+          "path": "/api/companies/13/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 8557,
+          "status": 200
+        },
+        {
+          "latency_ms": 82.25,
+          "path": "/api/companies/13/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 13564,
+          "status": 200
+        },
+        {
+          "latency_ms": 82.85,
+          "path": "/api/companies/13/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 13715,
+          "status": 200
+        },
+        {
+          "latency_ms": 135.37,
+          "path": "/api/companies/13/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 18622,
+          "status": 200
+        },
+        {
+          "latency_ms": 62.36,
+          "path": "/api/companies/13/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11940,
+          "status": 200
+        },
+        {
+          "latency_ms": 239.97,
+          "path": "/api/companies/13/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 96365,
+          "status": 200
+        },
+        {
+          "latency_ms": 90.04,
+          "path": "/api/companies/13/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14565,
+          "status": 200
+        },
+        {
+          "latency_ms": 200.39,
+          "path": "/api/companies/13/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 138770,
+          "status": 200
+        },
+        {
+          "latency_ms": 142.76,
+          "path": "/api/companies/13/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9295,
+          "status": 200
+        },
+        {
+          "latency_ms": 190.18,
+          "path": "/api/companies/13/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5398,
+          "status": 200
+        },
+        {
+          "latency_ms": 352.96,
+          "path": "/api/companies/13/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 30274,
+          "status": 200
+        },
+        {
+          "latency_ms": 206.68,
+          "path": "/api/companies/13/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 36099,
+          "status": 200
+        },
+        {
+          "latency_ms": 150.92,
+          "path": "/api/companies/13/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 79255,
+          "status": 200
+        },
+        {
+          "latency_ms": 308.27,
+          "path": "/api/companies/13/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7514,
+          "status": 200
+        },
+        {
+          "latency_ms": 190.04,
+          "path": "/api/companies/13/graph/nodes/entity%3A13?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1068,
+          "status": 200
+        },
+        {
+          "latency_ms": 215.34,
+          "path": "/api/companies/13/graph/nodes/entity%3A13/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 402375,
+          "status": 200
+        },
+        {
+          "latency_ms": 149.12,
+          "path": "/api/companies/13/graph/edges/edge%3A8?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1196,
+          "status": 200
+        },
+        {
+          "latency_ms": 128.49,
+          "path": "/api/companies/13/evidence?evidence_id=18515&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1398,
+          "status": 200
+        },
+        {
+          "latency_ms": 8.97,
+          "path": "/api/companies/17?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1273,
+          "status": 200
+        },
+        {
+          "latency_ms": 313.24,
+          "path": "/api/companies/17/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6120,
+          "status": 200
+        },
+        {
+          "latency_ms": 32.69,
+          "path": "/api/companies/17/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 845,
+          "status": 200
+        },
+        {
+          "latency_ms": 52.92,
+          "path": "/api/companies/17/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 10786,
+          "status": 200
+        },
+        {
+          "latency_ms": 202.5,
+          "path": "/api/companies/17/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 10789,
+          "status": 200
+        },
+        {
+          "latency_ms": 81.25,
+          "path": "/api/companies/17/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11939,
+          "status": 200
+        },
+        {
+          "latency_ms": 120.94,
+          "path": "/api/companies/17/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 42059,
+          "status": 200
+        },
+        {
+          "latency_ms": 147.29,
+          "path": "/api/companies/17/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 16701,
+          "status": 200
+        },
+        {
+          "latency_ms": 157.37,
+          "path": "/api/companies/17/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 89711,
+          "status": 200
+        },
+        {
+          "latency_ms": 94.84,
+          "path": "/api/companies/17/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9301,
+          "status": 200
+        },
+        {
+          "latency_ms": 115.48,
+          "path": "/api/companies/17/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4808,
+          "status": 200
+        },
+        {
+          "latency_ms": 133.15,
+          "path": "/api/companies/17/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29818,
+          "status": 200
+        },
+        {
+          "latency_ms": 120.72,
+          "path": "/api/companies/17/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 22287,
+          "status": 200
+        },
+        {
+          "latency_ms": 207.68,
+          "path": "/api/companies/17/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 66370,
+          "status": 200
+        },
+        {
+          "latency_ms": 171.65,
+          "path": "/api/companies/17/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7512,
+          "status": 200
+        },
+        {
+          "latency_ms": 358.09,
+          "path": "/api/companies/17/graph/nodes/entity%3A17?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1072,
+          "status": 200
+        },
+        {
+          "latency_ms": 123.42,
+          "path": "/api/companies/17/graph/nodes/entity%3A17/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 197475,
+          "status": 200
+        },
+        {
+          "latency_ms": 119.29,
+          "path": "/api/companies/17/graph/edges/edge%3A13?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1197,
+          "status": 200
+        },
+        {
+          "latency_ms": 81.37,
+          "path": "/api/companies/17/evidence?evidence_id=21329&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1628,
+          "status": 200
+        },
+        {
+          "latency_ms": 13.06,
+          "path": "/api/companies/21?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1944,
+          "status": 200
+        },
+        {
+          "latency_ms": 438.98,
+          "path": "/api/companies/21/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5322,
+          "status": 200
+        },
+        {
+          "latency_ms": 15.49,
+          "path": "/api/companies/21/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 845,
+          "status": 200
+        },
+        {
+          "latency_ms": 115.49,
+          "path": "/api/companies/21/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14518,
+          "status": 200
+        },
+        {
+          "latency_ms": 71.22,
+          "path": "/api/companies/21/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1484,
+          "status": 200
+        },
+        {
+          "latency_ms": 80.1,
+          "path": "/api/companies/21/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11965,
+          "status": 200
+        },
+        {
+          "latency_ms": 161.82,
+          "path": "/api/companies/21/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 59626,
+          "status": 200
+        },
+        {
+          "latency_ms": 177.56,
+          "path": "/api/companies/21/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14557,
+          "status": 200
+        },
+        {
+          "latency_ms": 197.33,
+          "path": "/api/companies/21/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 135969,
+          "status": 200
+        },
+        {
+          "latency_ms": 158.64,
+          "path": "/api/companies/21/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9290,
+          "status": 200
+        },
+        {
+          "latency_ms": 134.14,
+          "path": "/api/companies/21/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4932,
+          "status": 200
+        },
+        {
+          "latency_ms": 162.46,
+          "path": "/api/companies/21/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29230,
+          "status": 200
+        },
+        {
+          "latency_ms": 203.04,
+          "path": "/api/companies/21/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4132,
+          "status": 200
+        },
+        {
+          "latency_ms": 148.85,
+          "path": "/api/companies/21/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 79450,
+          "status": 200
+        },
+        {
+          "latency_ms": 227.98,
+          "path": "/api/companies/21/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7514,
+          "status": 200
+        },
+        {
+          "latency_ms": 117.37,
+          "path": "/api/companies/21/graph/nodes/entity%3A21?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1074,
+          "status": 200
+        },
+        {
+          "latency_ms": 143.83,
+          "path": "/api/companies/21/graph/nodes/entity%3A21/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 305886,
+          "status": 200
+        },
+        {
+          "latency_ms": 192.45,
+          "path": "/api/companies/21/graph/edges/edge%3A17?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1197,
+          "status": 200
+        },
+        {
+          "latency_ms": 48.53,
+          "path": "/api/companies/21/evidence?evidence_id=18609&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1398,
+          "status": 200
+        },
+        {
+          "latency_ms": 32.77,
+          "path": "/api/companies/25?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1562,
+          "status": 200
+        },
+        {
+          "latency_ms": 245.71,
+          "path": "/api/companies/25/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6219,
+          "status": 200
+        },
+        {
+          "latency_ms": 87.18,
+          "path": "/api/companies/25/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6154,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.51,
+          "path": "/api/companies/25/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 749,
+          "status": 200
+        },
+        {
+          "latency_ms": 13.42,
+          "path": "/api/companies/25/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 453,
+          "status": 200
+        },
+        {
+          "latency_ms": 67.46,
+          "path": "/api/companies/25/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11922,
+          "status": 200
+        },
+        {
+          "latency_ms": 89.01,
+          "path": "/api/companies/25/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 31912,
+          "status": 200
+        },
+        {
+          "latency_ms": 74.72,
+          "path": "/api/companies/25/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14127,
+          "status": 200
+        },
+        {
+          "latency_ms": 88.44,
+          "path": "/api/companies/25/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 57896,
+          "status": 200
+        },
+        {
+          "latency_ms": 88.43,
+          "path": "/api/companies/25/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9282,
+          "status": 200
+        },
+        {
+          "latency_ms": 105.06,
+          "path": "/api/companies/25/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4915,
+          "status": 200
+        },
+        {
+          "latency_ms": 209.37,
+          "path": "/api/companies/25/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29524,
+          "status": 200
+        },
+        {
+          "latency_ms": 147.4,
+          "path": "/api/companies/25/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 550,
+          "status": 200
+        },
+        {
+          "latency_ms": 106.21,
+          "path": "/api/companies/25/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 54528,
+          "status": 200
+        },
+        {
+          "latency_ms": 118.65,
+          "path": "/api/companies/25/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7508,
+          "status": 200
+        },
+        {
+          "latency_ms": 101.9,
+          "path": "/api/companies/25/graph/nodes/entity%3A25?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1062,
+          "status": 200
+        },
+        {
+          "latency_ms": 100.31,
+          "path": "/api/companies/25/graph/nodes/entity%3A25/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 66069,
+          "status": 200
+        },
+        {
+          "latency_ms": 90.93,
+          "path": "/api/companies/25/graph/edges/edge%3A18?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1197,
+          "status": 200
+        },
+        {
+          "latency_ms": 38.68,
+          "path": "/api/companies/25/evidence?evidence_id=16840&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1341,
+          "status": 200
+        },
+        {
+          "latency_ms": 19.18,
+          "path": "/api/companies/29?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1254,
+          "status": 200
+        },
+        {
+          "latency_ms": 215.17,
+          "path": "/api/companies/29/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4855,
+          "status": 200
+        },
+        {
+          "latency_ms": 10.38,
+          "path": "/api/companies/29/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 845,
+          "status": 200
+        },
+        {
+          "latency_ms": 10.5,
+          "path": "/api/companies/29/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 749,
+          "status": 200
+        },
+        {
+          "latency_ms": 141.85,
+          "path": "/api/companies/29/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1480,
+          "status": 200
+        },
+        {
+          "latency_ms": 147.32,
+          "path": "/api/companies/29/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11405,
+          "status": 200
+        },
+        {
+          "latency_ms": 155.22,
+          "path": "/api/companies/29/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 40438,
+          "status": 200
+        },
+        {
+          "latency_ms": 103.76,
+          "path": "/api/companies/29/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14258,
+          "status": 200
+        },
+        {
+          "latency_ms": 96.33,
+          "path": "/api/companies/29/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 37101,
+          "status": 200
+        },
+        {
+          "latency_ms": 89.69,
+          "path": "/api/companies/29/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9282,
+          "status": 200
+        },
+        {
+          "latency_ms": 96.53,
+          "path": "/api/companies/29/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4600,
+          "status": 200
+        },
+        {
+          "latency_ms": 96.05,
+          "path": "/api/companies/29/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29422,
+          "status": 200
+        },
+        {
+          "latency_ms": 80.8,
+          "path": "/api/companies/29/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4128,
+          "status": 200
+        },
+        {
+          "latency_ms": 154.14,
+          "path": "/api/companies/29/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 63438,
+          "status": 200
+        },
+        {
+          "latency_ms": 294.38,
+          "path": "/api/companies/29/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7508,
+          "status": 200
+        },
+        {
+          "latency_ms": 92.11,
+          "path": "/api/companies/29/graph/nodes/entity%3A29?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1028,
+          "status": 200
+        },
+        {
+          "latency_ms": 83.23,
+          "path": "/api/companies/29/graph/nodes/entity%3A29/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 49926,
+          "status": 200
+        },
+        {
+          "latency_ms": 89.49,
+          "path": "/api/companies/29/graph/edges/edge%3A23?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1197,
+          "status": 200
+        },
+        {
+          "latency_ms": 59.94,
+          "path": "/api/companies/29/evidence?evidence_id=16896&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1340,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.88,
+          "path": "/api/companies/37?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1568,
+          "status": 200
+        },
+        {
+          "latency_ms": 349.01,
+          "path": "/api/companies/37/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6918,
+          "status": 200
+        },
+        {
+          "latency_ms": 84.13,
+          "path": "/api/companies/37/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5216,
+          "status": 200
+        },
+        {
+          "latency_ms": 112.42,
+          "path": "/api/companies/37/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 10460,
+          "status": 200
+        },
+        {
+          "latency_ms": 159.13,
+          "path": "/api/companies/37/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11340,
+          "status": 200
+        },
+        {
+          "latency_ms": 81.01,
+          "path": "/api/companies/37/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11939,
+          "status": 200
+        },
+        {
+          "latency_ms": 83.49,
+          "path": "/api/companies/37/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 48676,
+          "status": 200
+        },
+        {
+          "latency_ms": 82.36,
+          "path": "/api/companies/37/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14840,
+          "status": 200
+        },
+        {
+          "latency_ms": 106.64,
+          "path": "/api/companies/37/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 84641,
+          "status": 200
+        },
+        {
+          "latency_ms": 111.14,
+          "path": "/api/companies/37/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9299,
+          "status": 200
+        },
+        {
+          "latency_ms": 271.11,
+          "path": "/api/companies/37/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5142,
+          "status": 200
+        },
+        {
+          "latency_ms": 136.09,
+          "path": "/api/companies/37/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 30070,
+          "status": 200
+        },
+        {
+          "latency_ms": 121.76,
+          "path": "/api/companies/37/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 22971,
+          "status": 200
+        },
+        {
+          "latency_ms": 158.11,
+          "path": "/api/companies/37/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 62104,
+          "status": 200
+        },
+        {
+          "latency_ms": 141.78,
+          "path": "/api/companies/37/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7510,
+          "status": 200
+        },
+        {
+          "latency_ms": 117.24,
+          "path": "/api/companies/37/graph/nodes/entity%3A37?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1072,
+          "status": 200
+        },
+        {
+          "latency_ms": 121.2,
+          "path": "/api/companies/37/graph/nodes/entity%3A37/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 156518,
+          "status": 200
+        },
+        {
+          "latency_ms": 104.65,
+          "path": "/api/companies/37/graph/edges/edge%3A27?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1198,
+          "status": 200
+        },
+        {
+          "latency_ms": 59.3,
+          "path": "/api/companies/37/evidence?evidence_id=18717&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1397,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.45,
+          "path": "/api/companies/41?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1916,
+          "status": 200
+        },
+        {
+          "latency_ms": 578.93,
+          "path": "/api/companies/41/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7906,
+          "status": 200
+        },
+        {
+          "latency_ms": 98.25,
+          "path": "/api/companies/41/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7433,
+          "status": 200
+        },
+        {
+          "latency_ms": 87.8,
+          "path": "/api/companies/41/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 13279,
+          "status": 200
+        },
+        {
+          "latency_ms": 131.4,
+          "path": "/api/companies/41/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 19267,
+          "status": 200
+        },
+        {
+          "latency_ms": 82.15,
+          "path": "/api/companies/41/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 12151,
+          "status": 200
+        },
+        {
+          "latency_ms": 144.65,
+          "path": "/api/companies/41/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 86500,
+          "status": 200
+        },
+        {
+          "latency_ms": 93.78,
+          "path": "/api/companies/41/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 16225,
+          "status": 200
+        },
+        {
+          "latency_ms": 164.74,
+          "path": "/api/companies/41/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 137047,
+          "status": 200
+        },
+        {
+          "latency_ms": 254.07,
+          "path": "/api/companies/41/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9303,
+          "status": 200
+        },
+        {
+          "latency_ms": 232.57,
+          "path": "/api/companies/41/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5011,
+          "status": 200
+        },
+        {
+          "latency_ms": 188.24,
+          "path": "/api/companies/41/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 30337,
+          "status": 200
+        },
+        {
+          "latency_ms": 288.7,
+          "path": "/api/companies/41/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 37041,
+          "status": 200
+        },
+        {
+          "latency_ms": 328.5,
+          "path": "/api/companies/41/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 81135,
+          "status": 200
+        },
+        {
+          "latency_ms": 181.71,
+          "path": "/api/companies/41/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7511,
+          "status": 200
+        },
+        {
+          "latency_ms": 144.04,
+          "path": "/api/companies/41/graph/nodes/entity%3A41?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1078,
+          "status": 200
+        },
+        {
+          "latency_ms": 151.37,
+          "path": "/api/companies/41/graph/nodes/entity%3A41/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 297102,
+          "status": 200
+        },
+        {
+          "latency_ms": 326.42,
+          "path": "/api/companies/41/graph/edges/edge%3A29?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1198,
+          "status": 200
+        },
+        {
+          "latency_ms": 82.71,
+          "path": "/api/companies/41/evidence?evidence_id=16788&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1340,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.94,
+          "path": "/api/companies/45?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1571,
+          "status": 200
+        },
+        {
+          "latency_ms": 282.91,
+          "path": "/api/companies/45/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5952,
+          "status": 200
+        },
+        {
+          "latency_ms": 48.54,
+          "path": "/api/companies/45/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1636,
+          "status": 200
+        },
+        {
+          "latency_ms": 142.61,
+          "path": "/api/companies/45/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 10772,
+          "status": 200
+        },
+        {
+          "latency_ms": 47.65,
+          "path": "/api/companies/45/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1499,
+          "status": 200
+        },
+        {
+          "latency_ms": 73.03,
+          "path": "/api/companies/45/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11953,
+          "status": 200
+        },
+        {
+          "latency_ms": 70.06,
+          "path": "/api/companies/45/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14020,
+          "status": 200
+        },
+        {
+          "latency_ms": 85.61,
+          "path": "/api/companies/45/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14886,
+          "status": 200
+        },
+        {
+          "latency_ms": 103.85,
+          "path": "/api/companies/45/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 77789,
+          "status": 200
+        },
+        {
+          "latency_ms": 160.98,
+          "path": "/api/companies/45/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9299,
+          "status": 200
+        },
+        {
+          "latency_ms": 157.86,
+          "path": "/api/companies/45/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4913,
+          "status": 200
+        },
+        {
+          "latency_ms": 146.53,
+          "path": "/api/companies/45/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29394,
+          "status": 200
+        },
+        {
+          "latency_ms": 121.43,
+          "path": "/api/companies/45/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4185,
+          "status": 200
+        },
+        {
+          "latency_ms": 136.5,
+          "path": "/api/companies/45/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 27913,
+          "status": 200
+        },
+        {
+          "latency_ms": 247.18,
+          "path": "/api/companies/45/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7510,
+          "status": 200
+        },
+        {
+          "latency_ms": 263.1,
+          "path": "/api/companies/45/graph/nodes/entity%3A45?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1076,
+          "status": 200
+        },
+        {
+          "latency_ms": 115.29,
+          "path": "/api/companies/45/graph/nodes/entity%3A45/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 150072,
+          "status": 200
+        },
+        {
+          "latency_ms": 180.63,
+          "path": "/api/companies/45/graph/edges/edge%3A30?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1198,
+          "status": 200
+        },
+        {
+          "latency_ms": 84.41,
+          "path": "/api/companies/45/evidence?evidence_id=18799&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1399,
+          "status": 200
+        },
+        {
+          "latency_ms": 15.66,
+          "path": "/api/companies/49?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1291,
+          "status": 200
+        },
+        {
+          "latency_ms": 236.92,
+          "path": "/api/companies/49/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 2122,
+          "status": 200
+        },
+        {
+          "latency_ms": 10.3,
+          "path": "/api/companies/49/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 845,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.91,
+          "path": "/api/companies/49/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 749,
+          "status": 200
+        },
+        {
+          "latency_ms": 10.53,
+          "path": "/api/companies/49/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 453,
+          "status": 200
+        },
+        {
+          "latency_ms": 47.32,
+          "path": "/api/companies/49/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11934,
+          "status": 200
+        },
+        {
+          "latency_ms": 8.28,
+          "path": "/api/companies/49/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 713,
+          "status": 200
+        },
+        {
+          "latency_ms": 60.67,
+          "path": "/api/companies/49/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 13611,
+          "status": 200
+        },
+        {
+          "latency_ms": 64.57,
+          "path": "/api/companies/49/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14457,
+          "status": 200
+        },
+        {
+          "latency_ms": 61.52,
+          "path": "/api/companies/49/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9253,
+          "status": 200
+        },
+        {
+          "latency_ms": 82.16,
+          "path": "/api/companies/49/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4465,
+          "status": 200
+        },
+        {
+          "latency_ms": 65.69,
+          "path": "/api/companies/49/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 8504,
+          "status": 200
+        },
+        {
+          "latency_ms": 92.29,
+          "path": "/api/companies/49/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 550,
+          "status": 200
+        },
+        {
+          "latency_ms": 68.5,
+          "path": "/api/companies/49/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1054,
+          "status": 200
+        },
+        {
+          "latency_ms": 74.75,
+          "path": "/api/companies/49/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7470,
+          "status": 200
+        },
+        {
+          "latency_ms": 72.62,
+          "path": "/api/companies/49/graph/nodes/entity%3A49?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1084,
+          "status": 200
+        },
+        {
+          "latency_ms": 70.6,
+          "path": "/api/companies/49/graph/nodes/entity%3A49/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14458,
+          "status": 200
+        },
+        {
+          "latency_ms": 69.22,
+          "path": "/api/companies/49/graph/edges/edge%3A15448?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1258,
+          "status": 200
+        },
+        {
+          "latency_ms": 37.46,
+          "path": "/api/companies/49/evidence?evidence_id=16464&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1343,
+          "status": 200
+        },
+        {
+          "latency_ms": 8.6,
+          "path": "/api/companies/65?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1266,
+          "status": 200
+        },
+        {
+          "latency_ms": 306.05,
+          "path": "/api/companies/65/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6993,
+          "status": 200
+        },
+        {
+          "latency_ms": 66.9,
+          "path": "/api/companies/65/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9114,
+          "status": 200
+        },
+        {
+          "latency_ms": 113.43,
+          "path": "/api/companies/65/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9961,
+          "status": 200
+        },
+        {
+          "latency_ms": 67.65,
+          "path": "/api/companies/65/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 6030,
+          "status": 200
+        },
+        {
+          "latency_ms": 56.28,
+          "path": "/api/companies/65/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11906,
+          "status": 200
+        },
+        {
+          "latency_ms": 87.26,
+          "path": "/api/companies/65/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 61716,
+          "status": 200
+        },
+        {
+          "latency_ms": 71.15,
+          "path": "/api/companies/65/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 14091,
+          "status": 200
+        },
+        {
+          "latency_ms": 179.32,
+          "path": "/api/companies/65/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 99799,
+          "status": 200
+        },
+        {
+          "latency_ms": 101.02,
+          "path": "/api/companies/65/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9302,
+          "status": 200
+        },
+        {
+          "latency_ms": 119.65,
+          "path": "/api/companies/65/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5197,
+          "status": 200
+        },
+        {
+          "latency_ms": 118.06,
+          "path": "/api/companies/65/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29903,
+          "status": 200
+        },
+        {
+          "latency_ms": 103.39,
+          "path": "/api/companies/65/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11547,
+          "status": 200
+        },
+        {
+          "latency_ms": 114.01,
+          "path": "/api/companies/65/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 69683,
+          "status": 200
+        },
+        {
+          "latency_ms": 114.32,
+          "path": "/api/companies/65/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7510,
+          "status": 200
+        },
+        {
+          "latency_ms": 144.27,
+          "path": "/api/companies/65/graph/nodes/entity%3A65?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1072,
+          "status": 200
+        },
+        {
+          "latency_ms": 251.2,
+          "path": "/api/companies/65/graph/nodes/entity%3A65/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 159278,
+          "status": 200
+        },
+        {
+          "latency_ms": 92.8,
+          "path": "/api/companies/65/graph/edges/edge%3A45?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1198,
+          "status": 200
+        },
+        {
+          "latency_ms": 44.74,
+          "path": "/api/companies/65/evidence?evidence_id=17007&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1341,
+          "status": 200
+        },
+        {
+          "latency_ms": 8.22,
+          "path": "/api/companies/677?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1315,
+          "status": 200
+        },
+        {
+          "latency_ms": 221.63,
+          "path": "/api/companies/677/brief?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 5466,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.85,
+          "path": "/api/companies/677/purchases?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 846,
+          "status": 200
+        },
+        {
+          "latency_ms": 8.37,
+          "path": "/api/companies/677/activity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 750,
+          "status": 200
+        },
+        {
+          "latency_ms": 9.31,
+          "path": "/api/companies/677/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 454,
+          "status": 200
+        },
+        {
+          "latency_ms": 58.64,
+          "path": "/api/companies/677/identity?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 11976,
+          "status": 200
+        },
+        {
+          "latency_ms": 78.99,
+          "path": "/api/companies/677/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 46819,
+          "status": 200
+        },
+        {
+          "latency_ms": 57.12,
+          "path": "/api/companies/677/evidence?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 13563,
+          "status": 200
+        },
+        {
+          "latency_ms": 237.5,
+          "path": "/api/companies/677/graph?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 140056,
+          "status": 200
+        },
+        {
+          "latency_ms": 144.41,
+          "path": "/api/companies/677/graph/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 9291,
+          "status": 200
+        },
+        {
+          "latency_ms": 219.86,
+          "path": "/api/companies/677/trajectory?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 4680,
+          "status": 200
+        },
+        {
+          "latency_ms": 191.01,
+          "path": "/api/companies/677/trajectory/timeline?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 29617,
+          "status": 200
+        },
+        {
+          "latency_ms": 190.86,
+          "path": "/api/companies/677/trajectory/signals?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 551,
+          "status": 200
+        },
+        {
+          "latency_ms": 156.52,
+          "path": "/api/companies/677/trajectory/opportunities?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 88782,
+          "status": 200
+        },
+        {
+          "latency_ms": 484.24,
+          "path": "/api/companies/677/trajectory/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 7513,
+          "status": 200
+        },
+        {
+          "latency_ms": 257.0,
+          "path": "/api/companies/677/graph/nodes/entity%3A677?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1181,
+          "status": 200
+        },
+        {
+          "latency_ms": 370.07,
+          "path": "/api/companies/677/graph/nodes/entity%3A677/neighbors?depth=2&max_nodes=200&max_edges=400&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 398872,
+          "status": 200
+        },
+        {
+          "latency_ms": 305.36,
+          "path": "/api/companies/677/graph/edges/edge%3A15913?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1198,
+          "status": 200
+        },
+        {
+          "latency_ms": 72.67,
+          "path": "/api/companies/677/evidence?evidence_id=16788&as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+          "response_bytes": 1316,
+          "status": 200
+        }
+      ],
+      "slow_requests_over_1000ms": 0,
+      "transport": "actual local HTTP, sequential; includes JSON download, no frontend rendering"
+    },
+    "identity_labels": {
+      "count": 125,
+      "passed": 125
+    },
+    "original_workflows": {
+      "brief": {
+        "elapsed_ms": 99.94,
+        "passed": true,
+        "result_type": "dict"
+      },
+      "build_graph": {
+        "elapsed_ms": 602.99,
+        "passed": true,
+        "result_type": "MultiDiGraph"
+      },
+      "customer_timeline": {
+        "elapsed_ms": 34.77,
+        "passed": true,
+        "result_type": "dict"
+      },
+      "lead_existing_function": {
+        "elapsed_ms": 137.99,
+        "passed": true,
+        "result_type": "list"
+      },
+      "next_need_existing_function": {
+        "elapsed_ms": 69.39,
+        "passed": true,
+        "result_type": "list"
+      },
+      "pathfinder_results": {
+        "elapsed_ms": 1785.48,
+        "passed": true,
+        "result_type": "list"
+      },
+      "product_gaps": {
+        "elapsed_ms": 5.98,
+        "passed": true,
+        "result_type": "list"
+      },
+      "search": {
+        "elapsed_ms": 2.52,
+        "passed": true,
+        "result_type": "list"
+      },
+      "territory_existing_function": {
+        "elapsed_ms": 84.48,
+        "passed": true,
+        "result_type": "list"
+      }
+    },
+    "registry_errors": [],
+    "scenario_counts": {
+      "competitor_customer": 7,
+      "completed_project": 8,
+      "conflicting_project": 7,
+      "dormant": 9,
+      "engagement_only": 8,
+      "expanding": 8,
+      "new_customer": 7,
+      "no_actionable_evidence": 6,
+      "orders_only": 8,
+      "recurring": 9,
+      "relevant_prospect": 9,
+      "sparse": 7,
+      "supplier": 10,
+      "uncertain_identity": 7
+    },
+    "source_availability_and_eligibility": {
+      "active": 52,
+      "completed": 12,
+      "conflicting": 16,
+      "expired": 56,
+      "stale": 4
+    },
+    "table_counts": {
+      "activity_events": 2938,
+      "business_signals": 140,
+      "change_log": 54,
+      "companies": 110,
+      "company_capabilities": 309,
+      "company_identifiers": 220,
+      "company_offerings": 121,
+      "company_records": 235,
+      "company_roles": 153,
+      "contacts": 73,
+      "entities": 5755,
+      "evidence": 22329,
+      "graph_edges": 25852,
+      "identity_match_evidence": 15126,
+      "identity_matches": 7563,
+      "ingestion_runs": 1,
+      "locations": 139,
+      "opportunities": 1888,
+      "opportunity_evidence": 14893,
+      "opportunity_revisions": 4602,
+      "order_items": 1051,
+      "orders": 688,
+      "privacy_requests": 0,
+      "product_categories": 9,
+      "products": 52,
+      "project_requirements": 94,
+      "prospect_evaluations": 6,
+      "prospect_recommendation_evidence": 3868,
+      "prospect_recommendations": 72,
+      "prospect_request_companies": 0,
+      "prospect_request_products": 0,
+      "prospect_requests": 3,
+      "record_links": 213,
+      "requirement_product_matches": 690,
+      "sales_actions": 1888,
+      "sessions": 893,
+      "sources": 11
+    }
+  },
+  "passed": true,
+  "reference": "2026-11-28T00:00:00+00:00"
+}

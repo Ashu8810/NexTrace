@@ -1,5 +1,5 @@
 import './account.css'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { Building2, Clock3, RefreshCw } from 'lucide-react'
 import type { BriefResponse } from '../../api/accountTypes'
@@ -16,7 +16,11 @@ import { OpportunitiesSection } from './OpportunitiesSection'
 import { EvidenceSection } from './EvidenceSection'
 import { EvidenceInspector } from './EvidenceInspector'
 import { LoadingState } from '../Feedback'
+import { TemporalReferenceControl } from '../trajectory/TemporalReferenceControl'
+import { referenceParams } from '../../lib/trajectoryQuery'
+import type { TrajectoryGraphReference } from '../../api/trajectoryTypes'
 const GraphWorkspace = lazy(() => import('../graph/GraphWorkspace'))
+const TrajectoryWorkspace = lazy(() => import('../trajectory/TrajectoryWorkspace'))
 
 const sections = [
   'brief',
@@ -27,6 +31,7 @@ const sections = [
   'opportunities',
   'evidence',
   'graph',
+  'trajectory',
 ]
 export function AccountWorkspace({
   companyId,
@@ -41,6 +46,15 @@ export function AccountWorkspace({
   const tab = sections.includes(requested) ? requested : 'brief'
   const [evidenceId, setEvidenceId] = useState<number | string | null>(null)
   const [graphVisited, setGraphVisited] = useState(() => tab === 'graph')
+  const [trajectoryVisited, setTrajectoryVisited] = useState(() => tab === 'trajectory')
+  const trajectoryCancellation = useRef<(() => void) | null>(null)
+  const registerTrajectoryCancellation = useCallback((cancel: (() => void) | null) => {
+    trajectoryCancellation.current = cancel
+  }, [])
+  const graphCancellation = useRef<(() => void) | null>(null)
+  const registerGraphCancellation = useCallback((cancel: (() => void) | null) => {
+    graphCancellation.current = cancel
+  }, [])
   const mode = params.get('reference_mode')
   const referenceLabel =
     mode === 'configured'
@@ -52,26 +66,47 @@ export function AccountWorkspace({
   const primary =
     brief.locations.find((place) => place.is_primary) || brief.locations[0]
   const select = (next: string) => {
+    if (next !== 'graph') graphCancellation.current?.()
+    if (next !== 'trajectory') trajectoryCancellation.current?.()
     if (next === 'graph') setGraphVisited(true)
+    if (next === 'trajectory') setTrajectoryVisited(true)
     setParams(
-      (previous) => {
-        const copy = new URLSearchParams(previous)
+      () => {
+        const copy = new URLSearchParams(window.location.search)
         copy.set('tab', next)
         return copy
       },
       { state: location.state },
     )
   }
-  const resetReference = () =>
+  const openGraph = (reference?: TrajectoryGraphReference) => {
+    trajectoryCancellation.current?.()
+    setGraphVisited(true)
+    setParams(() => {
+      const copy = new URLSearchParams(window.location.search)
+      copy.set('tab', 'graph')
+      copy.delete('g_inspect_node'); copy.delete('g_inspect_edge')
+      if (reference?.node_id) copy.set('g_inspect_node', reference.node_id)
+      if (reference?.edge_id) copy.set('g_inspect_edge', reference.edge_id)
+      return copy
+    }, { state: location.state })
+  }
+  const applyReference = (asOf: string) => {
+    if (asOf !== brief.as_of) { graphCancellation.current?.(); trajectoryCancellation.current?.() }
+    setParams(() => referenceParams(new URLSearchParams(window.location.search), asOf), { state: location.state })
+  }
+  const resetReference = () => {
+    graphCancellation.current?.(); trajectoryCancellation.current?.()
     setParams(
-      (previous) => {
-        const copy = new URLSearchParams(previous)
+      () => {
+        const copy = new URLSearchParams(window.location.search)
         for (const name of [...copy.keys()])
           if (name !== 'tab') copy.delete(name)
         return copy
       },
       { state: location.state },
     )
+  }
   const shared = { companyId, asOf: brief.as_of }
   return (
     <EvidenceContext value={setEvidenceId}>
@@ -112,6 +147,7 @@ export function AccountWorkspace({
             <strong>{referenceLabel}</strong>
             <time dateTime={brief.as_of}>{timestamp(brief.as_of)}</time>
           </div>
+          <TemporalReferenceControl companyId={companyId} asOf={brief.as_of} apply={applyReference} />
           <button className="button secondary" onClick={resetReference}>
             <RefreshCw size={14} />
             Reset reference
@@ -179,6 +215,8 @@ export function AccountWorkspace({
                 ? 'Business Signals'
                 : section === 'graph'
                   ? 'Knowledge Graph'
+                  : section === 'trajectory'
+                    ? 'Trajectory Intelligence'
                   : label(section)}
             </button>
           ))}
@@ -224,7 +262,15 @@ export function AccountWorkspace({
                   {...shared}
                   active={tab === 'graph'}
                   navigate={select}
+                  registerCancellation={registerGraphCancellation}
                 />
+              </Suspense>
+            </div>
+          )}
+          {(trajectoryVisited || tab === 'trajectory') && (
+            <div hidden={tab !== 'trajectory'}>
+              <Suspense fallback={<LoadingState message="Opening trajectory intelligence…" />}>
+                <TrajectoryWorkspace {...shared} active={tab === 'trajectory'} navigate={select} openGraph={openGraph} registerCancellation={registerTrajectoryCancellation} />
               </Suspense>
             </div>
           )}

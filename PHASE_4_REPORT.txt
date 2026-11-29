@@ -1,0 +1,410 @@
+NexTrace — Phase 4: Territory Intelligence, India Atlas and Geographic Integration
+Implementation and verification report — 29 November 2026 (Asia/Calcutta)
+
+DELIVERED
+
+Completed the Territory backend and interactive Territory Atlas, with shared
+geographic integration in Account Intelligence, Knowledge Graph and Trajectory.
+Standalone Trajectory navigation now opens the existing account workspace.
+P0 and P1 are implemented in one milestone. No new engine scoring, recommendation
+generation, ingestion, database migration, authentication or deployment was added.
+
+The existing shell, account sections, constellation, temporal perspectives,
+evidence inspection and request cancellation remain in use. No package or lockfile
+changes were needed. No Git staging, commit or push was performed.
+
+API AND ROUTES
+
+Seven additive read-only GET paths:
+  /api/territories/overview
+  /api/territories/regions
+  /api/territories/companies
+  /api/territories/products
+  /api/territories/metadata
+  /api/territories/map
+  /api/companies/{company_id}/geography?scope=locations|graph|trajectory
+
+Browser routes:
+  /territory — full Territory Intelligence workspace
+  /trajectory — searchable company entry to /accounts/{id}?tab=trajectory
+  /accounts/{id} — brief mini-map and graph/trajectory geographic view switches
+
+The five territory JSON endpoints share validated supplier, country/state/city,
+industry, role, product/category, company search, relationship, aware as_of,
+grouping and pagination parameters. Metadata provides actual catalogue choices.
+Unknown/repeated parameters, naive dates, unsafe IDs and invalid choices return
+422. Scoped absence/map unavailability returns 404; work-budget/database errors
+return 503. Account geography uses the established account reference contract.
+
+Identifiers and integer paise are decimal strings across the API boundary.
+The browser formats money with BigInt; currencies are never silently combined.
+Pages have complete totals and deterministic ordering, independent of regional
+aggregates. Bounded bulk queries avoid one graph projection per company and omit
+private payload columns. Limits include 2,000 companies, 10,000 locations,
+20,000 orders, 100,000 events, 12,000 regions, 100 items/page and 1,000 account
+geographic observations. Exceeding supported work fails explicitly.
+
+Generated contract: docs/TERRITORY_INTELLIGENCE_SCHEMAS.json contains 22 reachable
+schemas from the actual OpenAPI document. The frontend territory types are generated
+from that artifact and their final --check passed. Every one of the 20 original
+OpenAPI path definitions and 138 original component schemas is exactly preserved.
+
+AGGREGATION AND ATTRIBUTION
+
+Company presence is deduplicated within each region. Multiple regional presences
+overlap and must not be summed as a national unique company total. Stored location
+counts remain separate. Unknown geography has explicit unmapped buckets.
+
+Coordinates retain valid stored latitude/longitude pairs or use explicitly labelled
+known public city-reference pairs. Source, basis, angular encoding precision and
+qualifications are returned. A fictional city assignment is not a surveyed factory
+position; source encoding precision is not positional accuracy. Actual stored
+location types and primary flags are shown, including the dataset's demo labels.
+
+Purchases use trusted canonical record links and actual order dates at/before the
+reference. Shipping takes precedence over billing, with no double count. Missing
+order geography stays unmapped rather than inheriting a current company city.
+Only paid/fulfilled orders contribute completed counts/value. Product/category
+value uses matching line subtotals rather than the entire mixed basket.
+
+Customer coverage describes companies at their current regional presence using
+their actual order history; destination-based purchase geography is distinct.
+Selected-supplier customers, other known suppliers, unknown sellers, recorded-only
+orders and stored suggestions remain separate. These labels can overlap.
+Materialized CUSTOMER_OF edges alone never establish a completed customer.
+
+Engagement follows session/event cutoffs and labelled current company-location
+context. Current product offerings do not identify the supplier behind browsing.
+Unresolved sessions/events remain separate unattributed counts. Signals follow
+the existing publication/discovery, freshness and lifecycle rules; explicit signal
+locations take precedence over labelled company context. Active requirements follow
+validity and eligible signals. Rejected relationship evidence is matched to the
+original engine's exact endpoints. Category matches remain inferred possibilities.
+
+Stored suggestions select the latest retained applicable evaluation per request
+at/before the reference and use its supplier/product snapshot. They never become
+observed customers or new evaluations. Legacy product headers remain supplier-
+unattributed, with future evaluation-cutoff counts separately exposed. Current
+identity, source, lifecycle, catalogue and geographic knowledge is not a full
+historical reconstruction.
+
+TERRITORY ATLAS
+
+The page provides supplier/state/city/industry/category/product filters, shared UTC
+reference, complete KPI cards, four actual-data layers, marker sizing/selection,
+city inspection, regional customer/signal summaries, searchable paginated accounts,
+product summaries, a city directory and pinned account/trajectory drill-down.
+Layers are account concentration, supplier customer coverage, observed product
+engagement and applicable business signals. No invented regional score or heat
+intensity is used. Rapid changes cancel or invalidate stale requests.
+
+The shared lazy SVG map supports pointer and keyboard pan/zoom, reset/fit,
+keyboard marker inspection, hover descriptions, responsive layout and equal-
+coordinate grouping without fabricated offsets. It uses an explicitly labelled
+longitude/latitude equirectangular display. Zero metrics retain an explained
+minimum visible marker radius. No paid service, API key, external tile request
+or map framework was introduced.
+
+MAP SOURCE, RIGHTS AND PERFORMANCE
+
+The national outline comes only from the preserved official Survey of India asset.
+Public city reference facts use the existing Phase 3.5 Wikidata CC0 references;
+state keys use official LGD state codes. Project city IDs are not LGD city codes.
+No unverified state polygons, district joins or hand-traced geometry were added.
+
+Read the exact specific notice and delivered source review:
+  https://surveyofindia.gov.in/documents/ibd-vectorformat.pdf
+  https://surveyofindia.gov.in/pages/copyright-policy
+  data/geography/NOTICE.txt
+  docs/GEOGRAPHIC_DATA_SOURCES.md
+
+The specific notice permits designated individual/internal/educational/research/
+website purposes and excludes commercial usage. It does not establish a general
+public redistribution or derivative licence. No such permission is asserted.
+The derived file is only a local noncommercial display reference. Public/commercial
+redistribution of source geometry, derived geometry and map screenshots remains
+unresolved and requires an appropriate rights review.
+
+The original ZIP and 21,620,572-byte GeoJSON are unchanged. A separate ignored local
+display uses topology-preserving simplification in the original LCC-WGS84 CRS,
+followed by always_xy EPSG:4326 conversion. No manual editing or geometry repair:
+  Original/display vertices: 562,339 / 39,598
+  Original/display bytes: 21,620,572 / 1,526,545
+  Polygon parts / holes retained: 1,044 / 7
+  All 19 curated city points covered; source and display geometries valid
+  Signed area change: -0.0006384053%
+  Simplifier parameter: 100 m
+  Measured symmetric discrete Hausdorff distance: 161.053 m, below 200 m budget
+  Display SHA-256: 51e94b13445701c13538c4755e17f6dbf84a5ea1dd89b11b2185bb15a5246a42
+The 100 m parameter is not claimed as a strict measured deviation bound or survey
+accuracy. The complete validation and browser benchmark remain beside the local file.
+
+Single actual Chromium original/display samples measured JSON parse 110.6/9.4 ms,
+SVG construction/layout/two frames 303.1/76.3 ms, and total load/render 598.8/281.3 ms.
+Network overhead varied; these are local observations, not speedup guarantees.
+
+Restricted source/display files and local map screenshots are Git-ignored and
+untracked. No geometry is copied into frontend/public or the production bundle.
+Only NEXTRACE_LOCAL_MAP=1 exposes the fixed backend path, with private cache headers.
+Otherwise the UI explicitly reports the national outline unavailable while city
+points, filters, summaries, account exploration and navigation continue to work.
+
+ACCOUNT, CONSTELLATION AND TRAJECTORY INTEGRATION
+
+The brief mini-map reuses existing brief location rows plus public territory
+metadata. It preserves the seven-section lazy-loading contract and links to the
+Atlas at the same reference. Partial stored coordinate pairs are not mixed with
+public coordinates. Unsupported positions stay unavailable.
+
+Knowledge Graph offers Constellation View / Geographic View. The original canvas
+stays mounted, retaining expansions, camera and inspector. A narrow ResizeObserver
+fix ignores hidden zero dimensions. Geography intersects the permitted focal
+projection with the actual currently loaded/filtered graph. Products, identity,
+sessions, events and evidence receive no invented coordinates. Actual relationships
+are drawn only when both endpoints have supported geographic associations, with
+observed/inferred/structural styling. Co-located relationships are listed without
+offsets. Lines are relationships, not transport routes. Existing inspection and
+scoped evidence are reused. The geographic view retains its own viewport after
+first opening; incompatible account/reference changes discard stale context.
+
+Trajectory offers Timeline View / Geographic View while preserving all existing
+Past–Present–Future sections. Actual orders, explicit signal locations, labelled
+company context, observed location associations and permitted stored customer
+suggestions are inspectable with dates/status and a type filter. Evidence IDs are
+intersected with the focal account's existing allowlist. No company migration,
+purchasing route, predicted movement or new future event is generated.
+
+Standalone /trajectory searches the existing company index and opens the same
+account trajectory tab with its reference pin. No duplicate timeline was built.
+
+ACTUAL ENHANCED DATA DEMONSTRATION
+
+Reference: 2026-11-28T00:00:00Z. Live API counts, not old fixture assumptions:
+110 companies; 139 locations; 19 cities; 11 states; 52 products; 10 current catalogue
+suppliers; 121 offerings; 688 orders; 597 paid/fulfilled orders. The unscoped completed
+purchase total is INR 11,32,09,468.55. There are 893 sessions and 2,938 events in storage;
+869 sessions / 2,890 events are company-linked, with 24 / 48 unattributed separately.
+140 signals: 52 active, 56 expired, 16 conflicting, 12 completed, 4 stale.
+39 active requirements, 1,888 retained opportunity headers, 4,602 revisions and
+72 stored recommendation rows. Territory suggestion companies are deduplicated,
+so the unscoped applicable count is 19 rather than 72 recommendation rows.
+
+The following actual company summaries have no supplier filter. Completed orders
+and events are reference-filtered counts. Locations are current stored associations:
+
+ ID   Actual legal name (all names begin "Fictional Demo")   Cities                  Orders Events Eligible signals
+ 1    RoboTech Industries                                  Bengaluru/Nashik/Hosur      17     48       0
+ 13   Torquevale Components                                Nashik                      14     75       2
+ 17   Skyloom Drone Systems                                Chennai                      0     41       2
+ 29   Meadow Circuit Works                                 Hyderabad                    0      0       0
+ 41   Prismrail Devices                                    Rajkot/Gurugram              6     53       0
+ 45   Northgear Manufacturing                              Surat                        1     34       0
+ 65   Servofern Robotics                                   Jaipur                       9     20       0
+ 677  NexTrace Component Supply                            Coimbatore                   0      0       0
+ 1018 Orchard Aerospace 18                                 Hyderabad/Rajkot             7      0       0
+
+All nine accounts were read through all three geographic scopes over actual HTTP.
+Pune and Chennai filters each return 7 companies; Hyderabad returns 7. Electronics
+returns 13 companies; Aerospace 1. Sensors has 75 companies with relevant context,
+Motors 59. A fictional unmatched search returns a meaningful zero result.
+
+Supplier 677 / 680 / 693 completed-customer counts are 64 / 19 / 14; their stored
+suggestion company counts are each 12. Other-supplier and unknown-seller states
+remain separate and may overlap the selected supplier's customer set. Supplier
+names and complete actual responses are retained in the demonstration artifacts.
+
+Measured primary HTTP run: 83 successful responses, 39 original + 44 enhanced.
+Original latency median/p95/max: 42.69 / 105.37 / 162.68 ms; largest JSON 70,996 bytes.
+Enhanced latency median/p95/max: 120.49 / 305.63 / 375.22 ms; largest JSON 105,809 bytes.
+Measurements include download/JSON and possible local browser CPU contention.
+An additional 13 successful enhanced requests captured the nine named accounts,
+multiple geography/industry/category filters, empty search and three suppliers.
+
+TESTS AND FINAL REGRESSION CLEANUP
+
+The user authorized targeted maintenance of the two obsolete expectations after
+the implementation run. No application behavior, intelligence algorithm, frontend
+design, dependency or stored data was changed during this cleanup.
+
+Complete backend suite: 388 passed, including all 31 territory tests. The Swagger/
+OpenAPI test retains the exact current set of 27 GET paths and checks each original
+path definition and each of the 138 original schemas against the unchanged saved
+docs/PHASE_3B_BASELINE_OPENAPI.json. It also checks typed Territory/geography response
+contracts and the map availability response. The original baseline was not
+regenerated to accept a changed contract.
+
+Existing API integration suite: 42 passed against the original fixture at current
+UTC. Territory HTTP integration suite: 10 passed against enhanced port 8002 and
+original port 8003. Enhanced dataset-tooling safety suite: 12 passed.
+
+Complete existing Chromium suite: 69 passed in one full final run (6.2 minutes).
+The former planned-module test retains placeholder checks for Lead Discovery,
+Next-Need Intelligence and Opportunity Pathfinder. One additional case verifies
+implemented Territory/Trajectory sidebar navigation, direct pinned URLs, refresh,
+real API-derived content, search and account drill-down. Both entry points preserve
+the reference instant; trajectory opens the established account trajectory tab.
+The unchanged account seven-section lazy-loading regression passed in this complete
+run and in a focused run. All 3 focused navigation/lazy-loading cases passed.
+
+Complete new Chromium territory/geography suite: 14 passed in one final run
+(1.9 minutes). Cases cover enhanced data, local map,
+filters, city drill-down, pan/zoom, map absence/retry, rapid requests, reference
+changes, mini-map, constellation/trajectory integration and responsive layout.
+Actual final results are recorded in docs/PHASE_4_VERIFICATION.json.
+
+Final ESLint, strict TypeScript + production build and generated territory type
+--check passed. Existing dependency warnings remain: Starlette TestClient's httpx
+deprecation and react-compiler-runtime's module-level "use no memo" directive.
+Six earlier actual implementation screenshots remain preserved and visually reviewed.
+Remaining final verification failures: none.
+
+Earlier implementation logs recorded one obsolete backend assertion and two browser
+failures, including the actual lazy-loading defect corrected before this cleanup.
+Those historical results are superseded by complete final runs, not hidden by
+excluding tests. A first focused run of the newly added navigation case compared
+equivalent Z/+00:00 spellings too narrowly; it now verifies the actual UTC instant.
+The completed focused rerun passed. No unrelated assertion was weakened.
+The enhanced geography execution was interrupted before completion; its partial
+log is retained separately and is not counted as a completed suite. The entire
+14-case suite was restarted for the final result.
+
+Final cleanup logs and actual process exit codes are under
+backend/.pytest_cache/phase4/cleanup; hashes and results are in the verification
+manifest. Application code and all unrelated test sources are unchanged by cleanup.
+
+PRESERVATION
+
+Both database hashes exactly match the captured start:
+  data/nextrace.sqlite
+  2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+  data/nextrace_demo.sqlite
+  a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a
+
+Both integrity_check results are ok, foreign_key_check is empty, user_version is 3,
+and their full stored schema definitions are identical. All 31 protected files are
+byte-identical. All 269 files captured before Phase 4 were checked; the eight
+implementation source/config changes and two authorized test updates are listed
+with before/after hashes in the preservation manifest. A separate cleanup baseline
+captures all 300 incoming unignored working files and the existing index. Only the
+seven cleanup files listed below changed from that baseline. Original engine,
+migrations, geographic assets, Phase 3.5 manifests, unrelated test sources,
+dependencies and permanent environment defaults remain unchanged.
+The existing API suite rewrites docs/PHASE_3B_LIVE_TRAJECTORY.json; its exact verified
+pre-test working bytes were restored, preserving the user's staged artifact.
+
+User Git index SHA-256 before/after:
+  d7aa9c0033a59e0ca31a8b52e003e4a692be60e723a7b44c65d74cf693271365
+All incoming staged/unstaged work is retained. No reset/stage/commit/push occurred.
+
+Exact files modified by the final regression cleanup:
+  backend/tests/test_api.py
+  frontend/tests/browser/workspace.spec.ts
+  backend/scripts/finalize_phase4.py
+  PHASE_4_REPORT.txt
+  docs/GEOGRAPHIC_INTEGRATION.md
+  docs/PHASE_4_PRESERVATION.json
+  docs/PHASE_4_VERIFICATION.json
+The existing generated Phase 3B HTTP artifact is restored to its cleanup-start
+working bytes after API tests. Restricted SOI source geometry, local display
+geometry and map screenshots are ignored and absent from both tracking and staging.
+
+The incoming port-8000 server used nextrace_demo.sqlite with reference
+2026-11-28T00:00:00+00:00, no local-map flag and default CORS. That process-local
+selection is restored and verified (110 companies, configured reference). The
+frontend on 5173 is restored and running. Both services were restarted with the
+same incoming configuration after the execution interruption. Temporary servers on
+8002/8003/5174 are stopped after verification. No .env/default config was changed.
+
+EXACT LOCAL STARTUP AND VERIFICATION
+
+Existing app: http://localhost:5173/territory uses restored backend port 8000.
+Its city exploration works; the restricted national outline remains opt-in.
+
+Optional display preparation, repository-root PowerShell (already present locally):
+  .\.venv\Scripts\python.exe -m pip install -r enhancement\requirements-geo.txt
+  .\.venv\Scripts\python.exe -m enhancement.prepare_display_map --local-noncommercial
+The helper refuses existing output and preserves original assets. Review rights
+before using beyond this designated local context. No network tiles are needed.
+
+Separate enhanced map demo backend, repository-root PowerShell:
+  $env:NEXTRACE_DATABASE_PATH = (Resolve-Path .\data\nextrace_demo.sqlite).Path
+  $env:NEXTRACE_REFERENCE_TIME = '2026-11-28T00:00:00+00:00'
+  $env:NEXTRACE_LOCAL_MAP = '1'
+  $env:CORS_ORIGINS = 'http://127.0.0.1:5174,http://localhost:5174'
+  .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8002
+
+Another PowerShell terminal:
+  cd frontend
+  $env:VITE_API_BASE_URL = 'http://127.0.0.1:8002/api'
+  node scripts\preview-enhanced.mjs
+Open http://127.0.0.1:5174/territory . This uses a separate cache from existing 5173.
+
+Backend/schema checks, repository root:
+  .\.venv\Scripts\python.exe -m pytest backend/tests
+  .\.venv\Scripts\python.exe -m pytest enhancement/tests -q
+  .\.venv\Scripts\python.exe backend/scripts/export_territory_schema.py
+  node frontend/scripts/generate-territory-types.mjs --check
+
+Frontend checks, frontend directory:
+  npm run lint
+  npm run build
+  npm run test:api
+  npx playwright test
+  node --test scripts/territory.integration.mjs
+  npx playwright test --config playwright.territory.config.ts
+
+Existing API/browser fixture assertions require original data/nextrace.sqlite on
+8000, with the process reference override removed for current UTC. Stop the chosen
+development backend before replacing its port; do not change the permanent default.
+For new two-dataset HTTP tests, also run an original-fixture backend on 8003, with
+no local-map opt-in. Those scripts default to enhanced 8002 and original 8003.
+The new browser suite uses enhanced 5174. Restore the incoming enhanced 8000
+selection afterward, as was done for this delivery.
+
+Read-only live evidence helpers, with their documented servers running:
+  .\.venv\Scripts\python.exe backend/scripts/verify_phase4_http.py
+  .\.venv\Scripts\python.exe backend/scripts/verify_phase4_demonstrations.py
+  node frontend/scripts/capture-phase4.mjs
+  .\.venv\Scripts\python.exe backend/scripts/finalize_phase4.py
+The finalizer requires this workspace's implementation and cleanup baselines/logs,
+successful final check exit codes and teardown of the temporary demo servers. It
+verifies preservation, permits only the two authorized test-source updates, and
+restores the existing suite's generated artifact from its verified pre-cleanup copy.
+
+ARTIFACTS
+
+  docs/TERRITORY_INTELLIGENCE_API.md
+  docs/TERRITORY_INTELLIGENCE_SCHEMAS.json
+  docs/TERRITORY_INTELLIGENCE_HTTP_EXAMPLES.json
+  docs/GEOGRAPHIC_INTEGRATION.md
+  docs/PHASE_4_HTTP_VERIFICATION.json
+  docs/PHASE_4_DEMONSTRATIONS.json
+  docs/PHASE_4_PRESERVATION.json
+  docs/PHASE_4_VERIFICATION.json
+  docs/phase4-screenshots/01-india-territory-atlas.png
+  docs/phase4-screenshots/02-selected-city-accounts.png
+  docs/phase4-screenshots/03-supplier-customer-coverage.png
+  docs/phase4-screenshots/04-account-mini-map.png
+  docs/phase4-screenshots/05-knowledge-graph-geographic.png
+  docs/phase4-screenshots/06-trajectory-geographic.png
+
+Screenshots and restricted local map files are local review artifacts, intentionally
+excluded from public Git distribution. Verification logs and the captured baseline
+are under backend/.pytest_cache/phase4; their hashes/results are recorded in the
+verification manifest. No tests were fabricated from screenshots or mocked APIs.
+
+REMAINING LIMITS AND PHASE 5
+
+The functional P0/P1 foundation is ready for further Phase 5 product work: typed
+read-only geographic APIs, complete territory exploration, supplier attribution,
+shared temporal context, account drill-down and reused graph/trajectory evidence.
+The two obsolete expectations were updated in the authorized final regression
+cleanup, retaining exact contract compatibility and functional navigation coverage.
+Phase 5 has not been started. This cleanup changes tests and verification documents
+only; deployment and production readiness remain outside this milestone.
+
+State/UT polygon sourcing, verified district joins, surveyed premises coordinates,
+full historical geographic reconstruction and public/commercial map redistribution
+remain unresolved. They are not fabricated. Local dataset limits and bounded graph
+projection still apply. Authentication, deployment, commercial data ingestion,
+predictive movement and new intelligence generation remain outside this milestone.

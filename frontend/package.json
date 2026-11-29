@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:api": "node --test scripts/api.integration.mjs scripts/graph.integration.mjs",
+    "types:trajectory": "node scripts/generate-trajectory-types.mjs",
+    "test:api": "node scripts/generate-trajectory-types.mjs --check && node --test scripts/api.integration.mjs scripts/graph.integration.mjs scripts/trajectory.integration.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

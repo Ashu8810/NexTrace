@@ -1,5 +1,6 @@
 import './constellation.css'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import '../geography/geography.css'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import {
   Orbit,
@@ -30,13 +31,18 @@ import type { StarFlowNode, RelationshipFlowEdge } from './flowTypes'
 import { GraphInspector } from './GraphInspector'
 import { GraphEntityList } from './GraphEntityList'
 import type { SectionProps } from '../account/Shared'
+const AccountGeographicView=lazy(()=>import('../geography/AccountGeographicView'))
 
 export default function GraphWorkspace({
   companyId,
   asOf,
   active,
   navigate,
-}: SectionProps & { navigate: (section: string) => void }) {
+  registerCancellation,
+}: SectionProps & {
+  navigate: (section: string) => void
+  registerCancellation?: (cancel: (() => void) | null) => void
+}) {
   const [params, setParams] = useSearchParams()
   const location = useLocation()
   const queryText = params.toString()
@@ -45,15 +51,31 @@ export default function GraphWorkspace({
     [queryText],
   )
   const graph = useKnowledgeGraph(companyId, asOf, query, active)
+  const cancelGraph=graph.cancelPending
+  const [geographic,setGeographic]=useState(false)
+  const [geographicVisited,setGeographicVisited]=useState(false)
+  const geoCancellation=useRef<(()=>void)|null>(null)
+  const registerGeoCancellation=useCallback((cancel:(()=>void)|null)=>{geoCancellation.current=cancel},[])
+  const cancelPending=useCallback(()=>{cancelGraph();geoCancellation.current?.()},[cancelGraph])
+  useLayoutEffect(() => {
+    registerCancellation?.(cancelPending)
+    return () => registerCancellation?.(null)
+  }, [registerCancellation, cancelPending])
   const [legendOpen, setLegendOpen] = useState(true)
   const [selection, setSelection] = useState<{
     key: string
     value: GraphSelection
   }>({ key: '', value: null })
-  const selected = selection.key === graph.key ? selection.value : null
+  const nodeHint = params.get('g_inspect_node'), edgeHint = params.get('g_inspect_edge')
+  const linkedSelection: GraphSelection = nodeHint && /^entity:[1-9]\d{0,18}$/.test(nodeHint)
+    ? { kind: 'node', id: nodeHint }
+    : edgeHint && /^(edge|opportunity|activity_product):[1-9]\d{0,18}$/.test(edgeHint)
+      ? { kind: 'edge', id: edgeHint } : null
+  const selectionKey = `${graph.key}:${nodeHint ?? ''}:${edgeHint ?? ''}`
+  const selected = selection.key === selectionKey ? selection.value : linkedSelection
   const select = useCallback(
-    (value: GraphSelection) => setSelection({ key: graph.key, value }),
-    [graph.key],
+    (value: GraphSelection) => setSelection({ key: selectionKey, value }),
+    [selectionKey],
   )
   const { expand } = graph
   const expandNode = useCallback(
@@ -86,6 +108,9 @@ export default function GraphWorkspace({
   const metadata = metadataResult.data?.metadata ?? graph.metadata
   const limits = graphLimits(metadata)
   const container = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (active && (nodeHint || edgeHint)) container.current?.scrollIntoView({ block: 'start' })
+  }, [active, nodeHint, edgeHint])
   useEffect(() => {
     if (!expanded || !active) return
     const previousOverflow = document.body.style.overflow
@@ -144,6 +169,8 @@ export default function GraphWorkspace({
     selected?.kind === 'node'
       ? graph.view?.nodes.find((node) => node.id === selected.id)
       : undefined
+  const selectionLoaded = !!selected && (selected.kind === 'node'
+    ? !!selectedNode : !!graph.view?.edges.some((edge) => edge.id === selected.id))
   const last = graph.report
   return (
     <div
@@ -208,6 +235,8 @@ export default function GraphWorkspace({
           {expanded ? 'Exit expanded view' : 'Expanded view'}
         </button>
       </div>
+      {(nodeHint || edgeHint) && !linkedSelection && <p role="alert" className="graph-notice">Invalid constellation reference. Use a scoped entity or relationship reference.</p>}
+      {active && selected && graph.view && !selectionLoaded && <p role="status" className="graph-notice">The requested record is outside the loaded neighbourhood or current display filters. Its scoped inspector uses the same account and reference. Filters are unchanged; no connecting records have been fabricated.</p>}
       <div className="graph-toolbar">
         <button
           className="graph-tool"
@@ -335,6 +364,8 @@ export default function GraphWorkspace({
         </span>
         <span>{timestamp(asOf)}</span>
       </div>
+      <div className="geographic-switch" role="group" aria-label="Knowledge graph view"><button aria-pressed={!geographic} onClick={()=>setGeographic(false)}>Constellation View</button><button aria-pressed={geographic} onClick={()=>{setGeographicVisited(true);setGeographic(true)}}>Geographic View</button></div>
+      {geographicVisited&&<div hidden={!geographic}><Suspense fallback={<LoadingState message="Opening graph geographic view…"/>}><AccountGeographicView companyId={companyId} asOf={asOf} active={active&&geographic} scope="graph" graph={graph.view||undefined} selectGraph={select} navigate={navigate} registerCancellation={registerGeoCancellation}/></Suspense></div>}
       <div className="graph-content-grid">
         {legendOpen && metadata && (
           <GraphLegend
@@ -348,7 +379,7 @@ export default function GraphWorkspace({
             metadataError={metadataResult.error?.message}
           />
         )}
-        <div className="graph-stage">
+        <div className="graph-stage" hidden={geographic}>
           <div className="graph-view-settings">
             <label>
               Depth
@@ -375,8 +406,8 @@ export default function GraphWorkspace({
                 onChange={(event) => change('g_nodes', [event.target.value])}
               >
                 {[
-                  ...new Set([limits.default_max_nodes, limits.maximum_nodes]),
-                ].map((value) => (
+                  ...new Set([limits.default_max_nodes, limits.maximum_nodes, query.max_nodes ?? limits.default_max_nodes]),
+                ].filter((value) => Number.isInteger(value) && value >= 1 && value <= limits.maximum_nodes).map((value) => (
                   <option key={value} value={value}>
                     {value} nodes
                   </option>
@@ -388,8 +419,8 @@ export default function GraphWorkspace({
                 onChange={(event) => change('g_edges', [event.target.value])}
               >
                 {[
-                  ...new Set([limits.default_max_edges, limits.maximum_edges]),
-                ].map((value) => (
+                  ...new Set([limits.default_max_edges, limits.maximum_edges, query.max_edges ?? limits.default_max_edges]),
+                ].filter((value) => Number.isInteger(value) && value >= 1 && value <= limits.maximum_edges).map((value) => (
                   <option key={value} value={value}>
                     {value} edges
                   </option>
@@ -550,6 +581,7 @@ export default function GraphWorkspace({
             expand={expandNode}
             locate={locate}
             navigate={navigate}
+            canLocate={selectionLoaded}
             canExpand={
               !!selectedNode?.can_expand &&
               !graph.completed.includes(selectedNode.id) &&

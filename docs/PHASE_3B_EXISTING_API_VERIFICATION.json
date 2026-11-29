@@ -1,0 +1,320 @@
+{
+  "captured_at": "2026-11-28T15:42:34+00:00",
+  "account_checks_passed": 196,
+  "graph_checks_passed": 168,
+  "companies": [
+    {
+      "company_id": "1",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 45,
+      "edges": 89
+    },
+    {
+      "company_id": "5",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 38,
+      "edges": 78
+    },
+    {
+      "company_id": "9",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 35,
+      "edges": 74
+    },
+    {
+      "company_id": "13",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 36,
+      "edges": 78
+    },
+    {
+      "company_id": "17",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 33,
+      "edges": 66
+    },
+    {
+      "company_id": "21",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 34,
+      "edges": 70
+    },
+    {
+      "company_id": "25",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 45,
+      "edges": 88
+    },
+    {
+      "company_id": "29",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 39,
+      "edges": 82
+    },
+    {
+      "company_id": "33",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 35,
+      "edges": 68
+    },
+    {
+      "company_id": "37",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 34,
+      "edges": 70
+    },
+    {
+      "company_id": "41",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 35,
+      "edges": 74
+    },
+    {
+      "company_id": "45",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 36,
+      "edges": 78
+    },
+    {
+      "company_id": "49",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 41,
+      "edges": 78
+    },
+    {
+      "company_id": "53",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 38,
+      "edges": 76
+    },
+    {
+      "company_id": "57",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 37,
+      "edges": 76
+    },
+    {
+      "company_id": "61",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 38,
+      "edges": 80
+    },
+    {
+      "company_id": "65",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 30,
+      "edges": 57
+    },
+    {
+      "company_id": "69",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 30,
+      "edges": 57
+    },
+    {
+      "company_id": "73",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 40,
+      "edges": 71
+    },
+    {
+      "company_id": "77",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 31,
+      "edges": 58
+    },
+    {
+      "company_id": "81",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 30,
+      "edges": 57
+    },
+    {
+      "company_id": "85",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 32,
+      "edges": 59
+    },
+    {
+      "company_id": "89",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 32,
+      "edges": 59
+    },
+    {
+      "company_id": "93",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 30,
+      "edges": 55
+    },
+    {
+      "company_id": "677",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 48,
+      "edges": 124
+    },
+    {
+      "company_id": "680",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 20,
+      "edges": 25
+    },
+    {
+      "company_id": "687",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 19,
+      "edges": 24
+    },
+    {
+      "company_id": "693",
+      "account_checks": 7,
+      "graph_checks": 6,
+      "nodes": 16,
+      "edges": 18
+    }
+  ],
+  "benchmarks": [
+    {
+      "company_id": "1",
+      "configuration": "default",
+      "runs": 5,
+      "median_ms": 79.02,
+      "minimum_ms": 56.4,
+      "maximum_ms": 120.4,
+      "response_bytes": 52932,
+      "nodes": 21,
+      "edges": 42,
+      "truncation": {
+        "nodes_omitted": 0,
+        "edges_omitted": 0,
+        "node_limit_reached": false,
+        "edge_limit_reached": false,
+        "depth_limited": true,
+        "has_more": true
+      }
+    },
+    {
+      "company_id": "1",
+      "configuration": "maximum",
+      "runs": 5,
+      "median_ms": 71.97,
+      "minimum_ms": 60.49,
+      "maximum_ms": 93.97,
+      "response_bytes": 100037,
+      "nodes": 45,
+      "edges": 89,
+      "truncation": {
+        "nodes_omitted": 0,
+        "edges_omitted": 0,
+        "node_limit_reached": false,
+        "edge_limit_reached": false,
+        "depth_limited": false,
+        "has_more": false
+      }
+    },
+    {
+      "company_id": "13",
+      "configuration": "default",
+      "runs": 5,
+      "median_ms": 61.14,
+      "minimum_ms": 55.67,
+      "maximum_ms": 105.81,
+      "response_bytes": 59527,
+      "nodes": 21,
+      "edges": 51,
+      "truncation": {
+        "nodes_omitted": 0,
+        "edges_omitted": 0,
+        "node_limit_reached": false,
+        "edge_limit_reached": false,
+        "depth_limited": true,
+        "has_more": true
+      }
+    },
+    {
+      "company_id": "13",
+      "configuration": "maximum",
+      "runs": 5,
+      "median_ms": 66.0,
+      "minimum_ms": 56.07,
+      "maximum_ms": 73.9,
+      "response_bytes": 84379,
+      "nodes": 36,
+      "edges": 78,
+      "truncation": {
+        "nodes_omitted": 0,
+        "edges_omitted": 0,
+        "node_limit_reached": false,
+        "edge_limit_reached": false,
+        "depth_limited": false,
+        "has_more": false
+      }
+    },
+    {
+      "company_id": "677",
+      "configuration": "default",
+      "runs": 5,
+      "median_ms": 71.2,
+      "minimum_ms": 62.94,
+      "maximum_ms": 157.96,
+      "response_bytes": 120564,
+      "nodes": 39,
+      "edges": 115,
+      "truncation": {
+        "nodes_omitted": 0,
+        "edges_omitted": 0,
+        "node_limit_reached": false,
+        "edge_limit_reached": false,
+        "depth_limited": true,
+        "has_more": true
+      }
+    },
+    {
+      "company_id": "677",
+      "configuration": "maximum",
+      "runs": 5,
+      "median_ms": 77.9,
+      "minimum_ms": 65.08,
+      "maximum_ms": 94.45,
+      "response_bytes": 129803,
+      "nodes": 48,
+      "edges": 124,
+      "truncation": {
+        "nodes_omitted": 0,
+        "edges_omitted": 0,
+        "node_limit_reached": false,
+        "edge_limit_reached": false,
+        "depth_limited": false,
+        "has_more": false
+      }
+    }
+  ],
+  "benchmark_note": "Five sequential local HTTP GETs per configuration, real synthetic data, warm server/SQLite caches, no persistent graph cache. Observations, not production throughput or user-load benchmarks."
+}

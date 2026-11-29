@@ -35,7 +35,6 @@ const navigation = [
     to: '/territory',
     label: 'Territory Intelligence',
     icon: Compass,
-    planned: true,
   },
   { to: '/leads', label: 'Lead Discovery', icon: Radar, planned: true },
   {
@@ -54,7 +53,6 @@ const navigation = [
     to: '/trajectory',
     label: 'Trajectory Intelligence',
     icon: Activity,
-    planned: true,
   },
 ]
 

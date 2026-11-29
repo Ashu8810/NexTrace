@@ -1,5 +1,15 @@
 NexTrace — Industrial Opportunity Intelligence, database version 3
 
+Phase 3B adds Trajectory Intelligence as the ninth account section. Open
+/accounts/1?tab=trajectory or use Open Trajectory Intelligence in the brief.
+Past, Present and Future use the five existing read-only trajectory APIs, a
+shared UTC reference selector, recorded timeline, signal observations and discrete
+revision scores with exact tables. Scoped links reuse Account Constellation and
+the evidence inspector. Pending graph expansions are invalidated on navigation;
+completed expansions and viewport state remain available when returning.
+PHASE_3B_REPORT.txt, docs/PHASE_3B_PRESERVATION.json and frontend/README.md document
+the implementation. Reviewed screenshots are under docs/phase3b-screenshots/.
+
 Phase 3A adds five read-only Trajectory Intelligence endpoints for recorded
 history, reference-time intelligence and stored prospective opportunities.
 No trajectory frontend or new prediction/scoring engine is introduced.

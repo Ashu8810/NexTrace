@@ -1,0 +1,3108 @@
+{
+  "generator_version": "phase3.5-v1",
+  "seed": 3501,
+  "company_count": 110,
+  "reference": "2026-11-28T00:00:00+00:00",
+  "synthetic": true,
+  "original_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+  "logical_sha256": "95b426598ccb91c5e239d60f22a12455df88708c1519225d67f37175947a07db",
+  "sha256": "a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a",
+  "geography_sha256": "27a0ce30a498fac37b562878cc1e5ed23180d79a0c26f28f89b59d9968d6c674",
+  "scenarios": [
+    {
+      "company_id": 1,
+      "scenario": "recurring",
+      "industry": "Robotics",
+      "primary_geo_id": "IN-CITY-Q1355",
+      "preferred_categories": [
+        "Robotics",
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": 1
+    },
+    {
+      "company_id": 5,
+      "scenario": "new_customer",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q10086",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": 5
+    },
+    {
+      "company_id": 9,
+      "scenario": "dormant",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q1538",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 9
+    },
+    {
+      "company_id": 13,
+      "scenario": "expanding",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q200235",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": 13,
+      "versioned_signal_id": 2172
+    },
+    {
+      "company_id": 17,
+      "scenario": "relevant_prospect",
+      "industry": "Drones",
+      "primary_geo_id": "IN-CITY-Q1352",
+      "preferred_categories": [
+        "Drones",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 17
+    },
+    {
+      "company_id": 21,
+      "scenario": "engagement_only",
+      "industry": "Logistics",
+      "primary_geo_id": "IN-CITY-Q9885",
+      "preferred_categories": [
+        "Sensors",
+        "Industrial automation",
+        "Motors"
+      ],
+      "familiar_original_id": 21
+    },
+    {
+      "company_id": 25,
+      "scenario": "orders_only",
+      "industry": "3D printing",
+      "primary_geo_id": "IN-CITY-Q297967",
+      "preferred_categories": [
+        "3D printing",
+        "Motors",
+        "Power systems"
+      ],
+      "familiar_original_id": 25
+    },
+    {
+      "company_id": 29,
+      "scenario": "sparse",
+      "industry": "Robotics",
+      "primary_geo_id": "IN-CITY-Q1361",
+      "preferred_categories": [
+        "Robotics",
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": 29
+    },
+    {
+      "company_id": 33,
+      "scenario": "expanding",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q1070",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": 33,
+      "versioned_signal_id": 2422
+    },
+    {
+      "company_id": 37,
+      "scenario": "completed_project",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q11909",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 37
+    },
+    {
+      "company_id": 41,
+      "scenario": "conflicting_project",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q11854",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": 41
+    },
+    {
+      "company_id": 45,
+      "scenario": "uncertain_identity",
+      "industry": "Drones",
+      "primary_geo_id": "IN-CITY-Q4629",
+      "preferred_categories": [
+        "Drones",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 45
+    },
+    {
+      "company_id": 49,
+      "scenario": "no_actionable_evidence",
+      "industry": "Out-of-scope services",
+      "primary_geo_id": "IN-CITY-Q278204",
+      "preferred_categories": [
+        "Sensors",
+        "Industrial automation",
+        "Motors"
+      ],
+      "familiar_original_id": 49
+    },
+    {
+      "company_id": 53,
+      "scenario": "recurring",
+      "industry": "3D printing",
+      "primary_geo_id": "IN-CITY-Q238508",
+      "preferred_categories": [
+        "3D printing",
+        "Motors",
+        "Power systems"
+      ],
+      "familiar_original_id": 53
+    },
+    {
+      "company_id": 57,
+      "scenario": "new_customer",
+      "industry": "Robotics",
+      "primary_geo_id": "IN-CITY-Q200663",
+      "preferred_categories": [
+        "Robotics",
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": 57
+    },
+    {
+      "company_id": 61,
+      "scenario": "dormant",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q200123",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": 61
+    },
+    {
+      "company_id": 65,
+      "scenario": "competitor_customer",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q66485",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 65
+    },
+    {
+      "company_id": 69,
+      "scenario": "relevant_prospect",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q1348",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": 69
+    },
+    {
+      "company_id": 73,
+      "scenario": "engagement_only",
+      "industry": "Drones",
+      "primary_geo_id": "IN-CITY-Q66616",
+      "preferred_categories": [
+        "Drones",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 73
+    },
+    {
+      "company_id": 77,
+      "scenario": "orders_only",
+      "industry": "Logistics",
+      "primary_geo_id": "IN-CITY-Q1355",
+      "preferred_categories": [
+        "Sensors",
+        "Industrial automation",
+        "Motors"
+      ],
+      "familiar_original_id": 77
+    },
+    {
+      "company_id": 81,
+      "scenario": "sparse",
+      "industry": "3D printing",
+      "primary_geo_id": "IN-CITY-Q10086",
+      "preferred_categories": [
+        "3D printing",
+        "Motors",
+        "Power systems"
+      ],
+      "familiar_original_id": 81
+    },
+    {
+      "company_id": 85,
+      "scenario": "expanding",
+      "industry": "Robotics",
+      "primary_geo_id": "IN-CITY-Q1538",
+      "preferred_categories": [
+        "Robotics",
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": 85,
+      "versioned_signal_id": 2936
+    },
+    {
+      "company_id": 89,
+      "scenario": "completed_project",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q200235",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": 89
+    },
+    {
+      "company_id": 93,
+      "scenario": "conflicting_project",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q1352",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 93
+    },
+    {
+      "company_id": 677,
+      "scenario": "supplier",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q9885",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": 677
+    },
+    {
+      "company_id": 680,
+      "scenario": "supplier",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q297967",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": 680
+    },
+    {
+      "company_id": 687,
+      "scenario": "recurring",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q1361",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": 687
+    },
+    {
+      "company_id": 693,
+      "scenario": "supplier",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q1070",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": 693
+    },
+    {
+      "company_id": 1001,
+      "scenario": "dormant",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q11909",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1002,
+      "scenario": "competitor_customer",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q11854",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1003,
+      "scenario": "relevant_prospect",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q4629",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1004,
+      "scenario": "engagement_only",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q278204",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1005,
+      "scenario": "orders_only",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q238508",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1006,
+      "scenario": "supplier",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q200663",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1007,
+      "scenario": "expanding",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q200123",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null,
+      "versioned_signal_id": 3477
+    },
+    {
+      "company_id": 1008,
+      "scenario": "completed_project",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q66485",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1009,
+      "scenario": "conflicting_project",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q1348",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1010,
+      "scenario": "uncertain_identity",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q66616",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1011,
+      "scenario": "no_actionable_evidence",
+      "industry": "Out-of-scope services",
+      "primary_geo_id": "IN-CITY-Q1355",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1012,
+      "scenario": "recurring",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q10086",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1013,
+      "scenario": "new_customer",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q1538",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1014,
+      "scenario": "dormant",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q200235",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1015,
+      "scenario": "competitor_customer",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q1352",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1016,
+      "scenario": "relevant_prospect",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q9885",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1017,
+      "scenario": "supplier",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q297967",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1018,
+      "scenario": "orders_only",
+      "industry": "Aerospace",
+      "primary_geo_id": "IN-CITY-Q1361",
+      "preferred_categories": [
+        "Sensors",
+        "Electronic components",
+        "3D printing"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1019,
+      "scenario": "sparse",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q1070",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1020,
+      "scenario": "expanding",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q11909",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null,
+      "versioned_signal_id": 4003
+    },
+    {
+      "company_id": 1021,
+      "scenario": "completed_project",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q11854",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1022,
+      "scenario": "conflicting_project",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q4629",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1023,
+      "scenario": "uncertain_identity",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q278204",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1024,
+      "scenario": "no_actionable_evidence",
+      "industry": "Out-of-scope services",
+      "primary_geo_id": "IN-CITY-Q238508",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1025,
+      "scenario": "recurring",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q200663",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1026,
+      "scenario": "new_customer",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q200123",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1027,
+      "scenario": "dormant",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q66485",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1028,
+      "scenario": "supplier",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q1348",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1029,
+      "scenario": "relevant_prospect",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q66616",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1030,
+      "scenario": "engagement_only",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q1355",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1031,
+      "scenario": "orders_only",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q10086",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1032,
+      "scenario": "sparse",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q1538",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1033,
+      "scenario": "expanding",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q200235",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null,
+      "versioned_signal_id": 4507
+    },
+    {
+      "company_id": 1034,
+      "scenario": "completed_project",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q1352",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1035,
+      "scenario": "conflicting_project",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q9885",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1036,
+      "scenario": "uncertain_identity",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q297967",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1037,
+      "scenario": "no_actionable_evidence",
+      "industry": "Out-of-scope services",
+      "primary_geo_id": "IN-CITY-Q1361",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1038,
+      "scenario": "recurring",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q1070",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1039,
+      "scenario": "supplier",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q11909",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1040,
+      "scenario": "dormant",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q11854",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1041,
+      "scenario": "competitor_customer",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q4629",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1042,
+      "scenario": "relevant_prospect",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q278204",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1043,
+      "scenario": "engagement_only",
+      "industry": "Logistics",
+      "primary_geo_id": "IN-CITY-Q238508",
+      "preferred_categories": [
+        "Sensors",
+        "Industrial automation",
+        "Motors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1044,
+      "scenario": "orders_only",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q200663",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1045,
+      "scenario": "sparse",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q200123",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1046,
+      "scenario": "expanding",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q66485",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null,
+      "versioned_signal_id": 5038
+    },
+    {
+      "company_id": 1047,
+      "scenario": "completed_project",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q1348",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1048,
+      "scenario": "conflicting_project",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q66616",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1049,
+      "scenario": "uncertain_identity",
+      "industry": "Robotics",
+      "primary_geo_id": "IN-CITY-Q1355",
+      "preferred_categories": [
+        "Robotics",
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1050,
+      "scenario": "supplier",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q10086",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1051,
+      "scenario": "recurring",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q1538",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1052,
+      "scenario": "new_customer",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q200235",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1053,
+      "scenario": "dormant",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q1352",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1054,
+      "scenario": "competitor_customer",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q9885",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1055,
+      "scenario": "relevant_prospect",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q297967",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1056,
+      "scenario": "engagement_only",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q1361",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1057,
+      "scenario": "orders_only",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q1070",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1058,
+      "scenario": "sparse",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q11909",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1059,
+      "scenario": "expanding",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q11854",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null,
+      "versioned_signal_id": 5543
+    },
+    {
+      "company_id": 1060,
+      "scenario": "completed_project",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q4629",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1061,
+      "scenario": "supplier",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q278204",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1062,
+      "scenario": "uncertain_identity",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q238508",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1063,
+      "scenario": "no_actionable_evidence",
+      "industry": "Out-of-scope services",
+      "primary_geo_id": "IN-CITY-Q200663",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1064,
+      "scenario": "recurring",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q200123",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1065,
+      "scenario": "new_customer",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q66485",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1066,
+      "scenario": "dormant",
+      "industry": "Logistics",
+      "primary_geo_id": "IN-CITY-Q1348",
+      "preferred_categories": [
+        "Sensors",
+        "Industrial automation",
+        "Motors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1067,
+      "scenario": "competitor_customer",
+      "industry": "Industrial distribution",
+      "primary_geo_id": "IN-CITY-Q66616",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1068,
+      "scenario": "relevant_prospect",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q1355",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1069,
+      "scenario": "engagement_only",
+      "industry": "Industrial services",
+      "primary_geo_id": "IN-CITY-Q10086",
+      "preferred_categories": [
+        "Sensors",
+        "Controllers",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1070,
+      "scenario": "orders_only",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q1538",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1071,
+      "scenario": "sparse",
+      "industry": "Machine manufacturing",
+      "primary_geo_id": "IN-CITY-Q200235",
+      "preferred_categories": [
+        "Motors",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1072,
+      "scenario": "supplier",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q1352",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1073,
+      "scenario": "completed_project",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q9885",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1074,
+      "scenario": "conflicting_project",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q297967",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1075,
+      "scenario": "uncertain_identity",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q1361",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1076,
+      "scenario": "no_actionable_evidence",
+      "industry": "Out-of-scope services",
+      "primary_geo_id": "IN-CITY-Q1070",
+      "preferred_categories": [
+        "Sensors",
+        "Motors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1077,
+      "scenario": "recurring",
+      "industry": "Automation",
+      "primary_geo_id": "IN-CITY-Q11909",
+      "preferred_categories": [
+        "Industrial automation",
+        "Controllers",
+        "Sensors"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1078,
+      "scenario": "new_customer",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q11854",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1079,
+      "scenario": "dormant",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q4629",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1080,
+      "scenario": "competitor_customer",
+      "industry": "Electronics",
+      "primary_geo_id": "IN-CITY-Q278204",
+      "preferred_categories": [
+        "Electronic components",
+        "Controllers",
+        "Power systems"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1081,
+      "scenario": "relevant_prospect",
+      "industry": "Automotive",
+      "primary_geo_id": "IN-CITY-Q238508",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Industrial automation"
+      ],
+      "familiar_original_id": null
+    },
+    {
+      "company_id": 1082,
+      "scenario": "engagement_only",
+      "industry": "Precision engineering",
+      "primary_geo_id": "IN-CITY-Q200663",
+      "preferred_categories": [
+        "Motors",
+        "Sensors",
+        "Controllers"
+      ],
+      "familiar_original_id": null
+    }
+  ],
+  "location_assignments": [
+    {
+      "company_id": 1,
+      "location_id": 1126,
+      "geo_id": "IN-CITY-Q1355",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1,
+      "location_id": 1127,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1,
+      "location_id": 1128,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 5,
+      "location_id": 1134,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 9,
+      "location_id": 1139,
+      "geo_id": "IN-CITY-Q1538",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 13,
+      "location_id": 1143,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 17,
+      "location_id": 1151,
+      "geo_id": "IN-CITY-Q1352",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 21,
+      "location_id": 1157,
+      "geo_id": "IN-CITY-Q9885",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 21,
+      "location_id": 1158,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 25,
+      "location_id": 1162,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 29,
+      "location_id": 1170,
+      "geo_id": "IN-CITY-Q1361",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 33,
+      "location_id": 1173,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 37,
+      "location_id": 1178,
+      "geo_id": "IN-CITY-Q11909",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 41,
+      "location_id": 1183,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 41,
+      "location_id": 1184,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 45,
+      "location_id": 1188,
+      "geo_id": "IN-CITY-Q4629",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 49,
+      "location_id": 1196,
+      "geo_id": "IN-CITY-Q278204",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 53,
+      "location_id": 1198,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 57,
+      "location_id": 1202,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 61,
+      "location_id": 1210,
+      "geo_id": "IN-CITY-Q200123",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 61,
+      "location_id": 1211,
+      "geo_id": "IN-CITY-Q66616",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 65,
+      "location_id": 1218,
+      "geo_id": "IN-CITY-Q66485",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 69,
+      "location_id": 1223,
+      "geo_id": "IN-CITY-Q1348",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 69,
+      "location_id": 1224,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 73,
+      "location_id": 1230,
+      "geo_id": "IN-CITY-Q66616",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 77,
+      "location_id": 1235,
+      "geo_id": "IN-CITY-Q1355",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 81,
+      "location_id": 1242,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 81,
+      "location_id": 1243,
+      "geo_id": "IN-CITY-Q1352",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 85,
+      "location_id": 1246,
+      "geo_id": "IN-CITY-Q1538",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 89,
+      "location_id": 1254,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 93,
+      "location_id": 1262,
+      "geo_id": "IN-CITY-Q1352",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 677,
+      "location_id": 1267,
+      "geo_id": "IN-CITY-Q9885",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 680,
+      "location_id": 1274,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 680,
+      "location_id": 1275,
+      "geo_id": "IN-CITY-Q11909",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 687,
+      "location_id": 1279,
+      "geo_id": "IN-CITY-Q1361",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 693,
+      "location_id": 1284,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1001,
+      "location_id": 1290,
+      "geo_id": "IN-CITY-Q11909",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1002,
+      "location_id": 1293,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1003,
+      "location_id": 1301,
+      "geo_id": "IN-CITY-Q4629",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1003,
+      "location_id": 1302,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1004,
+      "location_id": 1307,
+      "geo_id": "IN-CITY-Q278204",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1005,
+      "location_id": 1313,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1006,
+      "location_id": 1318,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1007,
+      "location_id": 1323,
+      "geo_id": "IN-CITY-Q200123",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1007,
+      "location_id": 1324,
+      "geo_id": "IN-CITY-Q66616",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1008,
+      "location_id": 1331,
+      "geo_id": "IN-CITY-Q66485",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1008,
+      "location_id": 1332,
+      "geo_id": "IN-CITY-Q1355",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1009,
+      "location_id": 1338,
+      "geo_id": "IN-CITY-Q1348",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1010,
+      "location_id": 1345,
+      "geo_id": "IN-CITY-Q66616",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1011,
+      "location_id": 1349,
+      "geo_id": "IN-CITY-Q1355",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1012,
+      "location_id": 1351,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1013,
+      "location_id": 1358,
+      "geo_id": "IN-CITY-Q1538",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1013,
+      "location_id": 1359,
+      "geo_id": "IN-CITY-Q9885",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1014,
+      "location_id": 1366,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1015,
+      "location_id": 1374,
+      "geo_id": "IN-CITY-Q1352",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1016,
+      "location_id": 1382,
+      "geo_id": "IN-CITY-Q9885",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1017,
+      "location_id": 1390,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1018,
+      "location_id": 1394,
+      "geo_id": "IN-CITY-Q1361",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1018,
+      "location_id": 1395,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1019,
+      "location_id": 1403,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1020,
+      "location_id": 1406,
+      "geo_id": "IN-CITY-Q11909",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1021,
+      "location_id": 1410,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1022,
+      "location_id": 1416,
+      "geo_id": "IN-CITY-Q4629",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1023,
+      "location_id": 1424,
+      "geo_id": "IN-CITY-Q278204",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1023,
+      "location_id": 1425,
+      "geo_id": "IN-CITY-Q200123",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1024,
+      "location_id": 1431,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1024,
+      "location_id": 1432,
+      "geo_id": "IN-CITY-Q66485",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1025,
+      "location_id": 1434,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1026,
+      "location_id": 1437,
+      "geo_id": "IN-CITY-Q200123",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1027,
+      "location_id": 1445,
+      "geo_id": "IN-CITY-Q66485",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1028,
+      "location_id": 1452,
+      "geo_id": "IN-CITY-Q1348",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1028,
+      "location_id": 1453,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1029,
+      "location_id": 1459,
+      "geo_id": "IN-CITY-Q66616",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1030,
+      "location_id": 1466,
+      "geo_id": "IN-CITY-Q1355",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1031,
+      "location_id": 1473,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1032,
+      "location_id": 1481,
+      "geo_id": "IN-CITY-Q1538",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1033,
+      "location_id": 1484,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1033,
+      "location_id": 1485,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1034,
+      "location_id": 1492,
+      "geo_id": "IN-CITY-Q1352",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1035,
+      "location_id": 1500,
+      "geo_id": "IN-CITY-Q9885",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1036,
+      "location_id": 1505,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1037,
+      "location_id": 1509,
+      "geo_id": "IN-CITY-Q1361",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1038,
+      "location_id": 1511,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1038,
+      "location_id": 1512,
+      "geo_id": "IN-CITY-Q4629",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1039,
+      "location_id": 1520,
+      "geo_id": "IN-CITY-Q11909",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1040,
+      "location_id": 1526,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1041,
+      "location_id": 1534,
+      "geo_id": "IN-CITY-Q4629",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1041,
+      "location_id": 1535,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1042,
+      "location_id": 1541,
+      "geo_id": "IN-CITY-Q278204",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1043,
+      "location_id": 1546,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1043,
+      "location_id": 1547,
+      "geo_id": "IN-CITY-Q66485",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1044,
+      "location_id": 1552,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1045,
+      "location_id": 1558,
+      "geo_id": "IN-CITY-Q200123",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1046,
+      "location_id": 1561,
+      "geo_id": "IN-CITY-Q66485",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1047,
+      "location_id": 1565,
+      "geo_id": "IN-CITY-Q1348",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1048,
+      "location_id": 1573,
+      "geo_id": "IN-CITY-Q66616",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1048,
+      "location_id": 1574,
+      "geo_id": "IN-CITY-Q1538",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1049,
+      "location_id": 1580,
+      "geo_id": "IN-CITY-Q1355",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1050,
+      "location_id": 1587,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1051,
+      "location_id": 1593,
+      "geo_id": "IN-CITY-Q1538",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1052,
+      "location_id": 1598,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1053,
+      "location_id": 1606,
+      "geo_id": "IN-CITY-Q1352",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1053,
+      "location_id": 1607,
+      "geo_id": "IN-CITY-Q1361",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1054,
+      "location_id": 1610,
+      "geo_id": "IN-CITY-Q9885",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1055,
+      "location_id": 1614,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1056,
+      "location_id": 1618,
+      "geo_id": "IN-CITY-Q1361",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1057,
+      "location_id": 1625,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1058,
+      "location_id": 1628,
+      "geo_id": "IN-CITY-Q11909",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1058,
+      "location_id": 1629,
+      "geo_id": "IN-CITY-Q278204",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1058,
+      "location_id": 1630,
+      "geo_id": "IN-CITY-Q200123",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1059,
+      "location_id": 1633,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1060,
+      "location_id": 1637,
+      "geo_id": "IN-CITY-Q4629",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1061,
+      "location_id": 1643,
+      "geo_id": "IN-CITY-Q278204",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1062,
+      "location_id": 1646,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1063,
+      "location_id": 1652,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1063,
+      "location_id": 1653,
+      "geo_id": "IN-CITY-Q1348",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1064,
+      "location_id": 1655,
+      "geo_id": "IN-CITY-Q200123",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1065,
+      "location_id": 1659,
+      "geo_id": "IN-CITY-Q66485",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1066,
+      "location_id": 1662,
+      "geo_id": "IN-CITY-Q1348",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1067,
+      "location_id": 1667,
+      "geo_id": "IN-CITY-Q66616",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1068,
+      "location_id": 1675,
+      "geo_id": "IN-CITY-Q1355",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1068,
+      "location_id": 1676,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1069,
+      "location_id": 1683,
+      "geo_id": "IN-CITY-Q10086",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1070,
+      "location_id": 1689,
+      "geo_id": "IN-CITY-Q1538",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1071,
+      "location_id": 1694,
+      "geo_id": "IN-CITY-Q200235",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1072,
+      "location_id": 1697,
+      "geo_id": "IN-CITY-Q1352",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1073,
+      "location_id": 1704,
+      "geo_id": "IN-CITY-Q9885",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1073,
+      "location_id": 1705,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1074,
+      "location_id": 1709,
+      "geo_id": "IN-CITY-Q297967",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1075,
+      "location_id": 1715,
+      "geo_id": "IN-CITY-Q1361",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1075,
+      "location_id": 1716,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1076,
+      "location_id": 1724,
+      "geo_id": "IN-CITY-Q1070",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1077,
+      "location_id": 1726,
+      "geo_id": "IN-CITY-Q11909",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1078,
+      "location_id": 1731,
+      "geo_id": "IN-CITY-Q11854",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1078,
+      "location_id": 1732,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1079,
+      "location_id": 1740,
+      "geo_id": "IN-CITY-Q4629",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1080,
+      "location_id": 1744,
+      "geo_id": "IN-CITY-Q278204",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1081,
+      "location_id": 1749,
+      "geo_id": "IN-CITY-Q238508",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    },
+    {
+      "company_id": 1082,
+      "location_id": 1753,
+      "geo_id": "IN-CITY-Q200663",
+      "assignment": "synthetic city association, never a real facility",
+      "source_id": 9
+    }
+  ],
+  "identity_labels": [
+    {
+      "a": 1129,
+      "b": 1757,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1136,
+      "b": 1758,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1141,
+      "b": 1759,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1145,
+      "b": 1760,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1152,
+      "b": 1761,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1160,
+      "b": 1762,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1164,
+      "b": 1763,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1174,
+      "b": 1764,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1180,
+      "b": 1765,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1186,
+      "b": 1766,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1190,
+      "b": 1767,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1197,
+      "b": 1768,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1200,
+      "b": 1769,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1204,
+      "b": 1770,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1213,
+      "b": 1771,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1219,
+      "b": 1772,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1226,
+      "b": 1773,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1232,
+      "b": 1774,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1237,
+      "b": 1775,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1248,
+      "b": 1776,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1256,
+      "b": 1777,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1264,
+      "b": 1778,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1268,
+      "b": 1779,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1277,
+      "b": 1780,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1281,
+      "b": 1781,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1286,
+      "b": 1782,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1291,
+      "b": 1783,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1295,
+      "b": 1784,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1304,
+      "b": 1785,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1309,
+      "b": 1786,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1314,
+      "b": 1787,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1320,
+      "b": 1788,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1326,
+      "b": 1789,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1334,
+      "b": 1790,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1339,
+      "b": 1791,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1347,
+      "b": 1792,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1350,
+      "b": 1793,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1353,
+      "b": 1794,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1360,
+      "b": 1795,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1368,
+      "b": 1796,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1376,
+      "b": 1797,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1384,
+      "b": 1798,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1391,
+      "b": 1799,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1397,
+      "b": 1800,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1408,
+      "b": 1801,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1411,
+      "b": 1802,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1418,
+      "b": 1803,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1427,
+      "b": 1804,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1433,
+      "b": 1805,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1435,
+      "b": 1806,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1439,
+      "b": 1807,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1447,
+      "b": 1808,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1455,
+      "b": 1809,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1460,
+      "b": 1810,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1468,
+      "b": 1811,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1475,
+      "b": 1812,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1486,
+      "b": 1813,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1494,
+      "b": 1814,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1502,
+      "b": 1815,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1507,
+      "b": 1816,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1510,
+      "b": 1817,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1514,
+      "b": 1818,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1522,
+      "b": 1819,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1528,
+      "b": 1820,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1536,
+      "b": 1821,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1543,
+      "b": 1822,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1549,
+      "b": 1823,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1554,
+      "b": 1824,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1563,
+      "b": 1825,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1567,
+      "b": 1826,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1576,
+      "b": 1827,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1581,
+      "b": 1828,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1589,
+      "b": 1829,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1595,
+      "b": 1830,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1600,
+      "b": 1831,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1608,
+      "b": 1832,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1612,
+      "b": 1833,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1616,
+      "b": 1834,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1620,
+      "b": 1835,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1626,
+      "b": 1836,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1635,
+      "b": 1837,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1639,
+      "b": 1838,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1644,
+      "b": 1839,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1648,
+      "b": 1840,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1654,
+      "b": 1841,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1657,
+      "b": 1842,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1660,
+      "b": 1843,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1664,
+      "b": 1844,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1669,
+      "b": 1845,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1678,
+      "b": 1846,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1684,
+      "b": 1847,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1691,
+      "b": 1848,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1699,
+      "b": 1849,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1706,
+      "b": 1850,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1711,
+      "b": 1851,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1718,
+      "b": 1852,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1725,
+      "b": 1853,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1727,
+      "b": 1854,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1734,
+      "b": 1855,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1742,
+      "b": 1856,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1746,
+      "b": 1857,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1750,
+      "b": 1858,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1755,
+      "b": 1859,
+      "same": true,
+      "case": "synthetic alias with strong marker"
+    },
+    {
+      "a": 1129,
+      "b": 1860,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1160,
+      "b": 1861,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1186,
+      "b": 1862,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1213,
+      "b": 1863,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1244,
+      "b": 1864,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1277,
+      "b": 1865,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1304,
+      "b": 1866,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1334,
+      "b": 1867,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1360,
+      "b": 1868,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1397,
+      "b": 1869,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1427,
+      "b": 1870,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1455,
+      "b": 1871,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1486,
+      "b": 1872,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1514,
+      "b": 1873,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1549,
+      "b": 1874,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1576,
+      "b": 1875,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1608,
+      "b": 1876,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1631,
+      "b": 1877,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1654,
+      "b": 1878,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1678,
+      "b": 1879,
+      "same": false,
+      "case": "insufficient identity"
+    },
+    {
+      "a": 1706,
+      "b": 1880,
+      "same": false,
+      "case": "conflicting marker"
+    },
+    {
+      "a": 1734,
+      "b": 1881,
+      "same": false,
+      "case": "insufficient identity"
+    }
+  ],
+  "supplier_ids": [
+    677,
+    680,
+    693,
+    1006,
+    1017,
+    1028,
+    1039,
+    1050,
+    1061,
+    1072
+  ],
+  "evaluation_cutoffs": [
+    "2026-06-01T00:00:00+00:00",
+    "2026-09-29T00:00:00+00:00",
+    "2026-11-28T00:00:00+00:00"
+  ],
+  "recording_clock": "isolated process; models.datetime substituted for defaults only, restored after build",
+  "engine_functions": [
+    "ingest.upsert",
+    "identity.resolve",
+    "graph.materialize",
+    "company_data.catalogue_categories",
+    "company_data.add_role",
+    "company_data.add_capability",
+    "company_data.offer_product",
+    "projects.sync_project_requirements",
+    "analytics.refresh_opportunities",
+    "pathfinder.create_request",
+    "pathfinder.evaluate_request",
+    "provenance.observe",
+    "provenance.snapshot_opportunity"
+  ],
+  "historical_limit": "Current input status/reliability and profile state are not bitemporally versioned; retained evaluations are simulation cutoffs, not complete reconstruction.",
+  "identity_strategy": "Explicit source account keys link primary records and most aliases; a representative alias subset plus every conflicting/insufficient fragment runs through original identity.resolve without changing its rules."
+}

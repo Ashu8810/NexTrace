@@ -10,6 +10,8 @@ const CompanyPage = lazy(() =>
     default: module.CompanyPage,
   })),
 )
+const TerritoryPage = lazy(() => import('./pages/TerritoryPage'))
+const TrajectoryEntryPage = lazy(() => import('./pages/TrajectoryEntryPage'))
 
 export default function App() {
   return (
@@ -30,7 +32,7 @@ export default function App() {
           />
           <Route
             path="territory"
-            element={<PlaceholderPage module="territory" />}
+            element={<Suspense fallback={<LoadingState message="Opening Territory Atlas…"/>}><TerritoryPage/></Suspense>}
           />
           <Route path="leads" element={<PlaceholderPage module="leads" />} />
           <Route
@@ -43,7 +45,7 @@ export default function App() {
           />
           <Route
             path="trajectory"
-            element={<PlaceholderPage module="trajectory" />}
+            element={<Suspense fallback={<LoadingState message="Opening trajectory directory…"/>}><TrajectoryEntryPage/></Suspense>}
           />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -60,6 +60,9 @@ export function ConstellationCanvas({
     const observer = new ResizeObserver(() => {
       const nextWidth = element.clientWidth,
         nextHeight = element.clientHeight
+      // Hidden geographic/constellation views report zero dimensions. Preserve
+      // the last visible camera instead of translating it by half the canvas.
+      if (!nextWidth || !nextHeight) return
       if (width && height && (nextWidth !== width || nextHeight !== height)) {
         const current = flow.getViewport()
         void flow.setViewport(

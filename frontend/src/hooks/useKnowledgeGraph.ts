@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useReducer,
   useRef,
@@ -138,6 +139,8 @@ export function useKnowledgeGraph(
   const [attempt, setAttempt] = useState(0)
   const cache = useRef(new Map<string, GraphResponse>())
   const expansionController = useRef<AbortController | null>(null)
+  const baseController = useRef<AbortController | null>(null)
+  const requestGeneration = useRef(0)
   const loadedContext = useRef('')
   const [state, dispatch] = useReducer(reducer, {
     key: '',
@@ -145,13 +148,24 @@ export function useKnowledgeGraph(
     positions: {},
     completed: [],
   })
+  const cancelPending = useCallback(() => {
+    // Invalidate before navigation commits, including transports ignoring abort.
+    requestGeneration.current += 1
+    baseController.current?.abort()
+    expansionController.current?.abort()
+    expansionController.current = null
+    dispatch({ type: 'cancel-expansion', key })
+  }, [key])
+  useLayoutEffect(() => cancelPending, [cancelPending, active])
   useEffect(() => {
     const requestKey = `${key}:${attempt}`
     if (!active || loadedContext.current === requestKey) return
     loadedContext.current = ''
     const controller = new AbortController()
+    baseController.current = controller
+    const generation = requestGeneration.current
     Promise.resolve().then(() => {
-      if (!controller.signal.aborted)
+      if (!controller.signal.aborted && generation === requestGeneration.current)
         dispatch({ type: 'loading', key, attempt })
     })
     const cached = cache.current.get(key)
@@ -160,7 +174,7 @@ export function useKnowledgeGraph(
       : getGraph(companyId, asOf, options, controller.signal)
     promise
       .then((response) => {
-        if (controller.signal.aborted) return
+        if (controller.signal.aborted || generation !== requestGeneration.current) return
         if (
           BigInt(response.company_id) !== BigInt(companyId) ||
           response.as_of !== asOf
@@ -175,18 +189,11 @@ export function useKnowledgeGraph(
         dispatch({ type: 'loaded', key, attempt, response })
       })
       .catch((error) => {
-        if (!controller.signal.aborted)
+        if (!controller.signal.aborted && generation === requestGeneration.current)
           dispatch({ type: 'failed', key, attempt, error: apiError(error) })
       })
     return () => controller.abort()
   }, [key, active, attempt, companyId, asOf, options])
-  useEffect(
-    () => () => {
-      expansionController.current?.abort()
-      dispatch({ type: 'cancel-expansion', key })
-    },
-    [key, active],
-  )
   const expand = useCallback(
     (id: string) => {
       if (
@@ -197,11 +204,12 @@ export function useKnowledgeGraph(
       )
         return
       const controller = new AbortController()
+      const generation = requestGeneration.current
       expansionController.current = controller
       dispatch({ type: 'expand', key, id })
       expandGraphNode(companyId, id, asOf, options, controller.signal)
         .then((response) => {
-          if (!controller.signal.aborted) {
+          if (!controller.signal.aborted && generation === requestGeneration.current) {
             if (
               response.company_id !== state.view?.company_id ||
               response.as_of !== asOf ||
@@ -215,7 +223,7 @@ export function useKnowledgeGraph(
           }
         })
         .catch((error) => {
-          if (!controller.signal.aborted)
+          if (!controller.signal.aborted && generation === requestGeneration.current)
             dispatch({ type: 'expansion-failed', key, error: apiError(error) })
         })
         .finally(() => {
@@ -240,8 +248,9 @@ export function useKnowledgeGraph(
     message: current?.message,
     completed: current?.completed ?? [],
     expand,
+    cancelPending,
     retry: () => {
-      expansionController.current?.abort()
+      cancelPending()
       cache.current.delete(key)
       setAttempt((value) => value + 1)
     },

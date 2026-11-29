@@ -30,6 +30,7 @@ export function GraphInspector({
   locate,
   navigate,
   canExpand,
+  canLocate = true,
 }: {
   companyId: string
   asOf: string
@@ -41,6 +42,7 @@ export function GraphInspector({
   locate: (id: string) => void
   navigate: (section: string) => void
   canExpand: boolean
+  canLocate?: boolean
 }) {
   const [mobile, setMobile] = useState(
     () => window.matchMedia('(max-width: 760px)').matches,
@@ -148,6 +150,8 @@ export function GraphInspector({
                 <button
                   className="button secondary"
                   onClick={() => locate(data.node.id)}
+                  disabled={!canLocate}
+                  title={canLocate ? 'Locate in the loaded graph' : 'This record is outside the loaded neighbourhood'}
                 >
                   <LocateFixed size={14} />
                   Locate star

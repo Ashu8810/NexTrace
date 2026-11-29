@@ -1,0 +1,2079 @@
+{
+  "captured_at": "2026-11-28T20:27:53.143703+00:00",
+  "dataset": "data/nextrace_demo.sqlite",
+  "reference_time": "2026-11-28T00:00:00+00:00",
+  "transport": "Actual localhost HTTP on restored enhanced port 8000",
+  "requests": [
+    {
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&page_size=100",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&page_size=100&page=2",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&city_id=IN-CITY-Q1538",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&city_id=IN-CITY-Q1352",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&city_id=IN-CITY-Q1361",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&industry=Electronics",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&industry=Aerospace",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&category=Sensors",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&category=Motors",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&q=no-such-fictional-account",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=680",
+      "status": 200
+    },
+    {
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=693",
+      "status": 200
+    }
+  ],
+  "accounts": [
+    {
+      "id": "1",
+      "legal_name": "Fictional Demo RoboTech Industries",
+      "industry": "Robotics",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q1355",
+          "level": "city",
+          "name": "Bengaluru",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-29",
+          "state": "Karnataka",
+          "city_id": "IN-CITY-Q1355",
+          "city": "Bengaluru",
+          "lgd_state_code": "29",
+          "latitude": 12.9791198,
+          "longitude": 77.5912997,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q1355 (Wikidata CC0)",
+          "coordinate_precision_degrees": 1e-07,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1126",
+          "company_id": "1",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        },
+        {
+          "id": "IN-CITY-Q200235",
+          "level": "city",
+          "name": "Nashik",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-27",
+          "state": "Maharashtra",
+          "city_id": "IN-CITY-Q200235",
+          "city": "Nashik",
+          "lgd_state_code": "27",
+          "latitude": 20.0,
+          "longitude": 73.783333333333,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q200235 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.016666666666667,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1127",
+          "company_id": "1",
+          "address_type": "demo_regional_coverage",
+          "is_primary": false,
+          "synthetic": true
+        },
+        {
+          "id": "IN-CITY-Q297967",
+          "level": "city",
+          "name": "Hosur",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-33",
+          "state": "Tamil Nadu",
+          "city_id": "IN-CITY-Q297967",
+          "city": "Hosur",
+          "lgd_state_code": "33",
+          "latitude": 12.72,
+          "longitude": 77.82,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q297967 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.00027777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1128",
+          "company_id": "1",
+          "address_type": "demo_regional_coverage",
+          "is_primary": false,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "completed_customer",
+        "recorded_order_relationship",
+        "unattributed_orders"
+      ],
+      "completed_order_count": 17,
+      "purchase_totals": [
+        {
+          "currency": "INR",
+          "completed_order_count": 17,
+          "completed_value_paise": "227664450"
+        }
+      ],
+      "event_count": 48,
+      "eligible_signal_count": 0,
+      "stored_opportunity_count": 25,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/1?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "13",
+      "legal_name": "Fictional Demo Torquevale Components",
+      "industry": "Automotive",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q200235",
+          "level": "city",
+          "name": "Nashik",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-27",
+          "state": "Maharashtra",
+          "city_id": "IN-CITY-Q200235",
+          "city": "Nashik",
+          "lgd_state_code": "27",
+          "latitude": 20.0,
+          "longitude": 73.783333333333,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q200235 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.016666666666667,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1143",
+          "company_id": "13",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "completed_customer",
+        "recorded_order_relationship",
+        "unattributed_orders"
+      ],
+      "completed_order_count": 14,
+      "purchase_totals": [
+        {
+          "currency": "INR",
+          "completed_order_count": 14,
+          "completed_value_paise": "359879420"
+        }
+      ],
+      "event_count": 75,
+      "eligible_signal_count": 2,
+      "stored_opportunity_count": 29,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/13?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "17",
+      "legal_name": "Fictional Demo Skyloom Drone Systems",
+      "industry": "Drones",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q1352",
+          "level": "city",
+          "name": "Chennai",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-33",
+          "state": "Tamil Nadu",
+          "city_id": "IN-CITY-Q1352",
+          "city": "Chennai",
+          "lgd_state_code": "33",
+          "latitude": 13.0825,
+          "longitude": 80.275,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q1352 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.0002777777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1151",
+          "company_id": "17",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "no_observed_relationship"
+      ],
+      "completed_order_count": 0,
+      "purchase_totals": [],
+      "event_count": 41,
+      "eligible_signal_count": 2,
+      "stored_opportunity_count": 13,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/17?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "29",
+      "legal_name": "Fictional Demo Meadow Circuit Works",
+      "industry": "Robotics",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q1361",
+          "level": "city",
+          "name": "Hyderabad",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-36",
+          "state": "Telangana",
+          "city_id": "IN-CITY-Q1361",
+          "city": "Hyderabad",
+          "lgd_state_code": "36",
+          "latitude": 17.361666666666668,
+          "longitude": 78.47472222222223,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q1361 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.0002777777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1170",
+          "company_id": "29",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "no_observed_relationship"
+      ],
+      "completed_order_count": 0,
+      "purchase_totals": [],
+      "event_count": 0,
+      "eligible_signal_count": 0,
+      "stored_opportunity_count": 16,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/29?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "41",
+      "legal_name": "Fictional Demo Prismrail Devices",
+      "industry": "Automotive",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q11854",
+          "level": "city",
+          "name": "Rajkot",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-24",
+          "state": "Gujarat",
+          "city_id": "IN-CITY-Q11854",
+          "city": "Rajkot",
+          "lgd_state_code": "24",
+          "latitude": 22.291666666667,
+          "longitude": 70.793333333333,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q11854 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.00027777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1183",
+          "company_id": "41",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        },
+        {
+          "id": "IN-CITY-Q238508",
+          "level": "city",
+          "name": "Gurugram",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-6",
+          "state": "Haryana",
+          "city_id": "IN-CITY-Q238508",
+          "city": "Gurugram",
+          "lgd_state_code": "6",
+          "latitude": 28.466666666667,
+          "longitude": 77.033333333333,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q238508 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.016666666666667,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1184",
+          "company_id": "41",
+          "address_type": "demo_regional_coverage",
+          "is_primary": false,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "completed_customer",
+        "recorded_order_relationship",
+        "unattributed_orders"
+      ],
+      "completed_order_count": 6,
+      "purchase_totals": [
+        {
+          "currency": "INR",
+          "completed_order_count": 6,
+          "completed_value_paise": "463644800"
+        }
+      ],
+      "event_count": 53,
+      "eligible_signal_count": 0,
+      "stored_opportunity_count": 25,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/41?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "45",
+      "legal_name": "Fictional Demo Northgear Manufacturing",
+      "industry": "Drones",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q4629",
+          "level": "city",
+          "name": "Surat",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-24",
+          "state": "Gujarat",
+          "city_id": "IN-CITY-Q4629",
+          "city": "Surat",
+          "lgd_state_code": "24",
+          "latitude": 21.205,
+          "longitude": 72.84,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q4629 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.0002777777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1188",
+          "company_id": "45",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "completed_customer",
+        "recorded_order_relationship"
+      ],
+      "completed_order_count": 1,
+      "purchase_totals": [
+        {
+          "currency": "INR",
+          "completed_order_count": 1,
+          "completed_value_paise": "5529000"
+        }
+      ],
+      "event_count": 34,
+      "eligible_signal_count": 0,
+      "stored_opportunity_count": 5,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/45?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "65",
+      "legal_name": "Fictional Demo Servofern Robotics",
+      "industry": "Electronics",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q66485",
+          "level": "city",
+          "name": "Jaipur",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-8",
+          "state": "Rajasthan",
+          "city_id": "IN-CITY-Q66485",
+          "city": "Jaipur",
+          "lgd_state_code": "8",
+          "latitude": 26.915,
+          "longitude": 75.82,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q66485 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.0002777777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1218",
+          "company_id": "65",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "completed_customer",
+        "recorded_order_relationship"
+      ],
+      "completed_order_count": 9,
+      "purchase_totals": [
+        {
+          "currency": "INR",
+          "completed_order_count": 9,
+          "completed_value_paise": "79882300"
+        }
+      ],
+      "event_count": 20,
+      "eligible_signal_count": 0,
+      "stored_opportunity_count": 17,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/65?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "677",
+      "legal_name": "Fictional Demo NexTrace Component Supply",
+      "industry": "Industrial services",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q9885",
+          "level": "city",
+          "name": "Coimbatore",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-33",
+          "state": "Tamil Nadu",
+          "city_id": "IN-CITY-Q9885",
+          "city": "Coimbatore",
+          "lgd_state_code": "33",
+          "latitude": 11.000833333333333,
+          "longitude": 76.96333333333334,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q9885 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.0002777777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1267",
+          "company_id": "677",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "no_observed_relationship"
+      ],
+      "completed_order_count": 0,
+      "purchase_totals": [],
+      "event_count": 0,
+      "eligible_signal_count": 0,
+      "stored_opportunity_count": 15,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/677?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    },
+    {
+      "id": "1018",
+      "legal_name": "Fictional Demo Orchard Aerospace 18",
+      "industry": "Aerospace",
+      "verification_status": "synthetic",
+      "locations": [
+        {
+          "id": "IN-CITY-Q1361",
+          "level": "city",
+          "name": "Hyderabad",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-36",
+          "state": "Telangana",
+          "city_id": "IN-CITY-Q1361",
+          "city": "Hyderabad",
+          "lgd_state_code": "36",
+          "latitude": 17.361666666666668,
+          "longitude": 78.47472222222223,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q1361 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.0002777777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1394",
+          "company_id": "1018",
+          "address_type": "demo_city_marker",
+          "is_primary": true,
+          "synthetic": true
+        },
+        {
+          "id": "IN-CITY-Q11854",
+          "level": "city",
+          "name": "Rajkot",
+          "country_id": "IN",
+          "country": "India",
+          "state_id": "IN-STATE-LGD-24",
+          "state": "Gujarat",
+          "city_id": "IN-CITY-Q11854",
+          "city": "Rajkot",
+          "lgd_state_code": "24",
+          "latitude": 22.291666666667,
+          "longitude": 70.793333333333,
+          "coordinate_basis": "stored_city_reference_marker",
+          "coordinate_source": "https://www.wikidata.org/wiki/Q11854 (Wikidata CC0)",
+          "coordinate_precision_degrees": 0.00027777777777778,
+          "qualification": "City-level representative context, not a real factory or verified premises. Source precision is not positional accuracy.",
+          "location_id": "1395",
+          "company_id": "1018",
+          "address_type": "demo_regional_coverage",
+          "is_primary": false,
+          "synthetic": true
+        }
+      ],
+      "relationship_states": [
+        "completed_customer",
+        "recorded_order_relationship",
+        "unattributed_orders"
+      ],
+      "completed_order_count": 7,
+      "purchase_totals": [
+        {
+          "currency": "INR",
+          "completed_order_count": 7,
+          "completed_value_paise": "18626020"
+        }
+      ],
+      "event_count": 0,
+      "eligible_signal_count": 0,
+      "stored_opportunity_count": 8,
+      "stored_suggestion_count": 0,
+      "account_href": "/accounts/1018?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&reference_mode=explicit"
+    }
+  ],
+  "filter_demonstrations": [
+    {
+      "query": {
+        "city_id": "IN-CITY-Q1538"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 7,
+          "location_count": 7,
+          "mapped_company_count": 7,
+          "unmapped_company_count": 0,
+          "order_count": 53,
+          "completed_order_count": 44,
+          "unlocated_order_count": 0,
+          "completed_customers": 6,
+          "recorded_order_companies": 6,
+          "recorded_only_customers": 0,
+          "stored_suggestion_companies": 2,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 3,
+          "no_observed_relationship_companies": 1,
+          "session_count": 50,
+          "event_count": 167,
+          "unattributed_session_count": 0,
+          "unattributed_event_count": 0,
+          "engaged_company_count": 6,
+          "signal_count": 9,
+          "eligible_signal_count": 4,
+          "ineligible_signal_count": 5,
+          "explicit_location_signal_count": 9,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 8,
+          "requirement_match_count": 54,
+          "stored_opportunity_count": 133,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 44,
+              "completed_value_paise": "1115445170"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 1,
+        "city_count": 1,
+        "industries": [
+          {
+            "label": "Automotive",
+            "count": 2
+          },
+          {
+            "label": "Precision engineering",
+            "count": 2
+          },
+          {
+            "label": "Electronics",
+            "count": 1
+          },
+          {
+            "label": "Machine manufacturing",
+            "count": 1
+          },
+          {
+            "label": "Robotics",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 7
+          },
+          {
+            "label": "oem",
+            "count": 4
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "expired",
+            "count": 5
+          },
+          {
+            "label": "active",
+            "count": 4
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": "IN-CITY-Q1538",
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "query": {
+        "city_id": "IN-CITY-Q1352"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 7,
+          "location_count": 7,
+          "mapped_company_count": 7,
+          "unmapped_company_count": 0,
+          "order_count": 30,
+          "completed_order_count": 28,
+          "unlocated_order_count": 0,
+          "completed_customers": 4,
+          "recorded_order_companies": 4,
+          "recorded_only_customers": 0,
+          "stored_suggestion_companies": 2,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 2,
+          "no_observed_relationship_companies": 3,
+          "session_count": 50,
+          "event_count": 179,
+          "unattributed_session_count": 0,
+          "unattributed_event_count": 0,
+          "engaged_company_count": 6,
+          "signal_count": 7,
+          "eligible_signal_count": 3,
+          "ineligible_signal_count": 4,
+          "explicit_location_signal_count": 7,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 3,
+          "requirement_match_count": 13,
+          "stored_opportunity_count": 111,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 28,
+              "completed_value_paise": "725334510"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 1,
+        "city_count": 1,
+        "industries": [
+          {
+            "label": "Automotive",
+            "count": 3
+          },
+          {
+            "label": "Electronics",
+            "count": 2
+          },
+          {
+            "label": "3D printing",
+            "count": 1
+          },
+          {
+            "label": "Drones",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 6
+          },
+          {
+            "label": "oem",
+            "count": 2
+          },
+          {
+            "label": "distributor",
+            "count": 1
+          },
+          {
+            "label": "supplier",
+            "count": 1
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "active",
+            "count": 3
+          },
+          {
+            "label": "conflicting",
+            "count": 2
+          },
+          {
+            "label": "completed",
+            "count": 1
+          },
+          {
+            "label": "expired",
+            "count": 1
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": "IN-CITY-Q1352",
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "query": {
+        "city_id": "IN-CITY-Q1361"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 7,
+          "location_count": 7,
+          "mapped_company_count": 7,
+          "unmapped_company_count": 0,
+          "order_count": 29,
+          "completed_order_count": 24,
+          "unlocated_order_count": 0,
+          "completed_customers": 4,
+          "recorded_order_companies": 4,
+          "recorded_only_customers": 0,
+          "stored_suggestion_companies": 2,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 2,
+          "no_observed_relationship_companies": 3,
+          "session_count": 48,
+          "event_count": 152,
+          "unattributed_session_count": 0,
+          "unattributed_event_count": 0,
+          "engaged_company_count": 4,
+          "signal_count": 6,
+          "eligible_signal_count": 1,
+          "ineligible_signal_count": 5,
+          "explicit_location_signal_count": 6,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 0,
+          "requirement_match_count": 0,
+          "stored_opportunity_count": 85,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 24,
+              "completed_value_paise": "433948900"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 1,
+        "city_count": 1,
+        "industries": [
+          {
+            "label": "Electronics",
+            "count": 3
+          },
+          {
+            "label": "Aerospace",
+            "count": 1
+          },
+          {
+            "label": "Automotive",
+            "count": 1
+          },
+          {
+            "label": "Out-of-scope services",
+            "count": 1
+          },
+          {
+            "label": "Robotics",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 6
+          },
+          {
+            "label": "oem",
+            "count": 2
+          },
+          {
+            "label": "supplier",
+            "count": 1
+          },
+          {
+            "label": "system_integrator",
+            "count": 1
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "expired",
+            "count": 5
+          },
+          {
+            "label": "active",
+            "count": 1
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": "IN-CITY-Q1361",
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "query": {
+        "industry": "Electronics"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 13,
+          "location_count": 15,
+          "mapped_company_count": 13,
+          "unmapped_company_count": 0,
+          "order_count": 99,
+          "completed_order_count": 85,
+          "unlocated_order_count": 0,
+          "completed_customers": 11,
+          "recorded_order_companies": 11,
+          "recorded_only_customers": 0,
+          "stored_suggestion_companies": 1,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 5,
+          "no_observed_relationship_companies": 2,
+          "session_count": 115,
+          "event_count": 382,
+          "unattributed_session_count": 0,
+          "unattributed_event_count": 0,
+          "engaged_company_count": 11,
+          "signal_count": 17,
+          "eligible_signal_count": 4,
+          "ineligible_signal_count": 13,
+          "explicit_location_signal_count": 17,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 0,
+          "requirement_match_count": 0,
+          "stored_opportunity_count": 187,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 85,
+              "completed_value_paise": "868393190"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 8,
+        "city_count": 9,
+        "industries": [
+          {
+            "label": "Electronics",
+            "count": 13
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 12
+          },
+          {
+            "label": "distributor",
+            "count": 1
+          },
+          {
+            "label": "supplier",
+            "count": 1
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "expired",
+            "count": 9
+          },
+          {
+            "label": "active",
+            "count": 4
+          },
+          {
+            "label": "completed",
+            "count": 2
+          },
+          {
+            "label": "conflicting",
+            "count": 2
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": "Electronics",
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "query": {
+        "industry": "Aerospace"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 1,
+          "location_count": 2,
+          "mapped_company_count": 1,
+          "unmapped_company_count": 0,
+          "order_count": 11,
+          "completed_order_count": 7,
+          "unlocated_order_count": 0,
+          "completed_customers": 1,
+          "recorded_order_companies": 1,
+          "recorded_only_customers": 0,
+          "stored_suggestion_companies": 0,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 1,
+          "no_observed_relationship_companies": 0,
+          "session_count": 0,
+          "event_count": 0,
+          "unattributed_session_count": 0,
+          "unattributed_event_count": 0,
+          "engaged_company_count": 0,
+          "signal_count": 0,
+          "eligible_signal_count": 0,
+          "ineligible_signal_count": 0,
+          "explicit_location_signal_count": 0,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 0,
+          "requirement_match_count": 0,
+          "stored_opportunity_count": 8,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 7,
+              "completed_value_paise": "18626020"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 2,
+        "city_count": 2,
+        "industries": [
+          {
+            "label": "Aerospace",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 1
+          },
+          {
+            "label": "supplier",
+            "count": 1
+          }
+        ],
+        "signal_states": [],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": "Aerospace",
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "query": {
+        "category": "Sensors"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 75,
+          "location_count": 98,
+          "mapped_company_count": 75,
+          "unmapped_company_count": 0,
+          "order_count": 306,
+          "completed_order_count": 264,
+          "unlocated_order_count": 0,
+          "completed_customers": 47,
+          "recorded_order_companies": 47,
+          "recorded_only_customers": 0,
+          "stored_suggestion_companies": 16,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 18,
+          "no_observed_relationship_companies": 28,
+          "session_count": 493,
+          "event_count": 792,
+          "unattributed_session_count": 24,
+          "unattributed_event_count": 8,
+          "engaged_company_count": 62,
+          "signal_count": 41,
+          "eligible_signal_count": 16,
+          "ineligible_signal_count": 25,
+          "explicit_location_signal_count": 41,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 20,
+          "requirement_match_count": 90,
+          "stored_opportunity_count": 625,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 264,
+              "completed_value_paise": "3280956060"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 11,
+        "city_count": 19,
+        "industries": [
+          {
+            "label": "Industrial services",
+            "count": 17
+          },
+          {
+            "label": "Precision engineering",
+            "count": 17
+          },
+          {
+            "label": "Automation",
+            "count": 11
+          },
+          {
+            "label": "Automotive",
+            "count": 11
+          },
+          {
+            "label": "Industrial distribution",
+            "count": 9
+          },
+          {
+            "label": "Robotics",
+            "count": 5
+          },
+          {
+            "label": "Logistics",
+            "count": 4
+          },
+          {
+            "label": "Aerospace",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 32
+          },
+          {
+            "label": "oem",
+            "count": 15
+          },
+          {
+            "label": "supplier",
+            "count": 15
+          },
+          {
+            "label": "distributor",
+            "count": 14
+          },
+          {
+            "label": "industrial_service_provider",
+            "count": 14
+          },
+          {
+            "label": "system_integrator",
+            "count": 11
+          },
+          {
+            "label": "customer",
+            "count": 4
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "active",
+            "count": 16
+          },
+          {
+            "label": "expired",
+            "count": 16
+          },
+          {
+            "label": "conflicting",
+            "count": 5
+          },
+          {
+            "label": "completed",
+            "count": 2
+          },
+          {
+            "label": "stale",
+            "count": 2
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": "Sensors",
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "query": {
+        "category": "Motors"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 59,
+          "location_count": 74,
+          "mapped_company_count": 59,
+          "unmapped_company_count": 0,
+          "order_count": 129,
+          "completed_order_count": 114,
+          "unlocated_order_count": 0,
+          "completed_customers": 31,
+          "recorded_order_companies": 35,
+          "recorded_only_customers": 4,
+          "stored_suggestion_companies": 10,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 11,
+          "no_observed_relationship_companies": 24,
+          "session_count": 287,
+          "event_count": 421,
+          "unattributed_session_count": 24,
+          "unattributed_event_count": 6,
+          "engaged_company_count": 44,
+          "signal_count": 36,
+          "eligible_signal_count": 15,
+          "ineligible_signal_count": 21,
+          "explicit_location_signal_count": 36,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 14,
+          "requirement_match_count": 42,
+          "stored_opportunity_count": 292,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 114,
+              "completed_value_paise": "2737482375"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 11,
+        "city_count": 19,
+        "industries": [
+          {
+            "label": "Precision engineering",
+            "count": 17
+          },
+          {
+            "label": "Automotive",
+            "count": 11
+          },
+          {
+            "label": "Machine manufacturing",
+            "count": 10
+          },
+          {
+            "label": "Industrial distribution",
+            "count": 9
+          },
+          {
+            "label": "Robotics",
+            "count": 5
+          },
+          {
+            "label": "Logistics",
+            "count": 4
+          },
+          {
+            "label": "3D printing",
+            "count": 3
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 41
+          },
+          {
+            "label": "oem",
+            "count": 22
+          },
+          {
+            "label": "distributor",
+            "count": 14
+          },
+          {
+            "label": "supplier",
+            "count": 14
+          },
+          {
+            "label": "customer",
+            "count": 4
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "active",
+            "count": 15
+          },
+          {
+            "label": "expired",
+            "count": 13
+          },
+          {
+            "label": "completed",
+            "count": 4
+          },
+          {
+            "label": "conflicting",
+            "count": 3
+          },
+          {
+            "label": "stale",
+            "count": 1
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": "Motors",
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "query": {
+        "q": "no-such-fictional-account"
+      },
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 0,
+          "location_count": 0,
+          "mapped_company_count": 0,
+          "unmapped_company_count": 0,
+          "order_count": 0,
+          "completed_order_count": 0,
+          "unlocated_order_count": 0,
+          "completed_customers": 0,
+          "recorded_order_companies": 0,
+          "recorded_only_customers": 0,
+          "stored_suggestion_companies": 0,
+          "other_supplier_customers": 0,
+          "unattributed_order_companies": 0,
+          "no_observed_relationship_companies": 0,
+          "session_count": 0,
+          "event_count": 0,
+          "unattributed_session_count": 0,
+          "unattributed_event_count": 0,
+          "engaged_company_count": 0,
+          "signal_count": 0,
+          "eligible_signal_count": 0,
+          "ineligible_signal_count": 0,
+          "explicit_location_signal_count": 0,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 0,
+          "requirement_match_count": 0,
+          "stored_opportunity_count": 0,
+          "future_evaluation_count": 0,
+          "purchase_totals": []
+        },
+        "country_count": 0,
+        "state_count": 0,
+        "city_count": 0,
+        "industries": [],
+        "roles": [],
+        "signal_states": [],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": null,
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": "no-such-fictional-account",
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    }
+  ],
+  "supplier_demonstrations": [
+    {
+      "supplier_id": "677",
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 110,
+          "location_count": 139,
+          "mapped_company_count": 110,
+          "unmapped_company_count": 0,
+          "order_count": 417,
+          "completed_order_count": 367,
+          "unlocated_order_count": 0,
+          "completed_customers": 64,
+          "recorded_order_companies": 65,
+          "recorded_only_customers": 1,
+          "stored_suggestion_companies": 12,
+          "other_supplier_customers": 59,
+          "unattributed_order_companies": 40,
+          "no_observed_relationship_companies": 40,
+          "session_count": 869,
+          "event_count": 2890,
+          "unattributed_session_count": 24,
+          "unattributed_event_count": 48,
+          "engaged_company_count": 84,
+          "signal_count": 140,
+          "eligible_signal_count": 52,
+          "ineligible_signal_count": 88,
+          "explicit_location_signal_count": 140,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 39,
+          "requirement_match_count": 262,
+          "stored_opportunity_count": 1888,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 367,
+              "completed_value_paise": "7105750370"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 11,
+        "city_count": 19,
+        "industries": [
+          {
+            "label": "Industrial services",
+            "count": 17
+          },
+          {
+            "label": "Precision engineering",
+            "count": 17
+          },
+          {
+            "label": "Electronics",
+            "count": 13
+          },
+          {
+            "label": "Automation",
+            "count": 11
+          },
+          {
+            "label": "Automotive",
+            "count": 11
+          },
+          {
+            "label": "Machine manufacturing",
+            "count": 10
+          },
+          {
+            "label": "Industrial distribution",
+            "count": 9
+          },
+          {
+            "label": "Out-of-scope services",
+            "count": 6
+          },
+          {
+            "label": "Robotics",
+            "count": 5
+          },
+          {
+            "label": "Logistics",
+            "count": 4
+          },
+          {
+            "label": "3D printing",
+            "count": 3
+          },
+          {
+            "label": "Drones",
+            "count": 3
+          },
+          {
+            "label": "Aerospace",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 57
+          },
+          {
+            "label": "oem",
+            "count": 22
+          },
+          {
+            "label": "supplier",
+            "count": 21
+          },
+          {
+            "label": "distributor",
+            "count": 20
+          },
+          {
+            "label": "industrial_service_provider",
+            "count": 14
+          },
+          {
+            "label": "system_integrator",
+            "count": 14
+          },
+          {
+            "label": "customer",
+            "count": 5
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "expired",
+            "count": 56
+          },
+          {
+            "label": "active",
+            "count": 52
+          },
+          {
+            "label": "conflicting",
+            "count": 16
+          },
+          {
+            "label": "completed",
+            "count": 12
+          },
+          {
+            "label": "stale",
+            "count": 4
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": "677",
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "supplier_id": "680",
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 110,
+          "location_count": 139,
+          "mapped_company_count": 110,
+          "unmapped_company_count": 0,
+          "order_count": 54,
+          "completed_order_count": 43,
+          "unlocated_order_count": 0,
+          "completed_customers": 19,
+          "recorded_order_companies": 21,
+          "recorded_only_customers": 2,
+          "stored_suggestion_companies": 12,
+          "other_supplier_customers": 69,
+          "unattributed_order_companies": 40,
+          "no_observed_relationship_companies": 40,
+          "session_count": 869,
+          "event_count": 2890,
+          "unattributed_session_count": 24,
+          "unattributed_event_count": 48,
+          "engaged_company_count": 84,
+          "signal_count": 140,
+          "eligible_signal_count": 52,
+          "ineligible_signal_count": 88,
+          "explicit_location_signal_count": 140,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 39,
+          "requirement_match_count": 262,
+          "stored_opportunity_count": 1888,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 43,
+              "completed_value_paise": "331524620"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 11,
+        "city_count": 19,
+        "industries": [
+          {
+            "label": "Industrial services",
+            "count": 17
+          },
+          {
+            "label": "Precision engineering",
+            "count": 17
+          },
+          {
+            "label": "Electronics",
+            "count": 13
+          },
+          {
+            "label": "Automation",
+            "count": 11
+          },
+          {
+            "label": "Automotive",
+            "count": 11
+          },
+          {
+            "label": "Machine manufacturing",
+            "count": 10
+          },
+          {
+            "label": "Industrial distribution",
+            "count": 9
+          },
+          {
+            "label": "Out-of-scope services",
+            "count": 6
+          },
+          {
+            "label": "Robotics",
+            "count": 5
+          },
+          {
+            "label": "Logistics",
+            "count": 4
+          },
+          {
+            "label": "3D printing",
+            "count": 3
+          },
+          {
+            "label": "Drones",
+            "count": 3
+          },
+          {
+            "label": "Aerospace",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 57
+          },
+          {
+            "label": "oem",
+            "count": 22
+          },
+          {
+            "label": "supplier",
+            "count": 21
+          },
+          {
+            "label": "distributor",
+            "count": 20
+          },
+          {
+            "label": "industrial_service_provider",
+            "count": 14
+          },
+          {
+            "label": "system_integrator",
+            "count": 14
+          },
+          {
+            "label": "customer",
+            "count": 5
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "expired",
+            "count": 56
+          },
+          {
+            "label": "active",
+            "count": 52
+          },
+          {
+            "label": "conflicting",
+            "count": 16
+          },
+          {
+            "label": "completed",
+            "count": 12
+          },
+          {
+            "label": "stale",
+            "count": 4
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": "680",
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    },
+    {
+      "supplier_id": "693",
+      "response": {
+        "as_of": "2026-11-28T00:00:00Z",
+        "reference_mode": "explicit",
+        "metrics": {
+          "company_count": 110,
+          "location_count": 139,
+          "mapped_company_count": 110,
+          "unmapped_company_count": 0,
+          "order_count": 17,
+          "completed_order_count": 16,
+          "unlocated_order_count": 0,
+          "completed_customers": 14,
+          "recorded_order_companies": 15,
+          "recorded_only_customers": 1,
+          "stored_suggestion_companies": 12,
+          "other_supplier_customers": 69,
+          "unattributed_order_companies": 40,
+          "no_observed_relationship_companies": 40,
+          "session_count": 869,
+          "event_count": 2890,
+          "unattributed_session_count": 24,
+          "unattributed_event_count": 48,
+          "engaged_company_count": 84,
+          "signal_count": 140,
+          "eligible_signal_count": 52,
+          "ineligible_signal_count": 88,
+          "explicit_location_signal_count": 140,
+          "company_context_signal_count": 0,
+          "active_requirement_count": 39,
+          "requirement_match_count": 262,
+          "stored_opportunity_count": 1888,
+          "future_evaluation_count": 0,
+          "purchase_totals": [
+            {
+              "currency": "INR",
+              "completed_order_count": 16,
+              "completed_value_paise": "96190690"
+            }
+          ]
+        },
+        "country_count": 1,
+        "state_count": 11,
+        "city_count": 19,
+        "industries": [
+          {
+            "label": "Industrial services",
+            "count": 17
+          },
+          {
+            "label": "Precision engineering",
+            "count": 17
+          },
+          {
+            "label": "Electronics",
+            "count": 13
+          },
+          {
+            "label": "Automation",
+            "count": 11
+          },
+          {
+            "label": "Automotive",
+            "count": 11
+          },
+          {
+            "label": "Machine manufacturing",
+            "count": 10
+          },
+          {
+            "label": "Industrial distribution",
+            "count": 9
+          },
+          {
+            "label": "Out-of-scope services",
+            "count": 6
+          },
+          {
+            "label": "Robotics",
+            "count": 5
+          },
+          {
+            "label": "Logistics",
+            "count": 4
+          },
+          {
+            "label": "3D printing",
+            "count": 3
+          },
+          {
+            "label": "Drones",
+            "count": 3
+          },
+          {
+            "label": "Aerospace",
+            "count": 1
+          }
+        ],
+        "roles": [
+          {
+            "label": "manufacturer",
+            "count": 57
+          },
+          {
+            "label": "oem",
+            "count": 22
+          },
+          {
+            "label": "supplier",
+            "count": 21
+          },
+          {
+            "label": "distributor",
+            "count": 20
+          },
+          {
+            "label": "industrial_service_provider",
+            "count": 14
+          },
+          {
+            "label": "system_integrator",
+            "count": 14
+          },
+          {
+            "label": "customer",
+            "count": 5
+          }
+        ],
+        "signal_states": [
+          {
+            "label": "expired",
+            "count": 56
+          },
+          {
+            "label": "active",
+            "count": 52
+          },
+          {
+            "label": "conflicting",
+            "count": 16
+          },
+          {
+            "label": "completed",
+            "count": 12
+          },
+          {
+            "label": "stale",
+            "count": 4
+          }
+        ],
+        "interpretation": [
+          "Counts describe this stored demonstration dataset, not the Indian industrial economy.",
+          "Companies are deduplicated within each region. Presence across several regions overlaps; regional company counts must not be summed as a national unique total.",
+          "Company markers are current stored location context, not verified premises or historical transaction/project sites. Shared city coordinates are grouped without offsets.",
+          "Order geography uses shipping location first, then billing, otherwise an explicit unmapped bucket. Billing/shipping are not counted twice. Customer coverage describes current company presence, independently of order destination.",
+          "Only paid/fulfilled orders on trusted canonical record links contribute completed transactions. Unknown sellers stay unattributed; other sellers are separate from the selected supplier.",
+          "Engagement has company-location context, never supplier attribution. Offering a product does not identify the supplier behind a browsing event.",
+          "Signals use explicit location references when present, otherwise labelled company-location context. Freshness and requirement validity follow the existing rules; inferred category matches are not confirmed procurement.",
+          "Stored customer suggestions use the latest retained evaluation per request at or before the reference. Recording may be later. Suggestions are not observed customers. Legacy product headers remain supplier-unattributed; future evaluation counts are separate.",
+          "Event cutoffs use latest stored identity, location, catalogue, source and lifecycle knowledge; this is not exact historical geographic reconstruction."
+        ],
+        "filters": {
+          "as_of": "2026-11-28T00:00:00Z",
+          "supplier_id": "693",
+          "country_id": null,
+          "state_id": null,
+          "city_id": null,
+          "industry": null,
+          "role": null,
+          "product_id": null,
+          "category": null,
+          "q": null,
+          "relationship": "all",
+          "group_by": "city",
+          "page": 1,
+          "page_size": 20
+        }
+      }
+    }
+  ]
+}

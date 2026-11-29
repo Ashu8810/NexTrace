@@ -1,0 +1,383 @@
+NexTrace — Phase 3B: Trajectory Intelligence Frontend
+Implementation and verification report — 28 November 2026
+
+1. Architecture discovered
+
+The existing React/Vite application keeps one account workspace keyed by company,
+effective reference and refresh generation. Eight original sections, a lazy React
+Flow constellation, bounded account caches and a shared evidence modal already
+exist. Phase 3A exposes five read-only trajectory GETs with 58 reachable schemas.
+The frontend reads these contracts and actual responses; no intelligence engine,
+backend implementation, database schema, authentication or dependency was changed.
+The requested project reports/contracts, frontend integration points, Pydantic
+schemas and adapters were inspected before integration.
+
+2. Initial baseline results
+
+Before production source changes, Git status, 119 tracked backend/frontend file
+fingerprints, 31 protected hashes, SQLite checks and actual OpenAPI were captured.
+Only the pre-existing unrelated untracked reports/backups/artifact were present.
+SQLite hash matched the authoritative value; integrity/FKs/V3 passed.
+Initial backend: 357 passed, one existing warning, 256.14s. Initial frontend lint,
+build and all 31 API tests passed. The original focused rapid-switch test passed
+once (10.2s), demonstrating timing sensitivity; the retained Phase 3A trace and
+new controlled reproduction below exposed the failure. A clean pre-fix full
+48-case run is not claimed. A complete clean checkpoint followed the correction.
+
+3. Reproduction and root cause of graph cancellation issue
+
+The retained trace under backend/.pytest_cache/phase3a_browser_full_failure was
+inspected. It shows a pending expansion, Purchases navigation, then Graph
+navigation about 115ms later. The original assertion remains 21 expected versus
+25 received nodes. useKnowledgeGraph relied on passive effect cleanup to abort
+pending work, and retained the same company/reference/filter session key across
+tab activation. React Router history updates and concurrent rendering can leave
+a gap before deactivation cleanup commits. A delayed promise can finish during
+that gap and merge into the retained session.
+An added deterministic browser case retains a real expansion response, deliberately
+ignores transport abort and releases it in the same event turn as navigation.
+Before correction it failed with exactly 21 expected / 25 received (17.6s). This
+is controlled reproduction, not a timeout increase or a fabricated backend event.
+
+4. Exact graph regression correction
+
+Account navigation synchronously calls the graph's registered cancelPending
+callback before scheduling a route transition. The hook increments a request
+generation and aborts base/expansion controllers. Every asynchronous completion
+must still belong to that generation. Layout cleanup invalidates work on active,
+context and filter changes, covering committed navigation and Strict Mode cleanup.
+Only pending work is cancelled: successful merges, completed anchors, positions,
+the graph session and viewport remain. No blanket cache clearing on every tab.
+The original regression assertion was retained without modification.
+docs/PHASE_3B_GRAPH_CANCELLATION.patch separately records the focused correction
+and deterministic regression before trajectory integration changed those files.
+
+5. Focused and complete regression results
+
+Preliminary repeated run: both graph cancellation cases executed three times,
+six passed (1.3m), no retries. The corrected full checkpoint passed all 48 original
+Chromium cases plus the new deterministic case: 49 passed (7.1m). Post-correction
+lint, build and all 31 existing API cases passed. Trajectory navigation was added
+after this checkpoint. Final repeated/full results are recorded in section 26.
+
+6. Files created and modified
+
+Created frontend files:
+  scripts/generate-trajectory-types.mjs
+  scripts/trajectory.integration.mjs
+  src/api/trajectoryTypes.ts
+  src/api/trajectoryIntelligence.ts
+  src/hooks/useTrajectoryIntelligence.ts
+  src/hooks/useTrajectoryQuery.ts
+  src/lib/trajectoryFormat.ts
+  src/lib/trajectoryQuery.ts
+  src/components/trajectory/TrajectoryWorkspace.tsx
+  src/components/trajectory/TrajectoryOverview.tsx
+  src/components/trajectory/TemporalReferenceControl.tsx
+  src/components/trajectory/TimelineSection.tsx
+  src/components/trajectory/TimelineEvent.tsx
+  src/components/trajectory/SignalLifecycleSection.tsx
+  src/components/trajectory/OpportunityEvolutionSection.tsx
+  src/components/trajectory/RevisionChart.tsx
+  src/components/trajectory/TrajectoryShared.tsx
+  src/components/trajectory/trajectory.css
+  tests/browser/trajectory.spec.ts
+Modified frontend files:
+  package.json (scripts only; no dependencies)
+  src/components/account/AccountWorkspace.tsx
+  src/components/account/BriefSection.tsx
+  src/components/account/account.css
+  src/components/graph/GraphWorkspace.tsx
+  src/components/graph/GraphInspector.tsx
+  src/components/graph/constellation.css
+  src/hooks/useKnowledgeGraph.ts
+  tests/browser/knowledge-graph.spec.ts (added deterministic case)
+  README.md
+Also updated root README.txt and created this report, Phase 3B verification/
+preservation artifacts, a focused correction patch and reviewed screenshots.
+No backend file, existing API integration script or dependency lockfile changed.
+
+7. Trajectory API integration
+
+All five existing company-scoped GETs are integrated: overview, timeline, signals,
+opportunities and metadata. VITE_API_BASE_URL/default API URL, shared transport,
+15-second timeout, precision parser and string/validation-array errors are reused.
+All 58 reachable schemas are generated directly from the actual schema bundle,
+including optional/default versus nullable fields, discriminated details and
+errors. The source SHA-256 is embedded; test:api checks drift. No unrestricted
+any or unsafe type assertion was added. The empty JsonValue schema is unknown.
+Detailed data loads on demand and caches up to 20 successful query keys per hook.
+Keys include account, pin, relevant filters/pages and observation window.
+
+8. Past–Present–Future interface
+
+The ninth URL-backed account section is tab=trajectory, with a brief entry point.
+The heavy workspace/styles are lazy-loaded. Overview presents complete backend
+counts in observed pale-blue, applicable teal and prospective purple cards.
+Past opens the timeline; Present opens observations/requirements; Future opens
+stored evaluation collections. These are analytical perspectives, not fabricated
+historical graph snapshots. The shell, eight existing sections, account header,
+directory return state and pinned reference remain. No global workspace rebuild.
+
+9. Shared reference control
+
+Change reference is available across account sections. A clearly labelled UTC
+datetime input obtains exact inclusive bounds from live metadata, separately
+showing available primary-record coverage. It validates awareness/range and sends
+an ISO UTC timestamp. There is no hardcoded documentation example reference.
+Apply preserves company/perspective/window and resets incompatible pages/date/ID
+filters, cancels pending work and remounts incompatible graph/evidence contexts.
+Reset obtains the backend default. Originating configured/current meaning remains
+in URL display metadata through subsequent explicit pins and refresh. Browser
+back/forward, native validation, Escape and focus restoration are covered.
+
+10. Timeline filtering and pagination
+
+All 17 supported kinds and complete applicable counts come from metadata. The
+timeline preserves occurred_at descending / kind ascending / stable ID ascending
+without client resorting. Sequential UTC date grouping preserves that order.
+Inclusive from/to apply to primary time and do not change the account reference.
+Supported repeated event kinds use URLSearchParams; empty means all. The backend
+provides totals/pages. Valid empty histories are distinct from failed requests.
+Changing a filter resets only the applicable pagination. Rapid independent URL
+updates merge against current browser history, preventing stale render closures
+from discarding an earlier control update. Native checkbox state responds before
+the route transition commits, then synchronizes by the committed URL selection.
+
+11. Timestamp interpretation
+
+Every expanded record names its primary clock and exposes available additional
+UTC clocks separately: business event, observation/import, publication/discovery,
+confirmation/expiry, relationship observations, validity, generation, recording
+and evaluation. Relationship first observation is not a proven transition date.
+Revision timeline items use recording time; evaluation cutoff stays separate.
+Metadata after the pin is qualified as later-recorded/latest stored knowledge.
+No null date is replaced with today and no absent activity is invented.
+
+12. Signal lifecycle presentation
+
+Signals display actual dates, stored signal/project statuses, effective freshness,
+eligibility, confidence/relevance, source and bounded observation stamps. Conflicts
+are visually distinct; positive weight does not imply eligibility or demand.
+No complete lifecycle transition history is claimed. Observation stamps remain
+observations; no active-to-paused transition is inferred from a signal title.
+
+13. Requirement versions
+
+Signals and requirements paginate independently. Version validity, active-at-pin,
+latest-store closure, extraction method, relevance and stored category matches are
+shown with evidence and compatible references. A missing end is explicitly
+open-ended, not predicted continued demand. Product attributes remain latest
+catalogue values and matching is not confirmed technical fit. The authoritative
+data has no closed versions; isolated transport fixtures test real-endpoint-shaped
+closures and large version IDs without changing records.
+
+14. Opportunity evolution
+
+Latest headers, retained revisions and customer suggestions remain three separate
+independently paginated collections. They show actual cutoffs, generation/
+recording, stored scores/weights/status, reasons/components/actions and evidence.
+Missing historical fields stay unavailable. Historical product identity is never
+replaced with current_product, which is separately identified as the latest
+header's product. Legacy product supplier attribution remains unavailable.
+Suggested customers are public-summary inferred leaves, not observed customers.
+
+15. Same-cutoff revision handling
+
+Discrete SVG points use actual recording time or evaluation cutoff, with a
+selected-reference line and exact table alternative. They cover the current
+revision page only; null scores are absent points, while actual zeros remain.
+Every recording has its own DOM/key/table entry, even at coincident timestamps
+and scores. The actual company-1 opportunity-4 example retains revision IDs
+276, 185, 85 and 4 at the same 2026-11-26 cutoff, with separate recording dates.
+No connecting curve, smoothing, interpolation, score delta, extrapolation or
+historical scoring-method comparability is claimed.
+
+16. Evaluation timing and historical limitations
+
+Evaluation state and timing are independent fields. Inactive may coexist with
+after-reference timing. Generated/recorded-after-reference flags are visible.
+Stored suggested-customer cutoff timing is a direct date comparison against the
+pin, not a fabricated API field or new score. Latest identity, catalogue, source
+availability, lifecycle and profile knowledge do not form an as-known-then
+database. Metadata explicitly defers comparison; no fake comparison UI exists.
+
+17. Constellation integration
+
+The existing GraphWorkspace/inspector is reused. Exact compatible node/edge hints
+preserve account, pin, graph filters and stable namespaces. An outside-radius or
+filtered item uses the existing scoped detail endpoint with an explicit notice;
+no connecting path is invented. Locate is disabled until the record is loaded.
+Valid custom URL response budgets are included in controls rather than falsely
+displaying a default. Revision nodes are never created. Compatible graph viewport
+and completed expansions remain; new pins clear incompatible sessions.
+
+18. Evidence integration
+
+The existing EvidenceContext, EvidenceButtons and EvidenceInspector are reused.
+Only offered exact IDs become buttons; unavailable and omitted inspectable counts
+are distinct. Redaction, scoped lookup, loading/retry/empty states, focus trapping,
+Escape and restoration are preserved. Restricted Pathfinder provenance is not
+broadened. The actual redacted example was selected through live evidence lookup,
+not by assuming that the first purchase reference was private.
+
+19. Identifier and monetary precision
+
+Domain IDs/paise remain strings throughout new types, query encoding, state, keys,
+rendering and evidence calls. IDs are never converted to Number. The shared BigInt
+formatter preserves large exact paise, mixed currencies remain separate buckets
+with unavailable aggregate totals, and null sellers remain unattributed. Draft/
+cancelled orders remain timeline records; completed summaries come from backend
+paid/fulfilled policy. Numeric older evidence responses outside the safe-integer
+range retain the explicit precision error. Ranking and confidence are not purchase
+probabilities or supplier revenue.
+
+20. Responsive and accessible design
+
+Midnight analytical surfaces, restrained borders, pale-blue/teal/purple accents and
+amber cautions preserve the constellation aesthetic. Colour is supplemented by
+labels/icons. Forms have explicit UTC/meaning labels, keyboard-operable navigation,
+visible focus, loading/error announcements and native details. Mobile stacks
+cards/controls, keeps reference selection accessible and scopes horizontal scrolling
+to wide tables/charts. Reduced motion is respected. SVG points have exact labels;
+tables retain every record. Existing shell/modal behaviours were not redesigned.
+
+21. Live demonstration results
+
+Verified against actual HTTP at a shared live pin (see PHASE_3B_LIVE_TRAJECTORY.json):
+Company 1, RoboTech: 3 completed orders / 9315000 paise, 12 activity events, one
+active and one conflicting signal, 5 requirements, 19 revisions, 126 timeline items.
+Company 13, Torquevale: 5 completed orders / 5940000 paise, 12 events, 12 revisions,
+104 timeline items. Company 677, synthetic supplier: no purchases/activity,
+2 revisions, 30 stored customer suggestions, 127 timeline items; observed customer
+relationships remain separate in the existing constellation. A fresh maximum-
+scope GET at the same pin verified 72 observed CUSTOMER_OF / 30 stored suggestion
+relationships, recorded in the live artifact.
+Sparse 680/687/693: respectively 36/35/31 timeline items, 4/4/1 revisions and three
+suggestions each. Company 693 exposes active and completed signal states.
+No account-specific totals or reference examples are hardcoded into production UI.
+
+22. Screenshots captured and reviewed
+
+Actual desktop/mobile screenshots are retained under docs/phase3b-screenshots/:
+01 trajectory overview; 02 Past; 03 Present; 04 Future; 05 UTC reference selector;
+06 chronological timeline; 07 filtered timeline; 08 expanded record; 09 signal
+observations/requirements; 10 revision plot/table; 11 same-cutoff recordings;
+12 stored customer suggestions; 13 redacted shared evidence inspector;
+14 exact outside-radius constellation inspection; 15 alternate-reference graph;
+16 mobile trajectory. All were opened and visually inspected. Review corrected
+sticky-header clipping, spacing, filter-count wrapping and ambiguous status labels.
+Screenshot scenarios use actual data; exceptional transport fixtures do not supply
+the demonstration screenshots. Final screenshots are refreshed from the final
+successful browser run and their hashes appear in the preservation manifest.
+
+23. Backend test results
+
+Final exact root command: 357 passed, one pre-existing Starlette/httpx TestClient
+deprecation warning, reported wall time 1123.65s. The elapsed wall time included
+host scheduling/clock discontinuity and is not a backend throughput benchmark.
+All backend implementations/tests/configuration remain fingerprint-identical.
+
+24. Frontend lint/build results
+
+Final lint and strict TypeScript/Vite build passed. Trajectory code/styles are
+split into an approximately 45KB / 11.5KB-gzip JS chunk plus scoped CSS. No new
+package was installed. The existing react-compiler-runtime "use no memo"
+MODULE_LEVEL_DIRECTIVE warning remains non-failing; dependencies were not changed
+to suppress it. An intermediate lint failure for render-time icon selection was
+fixed by declaring a static EventIcon component; the final lint is clean.
+
+25. API integration results
+
+Final API integration: 42 passed, zero failed/skipped (36.42s). All 58 schema
+definitions passed the generation-drift check.
+The expanded suite preserves 31 old cases and adds 11 trajectory/client cases.
+It checks all five clients, schema drift, actual ordering, inclusive filtering,
+independent pages, same-cutoff records, URL state, null/zero/large values, errors,
+historical references and all 28 companies (140 endpoint checks). Existing live
+verification separately passed 196 Account Intelligence and 168 graph checks
+across the same complete directory. Previous milestone artifacts were preserved.
+
+26. Browser test results
+
+Final separate graph cancellation run: six passed (both cases repeated three
+times, 1.4m), without retries.
+Complete final Chromium run: 68 passed, zero failed/skipped (10.3m), with no
+automatic retries. All 48 original cases, the deterministic graph correction and
+all 19 trajectory cases passed together after the final application source change.
+The suite contains 48 original cases, one deterministic graph regression and
+19 trajectory cases. No case is skipped, assertion weakened, automatic retry used
+or existing timeout extended. Controlled pre-fix failure is described above.
+The first trajectory iteration passed 2 / failed 2 (36.2s): a locator included a
+hidden filter and rapid page updates exposed the URL merge issue. The next
+iteration passed 12 / failed 5 (reported 31.3m): checkbox transition feedback,
+an incorrect test assumption about explicit page=1, and an incorrect assumption
+that the first purchase evidence was redacted were corrected. Two stalled/stale
+cases coincided with anomalous 12.9m/16.3m host-clock interruptions. Subsequent
+uninterrupted trajectory run passed all 17 then-existing cases (1.6m), including
+both timeout/stale scenarios. Added precision/sparse and timeline-page checks
+passed 3 cases (15.5s). One npm attempt used the root directory and failed ENOENT
+before running tests; the corrected frontend-directory command passed.
+The browser runner's NO_COLOR/FORCE_COLOR environment warning is non-failing.
+
+27. Database checksum and protected-file verification
+
+Final read-only audit passed: all 31 protected file hashes unchanged; exact
+authoritative database SHA-256 unchanged; integrity_check returned [ok], no foreign
+key violations, user_version 3. All 45 tracked backend files (41 Python) are
+byte-for-byte unchanged. The entire OpenAPI document is identical, including
+all 20 paths and 138 schemas. Dependency lockfile unchanged. All 119 baseline
+backend/frontend fingerprints and added frontend hashes are recorded durably.
+Expected SHA-256:
+2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+The durable manifest records all 31 before/after protected hashes, all baseline
+tracked backend/frontend fingerprints, added frontend files and all pre-existing
+OpenAPI path/schema hashes. SQLite is inspected read-only. No unrelated original report,
+backup or user-owned server is removed or stopped.
+
+28. Remaining limitations
+
+Event cutoffs are not complete historical database reconstruction. Lifecycle
+transition history and old snapshot fields can be missing. Scores remain stored
+rankings without uniform historical-method comparison. Discrete charts represent
+the current page and coincident points require the exact table. Older account
+numeric contracts, including brief/evidence responses, retain safe-integer limits. Work-budget/SQL
+paging constraints remain those of Phase 3A. The global /trajectory workspace,
+forecasting, new intelligence, authentication, ingestion and production deployment
+remain outside scope. Chromium is verified; Firefox/WebKit and large-data/user-load
+benchmarks are not claimed. No new backend defect was needed to implement this UI.
+
+29. Exact run commands
+
+From root (PowerShell; actual existing backend/Vite servers reused):
+  .\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini backend/tests -q
+From frontend:
+  npm.cmd run types:trajectory
+  node scripts/generate-trajectory-types.mjs --check
+  npm.cmd run lint
+  npm.cmd run build
+  npm.cmd run test:api
+  npm.cmd run test:browser -- tests/browser/knowledge-graph.spec.ts -g "rapid company switching|navigation invalidates" --repeat-each=3
+  npm.cmd run test:browser -- tests/browser/trajectory.spec.ts
+  npm.cmd run test:browser -- tests/browser/trajectory.spec.ts -g "currency buckets|sparse accounts|inclusive primary"
+  npm.cmd run test:browser
+Existing live verifier was imported unchanged from backend/scripts/verify_graph_live.py;
+module.ROOT was redirected to backend/.pytest_cache/phase3b/existing_live, its docs
+subdirectory created, and module.verify('http://127.0.0.1:8000') called. Output was
+copied to docs/PHASE_3B_EXISTING_API_VERIFICATION.json, preserving the Phase 2C
+artifact. New live trajectory verification is part of test:api and writes
+docs/PHASE_3B_LIVE_TRAJECTORY.json. SQLite checks use mode=ro and PRAGMA
+integrity_check / foreign_key_check / user_version. Git diff --check is executed
+with existing Windows LF/CRLF normalization notices recorded.
+
+30. Readiness assessment for Phase 4
+
+The integrated account trajectory experience uses the existing read-only contracts
+and verified graph-cancellation foundation. It exposes recorded history, applicable
+context and stored prospective inferences without forecasts or private-scope
+expansion. It preserves the existing shell, directory, sections, constellation,
+reference meaning and evidence inspection. Phase 4 can build on these interfaces
+within the documented coverage, lifecycle, precision and bounded-data constraints.
+Final readiness is supported by the clean 68-case complete browser run, 357
+backend cases, 42 API cases, repeated cancellation verification and exact database/
+backend/contract preservation recorded above.

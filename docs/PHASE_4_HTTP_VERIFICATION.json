@@ -1,0 +1,609 @@
+{
+  "captured_at": "2026-11-28T20:14:46.290626+00:00",
+  "transport": "Sequential actual localhost HTTP, includes response download/JSON; concurrent browser checks may contend for CPU.",
+  "summary": {
+    "original": {
+      "requests": 39,
+      "successful": 39,
+      "latency_ms": {
+        "median": 42.69,
+        "p95": 105.37,
+        "max": 162.68
+      },
+      "max_response_bytes": 70996
+    },
+    "enhanced": {
+      "requests": 44,
+      "successful": 44,
+      "latency_ms": {
+        "median": 120.49000000000001,
+        "p95": 305.63,
+        "max": 375.22
+      },
+      "max_response_bytes": 105809
+    }
+  },
+  "requests": [
+    {
+      "dataset": "original",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 3520,
+      "latency_ms": 162.68
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 14721,
+      "latency_ms": 58.84
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 37993,
+      "latency_ms": 28.71
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/products?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 4997,
+      "latency_ms": 25.9
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 11049,
+      "latency_ms": 25.73
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 3521,
+      "latency_ms": 72.31
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&group_by=country",
+      "status": 200,
+      "bytes": 3475,
+      "latency_ms": 26.67
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&group_by=state",
+      "status": 200,
+      "bytes": 11028,
+      "latency_ms": 35.58
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&city_id=IN-CITY-Q1538&page_size=2",
+      "status": 200,
+      "bytes": 5486,
+      "latency_ms": 29.89
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&q=no-such-fictional-account",
+      "status": 200,
+      "bytes": 1761,
+      "latency_ms": 24.18
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/products?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&category=Sensors",
+      "status": 200,
+      "bytes": 2139,
+      "latency_ms": 26.15
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3494,
+      "latency_ms": 8.01
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 12132,
+      "latency_ms": 78.62
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 19484,
+      "latency_ms": 47.91
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/13/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3545,
+      "latency_ms": 5.37
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/13/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 13413,
+      "latency_ms": 40.32
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/13/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 22048,
+      "latency_ms": 105.37
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/17/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3293,
+      "latency_ms": 5.59
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/17/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 4051,
+      "latency_ms": 58.56
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/17/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 4056,
+      "latency_ms": 42.69
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/29/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3559,
+      "latency_ms": 6.19
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/29/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 13516,
+      "latency_ms": 45.63
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/29/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 22234,
+      "latency_ms": 58.84
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/41/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3563,
+      "latency_ms": 10.92
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/41/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 12741,
+      "latency_ms": 44.75
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/41/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 20577,
+      "latency_ms": 59.35
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/45/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3545,
+      "latency_ms": 5.55
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/45/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 13417,
+      "latency_ms": 44.28
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/45/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 22054,
+      "latency_ms": 48.77
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/65/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3499,
+      "latency_ms": 30.39
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/65/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 8476,
+      "latency_ms": 54.25
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/65/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 16160,
+      "latency_ms": 47.59
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/677/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 2840,
+      "latency_ms": 31.72
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/677/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 31102,
+      "latency_ms": 54.36
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/677/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 70996,
+      "latency_ms": 79.14
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 3520,
+      "latency_ms": 25.95
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 14721,
+      "latency_ms": 126.76
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 3520,
+      "latency_ms": 38.63
+    },
+    {
+      "dataset": "original",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 14721,
+      "latency_ms": 60.06
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 3829,
+      "latency_ms": 291.92
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 34957,
+      "latency_ms": 292.7
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 30975,
+      "latency_ms": 204.77
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/products?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 9515,
+      "latency_ms": 236.86
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/metadata?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 24518,
+      "latency_ms": 257.54
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=677",
+      "status": 200,
+      "bytes": 3830,
+      "latency_ms": 338.56
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=680",
+      "status": 200,
+      "bytes": 3826,
+      "latency_ms": 247.57
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&supplier_id=693",
+      "status": 200,
+      "bytes": 3825,
+      "latency_ms": 214.93
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&group_by=country",
+      "status": 200,
+      "bytes": 3748,
+      "latency_ms": 237.78
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&group_by=state",
+      "status": 200,
+      "bytes": 20754,
+      "latency_ms": 375.22
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&city_id=IN-CITY-Q1538&page_size=2",
+      "status": 200,
+      "bytes": 4235,
+      "latency_ms": 186.83
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/companies?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&q=no-such-fictional-account",
+      "status": 200,
+      "bytes": 1761,
+      "latency_ms": 203.01
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/products?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&category=Sensors",
+      "status": 200,
+      "bytes": 5626,
+      "latency_ms": 207.45
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 4148,
+      "latency_ms": 56.25
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 27606,
+      "latency_ms": 132.43
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 47614,
+      "latency_ms": 121.58
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/13/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 2814,
+      "latency_ms": 6.35
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/13/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 22284,
+      "latency_ms": 149.54
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/13/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 39059,
+      "latency_ms": 119.4
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/17/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 2807,
+      "latency_ms": 6.32
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/17/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 7477,
+      "latency_ms": 72.54
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/17/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 12064,
+      "latency_ms": 74.47
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/29/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 2832,
+      "latency_ms": 6.72
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/29/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 5204,
+      "latency_ms": 50.31
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/29/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 7037,
+      "latency_ms": 48.49
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/41/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3510,
+      "latency_ms": 6.01
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/41/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 15885,
+      "latency_ms": 86.36
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/41/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 26685,
+      "latency_ms": 135.66
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/45/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 2798,
+      "latency_ms": 6.6
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/45/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 6632,
+      "latency_ms": 76.09
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/45/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 9258,
+      "latency_ms": 69.94
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 2803,
+      "latency_ms": 5.69
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 16416,
+      "latency_ms": 58.1
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 26855,
+      "latency_ms": 69.6
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/677/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 2837,
+      "latency_ms": 5.67
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/677/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 76723,
+      "latency_ms": 115.68
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/677/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 105809,
+      "latency_ms": 176.04
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1018/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=locations",
+      "status": 200,
+      "bytes": 3525,
+      "latency_ms": 6.29
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1018/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=graph",
+      "status": 200,
+      "bytes": 19629,
+      "latency_ms": 60.29
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1018/geography?as_of=2026-11-28T00%3A00%3A00%2B00%3A00&scope=trajectory",
+      "status": 200,
+      "bytes": 31188,
+      "latency_ms": 51.92
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 3829,
+      "latency_ms": 197.81
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 34957,
+      "latency_ms": 321.45
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/overview?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 3829,
+      "latency_ms": 191.91
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/territories/regions?as_of=2026-11-28T00%3A00%3A00%2B00%3A00",
+      "status": 200,
+      "bytes": 34957,
+      "latency_ms": 305.63
+    }
+  ]
+}

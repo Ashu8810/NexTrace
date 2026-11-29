@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from contextlib import closing
 
@@ -6,6 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import event
 from sqlalchemy.exc import OperationalError
 
+from app import PROJECT_ROOT
 from app.config import Settings
 from app.main import create_app
 
@@ -190,8 +192,9 @@ def test_swagger_and_openapi(client):
     assert client.get("/docs").status_code == 200
     response = client.get("/openapi.json")
     assert response.status_code == 200
-    paths = response.json()["paths"]
-    assert set(paths) == {"/api/health", "/api/companies", "/api/companies/{company_id}"} | {
+    document = response.json()
+    paths = document["paths"]
+    original_paths = {"/api/health", "/api/companies", "/api/companies/{company_id}"} | {
         f"/api/companies/{{company_id}}/{section}" for section in
         ("brief", "purchases", "activity", "signals", "identity", "opportunities", "evidence")
     } | {
@@ -207,3 +210,43 @@ def test_swagger_and_openapi(client):
         "/api/companies/{company_id}/trajectory/opportunities",
         "/api/companies/{company_id}/trajectory/metadata",
     }
+    territory_paths = {
+        f"/api/territories/{section}"
+        for section in ("overview", "regions", "companies", "products", "metadata", "map")
+    } | {"/api/companies/{company_id}/geography"}
+    assert len(original_paths) == 20
+    assert len(territory_paths) == 7
+    assert len(paths) == 27
+    assert set(paths) == original_paths | territory_paths
+    assert all(set(path) == {"get"} for path in paths.values())
+
+    # Pin the complete pre-Phase-4 contract, including responses, validation,
+    # parameters, operation IDs and every original component definition.
+    # This saved review artifact predates Territory; never regenerate it
+    # from the current app to make a changed contract pass.
+    baseline = json.loads(
+        (PROJECT_ROOT / "docs/PHASE_3B_BASELINE_OPENAPI.json").read_text(encoding="utf8")
+    )
+    assert set(baseline["paths"]) == original_paths
+    assert len(baseline["components"]["schemas"]) == 138
+    for path, specification in baseline["paths"].items():
+        assert paths[path] == specification, f"Original path contract changed: {path}"
+    for name, specification in baseline["components"]["schemas"].items():
+        assert document["components"]["schemas"][name] == specification, (
+            f"Original schema contract changed: {name}"
+        )
+
+    for section, model in {
+        "overview": "TerritoryOverview", "regions": "TerritoryRegions",
+        "companies": "TerritoryCompanies", "products": "TerritoryProducts",
+        "metadata": "TerritoryMetadata",
+    }.items():
+        response_schema = paths[f"/api/territories/{section}"]["get"]["responses"]["200"]
+        assert response_schema["content"]["application/json"]["schema"] == {
+            "$ref": f"#/components/schemas/{model}"
+        }
+    geography = paths["/api/companies/{company_id}/geography"]["get"]
+    assert geography["responses"]["200"]["content"]["application/json"]["schema"] == {
+        "$ref": "#/components/schemas/AccountGeography"
+    }
+    assert {"200", "404"} <= set(paths["/api/territories/map"]["get"]["responses"])

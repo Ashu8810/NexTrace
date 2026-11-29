@@ -1,0 +1,274 @@
+{
+  "captured_at": "2026-11-29T04:30:13.128212+00:00",
+  "runs": [
+    {
+      "command": "python -m pytest backend/tests -q",
+      "result": "388 passed, including all 31 new territory tests; original fixtures and temporary enhanced copies",
+      "log": "backend/.pytest_cache/phase4/cleanup/backend.log",
+      "exit_code": 0,
+      "log_sha256": "f6ae5a07480f980274f7a96d2c754f9605f3e3cb38574bbad4061efc934b9d9d",
+      "tail": [
+        "........................................................................ [ 74%]",
+        "........................................................................ [ 92%]",
+        "............................                                             [100%]",
+        "============================== warnings summary ===============================",
+        ".venv\\Lib\\site-packages\\fastapi\\testclient.py:1",
+        "  D:\\Users\\Jasvitha\\BMSIT\\3rd_Sem\\codered\\nextrace\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "    from starlette.testclient import TestClient as TestClient  # noqa",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "388 passed, 1 warning in 121.86s (0:02:01)"
+      ]
+    },
+    {
+      "command": "python -m pytest enhancement/tests -q",
+      "result": "12 existing enhanced dataset-tooling safety tests passed",
+      "log": "backend/.pytest_cache/phase4/cleanup/enhancement.log",
+      "exit_code": 0,
+      "log_sha256": "58a923a29f022174a2eee746e04805807e7a9baa8a3ca44ff7e91d951aa60557",
+      "tail": [
+        "............                                                             [100%]",
+        "12 passed in 7.80s"
+      ]
+    },
+    {
+      "command": "npm run test:api",
+      "result": "42 passed against original fixture at current UTC",
+      "log": "backend/.pytest_cache/phase4/cleanup/existing-api.log",
+      "exit_code": 0,
+      "log_sha256": "db72646873413b5490558d0183093b66543b48dcf7e188185bb425a6cacc7828",
+      "tail": [
+        "\u2714 historical references retain future recordings and empty timelines without creating forecasts (526.0743ms)",
+        "\u2714 all five trajectory clients verify all 28 accounts with actual shared-pin responses (27380.5307ms)",
+        "\u2139 tests 42",
+        "\u2139 suites 0",
+        "\u2139 pass 42",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 39359.9608"
+      ]
+    },
+    {
+      "command": "node --test scripts/territory.integration.mjs",
+      "result": "10 passed against enhanced 8002 / original 8003",
+      "log": "backend/.pytest_cache/phase4/cleanup/territory-api.log",
+      "exit_code": 0,
+      "log_sha256": "74c4d6f71b658269c7bb1e260fb993a3b99e5b5bfef4e179ff915f3c7e8923b9",
+      "tail": [
+        "\u2714 restricted map is explicit local-only response and is absent from default server (338.0301ms)",
+        "\u2714 territory remains GET-only (4.3364ms)",
+        "\u2139 tests 10",
+        "\u2139 suites 0",
+        "\u2139 pass 10",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 5999.5419"
+      ]
+    },
+    {
+      "command": "npx playwright test",
+      "result": "Complete 69-case suite passed against original fixture; includes unchanged account lazy-loading test",
+      "log": "backend/.pytest_cache/phase4/cleanup/existing-browser.log",
+      "exit_code": 0,
+      "log_sha256": "982409410afb47857eb8ed2ac0ce2dfac38b1360fcb02b7a171df4e3be7ffdd6",
+      "tail": [
+        "  ok 62 tests\\browser\\workspace.spec.ts:186:1 \u203a all planned modules support direct navigation and refresh (2.3s)",
+        "  ok 63 tests\\browser\\workspace.spec.ts:208:1 \u203a implemented territory and trajectory pages support navigation, refresh and actual account drill-down (8.8s)",
+        "  ok 64 tests\\browser\\workspace.spec.ts:265:1 \u203a automatic polling detects disconnection, database failure and recovery (898ms)",
+        "  ok 65 tests\\browser\\workspace.spec.ts:307:1 \u203a manual refresh cannot overlap an in-flight health request (912ms)",
+        "  ok 66 tests\\browser\\workspace.spec.ts:333:1 \u203a a delayed old search cannot replace the current results (1.1s)",
+        "  ok 67 tests\\browser\\workspace.spec.ts:371:1 \u203a mobile navigation, keyboard search and profile content remain usable (2.4s)",
+        "  ok 68 tests\\browser\\workspace.spec.ts:411:1 \u203a an incomplete directory sample never labels a future workspace fully synthetic (1.3s)",
+        "  ok 69 tests\\browser\\workspace.spec.ts:435:1 \u203a a stalled health request times out and reports disconnection (15.9s)",
+        "",
+        "  69 passed (6.2m)"
+      ]
+    },
+    {
+      "command": "npx playwright test --grep \"implemented territory and trajectory|all planned modules|all seven URL sections\"",
+      "result": "3 passed: functional implemented routes, remaining placeholders, unchanged account lazy-loading regression",
+      "log": "backend/.pytest_cache/phase4/cleanup/focused-browser.log",
+      "exit_code": 0,
+      "log_sha256": "d6dea497d36a874389bccb3e7b4cdde2d6f5b45634e3e80bc745e0e83aa6d2cd",
+      "tail": [
+        "",
+        "Running 3 tests using 1 worker",
+        "",
+        "(node:13804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "(Use `node --trace-warnings ...` to show where the warning was created)",
+        "  ok 1 tests\\browser\\account-intelligence.spec.ts:33:1 \u203a all seven URL sections, history, direct links, refresh and lazy requests (5.5s)",
+        "  ok 2 tests\\browser\\workspace.spec.ts:186:1 \u203a all planned modules support direct navigation and refresh (2.2s)",
+        "  ok 3 tests\\browser\\workspace.spec.ts:208:1 \u203a implemented territory and trajectory pages support navigation, refresh and actual account drill-down (7.7s)",
+        "",
+        "  3 passed (16.8s)"
+      ]
+    },
+    {
+      "command": "npx playwright test --config playwright.territory.config.ts",
+      "result": "Complete 14-case geography suite passed against enhanced fixture",
+      "log": "backend/.pytest_cache/phase4/cleanup/territory-browser.log",
+      "exit_code": 0,
+      "log_sha256": "318a12ac41121c26de870409fbea32bc6f1a2c19563a2852126cd26ab310f364",
+      "tail": [
+        "  ok  7 tests\\territory\\territory.spec.ts:76:1 \u203a disabled local map never substitutes a boundary (4.5s)",
+        "  ok  8 tests\\territory\\territory.spec.ts:84:1 \u203a rapid supplier changes ignore late aggregate responses (9.9s)",
+        "  ok  9 tests\\territory\\territory.spec.ts:100:1 \u203a reference changes propagate to aggregates and account links (7.3s)",
+        "  ok 10 tests\\territory\\territory.spec.ts:108:1 \u203a account mini-map shows actual location types and links to the atlas (4.4s)",
+        "  ok 11 tests\\territory\\territory.spec.ts:117:1 \u203a constellation/geographic switching retains the existing graph viewport and inspector (9.3s)",
+        "  ok 12 tests\\territory\\territory.spec.ts:131:1 \u203a trajectory geographic observations reuse scoped evidence inspection (4.5s)",
+        "  ok 13 tests\\territory\\territory.spec.ts:143:1 \u203a standalone trajectory entry searches and reuses the existing account workspace (868ms)",
+        "  ok 14 tests\\territory\\territory.spec.ts:153:1 \u203a mobile atlas and geographic views fit the viewport (10.2s)",
+        "",
+        "  14 passed (1.9m)"
+      ]
+    },
+    {
+      "command": "npm run lint",
+      "result": "passed, exit 0",
+      "log": "backend/.pytest_cache/phase4/cleanup/lint.log",
+      "exit_code": 0,
+      "log_sha256": "601f9e3ca7e712ad7113a0ab259819cc4f3e8e072b804d7f8da7206c8f10f6c0",
+      "tail": [
+        "",
+        "> nextrace-frontend@0.0.0 lint",
+        "> eslint .",
+        ""
+      ]
+    },
+    {
+      "command": "npm run build",
+      "result": "passed strict TypeScript and production build, exit 0; dependency module directive warning remains",
+      "log": "backend/.pytest_cache/phase4/cleanup/build.log",
+      "exit_code": 0,
+      "log_sha256": "eb616c0b77640d328e1b56d1215a72d8ef2ef812c1c261747663b3c83dbde5c9",
+      "tail": [
+        "    \u256d\u2500[ node_modules/react-compiler-runtime/dist/index.js:14:1 ]",
+        "    \u2502",
+        " 14 \u2502 \"use no memo\";",
+        "    \u2502 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500  ",
+        "    \u2502        \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 module level directive may not be preserved",
+        "    \u2502 ",
+        "    \u2502 Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives",
+        "\u2500\u2500\u2500\u2500\u256f",
+        "",
+        "\u2713 built in 1.50s"
+      ]
+    },
+    {
+      "command": "node frontend/scripts/generate-territory-types.mjs --check",
+      "result": "generated contract check passed, exit 0",
+      "log": "backend/.pytest_cache/phase4/cleanup/types.log",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    }
+  ],
+  "live_http": {
+    "requests": 83,
+    "all_status_200": true,
+    "summary": {
+      "original": {
+        "requests": 39,
+        "successful": 39,
+        "latency_ms": {
+          "median": 42.69,
+          "p95": 105.37,
+          "max": 162.68
+        },
+        "max_response_bytes": 70996
+      },
+      "enhanced": {
+        "requests": 44,
+        "successful": 44,
+        "latency_ms": {
+          "median": 120.49000000000001,
+          "p95": 305.63,
+          "max": 375.22
+        },
+        "max_response_bytes": 105809
+      }
+    },
+    "captured_at": "2026-11-28T20:14:46.290626+00:00",
+    "stage": "Preserved implementation performance/demo run; final HTTP integration suites are recorded in runs.",
+    "details": "docs/PHASE_4_HTTP_VERIFICATION.json"
+  },
+  "additional_demonstrations": {
+    "requests": 13,
+    "all_status_200": true,
+    "accounts": 9,
+    "captured_at": "2026-11-28T20:27:53.143703+00:00",
+    "details": "docs/PHASE_4_DEMONSTRATIONS.json"
+  },
+  "screenshots": [
+    {
+      "path": "docs/phase4-screenshots/01-india-territory-atlas.png",
+      "sha256": "890c1ce519b754d38e70a9a0ea70ded27066e6d0ee58ded831e1584943439386"
+    },
+    {
+      "path": "docs/phase4-screenshots/02-selected-city-accounts.png",
+      "sha256": "b698484a9a7ac8429b73f4853e8b655121041c9f1d20e78c028cb81812665582"
+    },
+    {
+      "path": "docs/phase4-screenshots/03-supplier-customer-coverage.png",
+      "sha256": "ec451ca6b5e73e9729f24721a2768a7212d6f969fabcdf5672ac0c874366dc2a"
+    },
+    {
+      "path": "docs/phase4-screenshots/04-account-mini-map.png",
+      "sha256": "fc01841e2f3d632091a7090554dff6bd8e39ad27df3438d02bcdabcb7dc79da7"
+    },
+    {
+      "path": "docs/phase4-screenshots/05-knowledge-graph-geographic.png",
+      "sha256": "1da59fa83b451a99bd63863b9af977d57434b01654c22e45fcc8e686077b74da"
+    },
+    {
+      "path": "docs/phase4-screenshots/06-trajectory-geographic.png",
+      "sha256": "46ae6de67047a1133efa5a1fdc7d4d37d72a23d21b458e119381c93a5c9117ca"
+    }
+  ],
+  "screenshot_review": "All six actual images visually reviewed; national outline, selected-city panel, supplier coverage, mini-map and both geographic workspaces readable; local restricted review only.",
+  "remaining_legacy_assertion_conflicts": [],
+  "remaining_failures": [],
+  "legacy_browser_result_interpretation": "All 69 cases passed in one complete final run. The former navigation case retains unfinished-module placeholder assertions, with one additional case covering functional Territory and standalone Trajectory navigation, refresh, live data, search and account drill-down. The account lazy-loading case passed unchanged in both focused and complete runs.",
+  "existing_tests_or_assertions_modified": true,
+  "authorized_test_maintenance": [
+    "backend/tests/test_api.py",
+    "frontend/tests/browser/workspace.spec.ts"
+  ],
+  "cleanup_modified_files": [
+    "PHASE_4_REPORT.txt",
+    "backend/scripts/finalize_phase4.py",
+    "backend/tests/test_api.py",
+    "docs/GEOGRAPHIC_INTEGRATION.md",
+    "docs/PHASE_4_PRESERVATION.json",
+    "docs/PHASE_4_VERIFICATION.json",
+    "frontend/tests/browser/workspace.spec.ts"
+  ],
+  "final_pass_counts": {
+    "backend": 388,
+    "existing_api": 42,
+    "territory_http": 10,
+    "existing_chromium": 69,
+    "territory_geography_chromium": 14,
+    "enhanced_dataset_tooling": 12,
+    "focused_browser": 3
+  },
+  "contract_checks": {
+    "exact_current_path_count": 27,
+    "original_path_definitions_identical": 20,
+    "original_schema_definitions_identical": 138,
+    "baseline": "docs/PHASE_3B_BASELINE_OPENAPI.json",
+    "baseline_regenerated": false
+  },
+  "prior_implementation_verification": "Earlier implementation run had one obsolete backend assertion and two browser failures; the actual lazy-loading defect was fixed before this cleanup. Those old logs remain under backend/.pytest_cache/phase4 and are superseded by the complete successful cleanup runs recorded here.",
+  "interrupted_geography_run": {
+    "log": "backend/.pytest_cache/phase4/cleanup/territory-browser-interrupted.log",
+    "log_sha256": "76afbac5087df91cee4e4eeddb8812c92c67128b1aea4b7e8836c1d37fc0219a",
+    "result": "Interrupted before completion; not counted as a completed suite. Superseded by the full final geography run in runs."
+  },
+  "generated_type_contract": "node frontend/scripts/generate-territory-types.mjs --check passed with final source",
+  "preservation_manifest": "docs/PHASE_4_PRESERVATION.json"
+}

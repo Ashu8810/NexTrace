@@ -1,0 +1,520 @@
+{
+  "captured_at": "2026-11-28T16:03:00.074Z",
+  "as_of": "2026-11-28T16:02:24Z",
+  "trajectory_endpoint_checks_passed": 140,
+  "companies": [
+    {
+      "company_id": "1",
+      "company": "RoboTech Industries Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 126,
+      "completed_orders": 3,
+      "completed_value_paise": "9315000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        },
+        {
+          "state": "conflicting",
+          "count": 1
+        }
+      ],
+      "requirements": 5,
+      "revisions": 19,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "5",
+      "company": "Asterline Controls Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 107,
+      "completed_orders": 4,
+      "completed_value_paise": "4860000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 1,
+      "revisions": 16,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "9",
+      "company": "Copperwing Electronics Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 99,
+      "completed_orders": 5,
+      "completed_value_paise": "6360000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "13",
+      "company": "Torquevale Components Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 104,
+      "completed_orders": 5,
+      "completed_value_paise": "5940000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "17",
+      "company": "Skyloom Drone Systems Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 89,
+      "completed_orders": 3,
+      "completed_value_paise": "18750000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "21",
+      "company": "Bayfield Warehouse Systems Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 94,
+      "completed_orders": 4,
+      "completed_value_paise": "4320000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "25",
+      "company": "Layerforge Printing Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 126,
+      "completed_orders": 5,
+      "completed_value_paise": "12300000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 4,
+      "revisions": 21,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "29",
+      "company": "Meadow Circuit Works Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 113,
+      "completed_orders": 6,
+      "completed_value_paise": "27945000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 1,
+      "revisions": 16,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "33",
+      "company": "Rivetpath Automation Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 95,
+      "completed_orders": 3,
+      "completed_value_paise": "4050000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 16,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "37",
+      "company": "Cloudspindle Robotics Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 94,
+      "completed_orders": 4,
+      "completed_value_paise": "5300000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "41",
+      "company": "Prismrail Devices Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 99,
+      "completed_orders": 5,
+      "completed_value_paise": "5940000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "45",
+      "company": "Northgear Manufacturing Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 104,
+      "completed_orders": 6,
+      "completed_value_paise": "33750000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "49",
+      "company": "Aerovale Systems Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 111,
+      "completed_orders": 3,
+      "completed_value_paise": "2430000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 4,
+      "revisions": 18,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "53",
+      "company": "Dockvine Logistics Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 105,
+      "completed_orders": 4,
+      "completed_value_paise": "11070000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 2,
+      "revisions": 15,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "57",
+      "company": "Printcove Labs Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 105,
+      "completed_orders": 5,
+      "completed_value_paise": "24840000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 16,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "61",
+      "company": "Amberloop Electronics Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 110,
+      "completed_orders": 6,
+      "completed_value_paise": "7290000",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 16,
+      "suggested_customers": 0
+    },
+    {
+      "company_id": "65",
+      "company": "Servofern Robotics Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 77,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "69",
+      "company": "Voltmeadow Controls Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 77,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "73",
+      "company": "Boardcrest Manufacturing Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 104,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 4,
+      "revisions": 21,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "77",
+      "company": "Axlebrook Components Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 79,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 1,
+      "revisions": 12,
+      "suggested_customers": 2
+    },
+    {
+      "company_id": "81",
+      "company": "Rotorcove Drones Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 77,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "85",
+      "company": "Storehaven Logistics Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 83,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 16,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "89",
+      "company": "Stratavale Printing Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 83,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 16,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "93",
+      "company": "Fluxgrove Instruments Pvt Ltd",
+      "endpoint_checks": 5,
+      "timeline_items": 75,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 12,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 0,
+      "revisions": 12,
+      "suggested_customers": 1
+    },
+    {
+      "company_id": "677",
+      "company": "Synthetic NexTrace Component Supply",
+      "endpoint_checks": 5,
+      "timeline_items": 127,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 0,
+      "signal_states": [],
+      "requirements": 0,
+      "revisions": 2,
+      "suggested_customers": 30
+    },
+    {
+      "company_id": "680",
+      "company": "Synthetic Bayline Integration Works",
+      "endpoint_checks": 5,
+      "timeline_items": 36,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 0,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 4,
+      "revisions": 4,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "687",
+      "company": "Synthetic Coromandel Warehouse Systems",
+      "endpoint_checks": 5,
+      "timeline_items": 35,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 0,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        }
+      ],
+      "requirements": 4,
+      "revisions": 4,
+      "suggested_customers": 3
+    },
+    {
+      "company_id": "693",
+      "company": "Synthetic Deccan Industrial Devices",
+      "endpoint_checks": 5,
+      "timeline_items": 31,
+      "completed_orders": 0,
+      "completed_value_paise": "0",
+      "activity_events": 0,
+      "signal_states": [
+        {
+          "state": "active",
+          "count": 1
+        },
+        {
+          "state": "completed",
+          "count": 1
+        }
+      ],
+      "requirements": 4,
+      "revisions": 1,
+      "suggested_customers": 3
+    }
+  ],
+  "supplier_graph_verification": {
+    "company_id": "677",
+    "as_of": "2026-11-28T16:02:24Z",
+    "observed_customer_of_count": 72,
+    "stored_suggested_customer_count": 30
+  }
+}

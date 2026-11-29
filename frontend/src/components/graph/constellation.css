@@ -1,4 +1,5 @@
 .graph-workspace {
+  scroll-margin-top: 96px;
   --graph-border: #25314a;
   --graph-muted: #a2aec5;
   color: #e7edf8;

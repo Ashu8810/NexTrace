@@ -1,0 +1,187 @@
+{
+  "source_id": "lgd-states",
+  "retrieved_at": "2026-11-28",
+  "scheme": "Local Government Directory State/UT code (not GST or Census codes)",
+  "states": [
+    {
+      "lgd_state_code": "35",
+      "name": "Andaman And Nicobar Islands",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "28",
+      "name": "Andhra Pradesh",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "12",
+      "name": "Arunachal Pradesh",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "18",
+      "name": "Assam",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "10",
+      "name": "Bihar",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "4",
+      "name": "Chandigarh",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "22",
+      "name": "Chhattisgarh",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "7",
+      "name": "Delhi",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "30",
+      "name": "Goa",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "24",
+      "name": "Gujarat",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "6",
+      "name": "Haryana",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "2",
+      "name": "Himachal Pradesh",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "1",
+      "name": "Jammu And Kashmir",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "20",
+      "name": "Jharkhand",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "29",
+      "name": "Karnataka",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "32",
+      "name": "Kerala",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "37",
+      "name": "Ladakh",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "31",
+      "name": "Lakshadweep",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "23",
+      "name": "Madhya Pradesh",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "27",
+      "name": "Maharashtra",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "14",
+      "name": "Manipur",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "17",
+      "name": "Meghalaya",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "15",
+      "name": "Mizoram",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "13",
+      "name": "Nagaland",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "21",
+      "name": "Odisha",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "34",
+      "name": "Puducherry",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "3",
+      "name": "Punjab",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "8",
+      "name": "Rajasthan",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "11",
+      "name": "Sikkim",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "33",
+      "name": "Tamil Nadu",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "36",
+      "name": "Telangana",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "38",
+      "name": "The Dadra And Nagar Haveli And Daman And Diu",
+      "type": "UT"
+    },
+    {
+      "lgd_state_code": "16",
+      "name": "Tripura",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "5",
+      "name": "Uttarakhand",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "9",
+      "name": "Uttar Pradesh",
+      "type": "State"
+    },
+    {
+      "lgd_state_code": "19",
+      "name": "West Bengal",
+      "type": "State"
+    }
+  ]
+}

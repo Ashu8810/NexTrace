@@ -1,4 +1,4 @@
-# NexTrace — Industrial Opportunity Intelligence (Phase 2C.2)
+# NexTrace — Industrial Opportunity Intelligence (Phase 3B)
 
 React, Vite, strict TypeScript and Tailwind CSS v4 extend the existing application.
 All account data comes from the read-only FastAPI adapter over SQLite V3.
@@ -69,6 +69,7 @@ production components.
 | `?tab=opportunities` | Stored product rankings, supporting evidence, reasons, components, suggested actions and revision dates |
 | `?tab=evidence` | Paginated evidence explorer and shared scoped inspector |
 | `?tab=graph` | Account Constellation: stars, legend, server filters, progressive expansion and scoped inspectors |
+| `?tab=trajectory` | Past–Present–Future, recorded timeline, signal observations, requirement versions and retained opportunity evolution |
 | `/territory`, `/leads`, `/next-need`, `/pathfinder`, `/trajectory` | Existing planned-module placeholders |
 
 The account header and backend summary metrics remain across sections. Section
@@ -239,3 +240,122 @@ come from the backend contract. Cached sections do not live-update independently
 use shell refresh to reload at the pin or Reset reference to obtain a new cutoff.
 Chromium is the verified browser; Firefox/WebKit, deployment and large-dataset
 performance are not covered by this milestone.
+
+## Trajectory Intelligence
+
+Open `/accounts/:companyId?tab=trajectory` or **Open Trajectory Intelligence** in
+the brief. This is the existing workspace's ninth section. The heavy trajectory
+module and styles load on demand. The global `/trajectory` route remains the
+planned global workspace; Phase 3B is company-scoped.
+
+**Overview** presents complete purchase/activity totals, applicable signals and
+stored prospective availability in three complementary cards. These perspectives
+overlap; their totals must not be added as independent business actions. **Past**
+loads the server-ordered chronological feed, **Present** loads signal observations
+and requirement versions, and **Future** loads stored headers, revisions and
+customer suggestions. Detailed collections load only when their perspective is
+opened. The 7/30/90-day presets and custom 1–365-day window affect the overview's
+inclusive observation window, not demand eligibility or scoring.
+
+Use **Change reference** above every account section. The date/time input is
+explicitly UTC, uses exact limits from trajectory metadata, and sends an aware
+timestamp. Supported input range and available record coverage are shown
+separately. Applying a new pin preserves the focal company/perspective, resets
+incompatible pages/date/ID filters, discards incompatible graph sessions and
+closes evidence. **Reset reference** obtains the backend default. The original
+configured/current meaning survives subsequent explicit pinned reads and refresh.
+
+Trajectory URL parameters:
+
+| Parameter | Meaning |
+| --- | --- |
+| `t_view` | `overview` (default), `past`, `present`, `future` |
+| `t_days` | Recent observation days, default 30 |
+| `t_from`, `t_to` | Inclusive aware filters on timeline primary time; `to` cannot exceed `as_of` |
+| `t_kind` (repeated) | Supported event kinds; absent/empty means all |
+| `t_timeline_page`, `t_timeline_size` | Timeline page and size |
+| `t_signal`, `t_signal_page`, `t_signal_size` | Scoped signal filter and signal pagination |
+| `t_requirement_page`, `t_requirement_size` | Independent requirement pagination |
+| `t_opportunity` | Scoped legacy opportunity ID; excludes unrelated customer suggestions |
+| `t_evaluation` (repeated) | Evaluation-state union applied independently to all three stored collections |
+| `t_header_page`, `t_header_size` | Latest header pagination |
+| `t_revision_page`, `t_revision_size` | Retained recording pagination |
+| `t_suggestion_page`, `t_suggestion_size` | Stored customer suggestion pagination |
+| `t_axis` | Revision chart `recording` (default) or `evaluation` time |
+| `g_inspect_node`, `g_inspect_edge` | Exact scoped constellation inspection hint |
+
+Timeline records preserve backend order and all 17 supported kinds. Date groups
+are UTC; records expand into allowlisted details, separate clocks, verification,
+confidence basis, source, scoped evidence and compatible graph links. No activity
+is manufactured for missing dates. Publication, discovery, confirmation, expiry,
+relationship observations, extraction validity, generation, recording and
+evaluation cutoffs retain their meanings. Additional timestamps after the pin
+are qualified as later-recorded knowledge.
+
+Signals expose freshness separately from lifecycle, confidence and eligibility.
+Conflicting observations stay distinct; a positive weight does not make them
+eligible. Observation stamps are not invented lifecycle transitions. Requirement
+intervals use only stored validity endpoints; an unavailable end is labelled
+open-ended, not forecast continued demand. Category matches do not verify
+technical compatibility. Closed-version edge cases use isolated transport mocks.
+
+Headers, revisions and suggestions paginate independently, including rapid
+updates. Revision plots use discrete points at actual recording/evaluation times
+and a selected-reference line. They cover the current page only, skip null
+scores and retain every recording in an exact table, including coincident
+points/cutoffs. No connecting trend, interpolation, score delta, comparison
+endpoint or prediction is fabricated. Historical product identity remains null
+when not retained; `current_product` is explicitly the latest header's product.
+All catalogue attributes remain latest stored values. Legacy product supplier
+attribution stays unavailable. Suggested customers are public-summary inferred
+leaves, separate from observed CUSTOMER_OF relationships.
+
+**View in constellation** retains the company, pin and existing graph filters.
+It selects an actual `entity:`, `edge:`, `opportunity:` or `activity_product:` ID.
+Outside-radius/filter records use the existing scoped inspector with a visible
+explanation; no path or expansion is fabricated and Locate is disabled until the
+item is loaded. Custom valid URL response budgets remain accurately selected.
+Revision records have no graph node. **Open constellation** navigates to the
+existing renderer rather than creating a second graph.
+
+Evidence uses the existing context, buttons and redacted modal. Only offered IDs
+become links; unavailable counts and omitted inspectable counts stay separate.
+Decimal IDs and paise stay strings. The shared BigInt formatter preserves exact
+large values, null sellers and separate currency buckets. Unsafe numeric older
+evidence responses still show the existing precision error. No provenance scope
+was widened.
+
+`src/api/trajectoryTypes.ts` represents all 58 reachable schemas, including
+discriminated details, optional/default versus nullable fields, pagination and
+validation errors. Regenerate with `npm.cmd run types:trajectory`; `test:api`
+checks schema drift before executing all 31 previous and 11 new API cases. The
+client reuses the existing base URL, timeout/error parser and GET infrastructure.
+No dependency or backend implementation was changed.
+
+The preliminary graph correction is recorded separately in
+[`PHASE_3B_GRAPH_CANCELLATION.patch`](../docs/PHASE_3B_GRAPH_CANCELLATION.patch).
+Navigation invalidates request generations synchronously, with layout cleanup
+for context changes, preventing a late response from merging after deactivation.
+Successful completed expansions, positions and viewport state are preserved.
+The original regression assertion remains intact; the added deterministic case
+delivers a real response through a transport deliberately ignoring abort.
+
+Run the focused correction repeatedly without retries, then the full suite:
+
+```powershell
+npm.cmd run test:browser -- tests/browser/knowledge-graph.spec.ts -g "rapid company switching|navigation invalidates" --repeat-each=3
+npm.cmd run lint
+npm.cmd run build
+npm.cmd run test:api
+npm.cmd run test:browser
+```
+
+The browser suite preserves all 48 original cases and adds one deterministic
+graph regression plus 19 trajectory cases. It covers real data, clocks,
+independent pages, null history, same-cutoff recordings, UTC/reference navigation,
+scoped graph/evidence integration, failure/retry, cancellation, precision,
+keyboard and mobile layouts. Screenshots use actual synthetic records; exceptional
+transport fixtures do not change the database. See the
+[Phase 3B report](../PHASE_3B_REPORT.txt), preservation manifest and the 16 reviewed
+[screenshots](../docs/phase3b-screenshots/01-trajectory-overview.png), including
+[mobile](../docs/phase3b-screenshots/16-mobile-trajectory.png).

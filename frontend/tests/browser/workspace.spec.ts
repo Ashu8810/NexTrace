@@ -187,11 +187,9 @@ test('all planned modules support direct navigation and refresh', async ({
   page,
 }) => {
   const modules = [
-    ['/territory', 'Territory Intelligence'],
     ['/leads', 'Lead Discovery'],
     ['/next-need', 'Next-Need Intelligence'],
     ['/pathfinder', 'Opportunity Pathfinder'],
-    ['/trajectory', 'Trajectory Intelligence'],
   ]
   for (const [url, name] of modules) {
     await page.goto(url)
@@ -204,6 +202,63 @@ test('all planned modules support direct navigation and refresh', async ({
     ).toHaveAttribute('aria-current', 'page')
     await page.reload()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
+  }
+})
+
+test('implemented territory and trajectory pages support navigation, refresh and actual account drill-down', async ({
+  page,
+  request,
+}) => {
+  const asOf = '2026-11-28T00:00:00Z'
+  const pin = new URLSearchParams({ as_of: asOf }).toString()
+  const response = await request.get(`${api}/territories/overview?${pin}`)
+  expect(response.ok()).toBeTruthy()
+  const territory = await response.json()
+  const sample = (await directory(request)).items[0]
+  for (const [url, name] of [
+    ['/territory', 'Territory Intelligence'],
+    ['/trajectory', 'Trajectory Intelligence'],
+  ]) {
+    await page.goto('/')
+    const nav = page.getByRole('navigation', { name: 'Main navigation' })
+    await nav.getByRole('link', { name, exact: true }).click()
+    await expect(page).toHaveURL(new RegExp(`${url}(?:\\?|$)`))
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
+    await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByText('PLANNED · NOT YET IMPLEMENTED')).toHaveCount(0)
+
+    // A direct pinned URL and refresh must render real data, not just the title.
+    await page.goto(`${url}?${pin}`)
+    await page.reload()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
+    await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page')
+    if (url === '/territory') {
+      await expect(page.getByRole('heading', { name: 'India Territory Atlas', exact: true })).toBeVisible()
+      await expect(page.locator('.territory-stat').first().locator('strong')).toHaveText(
+        territory.metrics.company_count.toLocaleString('en-US'),
+      )
+      await expect(page.getByLabel('Territory supplier')).toBeVisible()
+      await expect(page.getByRole('group', { name: 'Map intelligence layer' }).getByRole('button')).toHaveCount(4)
+      await page.getByLabel('Search territory companies').fill(sample.legal_name)
+      await page.getByRole('button', { name: 'Search', exact: true }).click()
+      await page.locator('.territory-company').getByRole('link', { name: sample.legal_name, exact: true }).click()
+      await expect(page).toHaveURL(new RegExp(`/accounts/${sample.id}\\?`))
+      expect(Date.parse(new URL(page.url()).searchParams.get('as_of') ?? '')).toBe(Date.parse(territory.as_of))
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(sample.legal_name)
+    } else {
+      await page.getByLabel('Find trajectory account').fill(sample.legal_name)
+      await page.getByRole('button', { name: 'Search accounts', exact: true }).click()
+      const account = page.locator('.territory-company').filter({ hasText: sample.legal_name })
+      await expect(account).toHaveCount(1)
+      await account.getByRole('link', { name: 'Open trajectory', exact: true }).click()
+      await expect(page).toHaveURL(new RegExp(`/accounts/${sample.id}\\?`))
+      expect(new URL(page.url()).searchParams.get('tab')).toBe('trajectory')
+      expect(Date.parse(new URL(page.url()).searchParams.get('as_of') ?? '')).toBe(Date.parse(asOf))
+      await expect(page.locator('.trajectory-workspace').getByRole('heading', {
+        name: 'Trajectory Intelligence', exact: true,
+      })).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(sample.legal_name)
+    }
   }
 })
 

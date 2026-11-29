@@ -907,6 +907,38 @@ test('rapid company switching ignores a delayed graph and cancels an inactive ex
   ).toBeEnabled()
 })
 
+test('navigation invalidates an expansion before a transport ignoring abort delivers its response', async ({ page, request }) => {
+  await page.addInitScript(() => {
+    const fetchOriginal = window.fetch.bind(window)
+    window.fetch = async (input, init) => {
+      if (!String(input).includes('/neighbors?')) return fetchOriginal(input, init)
+      // Deliberately ignore transport cancellation and retain a real API response.
+      const response = await fetchOriginal(input, { ...init, signal: undefined })
+      const body = await response.text()
+      document.documentElement.dataset.expansionHeld = 'ready'
+      await new Promise<void>((resolve) => window.addEventListener('release-expansion', () => resolve(), { once: true }))
+      return new Response(body, { status: response.status, headers: response.headers })
+    }
+  })
+  const { graph } = await open(page, request)
+  const anchor = graph.nodes.find((node) => node.can_expand)!
+  await inspectNode(page, anchor.id)
+  await page.getByRole('button', { name: 'Expand node', exact: true }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-expansion-held', 'ready')
+  await page.evaluate(() => {
+    const purchases = [...document.querySelectorAll<HTMLButtonElement>('.account-tabs button')].find((button) => button.textContent === 'Purchases')
+    if (!purchases) throw new Error('Purchases navigation missing')
+    purchases.click()
+    // Deliver in the navigation event's turn, before a passive cleanup can run.
+    window.dispatchEvent(new Event('release-expansion'))
+  })
+  await expect(page.getByRole('heading', { name: 'Order history', exact: true })).toBeVisible()
+  await page.locator('.account-tabs').getByRole('button', { name: 'Knowledge Graph', exact: true }).click()
+  await expect(page.locator('.react-flow__node')).toHaveCount(graph.nodes.length)
+  await expect(page.getByRole('status').filter({ hasText: /Expanding entity:/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Expand selected node', exact: true })).toBeEnabled()
+})
+
 test('graph evidence decimal strings stay exact and unsafe account responses show a precision limitation', async ({
   page,
   request,

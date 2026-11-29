@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { lazy, Suspense, useCallback } from 'react'
 import type { BriefResponse } from '../../api/accountTypes'
 import { getCompany } from '../../api/client'
 import { useAccountIntelligence } from '../../hooks/useAccountIntelligence'
@@ -18,6 +18,7 @@ import {
 import type { SectionProps } from './Shared'
 import { timestamp, weight, money } from '../../lib/accountFormat'
 import { label } from '../../lib/format'
+const AccountLocationMap = lazy(() => import('../geography/AccountLocationMap'))
 
 export function BriefSection({
   companyId,
@@ -44,8 +45,13 @@ export function BriefSection({
           Open Knowledge Graph ↗
         </button>
       </div>
+      <div className="brief-graph-entry brief-trajectory-entry">
+        <div><span className="eyebrow">PAST · PRESENT · STORED POSSIBILITIES</span><h2>Explore the account through time.</h2><p>Recorded history, reference-time intelligence and retained opportunity evaluations.</p></div>
+        <button className="button secondary" onClick={() => navigate('trajectory')}>Open Trajectory Intelligence ↗</button>
+      </div>
       <CompanyInformation company={brief.company} />
       <CompanyLocations locations={brief.locations} />
+      <Suspense fallback={<p className="muted">Loading geographic context…</p>}><AccountLocationMap companyId={companyId} asOf={brief.as_of} active={active} locations={brief.locations}/></Suspense>
       <Resource result={profile}>
         {(company) => (
           <>

@@ -1,0 +1,74 @@
+{
+  "api": {
+    "command": "npm run test:api (frontend)",
+    "fixture": "original regression fixture",
+    "log_sha256": "282e45be6d930d372359a6bb8e1c34016338c992714c430391f7a2ea15140d59",
+    "output_tail": "reserves exact values and explicit empty means unfiltered (1.2192ms)\n\u2714 supplier and Torquevale live demonstrations preserve public summary and unavailable provenance (4834.6782ms)\n\u2714 graph endpoints expose scoped 404 and validation errors through the shared client (2740.8572ms)\n\u2714 transport preserves unsafe decimal strings, safely encodes IDs and retains numeric safeguards (37.3117ms)\n\u2714 trajectory clients integrate all five real GET endpoints and 58-schema shapes (1429.1ms)\n\u2714 aware query strings preserve exact IDs, repeated filters and inclusive ranges (1163.0231ms)\n\u2714 timeline ordering, discriminated details and timestamp meanings come from real records (786.1774ms)\n\u2714 signals and requirements use independent pagination; conflicts retain separate eligibility (1348.9354ms)\n\u2714 header, revision and suggestion pages remain independent and same-cutoff recordings survive (1126.9858ms)\n\u2714 URL adapters preserve independent collections and reset incompatible reference pagination (1.6529ms)\n\u2714 invalid dates, ranges, enums, pagination and IDs fail safely before transport (2.6713ms)\n\u2714 money and transport preserve decimal strings, zero, null and mixed currency semantics (53.8077ms)\n\u2714 trajectory clients retain HTTP error strings, validation arrays and unavailable-account errors (33.7653ms)\n\u2714 historical references retain future recordings and empty timelines without creating forecasts (362.44ms)\n\u2714 all five trajectory clients verify all 28 accounts with actual shared-pin responses (31422.7231ms)\n\u2139 tests 42\n\u2139 suites 0\n\u2139 pass 42\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40523.4664\n",
+    "passed": true
+  },
+  "backend": {
+    "command": "python -m pytest backend/tests -q",
+    "fixture": "original regression fixture",
+    "log_sha256": "f35e925aee4e7be50fd8598eea3a35bfe64fc378d2de1c490d3513317735bc27",
+    "output_tail": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 60%]\n........................................................................ [ 80%]\n.....................................................................    [100%]\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  D:\\Users\\Jasvitha\\BMSIT\\3rd_Sem\\codered\\nextrace\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n357 passed, 1 warning in 248.65s (0:04:08)\n",
+    "passed": true
+  },
+  "build": {
+    "command": "npm run build (frontend)",
+    "fixture": "unchanged frontend source",
+    "log_sha256": "d895dd37930235be2f8af9e5cf7ea6c472e746988d7d5941593154a05e1aa0c6",
+    "output_tail": "\n> nextrace-frontend@0.0.0 build\n> tsc -b && vite build\n\nvite v8.4.0 building client environment for production...\ntransforming...\n\u2713 2844 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                 0.71 kB \u2502 gzip:   0.41 kB\ndist/assets/CompanyPage-D-W7OYMb.css           10.98 kB \u2502 gzip:   2.87 kB\ndist/assets/TrajectoryWorkspace-BDwb0syw.css   19.45 kB \u2502 gzip:   4.37 kB\ndist/assets/GraphWorkspace-iaJM5KDs.css        31.41 kB \u2502 gzip:   6.28 kB\ndist/assets/index-BIAw7fbk.css                 32.73 kB \u2502 gzip:   8.04 kB\ndist/assets/shopping-bag-CZO2l42F.js            1.18 kB \u2502 gzip:   0.57 kB\ndist/assets/TrajectoryWorkspace-DTE2UJ8D.js    45.36 kB \u2502 gzip:  11.53 kB\ndist/assets/GraphWorkspace-GS6hOvbc.js        283.58 kB \u2502 gzip:  94.63 kB\ndist/assets/index-u1lJOqKI.js                 295.51 kB \u2502 gzip:  94.20 kB\ndist/assets/CompanyPage-BcOO-Tp-.js           475.98 kB \u2502 gzip: 134.88 kB\n\n[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive \"use no memo\" in \"node_modules/react-compiler-runtime/dist/index.js\" may not be preserved when bundling.\n    \u256d\u2500[ node_modules/react-compiler-runtime/dist/index.js:14:1 ]\n    \u2502\n 14 \u2502 \"use no memo\";\n    \u2502 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500  \n    \u2502        \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 module level directive may not be preserved\n    \u2502 \n    \u2502 Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives\n\u2500\u2500\u2500\u2500\u256f\n\n\u2713 built in 1.89s\n",
+    "passed": true
+  },
+  "chromium": {
+    "command": "npm run test:browser (frontend)",
+    "fixture": "original regression fixture",
+    "log_sha256": "9c0f9a0c0f21eb82c45d2a58389b9420521c8cd18d19d5db13a0116386092290",
+    "output_tail": "wser\\trajectory.spec.ts:465:1 \u203a sparse accounts and alternative signal states agree with live overview totals (10.9s)\n  ok 57 tests\\browser\\workspace.spec.ts:26:1 \u203a overview shows real totals, branding, demo provenance and no console errors (2.2s)\n  ok 58 tests\\browser\\workspace.spec.ts:73:1 \u203a real company search, profile relationships, and directory return (4.9s)\n  ok 59 tests\\browser\\workspace.spec.ts:113:1 \u203a GSTIN, domain and phone search use actual account identifiers (2.4s)\n  ok 60 tests\\browser\\workspace.spec.ts:141:1 \u203a pagination and browser history preserve query and page (2.5s)\n  ok 61 tests\\browser\\workspace.spec.ts:167:1 \u203a empty search, missing profile, invalid parameters and unknown routes have explicit feedback (5.7s)\n  ok 62 tests\\browser\\workspace.spec.ts:186:1 \u203a all planned modules support direct navigation and refresh (8.1s)\n  ok 63 tests\\browser\\workspace.spec.ts:210:1 \u203a automatic polling detects disconnection, database failure and recovery (2.0s)\n  ok 64 tests\\browser\\workspace.spec.ts:252:1 \u203a manual refresh cannot overlap an in-flight health request (2.4s)\n  ok 65 tests\\browser\\workspace.spec.ts:278:1 \u203a a delayed old search cannot replace the current results (2.8s)\n  ok 66 tests\\browser\\workspace.spec.ts:316:1 \u203a mobile navigation, keyboard search and profile content remain usable (5.3s)\n  ok 67 tests\\browser\\workspace.spec.ts:356:1 \u203a an incomplete directory sample never labels a future workspace fully synthetic (2.2s)\n  ok 68 tests\\browser\\workspace.spec.ts:380:1 \u203a a stalled health request times out and reports disconnection (16.8s)\n\n  68 passed (10.2m)\n",
+    "passed": true
+  },
+  "enhanced_tooling": {
+    "command": "python -m pytest enhancement/tests -q",
+    "fixture": "enhanced candidate",
+    "log_sha256": "513f4d2b02636632aad90d49ab328f3c90c60976c39100ac4d95764b0794bcd0",
+    "output_tail": "............                                                             [100%]\n12 passed in 3.83s\n",
+    "passed": true
+  },
+  "lint": {
+    "command": "npm run lint (frontend)",
+    "fixture": "unchanged frontend source",
+    "log_sha256": "601f9e3ca7e712ad7113a0ab259819cc4f3e8e072b804d7f8da7206c8f10f6c0",
+    "output_tail": "\n> nextrace-frontend@0.0.0 lint\n> eslint .\n\n",
+    "passed": true
+  },
+  "offline_geographic_reproduction": {
+    "asset_hashes": {
+      "boundary-validation.json": {
+        "delivered": "69ed68a60158dfc699f30beafd8afa313daa9fad7825850c855883610846e592",
+        "rebuilt": "69ed68a60158dfc699f30beafd8afa313daa9fad7825850c855883610846e592"
+      },
+      "cities.geojson": {
+        "delivered": "ad87ddf238b364c920b52d48e049dfad53acae53e1a45774c896276e983b3cc4",
+        "rebuilt": "ad87ddf238b364c920b52d48e049dfad53acae53e1a45774c896276e983b3cc4"
+      },
+      "cities.json": {
+        "delivered": "27a0ce30a498fac37b562878cc1e5ed23180d79a0c26f28f89b59d9968d6c674",
+        "rebuilt": "27a0ce30a498fac37b562878cc1e5ed23180d79a0c26f28f89b59d9968d6c674"
+      },
+      "coordinate-source-extracts.json": {
+        "delivered": "0a02e511c3b12ac0fb5e4fb7d37a31992920436fc0ac81745e14bea66f859551",
+        "rebuilt": "0a02e511c3b12ac0fb5e4fb7d37a31992920436fc0ac81745e14bea66f859551"
+      },
+      "restricted-soi/india-outline.geojson": {
+        "delivered": "d8633dac758cce40fb32cb5228d8c107f757030a578be0b63424b3aadf737fa7",
+        "rebuilt": "d8633dac758cce40fb32cb5228d8c107f757030a578be0b63424b3aadf737fa7"
+      },
+      "states-ut.json": {
+        "delivered": "64a3c6d562e6ed884867ad4dca1a47b17ebf1736a17482a29449090462028513",
+        "rebuilt": "64a3c6d562e6ed884867ad4dca1a47b17ebf1736a17482a29449090462028513"
+      }
+    },
+    "command": "python -m enhancement.prepare_geography --downloads data/geography/restricted-soi --references data/geography --output <new-directory>",
+    "passed": true
+  }
+}

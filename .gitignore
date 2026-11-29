@@ -14,3 +14,7 @@ frontend/test-results/
 frontend/playwright-report/
 frontend/blob-report/
 frontend/coverage/
+# Survey of India files are local restricted references, never public source assets.
+/data/geography/restricted-soi/
+# Local QA captures may show the restricted map; not public distribution assets.
+/docs/phase4-screenshots/

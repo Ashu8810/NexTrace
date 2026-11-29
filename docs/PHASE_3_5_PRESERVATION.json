@@ -1,0 +1,230 @@
+{
+  "all_protected_unchanged": true,
+  "api_readonly_preserved": true,
+  "baseline_captured_at": "2026-11-28T16:28:08.099739+00:00",
+  "candidate": {
+    "logical_sha256": "95b426598ccb91c5e239d60f22a12455df88708c1519225d67f37175947a07db",
+    "path": "data/nextrace_demo.sqlite",
+    "schema_sha256": "61e8058fb6ef6e2e0156b55c8f065ea13f399a088afe5e16d28e720cdd80b2cf",
+    "sha256": "a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a"
+  },
+  "captured_at": "2026-11-28T17:13:57.361930+00:00",
+  "default_configuration_changed": false,
+  "existing_files_checked": 238,
+  "existing_files_modified_or_missing": [],
+  "final_git_status": "A  PHASE_3B_REPORT.txt\nM  README.txt\nA  docs/PHASE_3B_EXISTING_API_VERIFICATION.json\nA  docs/PHASE_3B_GRAPH_CANCELLATION.patch\nA  docs/PHASE_3B_LIVE_TRAJECTORY.json\nM  frontend/README.md\nM  frontend/package.json\nA  frontend/scripts/generate-trajectory-types.mjs\nA  frontend/scripts/trajectory.integration.mjs\nA  frontend/src/api/trajectoryIntelligence.ts\nA  frontend/src/api/trajectoryTypes.ts\nM  frontend/src/components/account/AccountWorkspace.tsx\nM  frontend/src/components/account/BriefSection.tsx\nM  frontend/src/components/account/account.css\nM  frontend/src/components/graph/GraphInspector.tsx\nM  frontend/src/components/graph/GraphWorkspace.tsx\nM  frontend/src/components/graph/constellation.css\nA  frontend/src/components/trajectory/OpportunityEvolutionSection.tsx\nA  frontend/src/components/trajectory/RevisionChart.tsx\nA  frontend/src/components/trajectory/SignalLifecycleSection.tsx\nA  frontend/src/components/trajectory/TemporalReferenceControl.tsx\nA  frontend/src/components/trajectory/TimelineEvent.tsx\nA  frontend/src/components/trajectory/TimelineSection.tsx\nA  frontend/src/components/trajectory/TrajectoryOverview.tsx\nA  frontend/src/components/trajectory/TrajectoryShared.tsx\nA  frontend/src/components/trajectory/TrajectoryWorkspace.tsx\nA  frontend/src/components/trajectory/trajectory.css\nM  frontend/src/hooks/useKnowledgeGraph.ts\nA  frontend/src/hooks/useTrajectoryIntelligence.ts\nA  frontend/src/hooks/useTrajectoryQuery.ts\nA  frontend/src/lib/trajectoryFormat.ts\nA  frontend/src/lib/trajectoryQuery.ts\nM  frontend/tests/browser/knowledge-graph.spec.ts\nA  frontend/tests/browser/trajectory.spec.ts\n?? PHASE_3_5_REPORT.txt\n?? data/geography/\n?? data/nextrace.sqlite.pre-v2.bak\n?? data/nextrace.sqlite.pre-v3.bak\n?? data/nextrace_demo.manifest.json\n?? data/nextrace_demo.sqlite\n?? docs/DATASET_ENHANCEMENT.md\n?? docs/DATASET_QUALITY_AFTER.json\n?? docs/DATASET_QUALITY_BEFORE.json\n?? docs/DATASET_QUALITY_COMPARISON.json\n?? docs/GEOGRAPHIC_DATA_SOURCES.md\n?? docs/PHASE_3B_BASELINE_OPENAPI.json\n?? docs/PHASE_3B_PRESERVATION.json\n?? docs/PHASE_3_5_ENHANCED_VALIDATION.json\n?? docs/PHASE_3_5_PRESERVATION.json\n?? docs/PHASE_3_5_VERIFICATION.json\n?? docs/phase3b-screenshots/\n?? \"e 1.5 refinement\\357\\200\\242\"\n?? enhancement/\n?? migration_preservation.json\n?? migration_test_results.json\n?? pathfinder_demo_results.json\n?? pathfinder_migration_test_results.json\n?? pathfinder_preservation_report.json\n?? pathfinder_test_results.json\n?? pathfinder_upgrade_report.txt\n?? pathfinder_validation_summary.txt\n?? preservation_report.json\n?? regression_results.json\n?? report.json\n?? sales_route_example.json\n?? upgrade_report.txt\n?? upgrade_test_results.json\n?? validation_summary.txt\n",
+  "git_index_note": "No staging, commit, reset or index mutation performed; user-staged earlier milestone work preserved.",
+  "independent_reproduction": {
+    "byte_equal": true,
+    "counts": {
+      "activity_events": 2938,
+      "business_signals": 140,
+      "change_log": 54,
+      "companies": 110,
+      "company_capabilities": 309,
+      "company_identifiers": 220,
+      "company_offerings": 121,
+      "company_records": 235,
+      "company_roles": 153,
+      "contacts": 73,
+      "entities": 5755,
+      "evidence": 22329,
+      "graph_edges": 25852,
+      "identity_match_evidence": 15126,
+      "identity_matches": 7563,
+      "ingestion_runs": 1,
+      "locations": 139,
+      "opportunities": 1888,
+      "opportunity_evidence": 14893,
+      "opportunity_revisions": 4602,
+      "order_items": 1051,
+      "orders": 688,
+      "privacy_requests": 0,
+      "product_categories": 9,
+      "products": 52,
+      "project_requirements": 94,
+      "prospect_evaluations": 6,
+      "prospect_recommendation_evidence": 3868,
+      "prospect_recommendations": 72,
+      "prospect_request_companies": 0,
+      "prospect_request_products": 0,
+      "prospect_requests": 3,
+      "record_links": 213,
+      "requirement_product_matches": 690,
+      "sales_actions": 1888,
+      "sessions": 893,
+      "sources": 11
+    },
+    "logical_equal": true,
+    "logical_sha256": "95b426598ccb91c5e239d60f22a12455df88708c1519225d67f37175947a07db",
+    "physical_sha256": "a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a"
+  },
+  "initial_git_status": "A  PHASE_3B_REPORT.txt\nM  README.txt\nA  docs/PHASE_3B_EXISTING_API_VERIFICATION.json\nA  docs/PHASE_3B_GRAPH_CANCELLATION.patch\nA  docs/PHASE_3B_LIVE_TRAJECTORY.json\nM  frontend/README.md\nM  frontend/package.json\nA  frontend/scripts/generate-trajectory-types.mjs\nA  frontend/scripts/trajectory.integration.mjs\nA  frontend/src/api/trajectoryIntelligence.ts\nA  frontend/src/api/trajectoryTypes.ts\nM  frontend/src/components/account/AccountWorkspace.tsx\nM  frontend/src/components/account/BriefSection.tsx\nM  frontend/src/components/account/account.css\nM  frontend/src/components/graph/GraphInspector.tsx\nM  frontend/src/components/graph/GraphWorkspace.tsx\nM  frontend/src/components/graph/constellation.css\nA  frontend/src/components/trajectory/OpportunityEvolutionSection.tsx\nA  frontend/src/components/trajectory/RevisionChart.tsx\nA  frontend/src/components/trajectory/SignalLifecycleSection.tsx\nA  frontend/src/components/trajectory/TemporalReferenceControl.tsx\nA  frontend/src/components/trajectory/TimelineEvent.tsx\nA  frontend/src/components/trajectory/TimelineSection.tsx\nA  frontend/src/components/trajectory/TrajectoryOverview.tsx\nA  frontend/src/components/trajectory/TrajectoryShared.tsx\nA  frontend/src/components/trajectory/TrajectoryWorkspace.tsx\nA  frontend/src/components/trajectory/trajectory.css\nM  frontend/src/hooks/useKnowledgeGraph.ts\nA  frontend/src/hooks/useTrajectoryIntelligence.ts\nA  frontend/src/hooks/useTrajectoryQuery.ts\nA  frontend/src/lib/trajectoryFormat.ts\nA  frontend/src/lib/trajectoryQuery.ts\nM  frontend/tests/browser/knowledge-graph.spec.ts\nA  frontend/tests/browser/trajectory.spec.ts\n?? data/nextrace.sqlite.pre-v2.bak\n?? data/nextrace.sqlite.pre-v3.bak\n?? docs/PHASE_3B_BASELINE_OPENAPI.json\n?? docs/PHASE_3B_PRESERVATION.json\n?? docs/phase3b-screenshots/\n?? \"e 1.5 refinement\\357\\200\\242\"\n?? migration_preservation.json\n?? migration_test_results.json\n?? pathfinder_demo_results.json\n?? pathfinder_migration_test_results.json\n?? pathfinder_preservation_report.json\n?? pathfinder_test_results.json\n?? pathfinder_upgrade_report.txt\n?? pathfinder_validation_summary.txt\n?? preservation_report.json\n?? regression_results.json\n?? report.json\n?? sales_route_example.json\n?? upgrade_report.txt\n?? upgrade_test_results.json\n?? validation_summary.txt\n",
+  "openapi_sha256": "1eb4cb3a9efc863bda48d241cf7f79e94d7e1e1c31378c2fcb8ced686f62338c",
+  "openapi_unchanged": true,
+  "original_database": {
+    "actual_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+    "expected_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+    "path": "data/nextrace.sqlite",
+    "unchanged": true
+  },
+  "protected_file_count": 31,
+  "protected_files": {
+    "data/nextrace.sqlite": {
+      "after": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+      "before": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+      "unchanged": true
+    },
+    "data/nextrace.sqlite.pre-v2.bak": {
+      "after": "2d67f06849301ab96899ba2a25b6d465628f6f981eaf04912dacea6a9f8cb617",
+      "before": "2d67f06849301ab96899ba2a25b6d465628f6f981eaf04912dacea6a9f8cb617",
+      "unchanged": true
+    },
+    "data/nextrace.sqlite.pre-v3.bak": {
+      "after": "83c0f2db5107727e48054a91d668fba1d043b13bfe1d7606c77c0507d3a3f815",
+      "before": "83c0f2db5107727e48054a91d668fba1d043b13bfe1d7606c77c0507d3a3f815",
+      "unchanged": true
+    },
+    "data/pathfinder_request_example.json": {
+      "after": "198d93d8d094b3e0c51de2df3b91a53f4e3c9ec5903da4b59816f82e95086c86",
+      "before": "198d93d8d094b3e0c51de2df3b91a53f4e3c9ec5903da4b59816f82e95086c86",
+      "unchanged": true
+    },
+    "data/synthetic.json": {
+      "after": "f06d43df64aa8e940d04ec7694ad39ac1c65850ddf214d5e475451314c05d8e8",
+      "before": "f06d43df64aa8e940d04ec7694ad39ac1c65850ddf214d5e475451314c05d8e8",
+      "unchanged": true
+    },
+    "data_dictionary.txt": {
+      "after": "64c8470859c33303bc7ef131f39b2958565a344af4a9bafc83c0acab9e2e184f",
+      "before": "64c8470859c33303bc7ef131f39b2958565a344af4a9bafc83c0acab9e2e184f",
+      "unchanged": true
+    },
+    "erd.mmd": {
+      "after": "b58ebc27d97343009bcc1c480cd1dcff6ce86d43189a7cf7d7fb5cd7afe370ac",
+      "before": "b58ebc27d97343009bcc1c480cd1dcff6ce86d43189a7cf7d7fb5cd7afe370ac",
+      "unchanged": true
+    },
+    "nextrace/__init__.py": {
+      "after": "c7c54e228ecc42dd8cb53f284dcb89af414f834ee4b11cef5bb030c5fa6b64cc",
+      "before": "c7c54e228ecc42dd8cb53f284dcb89af414f834ee4b11cef5bb030c5fa6b64cc",
+      "unchanged": true
+    },
+    "nextrace/__main__.py": {
+      "after": "732ac198faaedf9e3905546563e91d87fdfea9428e2ea3b846c35f764093a317",
+      "before": "732ac198faaedf9e3905546563e91d87fdfea9428e2ea3b846c35f764093a317",
+      "unchanged": true
+    },
+    "nextrace/analytics.py": {
+      "after": "2230373633aa153ca38beee7bd70db60ce7ce7fe8c2cdf6fb5111ef4387c0b04",
+      "before": "2230373633aa153ca38beee7bd70db60ce7ce7fe8c2cdf6fb5111ef4387c0b04",
+      "unchanged": true
+    },
+    "nextrace/company_data.py": {
+      "after": "b567af4c4e37e59fbd49eac4c94734deb1c0723ba4e49629eada5aa0d174eb74",
+      "before": "b567af4c4e37e59fbd49eac4c94734deb1c0723ba4e49629eada5aa0d174eb74",
+      "unchanged": true
+    },
+    "nextrace/db.py": {
+      "after": "726b55ee0dfee473a21f044f6ef0390a5c434546e1fdd26aa015132d5ddfc54b",
+      "before": "726b55ee0dfee473a21f044f6ef0390a5c434546e1fdd26aa015132d5ddfc54b",
+      "unchanged": true
+    },
+    "nextrace/freshness.py": {
+      "after": "4f215da772292522b46a00e493c8bc78f97d3001349e09656f089dcb6a27ca37",
+      "before": "4f215da772292522b46a00e493c8bc78f97d3001349e09656f089dcb6a27ca37",
+      "unchanged": true
+    },
+    "nextrace/generate.py": {
+      "after": "bc155ae055c4ad4e1d1ee862bc5d8b6aaed777f015ed3e9bb363409c5ed8e214",
+      "before": "bc155ae055c4ad4e1d1ee862bc5d8b6aaed777f015ed3e9bb363409c5ed8e214",
+      "unchanged": true
+    },
+    "nextrace/graph.py": {
+      "after": "927da98141c41a39dfabbcdec758400a01f3c171f760ffe2a9c0013a002f1989",
+      "before": "927da98141c41a39dfabbcdec758400a01f3c171f760ffe2a9c0013a002f1989",
+      "unchanged": true
+    },
+    "nextrace/identity.py": {
+      "after": "832684831c709b58213796ffaf4ace69966457ab12ae753afaa0409333352d8e",
+      "before": "832684831c709b58213796ffaf4ace69966457ab12ae753afaa0409333352d8e",
+      "unchanged": true
+    },
+    "nextrace/ingest.py": {
+      "after": "7612d276afc09c7f5738e1bd4c65dc2edbf826b0e647eb86474801281177985b",
+      "before": "7612d276afc09c7f5738e1bd4c65dc2edbf826b0e647eb86474801281177985b",
+      "unchanged": true
+    },
+    "nextrace/migrations/002_project_intelligence.sql": {
+      "after": "e7c8c9398625a5a71a68144465b29866e90e282f22edc2d3d3bed7ccce7b9c69",
+      "before": "e7c8c9398625a5a71a68144465b29866e90e282f22edc2d3d3bed7ccce7b9c69",
+      "unchanged": true
+    },
+    "nextrace/migrations/003_opportunity_pathfinder.sql": {
+      "after": "48d15a8d3ea443a779500bccd801fa80cbaca9fcbf13dab530c38eb976047cb3",
+      "before": "48d15a8d3ea443a779500bccd801fa80cbaca9fcbf13dab530c38eb976047cb3",
+      "unchanged": true
+    },
+    "nextrace/migrations/__init__.py": {
+      "after": "1b8917949d19372829ea3893a67251ad7ec4e9261eb9a513e5b568f569e2bed4",
+      "before": "1b8917949d19372829ea3893a67251ad7ec4e9261eb9a513e5b568f569e2bed4",
+      "unchanged": true
+    },
+    "nextrace/models.py": {
+      "after": "2535d2f2cf7b15464998665aaa8e956ed892f8dd0d5e1d0b2d6293059344625c",
+      "before": "2535d2f2cf7b15464998665aaa8e956ed892f8dd0d5e1d0b2d6293059344625c",
+      "unchanged": true
+    },
+    "nextrace/pathfinder.py": {
+      "after": "8d83cd1bbdf6fb76198e30012ef2eae57dd0000e96a5dedba127dc417c0d3716",
+      "before": "8d83cd1bbdf6fb76198e30012ef2eae57dd0000e96a5dedba127dc417c0d3716",
+      "unchanged": true
+    },
+    "nextrace/pathfinder_demo.py": {
+      "after": "9db95830221697ba252401db1a5ec05c117e2e38a0717917086869775dd5a2d8",
+      "before": "9db95830221697ba252401db1a5ec05c117e2e38a0717917086869775dd5a2d8",
+      "unchanged": true
+    },
+    "nextrace/privacy.py": {
+      "after": "1f4ab30a108a88b1a0141e647370fc9fc45d9ae72f0c3281494555513317addf",
+      "before": "1f4ab30a108a88b1a0141e647370fc9fc45d9ae72f0c3281494555513317addf",
+      "unchanged": true
+    },
+    "nextrace/projects.py": {
+      "after": "f7fec5d9be3f03c4b05ac688ff0e26affc5c057cec853549c5de4cd3a5f48d16",
+      "before": "f7fec5d9be3f03c4b05ac688ff0e26affc5c057cec853549c5de4cd3a5f48d16",
+      "unchanged": true
+    },
+    "nextrace/provenance.py": {
+      "after": "fa4cda6075d475de46af336e8cd1986cfea524066eac61a6a236d2ad2eb2eed0",
+      "before": "fa4cda6075d475de46af336e8cd1986cfea524066eac61a6a236d2ad2eb2eed0",
+      "unchanged": true
+    },
+    "nextrace/seed.py": {
+      "after": "f1238978c5f5e634d1ad4857bb904a7cc7365ec7d273feec9cf7c774749c18a5",
+      "before": "f1238978c5f5e634d1ad4857bb904a7cc7365ec7d273feec9cf7c774749c18a5",
+      "unchanged": true
+    },
+    "nextrace/temporal.py": {
+      "after": "51999e9d287f441d60a56abf358c9ab5cc36d169d210f1aa366cbe54ae748c6c",
+      "before": "51999e9d287f441d60a56abf358c9ab5cc36d169d210f1aa366cbe54ae748c6c",
+      "unchanged": true
+    },
+    "nextrace/validate.py": {
+      "after": "bdc8a42b6672e0666f447da45981e56ab6581a68aca36a0a99462b93a291b0d2",
+      "before": "bdc8a42b6672e0666f447da45981e56ab6581a68aca36a0a99462b93a291b0d2",
+      "unchanged": true
+    },
+    "queries.sql": {
+      "after": "9c581ce9cac85bdb496b7d62451d2e5c6c90f51f5ab1978ba1e9ba2ae847256e",
+      "before": "9c581ce9cac85bdb496b7d62451d2e5c6c90f51f5ab1978ba1e9ba2ae847256e",
+      "unchanged": true
+    },
+    "schema.sql": {
+      "after": "9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a",
+      "before": "9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a",
+      "unchanged": true
+    }
+  },
+  "servers": "Original user-owned backend :8000 and Vite :5173 retained; temporary candidate validation server uses a separate process and port."
+}

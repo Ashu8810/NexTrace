@@ -1,0 +1,369 @@
+{
+  "captured_at": "2026-11-29T04:30:13.083687+00:00",
+  "baseline_captured_at": "2026-11-28T19:26:46.561562+00:00",
+  "databases": {
+    "data/nextrace.sqlite": {
+      "before_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+      "after_sha256": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+      "byte_identical": true,
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_violations": [],
+      "user_version": 3,
+      "schema_sha256": "61e8058fb6ef6e2e0156b55c8f065ea13f399a088afe5e16d28e720cdd80b2cf",
+      "table_counts": {
+        "activity_events": 296,
+        "business_signals": 29,
+        "change_log": 0,
+        "companies": 28,
+        "company_capabilities": 6,
+        "company_identifiers": 72,
+        "company_offerings": 9,
+        "company_records": 56,
+        "company_roles": 9,
+        "contacts": 24,
+        "entities": 750,
+        "evidence": 3408,
+        "graph_edges": 3335,
+        "identity_match_evidence": 2088,
+        "identity_matches": 1044,
+        "ingestion_runs": 1,
+        "locations": 52,
+        "opportunities": 101,
+        "opportunity_evidence": 736,
+        "opportunity_revisions": 361,
+        "order_items": 144,
+        "orders": 72,
+        "privacy_requests": 0,
+        "product_categories": 9,
+        "products": 9,
+        "project_requirements": 34,
+        "prospect_evaluations": 3,
+        "prospect_recommendation_evidence": 1322,
+        "prospect_recommendations": 30,
+        "prospect_request_companies": 0,
+        "prospect_request_products": 0,
+        "prospect_requests": 1,
+        "record_links": 52,
+        "requirement_product_matches": 34,
+        "sales_actions": 101,
+        "sessions": 104,
+        "sources": 6
+      }
+    },
+    "data/nextrace_demo.sqlite": {
+      "before_sha256": "a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a",
+      "after_sha256": "a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a",
+      "byte_identical": true,
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_violations": [],
+      "user_version": 3,
+      "schema_sha256": "61e8058fb6ef6e2e0156b55c8f065ea13f399a088afe5e16d28e720cdd80b2cf",
+      "table_counts": {
+        "activity_events": 2938,
+        "business_signals": 140,
+        "change_log": 54,
+        "companies": 110,
+        "company_capabilities": 309,
+        "company_identifiers": 220,
+        "company_offerings": 121,
+        "company_records": 235,
+        "company_roles": 153,
+        "contacts": 73,
+        "entities": 5755,
+        "evidence": 22329,
+        "graph_edges": 25852,
+        "identity_match_evidence": 15126,
+        "identity_matches": 7563,
+        "ingestion_runs": 1,
+        "locations": 139,
+        "opportunities": 1888,
+        "opportunity_evidence": 14893,
+        "opportunity_revisions": 4602,
+        "order_items": 1051,
+        "orders": 688,
+        "privacy_requests": 0,
+        "product_categories": 9,
+        "products": 52,
+        "project_requirements": 94,
+        "prospect_evaluations": 6,
+        "prospect_recommendation_evidence": 3868,
+        "prospect_recommendations": 72,
+        "prospect_request_companies": 0,
+        "prospect_request_products": 0,
+        "prospect_requests": 3,
+        "record_links": 213,
+        "requirement_product_matches": 690,
+        "sales_actions": 1888,
+        "sessions": 893,
+        "sources": 11
+      }
+    }
+  },
+  "protected_file_count": 31,
+  "protected_files": {
+    "data/nextrace.sqlite": {
+      "before": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172",
+      "after": "2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172"
+    },
+    "data/nextrace.sqlite.pre-v2.bak": {
+      "before": "2d67f06849301ab96899ba2a25b6d465628f6f981eaf04912dacea6a9f8cb617",
+      "after": "2d67f06849301ab96899ba2a25b6d465628f6f981eaf04912dacea6a9f8cb617"
+    },
+    "data/nextrace.sqlite.pre-v3.bak": {
+      "before": "83c0f2db5107727e48054a91d668fba1d043b13bfe1d7606c77c0507d3a3f815",
+      "after": "83c0f2db5107727e48054a91d668fba1d043b13bfe1d7606c77c0507d3a3f815"
+    },
+    "data/pathfinder_request_example.json": {
+      "before": "198d93d8d094b3e0c51de2df3b91a53f4e3c9ec5903da4b59816f82e95086c86",
+      "after": "198d93d8d094b3e0c51de2df3b91a53f4e3c9ec5903da4b59816f82e95086c86"
+    },
+    "data/synthetic.json": {
+      "before": "f06d43df64aa8e940d04ec7694ad39ac1c65850ddf214d5e475451314c05d8e8",
+      "after": "f06d43df64aa8e940d04ec7694ad39ac1c65850ddf214d5e475451314c05d8e8"
+    },
+    "data_dictionary.txt": {
+      "before": "64c8470859c33303bc7ef131f39b2958565a344af4a9bafc83c0acab9e2e184f",
+      "after": "64c8470859c33303bc7ef131f39b2958565a344af4a9bafc83c0acab9e2e184f"
+    },
+    "erd.mmd": {
+      "before": "b58ebc27d97343009bcc1c480cd1dcff6ce86d43189a7cf7d7fb5cd7afe370ac",
+      "after": "b58ebc27d97343009bcc1c480cd1dcff6ce86d43189a7cf7d7fb5cd7afe370ac"
+    },
+    "nextrace/__init__.py": {
+      "before": "c7c54e228ecc42dd8cb53f284dcb89af414f834ee4b11cef5bb030c5fa6b64cc",
+      "after": "c7c54e228ecc42dd8cb53f284dcb89af414f834ee4b11cef5bb030c5fa6b64cc"
+    },
+    "nextrace/__main__.py": {
+      "before": "732ac198faaedf9e3905546563e91d87fdfea9428e2ea3b846c35f764093a317",
+      "after": "732ac198faaedf9e3905546563e91d87fdfea9428e2ea3b846c35f764093a317"
+    },
+    "nextrace/analytics.py": {
+      "before": "2230373633aa153ca38beee7bd70db60ce7ce7fe8c2cdf6fb5111ef4387c0b04",
+      "after": "2230373633aa153ca38beee7bd70db60ce7ce7fe8c2cdf6fb5111ef4387c0b04"
+    },
+    "nextrace/company_data.py": {
+      "before": "b567af4c4e37e59fbd49eac4c94734deb1c0723ba4e49629eada5aa0d174eb74",
+      "after": "b567af4c4e37e59fbd49eac4c94734deb1c0723ba4e49629eada5aa0d174eb74"
+    },
+    "nextrace/db.py": {
+      "before": "726b55ee0dfee473a21f044f6ef0390a5c434546e1fdd26aa015132d5ddfc54b",
+      "after": "726b55ee0dfee473a21f044f6ef0390a5c434546e1fdd26aa015132d5ddfc54b"
+    },
+    "nextrace/freshness.py": {
+      "before": "4f215da772292522b46a00e493c8bc78f97d3001349e09656f089dcb6a27ca37",
+      "after": "4f215da772292522b46a00e493c8bc78f97d3001349e09656f089dcb6a27ca37"
+    },
+    "nextrace/generate.py": {
+      "before": "bc155ae055c4ad4e1d1ee862bc5d8b6aaed777f015ed3e9bb363409c5ed8e214",
+      "after": "bc155ae055c4ad4e1d1ee862bc5d8b6aaed777f015ed3e9bb363409c5ed8e214"
+    },
+    "nextrace/graph.py": {
+      "before": "927da98141c41a39dfabbcdec758400a01f3c171f760ffe2a9c0013a002f1989",
+      "after": "927da98141c41a39dfabbcdec758400a01f3c171f760ffe2a9c0013a002f1989"
+    },
+    "nextrace/identity.py": {
+      "before": "832684831c709b58213796ffaf4ace69966457ab12ae753afaa0409333352d8e",
+      "after": "832684831c709b58213796ffaf4ace69966457ab12ae753afaa0409333352d8e"
+    },
+    "nextrace/ingest.py": {
+      "before": "7612d276afc09c7f5738e1bd4c65dc2edbf826b0e647eb86474801281177985b",
+      "after": "7612d276afc09c7f5738e1bd4c65dc2edbf826b0e647eb86474801281177985b"
+    },
+    "nextrace/migrations/002_project_intelligence.sql": {
+      "before": "e7c8c9398625a5a71a68144465b29866e90e282f22edc2d3d3bed7ccce7b9c69",
+      "after": "e7c8c9398625a5a71a68144465b29866e90e282f22edc2d3d3bed7ccce7b9c69"
+    },
+    "nextrace/migrations/003_opportunity_pathfinder.sql": {
+      "before": "48d15a8d3ea443a779500bccd801fa80cbaca9fcbf13dab530c38eb976047cb3",
+      "after": "48d15a8d3ea443a779500bccd801fa80cbaca9fcbf13dab530c38eb976047cb3"
+    },
+    "nextrace/migrations/__init__.py": {
+      "before": "1b8917949d19372829ea3893a67251ad7ec4e9261eb9a513e5b568f569e2bed4",
+      "after": "1b8917949d19372829ea3893a67251ad7ec4e9261eb9a513e5b568f569e2bed4"
+    },
+    "nextrace/models.py": {
+      "before": "2535d2f2cf7b15464998665aaa8e956ed892f8dd0d5e1d0b2d6293059344625c",
+      "after": "2535d2f2cf7b15464998665aaa8e956ed892f8dd0d5e1d0b2d6293059344625c"
+    },
+    "nextrace/pathfinder.py": {
+      "before": "8d83cd1bbdf6fb76198e30012ef2eae57dd0000e96a5dedba127dc417c0d3716",
+      "after": "8d83cd1bbdf6fb76198e30012ef2eae57dd0000e96a5dedba127dc417c0d3716"
+    },
+    "nextrace/pathfinder_demo.py": {
+      "before": "9db95830221697ba252401db1a5ec05c117e2e38a0717917086869775dd5a2d8",
+      "after": "9db95830221697ba252401db1a5ec05c117e2e38a0717917086869775dd5a2d8"
+    },
+    "nextrace/privacy.py": {
+      "before": "1f4ab30a108a88b1a0141e647370fc9fc45d9ae72f0c3281494555513317addf",
+      "after": "1f4ab30a108a88b1a0141e647370fc9fc45d9ae72f0c3281494555513317addf"
+    },
+    "nextrace/projects.py": {
+      "before": "f7fec5d9be3f03c4b05ac688ff0e26affc5c057cec853549c5de4cd3a5f48d16",
+      "after": "f7fec5d9be3f03c4b05ac688ff0e26affc5c057cec853549c5de4cd3a5f48d16"
+    },
+    "nextrace/provenance.py": {
+      "before": "fa4cda6075d475de46af336e8cd1986cfea524066eac61a6a236d2ad2eb2eed0",
+      "after": "fa4cda6075d475de46af336e8cd1986cfea524066eac61a6a236d2ad2eb2eed0"
+    },
+    "nextrace/seed.py": {
+      "before": "f1238978c5f5e634d1ad4857bb904a7cc7365ec7d273feec9cf7c774749c18a5",
+      "after": "f1238978c5f5e634d1ad4857bb904a7cc7365ec7d273feec9cf7c774749c18a5"
+    },
+    "nextrace/temporal.py": {
+      "before": "51999e9d287f441d60a56abf358c9ab5cc36d169d210f1aa366cbe54ae748c6c",
+      "after": "51999e9d287f441d60a56abf358c9ab5cc36d169d210f1aa366cbe54ae748c6c"
+    },
+    "nextrace/validate.py": {
+      "before": "bdc8a42b6672e0666f447da45981e56ab6581a68aca36a0a99462b93a291b0d2",
+      "after": "bdc8a42b6672e0666f447da45981e56ab6581a68aca36a0a99462b93a291b0d2"
+    },
+    "queries.sql": {
+      "before": "9c581ce9cac85bdb496b7d62451d2e5c6c90f51f5ab1978ba1e9ba2ae847256e",
+      "after": "9c581ce9cac85bdb496b7d62451d2e5c6c90f51f5ab1978ba1e9ba2ae847256e"
+    },
+    "schema.sql": {
+      "before": "9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a",
+      "after": "9fe5f58006e6462f47d1bb83fbd01e5340cc673786f6ed1bb50fea1a25ae862a"
+    }
+  },
+  "all_protected_byte_identical": true,
+  "original_enhanced_schema_equal": true,
+  "preexisting_files_checked": 269,
+  "intentional_existing_file_changes": {
+    ".gitignore": {
+      "before": "b83537c64da399ea3ef91b176f2c583e7c1dc8746263a7026014ee108a419c78",
+      "after": "a4d5a75d7c234327695c364e4b094956e2bac3804903b611ad330197021dff9c"
+    },
+    "backend/app/main.py": {
+      "before": "555846dce85974733ce5312935d852ec96da697d5e18255484037a2685995aa3",
+      "after": "eaf62fa28ffa3d1beb9ca140991bba88100fe9e5e98fcf38282cb313c6074529"
+    },
+    "backend/tests/test_api.py": {
+      "before": "c6d8a816671400c9ee4c084a0bdeefb840d16f3c8a0657d310fece9053613e51",
+      "after": "f16b900f9a8730fa4ab518f790e1f7a559e2e2916f73706c59b47777a6e19879"
+    },
+    "frontend/src/App.tsx": {
+      "before": "7a474c9014a11cf72b9bfa85201b51fcb26d0e369895021158e428c9776dceee",
+      "after": "eabed239293a2c4fb2483628c439fc0687f3cf8f788355366666c8054fc67209"
+    },
+    "frontend/src/components/AppShell.tsx": {
+      "before": "bc3068c6681475f2f4a75ab78a4d495991fbf8474a699a7b0b00bd0803272a06",
+      "after": "c230059ec680edf3a6a1c9741fe977b643ea61e0c290d92df8855a746bc8fc64"
+    },
+    "frontend/src/components/account/BriefSection.tsx": {
+      "before": "0d9c8fa2d9c95bf63d483ef8fab40f47ac669cbbc15ae6f28552b061569e3d28",
+      "after": "8f078e4a16ff6246764d988947d107249396cc98d8759a43ca837f51420da1a2"
+    },
+    "frontend/src/components/graph/ConstellationCanvas.tsx": {
+      "before": "61cd10af74f2d4e7646a2f22b37f58afe8459d779b492532f2c6656a31a5724b",
+      "after": "7c0503bc24ecfdd5faaf7beb11a4d6e516181a54d0c8e9a80f8957c2026cce28"
+    },
+    "frontend/src/components/graph/GraphWorkspace.tsx": {
+      "before": "a96455df073d6a853490ea443bff08dc61c7a2047288729aecbedb552c77294e",
+      "after": "9a10561ca3027c7e4a3d5d5dfe159bd89b13e0691012ac65481cd96aefc8ea83"
+    },
+    "frontend/src/components/trajectory/TrajectoryWorkspace.tsx": {
+      "before": "cfe7bf411a7958befb6d6549b54f145eea813089014c427e1fb357c71cccb50a",
+      "after": "f842646d687b04cc8aa38acd87ab47371f0e4a86a8c46b743a5615518deb03fa"
+    },
+    "frontend/tests/browser/workspace.spec.ts": {
+      "before": "f89c8b773cd12a03baa061d588a472e42caf3303c1c44d8e4c60a90032522c09",
+      "after": "5b37dd3f4bfd6042c8e25e92e8f63ec8be220b39d9b4359e870e9a7c5ce72c2a"
+    }
+  },
+  "legacy_test_files_checked": 11,
+  "legacy_test_hashes": {
+    "backend/tests/conftest.py": "8828040f3ce95c521d40a367cc298775167652e0613bcaa10da718452038ab07",
+    "backend/tests/test_account_intelligence.py": "11893435546f18b9d08f8bf61f753cbe6a8d098bc934e2ae527ee3422f75c157",
+    "backend/tests/test_api.py": "f16b900f9a8730fa4ab518f790e1f7a559e2e2916f73706c59b47777a6e19879",
+    "backend/tests/test_database.py": "b352c937cc9bee1c49f6f01cbdb1d29741e141732d904846f39e7cc230ed4dbd",
+    "backend/tests/test_knowledge_graph.py": "57bb2f7c081bee28f399fb663ccf1e2dfcaa980c8d04aeb43fb96854cd50c6bd",
+    "backend/tests/test_refinements.py": "8dd4d9c4a8f171b1bd5ea6c7cdb533d7e295ee5b853960396914e16832d8a1ad",
+    "backend/tests/test_trajectory.py": "bcbe436f3cf8616132896f2d15bdfe17be810bf9172d8ad8cf83ec007c7d4a90",
+    "frontend/tests/browser/account-intelligence.spec.ts": "ad1071da2a2931cf1d959098fade1f826fa5c43b016ce91e4220a7203d0c578c",
+    "frontend/tests/browser/knowledge-graph.spec.ts": "7d6f42e7e0d25a5da9a81afdcf51bbe1a22b2b9a551adba4d61e325f7f477e41",
+    "frontend/tests/browser/trajectory.spec.ts": "40ad5a179c7dfd7e22e15f22874bd94cc9747a170dd197db5f9ae36023b747b6",
+    "frontend/tests/browser/workspace.spec.ts": "5b37dd3f4bfd6042c8e25e92e8f63ec8be220b39d9b4359e870e9a7c5ce72c2a"
+  },
+  "existing_test_sources_unchanged": false,
+  "authorized_test_maintenance": [
+    "backend/tests/test_api.py",
+    "frontend/tests/browser/workspace.spec.ts"
+  ],
+  "all_unrelated_existing_test_sources_unchanged": true,
+  "pre_phase4_contract_baseline_unchanged": "docs/PHASE_3B_BASELINE_OPENAPI.json",
+  "cleanup_baseline_captured_at": "2026-11-28T20:36:07.237483+00:00",
+  "cleanup_preexisting_files_checked": 300,
+  "cleanup_allowed_modified_files": [
+    "PHASE_4_REPORT.txt",
+    "backend/scripts/finalize_phase4.py",
+    "backend/tests/test_api.py",
+    "docs/GEOGRAPHIC_INTEGRATION.md",
+    "docs/PHASE_4_PRESERVATION.json",
+    "docs/PHASE_4_VERIFICATION.json",
+    "frontend/tests/browser/workspace.spec.ts"
+  ],
+  "all_other_incoming_staged_and_unstaged_work_preserved": true,
+  "generated_phase3b_http_artifact_restored": "docs/PHASE_3B_LIVE_TRAJECTORY.json",
+  "git_index": {
+    "before_sha256": "d7aa9c0033a59e0ca31a8b52e003e4a692be60e723a7b44c65d74cf693271365",
+    "after_sha256": "d7aa9c0033a59e0ca31a8b52e003e4a692be60e723a7b44c65d74cf693271365",
+    "unchanged": true
+  },
+  "restricted_assets_tracked": [],
+  "restricted_assets_and_screenshots_git_ignored": true,
+  "restricted_assets_staged": [],
+  "restricted_files_checked": [
+    "data/geography/restricted-soi/india-outline.geojson",
+    "data/geography/restricted-soi/local-display/browser-render-benchmark.json",
+    "data/geography/restricted-soi/local-display/display-validation.json",
+    "data/geography/restricted-soi/local-display/india-outline-display.geojson",
+    "data/geography/restricted-soi/soi-notice.pdf",
+    "data/geography/restricted-soi/soi-outline.zip",
+    "data/geography/restricted-soi/source-crs.wkt",
+    "docs/phase4-screenshots/01-india-territory-atlas.png",
+    "docs/phase4-screenshots/02-selected-city-accounts.png",
+    "docs/phase4-screenshots/03-supplier-customer-coverage.png",
+    "docs/phase4-screenshots/04-account-mini-map.png",
+    "docs/phase4-screenshots/05-knowledge-graph-geographic.png",
+    "docs/phase4-screenshots/06-trajectory-geographic.png",
+    "docs/phase4-screenshots/capture-results.json"
+  ],
+  "restricted_geometry_in_frontend_public_or_dist": [],
+  "old_openapi_paths_checked": 20,
+  "old_openapi_schemas_checked": 138,
+  "changed_old_openapi_paths": [],
+  "changed_old_openapi_schemas": [],
+  "new_openapi_paths": [
+    "/api/companies/{company_id}/geography",
+    "/api/territories/companies",
+    "/api/territories/map",
+    "/api/territories/metadata",
+    "/api/territories/overview",
+    "/api/territories/products",
+    "/api/territories/regions"
+  ],
+  "initial_server_environment": {
+    "NEXTRACE_DATABASE_PATH": "D:\\Users\\Jasvitha\\BMSIT\\3rd_Sem\\codered\\nextrace\\data\\nextrace_demo.sqlite",
+    "NEXTRACE_REFERENCE_TIME": "2026-11-28T00:00:00+00:00",
+    "CORS_ORIGINS": null,
+    "NEXTRACE_LOCAL_MAP": null
+  },
+  "restored_port8000_company_count": 110,
+  "restored_port8000_reference": "2026-11-28T00:00:00Z",
+  "restored_port8000_reference_mode": "configured",
+  "restored_port8000_local_map_opt_in": false,
+  "listening_ports_after_owned_server_cleanup": {
+    "8000": true,
+    "5173": true,
+    "8002": false,
+    "8003": false,
+    "5174": false
+  },
+  "permanent_configuration_files_changed": false,
+  "git_staged_or_committed_or_pushed_by_phase4": false
+}

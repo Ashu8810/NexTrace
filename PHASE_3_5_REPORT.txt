@@ -1,0 +1,134 @@
+NEXTRACE PHASE 3.5 - DATASET DIVERSIFICATION AND GEOGRAPHIC FOUNDATION
+
+Candidate delivered: data/nextrace_demo.sqlite. Application default remains data/nextrace.sqlite.
+All 31 protected files and every pre-existing workspace file checked against the captured baseline are unchanged.
+No backend/frontend source, old tests, scoring rules, schema migration, or OpenAPI contract was changed.
+
+MEASURED BEFORE / AFTER COUNTS
+  activity_events: 296 -> 2938
+  business_signals: 29 -> 140
+  change_log: 0 -> 54
+  companies: 28 -> 110
+  company_capabilities: 6 -> 309
+  company_identifiers: 72 -> 220
+  company_offerings: 9 -> 121
+  company_records: 56 -> 235
+  company_roles: 9 -> 153
+  contacts: 24 -> 73
+  entities: 750 -> 5755
+  evidence: 3408 -> 22329
+  graph_edges: 3335 -> 25852
+  identity_match_evidence: 2088 -> 15126
+  identity_matches: 1044 -> 7563
+  ingestion_runs: 1 -> 1
+  locations: 52 -> 139
+  opportunities: 101 -> 1888
+  opportunity_evidence: 736 -> 14893
+  opportunity_revisions: 361 -> 4602
+  order_items: 144 -> 1051
+  orders: 72 -> 688
+  privacy_requests: 0 -> 0
+  product_categories: 9 -> 9
+  products: 9 -> 52
+  project_requirements: 34 -> 94
+  prospect_evaluations: 3 -> 6
+  prospect_recommendation_evidence: 1322 -> 3868
+  prospect_recommendations: 30 -> 72
+  prospect_request_companies: 0 -> 0
+  prospect_request_products: 0 -> 0
+  prospect_requests: 1 -> 3
+  record_links: 52 -> 213
+  requirement_product_matches: 34 -> 690
+  sales_actions: 101 -> 1888
+  sessions: 104 -> 893
+  sources: 6 -> 11
+
+OBSERVATIONS
+  Industries: 7 -> 13; size bands including unknown: 1 -> 7.
+  Actual named cities in locations: 8 -> 19.
+  Ordered browsing patterns: 3 -> 450.
+  Distinct opportunity scores: 56 -> 1124.
+  All stored header categories (including inactive): {'high': 4, 'low': 1781, 'medium': 103}.
+  Active opportunity categories: {'high': 4, 'low': 1619, 'medium': 102}.
+  Distinct role/capability combinations: 6/4 -> 7/71.
+  Technical specification sets ignoring demo metadata: 9 -> 25; SKU variants are not all distinct hardware designs.
+  Signals by effective status at the reference: {'active': 52, 'completed': 12, 'conflicting': 16, 'expired': 56, 'stale': 4}.
+  Candidate all-status order-value summary: {'count': 688, 'distinct': 560, 'max': 540000000, 'mean': 18448745.9302, 'min': 46000, 'p50': 4690000.0, 'p90': 42336000} integer paise (status counts separate in JSON).
+  Per-company order-count summary: {'count': 110, 'distinct': 25, 'max': 27, 'mean': 6.2545, 'min': 0, 'p50': 5.0, 'p90': 18}.
+  First/last order: 2025-06-25T02:35:00+00:00 / 2026-11-25T23:03:00+00:00.
+  Retained opportunity cutoffs: {'2026-06-01T00:00:00+00:00': 1120, '2026-09-29T00:00:00+00:00': 1576, '2026-11-28T00:00:00+00:00': 1906}.
+  Opportunity/cutoff groups with multiple recording times: 94.
+  The original companies/names and full profiles were already distinct; confidence/size/session templates were repetitive.
+  Protected engine constants (0.95 structural links, 0.9 record-field evidence, capped identity weights) remain.
+  Quantity/value variation is conditioned on scenario/sector and reconciled; it is not claimed to reproduce real-world statistical distributions.
+
+SCENARIOS AND REVIEW IDS
+  recurring: company 1; 9 accounts in this scenario
+  new_customer: company 5; 7 accounts in this scenario
+  dormant: company 9; 9 accounts in this scenario
+  expanding: company 13; 8 accounts in this scenario
+  relevant_prospect: company 17; 9 accounts in this scenario
+  engagement_only: company 21; 8 accounts in this scenario
+  orders_only: company 25; 8 accounts in this scenario
+  sparse: company 29; 7 accounts in this scenario
+  completed_project: company 37; 8 accounts in this scenario
+  conflicting_project: company 41; 7 accounts in this scenario
+  uncertain_identity: company 45; 7 accounts in this scenario
+  no_actionable_evidence: company 49; 6 accounts in this scenario
+  competitor_customer: company 65; 7 accounts in this scenario
+  supplier: company 677; 10 accounts in this scenario
+  Explicit aerospace supplier / orders-only case: company 1018, Hyderabad.
+
+GEOGRAPHIC FOUNDATION
+  19 curated Indian cities across 11 states; all 36 official LGD state/UT code rows retained separately.
+  Wikidata city-point coordinates are CC0 with revision/statement provenance. They are not verified factory or surveyed city-centre positions.
+  SOI national outline ZIP + exact vertex-preserving LCC-WGS84 -> EPSG:4326 GeoJSON delivered.
+  Valid MultiPolygon; 562,339 vertices and 1,044 polygon parts retained; all 19 city points covered.
+  National outline is restricted to SOI specified noncommercial uses. No unrestricted commercial redistribution grant asserted.
+  State/UT polygons remain a sourcing/permission gap. District/local-government identifiers remain null where unverified.
+  Requested OGD/Udyam/MSME portals were investigated; empty/testing/maintenance/timeout results documented, no statistical counts imported.
+  Public context is separate from wholly fictional commercial evidence. No real firm/private browsing/purchases are represented.
+
+VERIFICATION
+  Original fixture: 357 backend tests, 42 API integration tests, 68 Chromium tests passed; frontend lint and production build passed.
+  Existing build warning about module-level "use no memo" directives is retained; build succeeds.
+  Enhanced validation: 65 checks passed; all 110 accounts passed original work guards.
+  Enhanced tooling tests: ............                                                             [100%]
+12 passed in 3.83s
+  Integrity/FKs/V3 exact schema, registry/endpoints/evidence, identity labels, seller catalogue, arithmetic, event windows, UTC dates, ranges and geography passed.
+  Original search, brief, territory/leads read functions, graph, timeline, product gaps, Pathfinder results and supplier next-need functions exercised read-only.
+  API families exercised on the candidate: health/list/search/detail, Account Intelligence, graph/metadata/details/expansion, trajectory, evidence inspection.
+  Actual local HTTP: 270 requests; latency ms {'max': 759.96, 'median': 115.385, 'p95': 328.5}; largest response 402375 bytes.
+  Requests over 1 second: 0. Sequential localhost measurements include download/JSON overhead, not frontend rendering.
+  No production safety budget was raised. Recorded per-account work and individual HTTP results are in docs/PHASE_3_5_ENHANCED_VALIDATION.json.
+  Offline geography reconstruction reproduced city/state/coordinate extracts, boundary geometry and validation metadata byte-for-byte.
+
+REPRODUCTION AND PRESERVATION
+  Seed 3501; companies 110; reference 2026-11-28T00:00:00+00:00.
+  Original SHA-256: 2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+  Candidate SHA-256: a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a
+  Candidate logical SHA-256: 95b426598ccb91c5e239d60f22a12455df88708c1519225d67f37175947a07db
+  Independent generation logical equality: True; physical byte equality: True.
+  Physical file layout is not the reproducibility contract. Canonical full-table logical hashes include all retained records and IDs.
+  SQLite handles are explicitly closed before exclusive publication, including the Windows publication regression.
+  Original fixture remains the regression fixture; user-staged previous milestone work was preserved.
+
+COMMANDS AND LIMITATIONS
+  Rebuild: .\.venv\Scripts\python.exe -m enhancement.generate --seed 3501 --companies 110 --reference 2026-11-28T00:00:00+00:00 --output data\nextrace_demo_review.sqlite
+  Validate: .\.venv\Scripts\python.exe -m enhancement.validate data\nextrace_demo_review.sqlite --output docs\DATASET_VALIDATION_REVIEW.json
+  Explicit PowerShell selection/restoration instructions: docs/DATASET_ENHANCEMENT.md.
+  Existing output files/sidecars/manifests and protected/symlink paths are refused; choose a new candidate filename.
+  Ordinary demo/generation uses pinned local geography; no network required.
+  Current source/profile/lifecycle state is not fully bitemporal; prior snapshots and requirement versions are only the history actually retained.
+  Category matches and scores are inferred, not verified compatibility, procurement guarantees or calibrated probabilities.
+  Legacy product recommendations remain supplier-unattributed. Source/provider reliability tiers are simulation assumptions.
+  The city/national-outline foundation is ready for further Territory design within documented terms; production state polygons, district-code joins and commercial licensing remain unresolved.
+  No Territory APIs/UI, scoring changes, AI models, new workflows, authentication or deployment were implemented.
+
+DELIVERABLES
+  data/nextrace_demo.sqlite + data/nextrace_demo.manifest.json
+  enhancement/ (offline generator, audit, independent validator, report assembler, safety checks)
+  data/geography/ (source manifest, restricted official outline, city/state references, validation and notices)
+  docs/DATASET_QUALITY_BEFORE.json, docs/DATASET_QUALITY_AFTER.json, docs/DATASET_QUALITY_COMPARISON.json
+  docs/DATASET_ENHANCEMENT.md, docs/GEOGRAPHIC_DATA_SOURCES.md
+  docs/PHASE_3_5_ENHANCED_VALIDATION.json, docs/PHASE_3_5_VERIFICATION.json, docs/PHASE_3_5_PRESERVATION.json

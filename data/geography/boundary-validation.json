@@ -1,0 +1,26 @@
+{
+  "source_url": "https://surveyofindia.gov.in/documents/OUTLINE_OF_INDIA_SHP.zip",
+  "source_zip_sha256": "1995c76817bd3644fe556d5f9ea067d82a21c0573cddc8bdf37d74377cd391cb",
+  "geojson_sha256": "d8633dac758cce40fb32cb5228d8c107f757030a578be0b63424b3aadf737fa7",
+  "features": 1,
+  "vertices": 562339,
+  "polygon_parts": 1044,
+  "source_crs_wkt": "PROJCS[\"LCC_WGS84\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",4000000.0],PARAMETER[\"False_Northing\",4000000.0],PARAMETER[\"Central_Meridian\",80.0],PARAMETER[\"Standard_Parallel_1\",12.472944],PARAMETER[\"Standard_Parallel_2\",35.172806],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Latitude_Of_Origin\",24.0],UNIT[\"Meter\",1.0]]",
+  "target_crs": "EPSG:4326 (RFC 7946 longitude,latitude)",
+  "valid_before": true,
+  "valid_after": true,
+  "simplification": "none",
+  "geometry_repair": "none",
+  "bounds": [
+    68.17751186879357,
+    6.752782631993005,
+    97.41289651394189,
+    37.08834177335092
+  ],
+  "state_ut_polygons_available": false,
+  "metadata_creation_date": "2024-12-10 (embedded XML); zip members 2024-12-16; publication date unspecified",
+  "notice_scale": "1:15 million; public-awareness page separately says 1:16 million",
+  "redistribution": "Restricted local educational/internal demo asset. Not an open commercial map license.",
+  "curated_city_points_covered": 19,
+  "curated_city_points_tested": 19
+}

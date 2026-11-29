@@ -1,0 +1,3138 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexTrace \u2014 Industrial Opportunity Intelligence",
+    "description": "Read-only company intelligence over the existing NexTrace SQLite workspace.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/territories/overview": {
+      "get": {
+        "tags": [
+          "Territory Intelligence"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_api_territories_overview_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "country_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country Id"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "stored_suggestion",
+                "other_supplier_customer",
+                "unattributed_orders",
+                "no_observed_relationship"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "country",
+                "state",
+                "city"
+              ],
+              "type": "string",
+              "default": "city",
+              "title": "Group By"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryOverview"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scoped account or local map unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or supported work budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/territories/regions": {
+      "get": {
+        "tags": [
+          "Territory Intelligence"
+        ],
+        "summary": "Regions",
+        "operationId": "regions_api_territories_regions_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "country_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country Id"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "stored_suggestion",
+                "other_supplier_customer",
+                "unattributed_orders",
+                "no_observed_relationship"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "country",
+                "state",
+                "city"
+              ],
+              "type": "string",
+              "default": "city",
+              "title": "Group By"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryRegions"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scoped account or local map unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or supported work budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/territories/companies": {
+      "get": {
+        "tags": [
+          "Territory Intelligence"
+        ],
+        "summary": "Companies",
+        "operationId": "companies_api_territories_companies_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "country_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country Id"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "stored_suggestion",
+                "other_supplier_customer",
+                "unattributed_orders",
+                "no_observed_relationship"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "country",
+                "state",
+                "city"
+              ],
+              "type": "string",
+              "default": "city",
+              "title": "Group By"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryCompanies"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scoped account or local map unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or supported work budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/territories/products": {
+      "get": {
+        "tags": [
+          "Territory Intelligence"
+        ],
+        "summary": "Products",
+        "operationId": "products_api_territories_products_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "country_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country Id"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "stored_suggestion",
+                "other_supplier_customer",
+                "unattributed_orders",
+                "no_observed_relationship"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "country",
+                "state",
+                "city"
+              ],
+              "type": "string",
+              "default": "city",
+              "title": "Group By"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryProducts"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scoped account or local map unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or supported work budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/territories/metadata": {
+      "get": {
+        "tags": [
+          "Territory Intelligence"
+        ],
+        "summary": "Metadata",
+        "operationId": "metadata_api_territories_metadata_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "country_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country Id"
+            }
+          },
+          {
+            "name": "state_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State Id"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City Id"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "completed_customer",
+                "recorded_order_only",
+                "stored_suggestion",
+                "other_supplier_customer",
+                "unattributed_orders",
+                "no_observed_relationship"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "country",
+                "state",
+                "city"
+              ],
+              "type": "string",
+              "default": "city",
+              "title": "Group By"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryMetadata"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scoped account or local map unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or supported work budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/territories/map": {
+      "get": {
+        "tags": [
+          "Territory Intelligence"
+        ],
+        "summary": "Local Map",
+        "operationId": "local_map_api_territories_map_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Local restricted map is disabled or unavailable"
+          },
+          "503": {
+            "description": "Database unavailable or supported work budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/geography": {
+      "get": {
+        "tags": [
+          "Territory Intelligence"
+        ],
+        "summary": "Account Geography",
+        "operationId": "account_geography_api_companies__company_id__geography_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "locations",
+                "graph",
+                "trajectory"
+              ],
+              "type": "string",
+              "default": "locations",
+              "title": "Scope"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC.",
+              "title": "As Of"
+            },
+            "description": "Aware ISO 8601 reference time; normalized to UTC seconds. Defaults to configured reference time or real current UTC."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGeography"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scoped account or local map unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or supported work budget exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountGeography": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "locations",
+              "graph",
+              "trajectory"
+            ],
+            "title": "Scope"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicLocation"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "entities": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicEntity"
+            },
+            "type": "array",
+            "title": "Entities"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicObservation"
+            },
+            "type": "array",
+            "title": "Observations"
+          },
+          "unavailable_entity_count": {
+            "type": "integer",
+            "title": "Unavailable Entity Count"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          },
+          "map_asset": {
+            "$ref": "#/components/schemas/MapAsset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "company_id",
+          "scope",
+          "locations",
+          "entities",
+          "observations",
+          "unavailable_entity_count",
+          "interpretation",
+          "map_asset"
+        ],
+        "title": "AccountGeography"
+      },
+      "Choice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "Choice"
+      },
+      "Distribution": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "count"
+        ],
+        "title": "Distribution"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GeographicEntity": {
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "entity_kind": {
+            "type": "string",
+            "title": "Entity Kind"
+          },
+          "graph_node_id": {
+            "type": "string",
+            "title": "Graph Node Id"
+          },
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Places"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_id",
+          "entity_kind",
+          "graph_node_id",
+          "company_id",
+          "label",
+          "places",
+          "attribution"
+        ],
+        "title": "GeographicEntity"
+      },
+      "GeographicLocation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "country",
+              "state",
+              "city"
+            ],
+            "title": "Level"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country_id": {
+            "type": "string",
+            "title": "Country Id"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "state_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Id"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "city_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City Id"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "lgd_state_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lgd State Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "coordinate_basis": {
+            "type": "string",
+            "title": "Coordinate Basis",
+            "default": "unavailable"
+          },
+          "coordinate_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Source"
+          },
+          "coordinate_precision_degrees": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Precision Degrees"
+          },
+          "qualification": {
+            "type": "string",
+            "title": "Qualification",
+            "default": "Current stored presence; not verified event or premises geography."
+          },
+          "location_id": {
+            "type": "string",
+            "title": "Location Id"
+          },
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "address_type": {
+            "type": "string",
+            "title": "Address Type"
+          },
+          "is_primary": {
+            "type": "boolean",
+            "title": "Is Primary"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "level",
+          "name",
+          "country_id",
+          "country",
+          "location_id",
+          "company_id",
+          "address_type",
+          "is_primary",
+          "synthetic"
+        ],
+        "title": "GeographicLocation"
+      },
+      "GeographicObservation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "occurred_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occurred At"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "inferred",
+              "structural"
+            ],
+            "title": "Nature"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Places"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "account_section": {
+            "type": "string",
+            "title": "Account Section"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "entity_id",
+          "kind",
+          "title",
+          "occurred_at",
+          "nature",
+          "status",
+          "places",
+          "attribution",
+          "evidence_ids",
+          "account_section"
+        ],
+        "title": "GeographicObservation"
+      },
+      "GeographicPlace": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "country",
+              "state",
+              "city"
+            ],
+            "title": "Level"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country_id": {
+            "type": "string",
+            "title": "Country Id"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "state_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Id"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "city_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City Id"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "lgd_state_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lgd State Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "coordinate_basis": {
+            "type": "string",
+            "title": "Coordinate Basis",
+            "default": "unavailable"
+          },
+          "coordinate_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Source"
+          },
+          "coordinate_precision_degrees": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Precision Degrees"
+          },
+          "qualification": {
+            "type": "string",
+            "title": "Qualification",
+            "default": "Current stored presence; not verified event or premises geography."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "level",
+          "name",
+          "country_id",
+          "country"
+        ],
+        "title": "GeographicPlace"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MapAsset": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution",
+            "default": "Source: Survey of India, Government of India"
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms",
+            "default": "Local specified noncommercial use only. No public repository or commercial redistribution permission is asserted."
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "state_polygons": {
+            "type": "boolean",
+            "title": "State Polygons",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "url",
+          "reason"
+        ],
+        "title": "MapAsset"
+      },
+      "MoneyTotal": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "completed_value_paise": {
+            "type": "string",
+            "title": "Completed Value Paise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "completed_order_count",
+          "completed_value_paise"
+        ],
+        "title": "MoneyTotal"
+      },
+      "TerritoryCompanies": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TerritoryCompany"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "total_pages",
+          "interpretation"
+        ],
+        "title": "TerritoryCompanies"
+      },
+      "TerritoryCompany": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "legal_name": {
+            "type": "string",
+            "title": "Legal Name"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "verification_status": {
+            "type": "string",
+            "title": "Verification Status"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicLocation"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "relationship_states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relationship States"
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "purchase_totals": {
+            "items": {
+              "$ref": "#/components/schemas/MoneyTotal"
+            },
+            "type": "array",
+            "title": "Purchase Totals"
+          },
+          "event_count": {
+            "type": "integer",
+            "title": "Event Count"
+          },
+          "eligible_signal_count": {
+            "type": "integer",
+            "title": "Eligible Signal Count"
+          },
+          "stored_opportunity_count": {
+            "type": "integer",
+            "title": "Stored Opportunity Count"
+          },
+          "stored_suggestion_count": {
+            "type": "integer",
+            "title": "Stored Suggestion Count"
+          },
+          "account_href": {
+            "type": "string",
+            "title": "Account Href"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "legal_name",
+          "industry",
+          "verification_status",
+          "locations",
+          "relationship_states",
+          "completed_order_count",
+          "purchase_totals",
+          "event_count",
+          "eligible_signal_count",
+          "stored_opportunity_count",
+          "stored_suggestion_count",
+          "account_href"
+        ],
+        "title": "TerritoryCompany"
+      },
+      "TerritoryMetadata": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "suppliers": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "industries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Roles"
+          },
+          "countries": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Countries"
+          },
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "States"
+          },
+          "cities": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Cities"
+          },
+          "map_asset": {
+            "$ref": "#/components/schemas/MapAsset"
+          },
+          "limits": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Limits"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "suppliers",
+          "products",
+          "categories",
+          "industries",
+          "roles",
+          "countries",
+          "states",
+          "cities",
+          "map_asset",
+          "limits",
+          "interpretation"
+        ],
+        "title": "TerritoryMetadata"
+      },
+      "TerritoryMetrics": {
+        "properties": {
+          "company_count": {
+            "type": "integer",
+            "title": "Company Count",
+            "default": 0
+          },
+          "location_count": {
+            "type": "integer",
+            "title": "Location Count",
+            "default": 0
+          },
+          "mapped_company_count": {
+            "type": "integer",
+            "title": "Mapped Company Count",
+            "default": 0
+          },
+          "unmapped_company_count": {
+            "type": "integer",
+            "title": "Unmapped Company Count",
+            "default": 0
+          },
+          "order_count": {
+            "type": "integer",
+            "title": "Order Count",
+            "default": 0
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count",
+            "default": 0
+          },
+          "unlocated_order_count": {
+            "type": "integer",
+            "title": "Unlocated Order Count",
+            "default": 0
+          },
+          "completed_customers": {
+            "type": "integer",
+            "title": "Completed Customers",
+            "default": 0
+          },
+          "recorded_order_companies": {
+            "type": "integer",
+            "title": "Recorded Order Companies",
+            "default": 0
+          },
+          "recorded_only_customers": {
+            "type": "integer",
+            "title": "Recorded Only Customers",
+            "default": 0
+          },
+          "stored_suggestion_companies": {
+            "type": "integer",
+            "title": "Stored Suggestion Companies",
+            "default": 0
+          },
+          "other_supplier_customers": {
+            "type": "integer",
+            "title": "Other Supplier Customers",
+            "default": 0
+          },
+          "unattributed_order_companies": {
+            "type": "integer",
+            "title": "Unattributed Order Companies",
+            "default": 0
+          },
+          "no_observed_relationship_companies": {
+            "type": "integer",
+            "title": "No Observed Relationship Companies",
+            "default": 0
+          },
+          "session_count": {
+            "type": "integer",
+            "title": "Session Count",
+            "default": 0
+          },
+          "event_count": {
+            "type": "integer",
+            "title": "Event Count",
+            "default": 0
+          },
+          "unattributed_session_count": {
+            "type": "integer",
+            "title": "Unattributed Session Count",
+            "default": 0
+          },
+          "unattributed_event_count": {
+            "type": "integer",
+            "title": "Unattributed Event Count",
+            "default": 0
+          },
+          "engaged_company_count": {
+            "type": "integer",
+            "title": "Engaged Company Count",
+            "default": 0
+          },
+          "signal_count": {
+            "type": "integer",
+            "title": "Signal Count",
+            "default": 0
+          },
+          "eligible_signal_count": {
+            "type": "integer",
+            "title": "Eligible Signal Count",
+            "default": 0
+          },
+          "ineligible_signal_count": {
+            "type": "integer",
+            "title": "Ineligible Signal Count",
+            "default": 0
+          },
+          "explicit_location_signal_count": {
+            "type": "integer",
+            "title": "Explicit Location Signal Count",
+            "default": 0
+          },
+          "company_context_signal_count": {
+            "type": "integer",
+            "title": "Company Context Signal Count",
+            "default": 0
+          },
+          "active_requirement_count": {
+            "type": "integer",
+            "title": "Active Requirement Count",
+            "default": 0
+          },
+          "requirement_match_count": {
+            "type": "integer",
+            "title": "Requirement Match Count",
+            "default": 0
+          },
+          "stored_opportunity_count": {
+            "type": "integer",
+            "title": "Stored Opportunity Count",
+            "default": 0
+          },
+          "future_evaluation_count": {
+            "type": "integer",
+            "title": "Future Evaluation Count",
+            "default": 0
+          },
+          "purchase_totals": {
+            "items": {
+              "$ref": "#/components/schemas/MoneyTotal"
+            },
+            "type": "array",
+            "title": "Purchase Totals"
+          }
+        },
+        "type": "object",
+        "title": "TerritoryMetrics"
+      },
+      "TerritoryOverview": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/TerritoryMetrics"
+          },
+          "country_count": {
+            "type": "integer",
+            "title": "Country Count"
+          },
+          "state_count": {
+            "type": "integer",
+            "title": "State Count"
+          },
+          "city_count": {
+            "type": "integer",
+            "title": "City Count"
+          },
+          "industries": {
+            "items": {
+              "$ref": "#/components/schemas/Distribution"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/Distribution"
+            },
+            "type": "array",
+            "title": "Roles"
+          },
+          "signal_states": {
+            "items": {
+              "$ref": "#/components/schemas/Distribution"
+            },
+            "type": "array",
+            "title": "Signal States"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/TerritoryQuery"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "metrics",
+          "country_count",
+          "state_count",
+          "city_count",
+          "industries",
+          "roles",
+          "signal_states",
+          "interpretation",
+          "filters"
+        ],
+        "title": "TerritoryOverview"
+      },
+      "TerritoryProduct": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sku": {
+            "type": "string",
+            "title": "Sku"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "quantity": {
+            "type": "string",
+            "title": "Quantity"
+          },
+          "purchase_totals": {
+            "items": {
+              "$ref": "#/components/schemas/MoneyTotal"
+            },
+            "type": "array",
+            "title": "Purchase Totals"
+          },
+          "event_count": {
+            "type": "integer",
+            "title": "Event Count"
+          },
+          "engaged_company_count": {
+            "type": "integer",
+            "title": "Engaged Company Count"
+          },
+          "requirement_match_count": {
+            "type": "integer",
+            "title": "Requirement Match Count"
+          },
+          "offering_supplier_count": {
+            "type": "integer",
+            "title": "Offering Supplier Count"
+          },
+          "offered_by_selected_supplier": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offered By Selected Supplier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "sku",
+          "category",
+          "completed_order_count",
+          "quantity",
+          "purchase_totals",
+          "event_count",
+          "engaged_company_count",
+          "requirement_match_count",
+          "offering_supplier_count",
+          "offered_by_selected_supplier"
+        ],
+        "title": "TerritoryProduct"
+      },
+      "TerritoryProducts": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TerritoryProduct"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "total_pages",
+          "interpretation"
+        ],
+        "title": "TerritoryProducts"
+      },
+      "TerritoryQuery": {
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 19
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "country_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Id"
+          },
+          "state_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Id"
+          },
+          "city_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City Id"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 19
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "q": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "all",
+              "completed_customer",
+              "recorded_order_only",
+              "stored_suggestion",
+              "other_supplier_customer",
+              "unattributed_orders",
+              "no_observed_relationship"
+            ],
+            "title": "Relationship",
+            "default": "all"
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "country",
+              "state",
+              "city"
+            ],
+            "title": "Group By",
+            "default": "city"
+          },
+          "page": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Page",
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Page Size",
+            "default": 20
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TerritoryQuery"
+      },
+      "TerritoryRegion": {
+        "properties": {
+          "region": {
+            "$ref": "#/components/schemas/GeographicPlace"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/TerritoryMetrics"
+          },
+          "industries": {
+            "items": {
+              "$ref": "#/components/schemas/Distribution"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "signal_states": {
+            "items": {
+              "$ref": "#/components/schemas/Distribution"
+            },
+            "type": "array",
+            "title": "Signal States"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "metrics",
+          "industries",
+          "signal_states"
+        ],
+        "title": "TerritoryRegion"
+      },
+      "TerritoryRegions": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "country",
+              "state",
+              "city"
+            ],
+            "title": "Group By"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TerritoryRegion"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "group_by",
+          "items",
+          "total",
+          "interpretation"
+        ],
+        "title": "TerritoryRegions"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

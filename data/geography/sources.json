@@ -1,0 +1,239 @@
+{
+  "retrieved_at": "2026-11-28",
+  "no_network_required_for_demo": true,
+  "sources": [
+    {
+      "id": "soi-political",
+      "publisher": "Survey of India",
+      "url": "https://surveyofindia.gov.in/pages/political-map-of-india",
+      "access": "page accessible; English 13th edition 2026 PDF link found; not copied into delivery",
+      "format": "PDF",
+      "coverage": "India political map with states/UTs",
+      "version": "2026, 13th edition, 1:4 million",
+      "license": "SOI copyright; free download is not a general redistribution grant",
+      "asset_acquired": false
+    },
+    {
+      "id": "soi-outline",
+      "publisher": "Survey of India",
+      "url": "https://surveyofindia.gov.in/pages/public-awareness",
+      "download_url": "https://surveyofindia.gov.in/documents/OUTLINE_OF_INDIA_SHP.zip",
+      "access": "verified HTTPS download using curl with Windows trust store (Python system CA chain unavailable; verification never disabled)",
+      "format": "ESRI Shapefile ZIP; original LCC WGS84 projection",
+      "coverage": "national outline including islands; no state boundaries",
+      "version": "embedded metadata created 2024-12-10; ZIP members 2024-12-16; no explicit publication date",
+      "license": "SOI copyright; individual/internal/educational/research/website purposes only; commercial usage expressly excluded",
+      "license_url": "https://surveyofindia.gov.in/documents/ibd-vectorformat.pdf",
+      "attribution": "Source: Survey of India, Government of India",
+      "asset_acquired": true,
+      "delivered_paths": [
+        "restricted-soi/soi-outline.zip",
+        "restricted-soi/soi-notice.pdf",
+        "restricted-soi/source-crs.wkt",
+        "restricted-soi/india-outline.geojson"
+      ],
+      "redistribution": "Restricted local educational/internal demonstration package; no blanket onward distribution or commercial permission asserted"
+    },
+    {
+      "id": "soi-abdb",
+      "publisher": "Survey of India",
+      "url": "https://surveyofindia.gov.in/pages/administrative-boundary-data-base-abdb-",
+      "download_url": "https://surveyofindia.gov.in/documents/State_District_Subdistrict_PAN%20INDIA.rar",
+      "metadata_url": "https://surveyofindia.gov.in/documents/Metadata_ABDB.zip",
+      "access": "RAR link discovered; metadata ZIP downloaded and inspected; geometry archive not acquired",
+      "format": "RAR boundary archive; XLSX metadata",
+      "coverage": "states/districts/subdistricts",
+      "version": "SOI/ABDB/VECTOR/50000/2025/STATE/INDIA; metadata publication 2026-05-06; source editions 2022-2025",
+      "license": "Metadata access/use constraints copyright and Geospatial Guidelines 2021; no explicit redistribution grant established",
+      "asset_acquired": false,
+      "remaining_gap": "Licensed state/UT polygon asset needed; do not infer or draw it from city points"
+    },
+    {
+      "id": "soi-online",
+      "publisher": "Survey of India",
+      "url": "https://onlinemaps.surveyofindia.gov.in/",
+      "access": "browser fetch timeout; indexed official FAQ indicates product formats and free PDFs; no authenticated/download workflow attempted",
+      "format": "portal",
+      "coverage": "India",
+      "version": null,
+      "license": "Product-specific conditions, not assumed open",
+      "asset_acquired": false
+    },
+    {
+      "id": "geospatial-guidelines",
+      "publisher": "Survey of India / Department of Science and Technology",
+      "url": "https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx",
+      "alternative_url": "https://surveyofindia.gov.in/documents/uploads/document-776-Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf",
+      "access": "requested page timed out; indexed official text and alternative official PDF located",
+      "format": "HTML/PDF",
+      "coverage": "Indian geospatial policy",
+      "version": "2021-02-15",
+      "license": "Policy guidance does not substitute for a dataset-specific rights grant",
+      "asset_acquired": false
+    },
+    {
+      "id": "lgd-states",
+      "publisher": "Ministry of Panchayati Raj / National Informatics Centre",
+      "url": "https://lgdirectory.gov.in/",
+      "listing_url": "https://lgdirectory.gov.in/globalviewstateforcitizen.do",
+      "access": "Web reader timeout; normal verified curl HTTPS homepage and linked public state listing accessible without submitting a form; 36 rows extracted. District listing requires state selection/CAPTCHA; stopped without submitting. No bypass.",
+      "format": "HTML public state table",
+      "coverage": "36 Indian states and union territories; codes are LGD, not GST",
+      "version": "live public listing; publication date unspecified",
+      "license": "LGD copyright policy: accurate, non-misleading reproduction free of charge without specific permission, with prominent source acknowledgement; third-party material excluded",
+      "license_url": "https://lgdirectory.gov.in/copyRightPolicy.do",
+      "attribution": "Local Government Directory, Ministry of Panchayati Raj, Government of India",
+      "asset_acquired": true,
+      "delivered_paths": [
+        "states-ut.json"
+      ],
+      "district_codes_imported": false
+    },
+    {
+      "id": "data-gov-root",
+      "publisher": "Open Government Data Platform India",
+      "url": "https://www.data.gov.in/",
+      "access": "accessible, maintenance banner and empty dynamic listings during inspection",
+      "format": "HTML portal",
+      "coverage": "India",
+      "version": "live portal, no dataset imported",
+      "license": "Per-dataset license verification required",
+      "asset_acquired": false
+    },
+    {
+      "id": "data-gov-lgd",
+      "publisher": "Ministry of Panchayati Raj / OGD",
+      "url": "https://data.gov.in/catalog/local-government-directory-lgd",
+      "access": "catalog metadata accessible, dynamic resources empty; returned page includes sandbox/testing disclaimer. No data rows trusted/imported from it. Direct LGD listing used instead.",
+      "format": "catalog HTML; no verified resource acquired",
+      "coverage": "India",
+      "version": "portal reports published 2022-07-22 and updated 2026-11-28; not treated as verified data version",
+      "license": "NDSAP mentioned; actual resource licensing not verified",
+      "asset_acquired": false
+    },
+    {
+      "id": "godl",
+      "publisher": "Open Government Data Platform India",
+      "url": "https://data.gov.in/Godl",
+      "access": "intermittent timeout/503 and dynamic shell; search-indexed official license text located, no blanket license applied to SOI",
+      "format": "license HTML",
+      "coverage": "eligible OGD resources, not every public government webpage",
+      "version": null,
+      "license": "Government Open Data License India, only where actually applicable",
+      "asset_acquired": false
+    },
+    {
+      "id": "udyam",
+      "publisher": "Ministry of MSME / OGD",
+      "url": "https://data.gov.in/catalog/udyam-registration-msme-registration",
+      "access": "catalog metadata accessible; dynamic resource listing empty and testing/sandbox disclaimer; no statistical rows imported",
+      "format": "catalog HTML",
+      "coverage": "reported MSME aggregates, not fictional account evidence",
+      "version": "portal reports published 2021-11-01 and updated 2026-11-28; no acquired statistical version",
+      "license": "No resource-specific grant verified",
+      "asset_acquired": false
+    },
+    {
+      "id": "msme-profiles",
+      "publisher": "Office of Development Commissioner MSME",
+      "url": "https://dcmsme.gov.in/Districts_Industrial_Profiles.aspx",
+      "access": "timeout; official DGT and PIB alternatives used",
+      "format": "profile portal, no dataset acquired",
+      "coverage": "district industrial context",
+      "version": null,
+      "license": "Not assumed open",
+      "asset_acquired": false
+    },
+    {
+      "id": "msme-cdp",
+      "publisher": "Ministry of MSME",
+      "url": "https://my.msme.gov.in/MyMsme/Reg/COM_ClusterForm.aspx",
+      "access": "timeout; official PIB MSE-CDP release used instead",
+      "format": "portal",
+      "coverage": "industrial clusters",
+      "version": null,
+      "license": "Not assumed open",
+      "asset_acquired": false
+    },
+    {
+      "id": "wikidata",
+      "publisher": "Wikidata community / Wikimedia",
+      "url": "https://www.wikidata.org/",
+      "license_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "access": "public EntityData and wbgetentities API accessible; 19 city P625 coordinate statements, country claims and entity revisions retained",
+      "format": "JSON structured factual statements",
+      "coverage": "19 curated Indian cities; no boundary geometry taken from Wikidata",
+      "version": "per-entity lastrevid and statement GUID in coordinate-source-extracts.json",
+      "license": "CC0-1.0 for structured data; page prose not copied",
+      "attribution": "Wikidata contributors (CC0 structured data)",
+      "asset_acquired": true,
+      "delivered_paths": [
+        "coordinate-source-extracts.json",
+        "cities.json",
+        "cities.geojson"
+      ],
+      "coordinate_accuracy": "City representative points; source precision is angular encoding precision, not surveyed positional accuracy. Alternate Rajkot statements retained, coarser city point selected; preferred Faridabad statement selected."
+    },
+    {
+      "id": "dgt-strive",
+      "publisher": "Directorate General of Training, Ministry of Skill Development and Entrepreneurship",
+      "url": "https://dgt.gov.in/sites/default/files/List%20of%20Industry%20Clusters%20identified%20under%20STRIVE.pdf",
+      "access": "official three-page PDF accessible and downloaded for local verification; selected short factual contexts curated, no real enterprise records imported",
+      "format": "PDF table",
+      "coverage": "selected industry clusters across states; not exhaustive",
+      "version": "publication date not stated in PDF; retrieved 2026-11-28",
+      "license": "No explicit open redistribution grant located; source PDF not included in delivery; only concise factual curation with attribution",
+      "attribution": "DGT STRIVE industry cluster list",
+      "asset_acquired": false,
+      "facts_curated": true
+    },
+    {
+      "id": "pib-engineering",
+      "publisher": "Press Information Bureau / Ministry of Commerce and Industry",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1796888",
+      "access": "accessible official release",
+      "format": "HTML table",
+      "coverage": "Nashik and Hosur engineering cluster context; Hosur mapped to Krishnagiri district",
+      "version": "2022-02-09",
+      "license": "Short attributed factual summaries only; no wholesale release redistribution",
+      "asset_acquired": false,
+      "facts_curated": true
+    },
+    {
+      "id": "pib-msme",
+      "publisher": "Press Information Bureau / Ministry of MSME",
+      "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1796145",
+      "access": "accessible official release",
+      "format": "HTML table",
+      "coverage": "Pune engineering, Rajkot pump/foundry, Ludhiana oil-expeller context",
+      "version": "2022-02-07",
+      "license": "Short attributed factual summaries only; no wholesale release redistribution",
+      "asset_acquired": false,
+      "facts_curated": true
+    },
+    {
+      "id": "gbnagar",
+      "publisher": "Gautam Buddha Nagar district administration",
+      "url": "https://gbnagar.nic.in/demography/",
+      "access": "official indexed page accessible",
+      "format": "HTML",
+      "coverage": "Noida district and industrial context",
+      "version": "page publication unspecified, retrieved 2026-11-28",
+      "license": "Curated geographic/industrial facts only, no whole-page redistribution",
+      "asset_acquired": false,
+      "facts_curated": true
+    },
+    {
+      "id": "rajasthan-gems",
+      "publisher": "Government of Rajasthan, Rising Rajasthan",
+      "url": "https://rising.rajasthan.gov.in/gems-and-jewellery",
+      "access": "official indexed page accessible",
+      "format": "HTML",
+      "coverage": "Jaipur gems/jewellery context",
+      "version": "page publication unspecified, retrieved 2026-11-28",
+      "license": "Concise attributed factual context only, no statistics or whole-page redistribution",
+      "asset_acquired": false,
+      "facts_curated": true
+    }
+  ]
+}
