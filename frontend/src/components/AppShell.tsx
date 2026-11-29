@@ -46,7 +46,6 @@ const navigation = [
     to: '/pathfinder',
     label: 'Opportunity Pathfinder',
     icon: Network,
-    planned: true,
   },
   {
     to: '/trajectory',
@@ -137,7 +136,7 @@ export function AppShell() {
           WORKSPACE <span>01</span>
         </div>
         <nav aria-label="Main navigation">
-          {navigation.map(({ to, label, icon: Icon, planned }) => (
+          {navigation.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
@@ -149,13 +148,6 @@ export function AppShell() {
             >
               <Icon size={18} strokeWidth={1.6} />
               <span>{label}</span>
-              {planned && (
-                <span
-                  className="planned-dot"
-                  title="Planned module"
-                  aria-label="Planned module"
-                />
-              )}
             </NavLink>
           ))}
         </nav>

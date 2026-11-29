@@ -183,24 +183,23 @@ test('empty search, missing profile, invalid parameters and unknown routes have 
   ).toBeVisible()
 })
 
-test('all planned modules support direct navigation and refresh', async ({
-  page,
-}) => {
-  const modules = [
-    ['/pathfinder', 'Opportunity Pathfinder'],
-  ]
-  for (const [url, name] of modules) {
-    await page.goto(url)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
-    await expect(page.getByText('PLANNED · NOT YET IMPLEMENTED')).toBeVisible()
-    await expect(
-      page
-        .getByRole('navigation', { name: 'Main navigation' })
-        .getByRole('link', { name }),
-    ).toHaveAttribute('aria-current', 'page')
-    await page.reload()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
-  }
+test('implemented Pathfinder supports sidebar navigation, actual supplier catalogue and refresh', async ({ page, request }) => {
+  const response = await request.get(`${api}/pathfinder/metadata`)
+  expect(response.ok()).toBeTruthy()
+  const metadata = await response.json()
+  expect(metadata.businesses.length).toBeGreaterThan(0)
+  await page.goto('/')
+  const link = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Opportunity Pathfinder', exact: true })
+  await link.click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Opportunity Pathfinder')
+  await expect(link).toHaveAttribute('aria-current', 'page')
+  await page.getByLabel('Pathfinder supplier', { exact: true }).selectOption(metadata.businesses[0].id)
+  await expect(page.locator('.pf-business')).toContainText(metadata.businesses[0].name)
+  await page.getByRole('button', { name: 'Continue', exact: false }).click()
+  await expect(page.getByText(`${metadata.businesses[0].products.length} effective products.`, { exact: false })).toBeVisible()
+  await expect(page.getByText('PLANNED · NOT YET IMPLEMENTED')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTestId('pathfinder-builder')).toBeVisible()
 })
 
 test('implemented territory and trajectory pages support navigation, refresh and actual account drill-down', async ({

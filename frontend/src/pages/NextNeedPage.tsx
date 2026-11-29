@@ -8,6 +8,7 @@ import { getNextNeedMetadata, getNextNeedOverview, getNextNeeds, getNextNeedDeta
 import type { NextNeedFilters } from '../api/nextNeedIntelligence'
 import type { NeedCompany, NeedEvaluation, NextNeedQuery } from '../api/nextNeedTypes'
 import { useAccountIntelligence } from '../hooks/useAccountIntelligence'
+import { MultiChoice } from '../components/SearchableMultiChoice'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { LoadingState, ErrorState } from '../components/Feedback'
 import { EvidenceInspector } from '../components/account/EvidenceInspector'
@@ -28,10 +29,6 @@ function CompanyPicker({ companies, selected, choose }: { companies: NeedCompany
   return <div className="need-company-picker"><label>Find an account<input type="search" aria-label="Search next-need companies" placeholder="Search company or industry…" value={search} onChange={e => setSearch(e.target.value)}/></label><label>Selected company<select aria-label="Next-need company" value={selected} onChange={e => choose(e.target.value)}><option value="">Choose an existing company</option>{current && !filtered.includes(current) && <option value={current.id}>{current.legal_name}</option>}{filtered.map(c => <option key={c.id} value={c.id}>{c.legal_name}</option>)}</select></label></div>
 }
 
-function MultiChoice({ title, choices, selected, choose }: { title: string; choices: Array<{ id: string; label: string }>; selected: string[]; choose: (ids: string[]) => void }) {
-  const [query, setQuery] = useState('')
-  return <details className="need-multi"><summary>{title} · {selected.length ? `${selected.length} selected` : 'All available'}</summary><div className="need-multi-body"><input type="search" aria-label={`Search ${title.toLowerCase()}`} value={query} placeholder={`Filter ${title.toLowerCase()}…`} onChange={e => setQuery(e.target.value)}/><button type="button" onClick={() => choose([])}>Use all / clear selection</button><div className="need-check-list">{choices.filter(c => c.label.toLowerCase().includes(query.toLowerCase())).map(c => <label key={c.id}><input type="checkbox" aria-label={`Select ${title.toLowerCase()} ${c.label}`} checked={selected.includes(c.id)} onChange={() => choose(selected.includes(c.id) ? selected.filter(id => id !== c.id) : [...selected, c.id])}/>{c.label}</label>)}</div></div></details>
-}
 
 function Reference({ asOf, apply }: { asOf: string; apply: (value: string) => void }) {
   const [value, setValue] = useState(() => utcInput(asOf)), [error, setError] = useState('')

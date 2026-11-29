@@ -1,0 +1,2526 @@
+{
+  "captured_at": "2026-11-29T12:54:02.703401+00:00",
+  "reference": "2026-11-28T00:00:00Z",
+  "requests": [
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/metadata?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "response_bytes": 40672,
+      "latency_ms": 363.4
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 121173,
+      "latency_ms": 5152.08
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/sessions/65f1b30d17a94cd0b21e1d62c43646e7/companies/1043",
+      "status": 200,
+      "response_bytes": 8835,
+      "latency_ms": 357.1
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/companies/1043/evidence?as_of=2026-11-28T00%3A00%3A00Z&evidence_id=15378",
+      "status": 200,
+      "response_bytes": 1305,
+      "latency_ms": 136.05
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 20685,
+      "latency_ms": 3006.11
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 66670,
+      "latency_ms": 4099.61
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/sessions/ee572998a8cf4c498df338d884c10f3c/companies/1069",
+      "status": 200,
+      "response_bytes": 6122,
+      "latency_ms": 355.94
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/companies/1069/evidence?as_of=2026-11-28T00%3A00%3A00Z&evidence_id=15430",
+      "status": 200,
+      "response_bytes": 1315,
+      "latency_ms": 74.42
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 157294,
+      "latency_ms": 5211.79
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/sessions/f836bd09c1df46b29bca03f480b77081/companies/1082",
+      "status": 200,
+      "response_bytes": 7455,
+      "latency_ms": 392.94
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/companies/1082/evidence?as_of=2026-11-28T00%3A00%3A00Z&evidence_id=15456",
+      "status": 200,
+      "response_bytes": 1317,
+      "latency_ms": 88.32
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 166818,
+      "latency_ms": 4916.69
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/sessions/5c02f2759a894310b44b8a37b518a828/companies/21",
+      "status": 200,
+      "response_bytes": 8171,
+      "latency_ms": 406.49
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/companies/21/evidence?as_of=2026-11-28T00%3A00%3A00Z&evidence_id=15248",
+      "status": 200,
+      "response_bytes": 1301,
+      "latency_ms": 167.4
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 125531,
+      "latency_ms": 4731.16
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/sessions/ff58f5ee427e4b66962dea99ba565762/companies/21",
+      "status": 200,
+      "response_bytes": 8578,
+      "latency_ms": 363.87
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/companies/21/evidence?as_of=2026-11-28T00%3A00%3A00Z&evidence_id=15248",
+      "status": 200,
+      "response_bytes": 1301,
+      "latency_ms": 43.62
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 39823,
+      "latency_ms": 4470.93
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/sessions/bec97c6fa6094680a5728e2e14df97cf/companies/21",
+      "status": 200,
+      "response_bytes": 8259,
+      "latency_ms": 326.32
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/companies/21/evidence?as_of=2026-11-28T00%3A00%3A00Z&evidence_id=15248",
+      "status": 200,
+      "response_bytes": 1301,
+      "latency_ms": 153.24
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 87308,
+      "latency_ms": 3165.63
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/sessions/836266c1e0f94ff1b4a2f0afc7ee60f4/companies/1069",
+      "status": 200,
+      "response_bytes": 5915,
+      "latency_ms": 335.46
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/companies/1069/evidence?as_of=2026-11-28T00%3A00%3A00Z&evidence_id=20869",
+      "status": 200,
+      "response_bytes": 1401,
+      "latency_ms": 41.92
+    },
+    {
+      "dataset": "enhanced",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 20964,
+      "latency_ms": 2992.44
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/evaluations?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "response_bytes": 1916,
+      "latency_ms": 38.22
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/evaluations/6",
+      "status": 200,
+      "response_bytes": 63645,
+      "latency_ms": 305.18
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/evaluations/6/companies/21",
+      "status": 200,
+      "response_bytes": 8300,
+      "latency_ms": 376.54
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/evaluations/1",
+      "status": 200,
+      "response_bytes": 63316,
+      "latency_ms": 269.82
+    },
+    {
+      "dataset": "enhanced",
+      "method": "GET",
+      "path": "/api/pathfinder/evaluations/1/companies/69",
+      "status": 200,
+      "response_bytes": 7679,
+      "latency_ms": 333.11
+    },
+    {
+      "dataset": "original",
+      "method": "GET",
+      "path": "/api/pathfinder/metadata?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "response_bytes": 12150,
+      "latency_ms": 291.35
+    },
+    {
+      "dataset": "original",
+      "method": "GET",
+      "path": "/api/pathfinder/evaluations?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "response_bytes": 1091,
+      "latency_ms": 50.42
+    },
+    {
+      "dataset": "original",
+      "method": "POST",
+      "path": "/api/pathfinder/evaluate",
+      "status": 200,
+      "response_bytes": 44549,
+      "latency_ms": 2215.78
+    }
+  ],
+  "summary": {
+    "original": {
+      "GET": {
+        "requests": 2,
+        "successful": 2,
+        "latency_ms": {
+          "median": 170.88500000000002,
+          "p95": 291.35,
+          "max": 291.35
+        },
+        "max_response_bytes": 12150
+      },
+      "POST": {
+        "requests": 1,
+        "successful": 1,
+        "latency_ms": {
+          "median": 2215.78,
+          "p95": 2215.78,
+          "max": 2215.78
+        },
+        "max_response_bytes": 44549
+      }
+    },
+    "enhanced": {
+      "GET": {
+        "requests": 20,
+        "successful": 20,
+        "latency_ms": {
+          "median": 315.75,
+          "p95": 392.94,
+          "max": 406.49
+        },
+        "max_response_bytes": 63645
+      },
+      "POST": {
+        "requests": 9,
+        "successful": 9,
+        "latency_ms": {
+          "median": 4470.93,
+          "p95": 5211.79,
+          "max": 5211.79
+        },
+        "max_response_bytes": 166818
+      }
+    }
+  },
+  "transport": "Actual sequential localhost HTTP including original-engine startup, consistent backup, evaluation, public adaptation and response transfer. Local measurements, not a scalability guarantee.",
+  "suppliers": [
+    {
+      "id": "677",
+      "name": "Fictional Demo NexTrace Component Supply",
+      "products": 13,
+      "capabilities": [
+        {
+          "name": "Equipment maintenance",
+          "kind": "technical",
+          "state": "supported",
+          "confidence": 0.94,
+          "last_verified": "2025-05-27T00:00:00Z"
+        },
+        {
+          "name": "Controllers integration",
+          "kind": "technical",
+          "state": "supported",
+          "confidence": 0.94,
+          "last_verified": "2025-05-27T00:00:00Z"
+        },
+        {
+          "name": "Tamil Nadu regional support",
+          "kind": "coverage",
+          "state": "supported",
+          "confidence": 0.94,
+          "last_verified": "2025-05-27T00:00:00Z"
+        },
+        {
+          "name": "Low volume prototyping",
+          "kind": "service",
+          "state": "supported",
+          "confidence": 0.94,
+          "last_verified": "2025-05-27T00:00:00Z"
+        },
+        {
+          "name": "Maintenance support",
+          "kind": "coverage",
+          "state": "supported",
+          "confidence": 0.94,
+          "last_verified": "2025-05-27T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "680",
+      "name": "Fictional Demo Bayline Integration Works",
+      "products": 12,
+      "capabilities": [
+        {
+          "name": "Machine metrology",
+          "kind": "technical",
+          "state": "supported",
+          "confidence": 0.82,
+          "last_verified": "2025-05-27T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "693",
+      "name": "Fictional Demo Deccan Industrial Devices",
+      "products": 12,
+      "capabilities": [
+        {
+          "name": "Component distribution",
+          "kind": "technical",
+          "state": "supported",
+          "confidence": 0.89,
+          "last_verified": "2025-05-27T00:00:00Z"
+        },
+        {
+          "name": "Motors integration",
+          "kind": "technical",
+          "state": "supported",
+          "confidence": 0.89,
+          "last_verified": "2025-05-27T00:00:00Z"
+        },
+        {
+          "name": "Gujarat regional support",
+          "kind": "coverage",
+          "state": "supported",
+          "confidence": 0.89,
+          "last_verified": "2025-05-27T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "demonstrations": [
+    {
+      "scenario": "existing_677",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "hypothetical": false,
+      "effective_products": [
+        "97",
+        "1083",
+        "1084",
+        "1093",
+        "1094",
+        "1101",
+        "1103",
+        "1104",
+        "1113",
+        "1114",
+        "1121",
+        "1123",
+        "1124"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 27,
+      "returned_count": 27,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 4879.619900020771,
+      "top_results": [
+        {
+          "company_id": "1043",
+          "name": "Fictional Demo Cobalt Logistics 43",
+          "rank": 1,
+          "score": 70.38,
+          "confidence": 0.2544,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.785281159512563,
+              "weight": 0.25,
+              "score_contribution": 56.09151139375451
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "21",
+          "name": "Fictional Demo Bayfield Warehouse Systems",
+          "rank": 2,
+          "score": 64.31,
+          "confidence": 0.2986,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.7003373806969055,
+              "weight": 0.25,
+              "score_contribution": 50.02409862120754
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1030",
+          "name": "Fictional Demo Harbour Automation 30",
+          "rank": 3,
+          "score": 61.51,
+          "confidence": 0.252,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.6610798061969096,
+              "weight": 0.25,
+              "score_contribution": 47.21998615692212
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        }
+      ],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": 23,
+          "score": 13.25,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "21",
+          "rank": 2,
+          "score": 64.31,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ],
+      "selected_detail": {
+        "company_id": "1043",
+        "signals": [
+          {
+            "id": "4927",
+            "title": "Synthetic engagement only website_update for account 1043",
+            "category": "Sensors",
+            "published_at": "2026-10-04T00:00:00Z",
+            "effective_status": "active",
+            "eligible": true,
+            "confidence": 0.62,
+            "source_status": "available",
+            "evidence_ids": [
+              "21801",
+              "21802",
+              "21803",
+              "21804",
+              "21805",
+              "21806"
+            ]
+          },
+          {
+            "id": "4928",
+            "title": "Synthetic engagement only hiring for account 1043",
+            "category": "Industrial automation",
+            "published_at": "2026-11-04T00:00:00Z",
+            "effective_status": "active",
+            "eligible": true,
+            "confidence": 0.95,
+            "source_status": "available",
+            "evidence_ids": [
+              "21807",
+              "21808",
+              "21809",
+              "21810",
+              "21811",
+              "21812"
+            ]
+          }
+        ],
+        "requirements": [],
+        "inspectable_evidence_count": 34,
+        "unavailable_evidence_count": 62
+      }
+    },
+    {
+      "scenario": "product_97",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "hypothetical": false,
+      "effective_products": [
+        "97"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 0,
+      "returned_count": 0,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 2726.939400075935,
+      "top_results": [],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "21",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ]
+    },
+    {
+      "scenario": "product_1083",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "hypothetical": false,
+      "effective_products": [
+        "1083"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 16,
+      "returned_count": 16,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 3784.815000020899,
+      "top_results": [
+        {
+          "company_id": "1069",
+          "name": "Fictional Demo Tamarind Industrial services 69",
+          "rank": 1,
+          "score": 45.53,
+          "confidence": 0.2988,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.6374027247697474,
+              "weight": 0.25,
+              "score_contribution": 45.52876605498196
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.0,
+              "weight": 0.1,
+              "score_contribution": 0.0
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1043",
+          "name": "Fictional Demo Cobalt Logistics 43",
+          "rank": 2,
+          "score": 39.4,
+          "confidence": 0.2729,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.35159560541584794,
+              "weight": 0.25,
+              "score_contribution": 25.113971815417713
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1030",
+          "name": "Fictional Demo Harbour Automation 30",
+          "rank": 3,
+          "score": 38.99,
+          "confidence": 0.2626,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.34592495439582865,
+              "weight": 0.25,
+              "score_contribution": 24.70892531398776
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        }
+      ],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "21",
+          "rank": 6,
+          "score": 35.92,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ],
+      "selected_detail": {
+        "company_id": "1069",
+        "signals": [
+          {
+            "id": "5992",
+            "title": "Synthetic engagement only project for account 1069",
+            "category": "Sensors",
+            "published_at": "2026-07-03T00:00:00Z",
+            "effective_status": "stale",
+            "eligible": false,
+            "confidence": 0.95,
+            "source_status": "available",
+            "evidence_ids": []
+          }
+        ],
+        "requirements": [],
+        "inspectable_evidence_count": 3,
+        "unavailable_evidence_count": 62
+      }
+    },
+    {
+      "scenario": "supplier_680",
+      "supplier": "Fictional Demo Bayline Integration Works",
+      "hypothetical": false,
+      "effective_products": [
+        "97",
+        "98",
+        "1084",
+        "1085",
+        "1094",
+        "1095",
+        "1104",
+        "1105",
+        "1114",
+        "1115",
+        "1124",
+        "1125"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 37,
+      "returned_count": 37,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 4774.939300026745,
+      "top_results": [
+        {
+          "company_id": "1082",
+          "name": "Fictional Demo Saffron Precision engineering 82",
+          "rank": 1,
+          "score": 74.48,
+          "confidence": 0.2917,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.6427528927112753,
+              "weight": 0.25,
+              "score_contribution": 45.91092090794824
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 1.0,
+              "weight": 0.1,
+              "score_contribution": 28.571428571428573
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1043",
+          "name": "Fictional Demo Cobalt Logistics 43",
+          "rank": 2,
+          "score": 70.38,
+          "confidence": 0.2367,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.785281159512563,
+              "weight": 0.25,
+              "score_contribution": 56.09151139375451
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1056",
+          "name": "Fictional Demo Juniper Electronics 56",
+          "rank": 3,
+          "score": 68.92,
+          "confidence": 0.3043,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.5649379310779991,
+              "weight": 0.25,
+              "score_contribution": 40.35270936271422
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 1.0,
+              "weight": 0.1,
+              "score_contribution": 28.571428571428573
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        }
+      ],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "historical seller attribution is unresolved",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "historical seller attribution is unresolved",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": 36,
+          "score": 8.6,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "21",
+          "rank": 4,
+          "score": 64.31,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "historical seller attribution is unresolved",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ],
+      "selected_detail": {
+        "company_id": "1082",
+        "signals": [
+          {
+            "id": "6475",
+            "title": "Synthetic engagement only website_update for account 1082",
+            "category": "Motors",
+            "published_at": "2026-11-02T00:00:00Z",
+            "effective_status": "active",
+            "eligible": true,
+            "confidence": 0.86,
+            "source_status": "available",
+            "evidence_ids": []
+          },
+          {
+            "id": "6476",
+            "title": "Synthetic engagement only news for account 1082",
+            "category": "Sensors",
+            "published_at": "2026-08-07T00:00:00Z",
+            "effective_status": "expired",
+            "eligible": false,
+            "confidence": 0.95,
+            "source_status": "available",
+            "evidence_ids": []
+          },
+          {
+            "id": "6477",
+            "title": "Synthetic engagement only import_export for account 1082",
+            "category": "Controllers",
+            "published_at": "2026-07-26T00:00:00Z",
+            "effective_status": "expired",
+            "eligible": false,
+            "confidence": 0.86,
+            "source_status": "available",
+            "evidence_ids": []
+          }
+        ],
+        "requirements": [],
+        "inspectable_evidence_count": 14,
+        "unavailable_evidence_count": 33
+      }
+    },
+    {
+      "scenario": "supplier_693",
+      "supplier": "Fictional Demo Deccan Industrial Devices",
+      "hypothetical": false,
+      "effective_products": [
+        "98",
+        "99",
+        "1083",
+        "1085",
+        "1086",
+        "1095",
+        "1096",
+        "1105",
+        "1106",
+        "1115",
+        "1116",
+        "1125"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 40,
+      "returned_count": 40,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 4603.5070000216365,
+      "top_results": [
+        {
+          "company_id": "21",
+          "name": "Fictional Demo Bayfield Warehouse Systems",
+          "rank": 1,
+          "score": 77.21,
+          "confidence": 0.2917,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.880998933183653,
+              "weight": 0.25,
+              "score_contribution": 62.92849522740379
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1004",
+          "name": "Fictional Demo Marigold Industrial distribution 04",
+          "rank": 2,
+          "score": 76.58,
+          "confidence": 0.2352,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.8721317752833901,
+              "weight": 0.25,
+              "score_contribution": 62.29512680595644
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1019",
+          "name": "Fictional Demo Tamarind Industrial distribution 19",
+          "rank": 3,
+          "score": 62.73,
+          "confidence": 0.2089,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.478198,
+              "weight": 0.25,
+              "score_contribution": 34.157000000000004
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 1.0,
+              "weight": 0.1,
+              "score_contribution": 28.571428571428573
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        }
+      ],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": 30,
+          "score": 17.1,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "21",
+          "rank": 1,
+          "score": 77.21,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "historical seller attribution is unresolved",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": 26,
+          "score": 23.67,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        }
+      ],
+      "selected_detail": {
+        "company_id": "21",
+        "signals": [
+          {
+            "id": "2328",
+            "title": "Synthetic engagement only news for account 21",
+            "category": "Sensors",
+            "published_at": "2026-07-17T00:00:00Z",
+            "effective_status": "expired",
+            "eligible": false,
+            "confidence": 0.86,
+            "source_status": "available",
+            "evidence_ids": []
+          }
+        ],
+        "requirements": [],
+        "inspectable_evidence_count": 17,
+        "unavailable_evidence_count": 21
+      }
+    },
+    {
+      "scenario": "objective_preferences",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "hypothetical": false,
+      "effective_products": [
+        "97",
+        "1083",
+        "1084",
+        "1093",
+        "1094",
+        "1101",
+        "1103",
+        "1104",
+        "1113",
+        "1114",
+        "1121",
+        "1123",
+        "1124"
+      ],
+      "objective": "Investigate drone and warehouse automation requirements",
+      "ranked_pool_count": 27,
+      "returned_count": 27,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 4416.6415999643505,
+      "top_results": [
+        {
+          "company_id": "21",
+          "name": "Fictional Demo Bayfield Warehouse Systems",
+          "rank": 1,
+          "score": 57.71,
+          "confidence": 0.5539,
+          "factors": [
+            {
+              "name": "industry",
+              "value": 0.0,
+              "weight": 0.15,
+              "score_contribution": 0.0
+            },
+            {
+              "name": "product",
+              "value": 0.7003373806969055,
+              "weight": 0.25,
+              "score_contribution": 26.936053103727136
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": 1.0,
+              "weight": 0.15,
+              "score_contribution": 23.076923076923077
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 7.692307692307692
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "73",
+          "name": "Fictional Demo Boardcrest Manufacturing",
+          "rank": 2,
+          "score": 49.11,
+          "confidence": 0.502,
+          "factors": [
+            {
+              "name": "industry",
+              "value": 1.0,
+              "weight": 0.15,
+              "score_contribution": 23.076923076923077
+            },
+            {
+              "name": "product",
+              "value": 0.47684021632218787,
+              "weight": 0.25,
+              "score_contribution": 18.34000832008415
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": 0.0,
+              "weight": 0.15,
+              "score_contribution": 0.0
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 7.692307692307692
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "17",
+          "name": "Fictional Demo Skyloom Drone Systems",
+          "rank": 3,
+          "score": 44.17,
+          "confidence": 0.619,
+          "factors": [
+            {
+              "name": "industry",
+              "value": 1.0,
+              "weight": 0.15,
+              "score_contribution": 17.647058823529413
+            },
+            {
+              "name": "product",
+              "value": 0.23981983280504238,
+              "weight": 0.25,
+              "score_contribution": 7.053524494265953
+            },
+            {
+              "name": "project",
+              "value": 0.077403,
+              "weight": 0.2,
+              "score_contribution": 1.8212470588235294
+            },
+            {
+              "name": "geography",
+              "value": 1.0,
+              "weight": 0.15,
+              "score_contribution": 17.647058823529413
+            },
+            {
+              "name": "similarity",
+              "value": 0.0,
+              "weight": 0.1,
+              "score_contribution": 0.0
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement",
+            "applicable_requirements"
+          ]
+        }
+      ],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": 3,
+          "score": 44.17,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "21",
+          "rank": 1,
+          "score": 57.71,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ],
+      "selected_detail": {
+        "company_id": "21",
+        "signals": [
+          {
+            "id": "2328",
+            "title": "Synthetic engagement only news for account 21",
+            "category": "Sensors",
+            "published_at": "2026-07-17T00:00:00Z",
+            "effective_status": "expired",
+            "eligible": false,
+            "confidence": 0.86,
+            "source_status": "available",
+            "evidence_ids": []
+          }
+        ],
+        "requirements": [],
+        "inspectable_evidence_count": 23,
+        "unavailable_evidence_count": 62
+      }
+    },
+    {
+      "scenario": "regional_results",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "hypothetical": false,
+      "effective_products": [
+        "97",
+        "1083",
+        "1084",
+        "1093",
+        "1094",
+        "1101",
+        "1103",
+        "1104",
+        "1113",
+        "1114",
+        "1121",
+        "1123",
+        "1124"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 27,
+      "returned_count": 6,
+      "post_filter_excluded_count": 21,
+      "engine_elapsed_ms": 4168.401100090705,
+      "top_results": [
+        {
+          "company_id": "21",
+          "name": "Fictional Demo Bayfield Warehouse Systems",
+          "rank": 2,
+          "score": 64.31,
+          "confidence": 0.2986,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.7003373806969055,
+              "weight": 0.25,
+              "score_contribution": 50.02409862120754
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1054",
+          "name": "Fictional Demo Marigold Precision engineering 54",
+          "rank": 10,
+          "score": 37.06,
+          "confidence": 0.3128,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.3187756987799457,
+              "weight": 0.25,
+              "score_contribution": 22.769692769996123
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "competitor_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1016",
+          "name": "Fictional Demo Juniper Industrial services 16",
+          "rank": 11,
+          "score": 35.97,
+          "confidence": 0.3101,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.3035942576577583,
+              "weight": 0.25,
+              "score_contribution": 21.68530411841131
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": 0.5,
+              "weight": 0.1,
+              "score_contribution": 14.285714285714286
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        }
+      ],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": 23,
+          "score": 13.25,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "21",
+          "rank": 2,
+          "score": 64.31,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "has already ordered from requesting business",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ],
+      "selected_detail": {
+        "company_id": "21",
+        "signals": [
+          {
+            "id": "2328",
+            "title": "Synthetic engagement only news for account 21",
+            "category": "Sensors",
+            "published_at": "2026-07-17T00:00:00Z",
+            "effective_status": "expired",
+            "eligible": false,
+            "confidence": 0.86,
+            "source_status": "available",
+            "evidence_ids": []
+          }
+        ],
+        "requirements": [],
+        "inspectable_evidence_count": 21,
+        "unavailable_evidence_count": 62
+      }
+    },
+    {
+      "scenario": "custom_business",
+      "supplier": "Hypothetical component workshop",
+      "hypothetical": true,
+      "effective_products": [
+        "1083"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 25,
+      "returned_count": 25,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 2887.360000051558,
+      "top_results": [
+        {
+          "company_id": "1069",
+          "name": "Fictional Demo Tamarind Industrial services 69",
+          "rank": 1,
+          "score": 63.74,
+          "confidence": 0.1607,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.6374027247697474,
+              "weight": 0.25,
+              "score_contribution": 63.74027247697474
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer",
+            "observed_engagement"
+          ]
+        },
+        {
+          "company_id": "1019",
+          "name": "Fictional Demo Tamarind Industrial distribution 19",
+          "rank": 2,
+          "score": 47.82,
+          "confidence": 0.1393,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.478198,
+              "weight": 0.25,
+              "score_contribution": 47.8198
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer"
+          ]
+        },
+        {
+          "company_id": "1003",
+          "name": "Fictional Demo Cobalt Industrial services 03",
+          "rank": 3,
+          "score": 36.1,
+          "confidence": 0.1655,
+          "factors": [
+            {
+              "name": "industry",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "product",
+              "value": 0.361014,
+              "weight": 0.25,
+              "score_contribution": 36.1014
+            },
+            {
+              "name": "project",
+              "value": null,
+              "weight": 0.2,
+              "score_contribution": null
+            },
+            {
+              "name": "geography",
+              "value": null,
+              "weight": 0.15,
+              "score_contribution": null
+            },
+            {
+              "name": "similarity",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            },
+            {
+              "name": "profile",
+              "value": null,
+              "weight": 0.05,
+              "score_contribution": null
+            },
+            {
+              "name": "capabilities",
+              "value": null,
+              "weight": 0.1,
+              "score_contribution": null
+            }
+          ],
+          "classifications": [
+            "inferred_potential_customer"
+          ]
+        }
+      ],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "historical seller attribution is unresolved",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "historical seller attribution is unresolved",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "21",
+          "rank": 9,
+          "score": 30.29,
+          "explicit_exclusion": null,
+          "interpretation": "Returned ranked result"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "historical seller attribution is unresolved",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ],
+      "selected_detail": {
+        "company_id": "1069",
+        "signals": [
+          {
+            "id": "5992",
+            "title": "Synthetic engagement only project for account 1069",
+            "category": "Sensors",
+            "published_at": "2026-07-03T00:00:00Z",
+            "effective_status": "stale",
+            "eligible": false,
+            "confidence": 0.95,
+            "source_status": "available",
+            "evidence_ids": []
+          }
+        ],
+        "requirements": [],
+        "inspectable_evidence_count": 2,
+        "unavailable_evidence_count": 0
+      }
+    },
+    {
+      "scenario": "historical_empty",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "hypothetical": false,
+      "effective_products": [
+        "97",
+        "1083",
+        "1084",
+        "1093",
+        "1094",
+        "1101",
+        "1103",
+        "1104",
+        "1113",
+        "1114",
+        "1121",
+        "1123",
+        "1124"
+      ],
+      "objective": "Find potential industrial customers",
+      "ranked_pool_count": 0,
+      "returned_count": 0,
+      "post_filter_excluded_count": 0,
+      "engine_elapsed_ms": 2817.038599983789,
+      "top_results": [],
+      "familiar_accounts": [
+        {
+          "company_id": "1",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "13",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "17",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "21",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "29",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "41",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "49",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        },
+        {
+          "company_id": "65",
+          "rank": null,
+          "score": null,
+          "explicit_exclusion": "insufficient product or project demand evidence",
+          "interpretation": "Explicit original-engine exclusion"
+        }
+      ]
+    }
+  ],
+  "stored_evaluations": [
+    {
+      "id": "6",
+      "supplier": "Fictional Demo Deccan Industrial Devices",
+      "supplier_id": "693",
+      "objective": "Synthetic component supply prospect evaluation",
+      "as_of": "2026-11-28T00:00:00Z",
+      "recorded_at": "2026-11-28T14:00:00Z",
+      "recorded_after_reference": true,
+      "method": "objective_rules_v1",
+      "recommendation_count": 12
+    },
+    {
+      "id": "4",
+      "supplier": "Fictional Demo Bayline Integration Works",
+      "supplier_id": "680",
+      "objective": "Synthetic component supply prospect evaluation",
+      "as_of": "2026-11-28T00:00:00Z",
+      "recorded_at": "2026-11-28T14:00:00Z",
+      "recorded_after_reference": true,
+      "method": "objective_rules_v1",
+      "recommendation_count": 12
+    },
+    {
+      "id": "2",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "supplier_id": "677",
+      "objective": "Synthetic component supply prospect evaluation",
+      "as_of": "2026-11-28T00:00:00Z",
+      "recorded_at": "2026-11-28T14:00:00Z",
+      "recorded_after_reference": true,
+      "method": "objective_rules_v1",
+      "recommendation_count": 12
+    },
+    {
+      "id": "5",
+      "supplier": "Fictional Demo Deccan Industrial Devices",
+      "supplier_id": "693",
+      "objective": "Synthetic component supply prospect evaluation",
+      "as_of": "2026-09-29T00:00:00Z",
+      "recorded_at": "2026-11-28T14:00:00Z",
+      "recorded_after_reference": true,
+      "method": "objective_rules_v1",
+      "recommendation_count": 12
+    },
+    {
+      "id": "3",
+      "supplier": "Fictional Demo Bayline Integration Works",
+      "supplier_id": "680",
+      "objective": "Synthetic component supply prospect evaluation",
+      "as_of": "2026-09-29T00:00:00Z",
+      "recorded_at": "2026-11-28T14:00:00Z",
+      "recorded_after_reference": true,
+      "method": "objective_rules_v1",
+      "recommendation_count": 12
+    },
+    {
+      "id": "1",
+      "supplier": "Fictional Demo NexTrace Component Supply",
+      "supplier_id": "677",
+      "objective": "Synthetic component supply prospect evaluation",
+      "as_of": "2026-09-29T00:00:00Z",
+      "recorded_at": "2026-11-28T14:00:00Z",
+      "recorded_after_reference": true,
+      "method": "objective_rules_v1",
+      "recommendation_count": 12
+    }
+  ],
+  "percentile_method": "Nearest-rank p95 over the captured observations; very small local sample sizes are not population estimates."
+}

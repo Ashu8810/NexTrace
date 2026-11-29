@@ -1,0 +1,454 @@
+{
+  "captured_at": "2026-11-29T12:57:49.471720+00:00",
+  "runs": [
+    {
+      "command": "python -m pytest backend/tests -q",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/backend.log",
+      "log_sha256": "01dfa0e2b82363d0e681beca28a7a5046457b8707816e8ae8350357c02d29325",
+      "tail": [
+        "........................................................................ [ 73%]",
+        "........................................................................ [ 88%]",
+        ".......................................................                  [100%]",
+        "============================== warnings summary ===============================",
+        ".venv\\Lib\\site-packages\\fastapi\\testclient.py:1",
+        "  D:\\Users\\Jasvitha\\BMSIT\\3rd_Sem\\codered\\nextrace\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "    from starlette.testclient import TestClient as TestClient  # noqa",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "487 passed, 1 warning in 221.70s (0:03:41)"
+      ]
+    },
+    {
+      "command": "npm run test:api",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/existing-api.log",
+      "log_sha256": "8b17231cf023d9154520f29c4230b2276d9efc8d25579ecc2c58a2631197bf8d",
+      "tail": [
+        "\u2714 historical references retain future recordings and empty timelines without creating forecasts (385.734ms)",
+        "\u2714 all five trajectory clients verify all 28 accounts with actual shared-pin responses (28258.6417ms)",
+        "\u2139 tests 42",
+        "\u2139 suites 0",
+        "\u2139 pass 42",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 39917.8734"
+      ]
+    },
+    {
+      "command": "node --test scripts/territory.integration.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/territory-api.log",
+      "log_sha256": "debd9163c5d46f8782296984e6b4ba1b152e56be635512b017cb3544b9081d99",
+      "tail": [
+        "\u2714 restricted map is explicit local-only response and is absent from default server (754.2402ms)",
+        "\u2714 territory remains GET-only (77.5048ms)",
+        "\u2139 tests 10",
+        "\u2139 suites 0",
+        "\u2139 pass 10",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 10214.5042"
+      ]
+    },
+    {
+      "command": "node --test scripts/leads.integration.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/leads-api.log",
+      "log_sha256": "6c222fbfce3508315c7efac548b74a16541aa2dd1554c86e751d1a83ee149da3",
+      "tail": [
+        "\u2714 out-of-catalogue and unsafe inputs fail explicitly (603.4175ms)",
+        "\u2714 GET-only API preserves exact money and string identities (1289.7725ms)",
+        "\u2139 tests 10",
+        "\u2139 suites 0",
+        "\u2139 pass 10",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 10614.6061"
+      ]
+    },
+    {
+      "command": "node --test scripts/next-needs.integration.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/next-needs-api.log",
+      "log_sha256": "7885183babdacec5cb510c6734417c4829f784b7cb63ede119534cf43f9c643a",
+      "tail": [
+        "\u2714 invalid ids queries and catalogue selections fail explicitly (1298.5198ms)",
+        "\u2714 read-only endpoint rejects writes and exposes no raw private payloads (1004.8957ms)",
+        "\u2139 tests 10",
+        "\u2139 suites 0",
+        "\u2139 pass 10",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 13214.6436"
+      ]
+    },
+    {
+      "command": "node --test scripts/pathfinder.integration.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/pathfinder-api.log",
+      "log_sha256": "b533d035524a7dad36ff891106358228606e6f1e6225bf63311a8c13fc99c2dc",
+      "tail": [
+        "\u2714 concurrent isolated runs preserve normal read-only responsiveness (12275.6716ms)",
+        "\u2714 both authoritative database fingerprints remain exact after live evaluations (169.2575ms)",
+        "\u2139 tests 12",
+        "\u2139 suites 0",
+        "\u2139 pass 12",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 71857.7168"
+      ]
+    },
+    {
+      "command": "npx playwright test",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/existing-browser.log",
+      "log_sha256": "5052589c0423a997568e6513f9aa5f617f02c9cef7174136e95c2e2fbca37d1a",
+      "tail": [
+        "  ok 62 tests\\browser\\workspace.spec.ts:186:1 \u203a implemented Pathfinder supports sidebar navigation, actual supplier catalogue and refresh (3.7s)",
+        "  ok 63 tests\\browser\\workspace.spec.ts:205:1 \u203a implemented territory and trajectory pages support navigation, refresh and actual account drill-down (13.3s)",
+        "  ok 64 tests\\browser\\workspace.spec.ts:262:1 \u203a automatic polling detects disconnection, database failure and recovery (2.0s)",
+        "  ok 65 tests\\browser\\workspace.spec.ts:304:1 \u203a manual refresh cannot overlap an in-flight health request (1.5s)",
+        "  ok 66 tests\\browser\\workspace.spec.ts:330:1 \u203a a delayed old search cannot replace the current results (1.2s)",
+        "  ok 67 tests\\browser\\workspace.spec.ts:368:1 \u203a mobile navigation, keyboard search and profile content remain usable (5.0s)",
+        "  ok 68 tests\\browser\\workspace.spec.ts:408:1 \u203a an incomplete directory sample never labels a future workspace fully synthetic (2.2s)",
+        "  ok 69 tests\\browser\\workspace.spec.ts:432:1 \u203a a stalled health request times out and reports disconnection (17.0s)",
+        "",
+        "  69 passed (9.8m)"
+      ]
+    },
+    {
+      "command": "npx playwright test --config playwright.territory.config.ts",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/territory-browser.log",
+      "log_sha256": "8502f7e6c9a4ec2db371c62aff9e6fd37098b3606952b8390b099606ef47ead5",
+      "tail": [
+        "  ok  7 tests\\territory\\territory.spec.ts:76:1 \u203a disabled local map never substitutes a boundary (7.3s)",
+        "  ok  8 tests\\territory\\territory.spec.ts:84:1 \u203a rapid supplier changes ignore late aggregate responses (10.0s)",
+        "  ok  9 tests\\territory\\territory.spec.ts:100:1 \u203a reference changes propagate to aggregates and account links (8.8s)",
+        "  ok 10 tests\\territory\\territory.spec.ts:108:1 \u203a account mini-map shows actual location types and links to the atlas (3.9s)",
+        "  ok 11 tests\\territory\\territory.spec.ts:117:1 \u203a constellation/geographic switching retains the existing graph viewport and inspector (11.1s)",
+        "  ok 12 tests\\territory\\territory.spec.ts:131:1 \u203a trajectory geographic observations reuse scoped evidence inspection (4.9s)",
+        "  ok 13 tests\\territory\\territory.spec.ts:143:1 \u203a standalone trajectory entry searches and reuses the existing account workspace (915ms)",
+        "  ok 14 tests\\territory\\territory.spec.ts:153:1 \u203a mobile atlas and geographic views fit the viewport (11.7s)",
+        "",
+        "  14 passed (1.9m)"
+      ]
+    },
+    {
+      "command": "npx playwright test --config playwright.leads.config.ts",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/leads-browser.log",
+      "log_sha256": "e3de2a5547957d7c717d99171fc964fcba52ebeadbbe67d06ed87669609cd613",
+      "tail": [
+        "  ok  4 tests\\leads\\leads.spec.ts:43:1 \u203a geographic industry filters and empty searches are truthful (6.2s)",
+        "  ok  5 tests\\leads\\leads.spec.ts:55:1 \u203a selected lead explains inferred requirements and opens existing scoped evidence (3.5s)",
+        "  ok  6 tests\\leads\\leads.spec.ts:68:1 \u203a overlapping relationships and insufficient support are clearly distinguished (4.6s)",
+        "  ok  7 tests\\leads\\leads.spec.ts:79:1 \u203a pagination sorting and account territory links preserve scope and reference (6.8s)",
+        "  ok  8 tests\\leads\\leads.spec.ts:96:1 \u203a historical reference changes remove future observations and selected detail (4.2s)",
+        "  ok  9 tests\\leads\\leads.spec.ts:105:1 \u203a rapid supplier changes cannot display a late prior response (6.0s)",
+        "  ok 10 tests\\leads\\leads.spec.ts:121:1 \u203a request failures retry with real data and supplier changes dismiss old evidence (5.9s)",
+        "  ok 11 tests\\leads\\leads.spec.ts:139:1 \u203a mobile discovery and selected inspection fit the viewport (2.6s)",
+        "",
+        "  11 passed (1.1m)"
+      ]
+    },
+    {
+      "command": "npx playwright test --config playwright.next-needs.config.ts",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/next-needs-browser.log",
+      "log_sha256": "09b6e30aa32b0f4fbc866485e83382602a58d02cd7f755076baababdb13647ed",
+      "tail": [
+        "  ok  7 tests\\next-needs\\next-needs.spec.ts:79:1 \u203a applicable project products remain visible independently of score (3.6s)",
+        "  ok  8 tests\\next-needs\\next-needs.spec.ts:90:1 \u203a account brief and opportunities open the company and precise product context (8.8s)",
+        "  ok  9 tests\\next-needs\\next-needs.spec.ts:101:1 \u203a lead discovery carries supplier catalogue and company into Next-Need (5.0s)",
+        "  ok 10 tests\\next-needs\\next-needs.spec.ts:110:1 \u203a trajectory future and territory account links preserve company and pin (12.6s)",
+        "  ok 11 tests\\next-needs\\next-needs.spec.ts:120:1 \u203a rapid account and supplier changes discard older responses and product detail (5.9s)",
+        "  ok 12 tests\\next-needs\\next-needs.spec.ts:135:1 \u203a historical references and sparse accounts have truthful empty and review states (6.3s)",
+        "  ok 13 tests\\next-needs\\next-needs.spec.ts:146:1 \u203a errors retry and mobile product inspection fits viewport (5.6s)",
+        "  ok 14 tests\\next-needs\\next-needs.spec.ts:164:1 \u203a invalid company and reference URLs render explicit errors without page exceptions (2.2s)",
+        "",
+        "  14 passed (1.3m)"
+      ]
+    },
+    {
+      "command": "npx playwright test --config playwright.pathfinder.config.ts",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/pathfinder-browser.log",
+      "log_sha256": "db29261c8df14697d90dea568874976634581fd2efb4eaac5f3f8950f7ec256d",
+      "tail": [
+        "  ok  7 tests\\pathfinder\\pathfinder.spec.ts:63:1 \u203a hypothetical mode evaluates recognized products without an authoritative supplier identity (8.5s)",
+        "  ok  8 tests\\pathfinder\\pathfinder.spec.ts:70:1 \u203a historical and insufficient-evidence results are truthful empty states (5.3s)",
+        "  ok  9 tests\\pathfinder\\pathfinder.spec.ts:74:1 \u203a invalid selections prevent submission and service errors support a real retry (8.9s)",
+        "  ok 10 tests\\pathfinder\\pathfinder.spec.ts:82:1 \u203a late evaluation responses cannot replace changed supplier inputs (8.2s)",
+        "  ok 11 tests\\pathfinder\\pathfinder.spec.ts:90:1 \u203a Lead Discovery entry preserves supplier and shared reference (5.1s)",
+        "  ok 12 tests\\pathfinder\\pathfinder.spec.ts:97:1 \u203a geographic exploration reuses actual result city markers and works without restricted outline (3.4s)",
+        "  ok 13 tests\\pathfinder\\pathfinder.spec.ts:104:1 \u203a mobile builder results and score inspector fit the viewport (11.6s)",
+        "  ok 14 tests\\pathfinder\\pathfinder.spec.ts:108:1 \u203a session history restores submitted scope and invalid reference renders an explicit error (9.0s)",
+        "",
+        "  14 passed (1.6m)"
+      ]
+    },
+    {
+      "command": "python -m pytest enhancement/tests -q",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/tooling.log",
+      "log_sha256": "1c23868260d95412d0ba0d94b2cf4bfc6a7b3d397b7656746a5b3d019d846fbb",
+      "tail": [
+        "............                                                             [100%]",
+        "12 passed in 6.29s"
+      ]
+    },
+    {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/lint.log",
+      "log_sha256": "601f9e3ca7e712ad7113a0ab259819cc4f3e8e072b804d7f8da7206c8f10f6c0",
+      "tail": [
+        "",
+        "> nextrace-frontend@0.0.0 lint",
+        "> eslint .",
+        ""
+      ]
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/build.log",
+      "log_sha256": "1147361003b22f47500f0a9b0448d2a54c4488da3ee5ed4e62f48e71bc129945",
+      "tail": [
+        "    \u256d\u2500[ node_modules/react-compiler-runtime/dist/index.js:14:1 ]",
+        "    \u2502",
+        " 14 \u2502 \"use no memo\";",
+        "    \u2502 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500  ",
+        "    \u2502        \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 module level directive may not be preserved",
+        "    \u2502 ",
+        "    \u2502 Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives",
+        "\u2500\u2500\u2500\u2500\u256f",
+        "",
+        "\u2713 built in 3.28s"
+      ]
+    },
+    {
+      "command": "trajectory/lead/next-need/Pathfinder type generators --check",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/types.log",
+      "log_sha256": "c152f6b9891211611f3ef74e1d9987970511c5f2bb30cc06c73b20f6e8c6fae0",
+      "tail": [
+        "Verified 58 trajectory schemas.",
+        "Generated contracts checked: trajectory, lead, next-need, Pathfinder"
+      ]
+    },
+    {
+      "command": "python backend/scripts/verify_phase7_http.py",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/http.log",
+      "log_sha256": "3d640c4370c4e1085241a535f1adc6b52bfe2450b5797821dc7bc6354e7daabd",
+      "tail": [
+        "      \"successful\": 9,",
+        "      \"latency_ms\": {",
+        "        \"median\": 4470.93,",
+        "        \"p95\": 5211.79,",
+        "        \"max\": 5211.79",
+        "      },",
+        "      \"max_response_bytes\": 166818",
+        "    }",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "command": "node scripts/capture-phase7.mjs",
+      "exit_code": 0,
+      "log": "backend/.pytest_cache/phase7/capture.log",
+      "log_sha256": "abfbbecb2395dde2f5d35bd23e85f774e8472a073f9cc1852fac4e9d44eeb98e",
+      "tail": [
+        "Captured eight actual Pathfinder views; no page errors or restricted map geometry"
+      ]
+    }
+  ],
+  "final_pass_counts": {
+    "backend": 487,
+    "existing_api": 42,
+    "territory_http": 10,
+    "leads_http": 10,
+    "next_needs_http": 10,
+    "pathfinder_http": 12,
+    "existing_chromium": 69,
+    "territory_chromium": 14,
+    "leads_chromium": 11,
+    "next_needs_chromium": 14,
+    "pathfinder_chromium": 14,
+    "dataset_tooling": 12
+  },
+  "remaining_failures": [],
+  "live_http": {
+    "original": {
+      "GET": {
+        "requests": 2,
+        "successful": 2,
+        "latency_ms": {
+          "median": 170.88500000000002,
+          "p95": 291.35,
+          "max": 291.35
+        },
+        "max_response_bytes": 12150
+      },
+      "POST": {
+        "requests": 1,
+        "successful": 1,
+        "latency_ms": {
+          "median": 2215.78,
+          "p95": 2215.78,
+          "max": 2215.78
+        },
+        "max_response_bytes": 44549
+      }
+    },
+    "enhanced": {
+      "GET": {
+        "requests": 20,
+        "successful": 20,
+        "latency_ms": {
+          "median": 315.75,
+          "p95": 392.94,
+          "max": 406.49
+        },
+        "max_response_bytes": 63645
+      },
+      "POST": {
+        "requests": 9,
+        "successful": 9,
+        "latency_ms": {
+          "median": 4470.93,
+          "p95": 5211.79,
+          "max": 5211.79
+        },
+        "max_response_bytes": 166818
+      }
+    }
+  },
+  "live_http_requests": 32,
+  "screenshots": [
+    {
+      "path": "docs/phase7-screenshots/01-guided-evaluation-builder.png",
+      "sha256": "ef345092cd3521ba03b30279615ef6ac494b982b1420218cd26772a7f686b5c5"
+    },
+    {
+      "path": "docs/phase7-screenshots/02-supplier-catalogue-objective-review.png",
+      "sha256": "6c6e5b75dae237bd553029f45199a27608003c84d61a822661d969c1260c8656"
+    },
+    {
+      "path": "docs/phase7-screenshots/03-actual-ranked-opportunities.png",
+      "sha256": "93c0102f8c20708655ee3b6b94a1da69d05187f219055884e9927443742bab80"
+    },
+    {
+      "path": "docs/phase7-screenshots/04-selected-opportunity-score-reasons.png",
+      "sha256": "4950493fdb2606bc735762443aa72910b55efe9c4cc0c50db560974ae0a70017"
+    },
+    {
+      "path": "docs/phase7-screenshots/05-stored-evaluation-history.png",
+      "sha256": "842a99868376041d5fc2b2ec76a27a33748e737a7cc41f93a7abcca03a760bb0"
+    },
+    {
+      "path": "docs/phase7-screenshots/06-authoritative-evidence-inspection.png",
+      "sha256": "8195a3809bb0f9eb8204cc780132afbd14eaf9fdcd88da8411f8f6a710295195"
+    },
+    {
+      "path": "docs/phase7-screenshots/07-selected-evaluation-connection-view.png",
+      "sha256": "badd6892ecacc2287dbdb9c0ac6d289231bb0628e7a3b57a0a328ec7da3f6e0b"
+    },
+    {
+      "path": "docs/phase7-screenshots/08-ranked-city-geography-no-outline.png",
+      "sha256": "a67a2e89436249d73ac4ae197c4b621272ae551c078f0fba1391083787c4d5f5"
+    }
+  ],
+  "visual_review": "All eight actual enhanced-data browser screenshots visually reviewed. No restricted map geometry is included.",
+  "initial_failures_and_resolution": [
+    "The first new backend run had 32 passes and one fixture assumption failure: selected-supplier-order exclusion precedes unresolved-seller exclusion. Added a temporary-copy unknown-seller case and retained independent SQL exclusion assertions; focused final run passed 35 including contract.",
+    "Initial TypeScript build found the obsolete planned property after the last placeholder was activated. Removed unused planned-marker rendering; the subsequent build passed.",
+    "A Windows-default encoding in a selector-extraction copy mangled Unicode punctuation. Detected in diff and reversed exactly before browser testing; only the intended selector extraction and entry link remain changed.",
+    "Read-only review found evidence/history payload guards applying after loads. Guards now precede bounded identity-only retrieval, worker output serialization and stored snapshot loading. Focused guard/method/scope tests pass.",
+    "First complete backend run: 486 passed/one existing preflight failure. Global POST CORS had weakened the GET-only company preflight restriction. Added path-scoped middleware so only /api/pathfinder/evaluate permits POST, preserved the unrelated test, passed three focused CORS checks, and repeated the complete backend suite. Initial log: backend/.pytest_cache/phase7/backend-initial-final.log."
+  ],
+  "preservation_manifest": "docs/PHASE_7_PRESERVATION.json",
+  "superseded_runs": [
+    {
+      "log": "backend/.pytest_cache/phase7/focused-backend.log",
+      "log_sha256": "ac6e2f9020f834e3b0c9863c316d492f0fffc94d089333adb495cf8f552c57fa",
+      "exit_code": 1
+    },
+    {
+      "log": "backend/.pytest_cache/phase7/build-focused.log",
+      "log_sha256": "e46292d136e1b0511b0caae2afe5373b45430d65438313fad20aaf56ec18b0ee",
+      "exit_code": 1
+    },
+    {
+      "log": "backend/.pytest_cache/phase7/backend-initial-final.log",
+      "log_sha256": "b71128808c5bb1bf48475d1540b4b03ce0b89382dee41f0659858a0523304995",
+      "exit_code": 1
+    }
+  ],
+  "focused_cors_fix": {
+    "result": "3 passed",
+    "log": "backend/.pytest_cache/phase7/cors-focused.log",
+    "log_sha256": "a81c6ef5825a60f2deb63677a91df6a2c6f8833ed894ea8bd2596d3532103d09",
+    "original_rejection_assertion_preserved": true
+  },
+  "superseded_browser_runs": [
+    {
+      "log": "backend/.pytest_cache/phase7/territory-browser-initial-final.log",
+      "log_sha256": "0ea97b6cd37ebd2bd1925403100aeb2d4687a484ac82fed5e0f74b5c40c25e52",
+      "exit_code": 1,
+      "tail": [
+        "",
+        "    Error Context: test-results\\territory\\territory-atlas-loads-actu-49ad3-utline-and-all-city-markers\\error-context.md",
+        "",
+        "    attachment #3: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "    test-results\\territory\\territory-atlas-loads-actu-49ad3-utline-and-all-city-markers\\trace.zip",
+        "    Usage:",
+        "",
+        "        npx playwright show-trace test-results\\territory\\territory-atlas-loads-actu-49ad3-utline-and-all-city-markers\\trace.zip",
+        "",
+        "    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "",
+        "  1 failed",
+        "    tests\\territory\\territory.spec.ts:8:1 \u203a atlas loads actual totals, local outline and all city markers ",
+        "  13 passed (4.0m)"
+      ],
+      "resolution": "Complete family rerun with original assertions/timeouts preserved; see final runs."
+    },
+    {
+      "log": "backend/.pytest_cache/phase7/territory-browser-rerun-1.log",
+      "log_sha256": "c4320b726e29888064ad4cb7178230ad6202cf01aa3f5a8f0edf50a6f9a9a7e7",
+      "exit_code": 1,
+      "tail": [
+        "",
+        "    Error Context: test-results\\territory\\territory-four-live-intell-37988-pplier-product-filters-work\\error-context.md",
+        "",
+        "    attachment #3: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "    test-results\\territory\\territory-four-live-intell-37988-pplier-product-filters-work\\trace.zip",
+        "    Usage:",
+        "",
+        "        npx playwright show-trace test-results\\territory\\territory-four-live-intell-37988-pplier-product-filters-work\\trace.zip",
+        "",
+        "    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "",
+        "  1 failed",
+        "    tests\\territory\\territory.spec.ts:27:1 \u203a four live intelligence layers and real supplier/product filters work ",
+        "  13 passed (4.6m)"
+      ],
+      "resolution": "Complete family rerun with original assertions/timeouts preserved; see final runs."
+    }
+  ]
+}

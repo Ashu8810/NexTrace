@@ -2,13 +2,14 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from .config import Settings
 from .database import create_readonly_engine
-from .routes import account_intelligence, companies, health, knowledge_graph, trajectory, territories, leads, next_needs
+from .routes import account_intelligence, companies, health, knowledge_graph, trajectory, territories, leads, next_needs, pathfinder
+from .services.pathfinder_service import EvaluationRuntime
+from .middleware import PathfinderCors
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine = create_readonly_engine(configuration.database_path)
         application.state.engine = engine
         application.state.settings = configuration
+        application.state.pathfinder_runtime = EvaluationRuntime()
         try:
             yield
         finally:
@@ -33,10 +35,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     application.add_middleware(
-        CORSMiddleware,
+        PathfinderCors,
         allow_origins=list(configuration.cors_origins),
-        allow_methods=["GET"],
-        allow_headers=["*"],
     )
 
     @application.exception_handler(SQLAlchemyError)
@@ -59,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(territories.router, prefix="/api")
     application.include_router(leads.router, prefix="/api")
     application.include_router(next_needs.router, prefix="/api")
+    application.include_router(pathfinder.router, prefix="/api")
     return application
 
 

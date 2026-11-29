@@ -1,0 +1,2013 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexTrace \u2014 Industrial Opportunity Intelligence",
+    "description": "Read-only company intelligence over the existing NexTrace SQLite workspace.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/pathfinder/metadata": {
+      "get": {
+        "tags": [
+          "Opportunity Pathfinder"
+        ],
+        "summary": "Metadata",
+        "operationId": "metadata_api_pathfinder_metadata_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathfinderMetadata"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pathfinder/evaluate": {
+      "post": {
+        "tags": [
+          "Opportunity Pathfinder"
+        ],
+        "summary": "Evaluate",
+        "operationId": "evaluate_api_pathfinder_evaluate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathfinderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathfinderEvaluation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pathfinder/evaluations": {
+      "get": {
+        "tags": [
+          "Opportunity Pathfinder"
+        ],
+        "summary": "History",
+        "operationId": "history_api_pathfinder_evaluations_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathfinderHistory"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pathfinder/evaluations/{evaluation_id}": {
+      "get": {
+        "tags": [
+          "Opportunity Pathfinder"
+        ],
+        "summary": "Stored",
+        "operationId": "stored_api_pathfinder_evaluations__evaluation_id__get",
+        "parameters": [
+          {
+            "name": "evaluation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Evaluation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathfinderEvaluation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pathfinder/evaluations/{evaluation_id}/companies/{company_id}": {
+      "get": {
+        "tags": [
+          "Opportunity Pathfinder"
+        ],
+        "summary": "Stored Detail",
+        "operationId": "stored_detail_api_pathfinder_evaluations__evaluation_id__companies__company_id__get",
+        "parameters": [
+          {
+            "name": "evaluation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Evaluation Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathfinderDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pathfinder/sessions/{token}/companies/{company_id}": {
+      "get": {
+        "tags": [
+          "Opportunity Pathfinder"
+        ],
+        "summary": "Session Detail",
+        "operationId": "session_detail_api_pathfinder_sessions__token__companies__company_id__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$",
+              "title": "Token"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathfinderDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Choice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "Choice"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GeographicPlace": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "country",
+              "state",
+              "city"
+            ],
+            "title": "Level"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country_id": {
+            "type": "string",
+            "title": "Country Id"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "state_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Id"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "city_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City Id"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "lgd_state_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lgd State Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "coordinate_basis": {
+            "type": "string",
+            "title": "Coordinate Basis",
+            "default": "unavailable"
+          },
+          "coordinate_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Source"
+          },
+          "coordinate_precision_degrees": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Precision Degrees"
+          },
+          "qualification": {
+            "type": "string",
+            "title": "Qualification",
+            "default": "Current stored presence; not verified event or premises geography."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "level",
+          "name",
+          "country_id",
+          "country"
+        ],
+        "title": "GeographicPlace"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LeadProduct": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "event_count": {
+            "type": "integer",
+            "title": "Event Count"
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "competitor_completed_order_count": {
+            "type": "integer",
+            "title": "Competitor Completed Order Count"
+          },
+          "requirement_match_count": {
+            "type": "integer",
+            "title": "Requirement Match Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "event_count",
+          "completed_order_count",
+          "competitor_completed_order_count",
+          "requirement_match_count"
+        ],
+        "title": "LeadProduct"
+      },
+      "LeadRequirement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "signal_id": {
+            "type": "string",
+            "title": "Signal Id"
+          },
+          "product_id": {
+            "type": "string",
+            "title": "Product Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "relevance": {
+            "type": "number",
+            "title": "Relevance"
+          },
+          "nature": {
+            "type": "string",
+            "const": "inferred",
+            "title": "Nature",
+            "default": "inferred"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "signal_id",
+          "product_id",
+          "category",
+          "reason",
+          "relevance",
+          "evidence_ids"
+        ],
+        "title": "LeadRequirement"
+      },
+      "LeadSignal": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "effective_status": {
+            "type": "string",
+            "title": "Effective Status"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "source_status": {
+            "type": "string",
+            "title": "Source Status"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "category",
+          "published_at",
+          "effective_status",
+          "eligible",
+          "confidence",
+          "source_status",
+          "evidence_ids"
+        ],
+        "title": "LeadSignal"
+      },
+      "MapAsset": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution",
+            "default": "Source: Survey of India, Government of India"
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms",
+            "default": "Local specified noncommercial use only. No public repository or commercial redistribution permission is asserted."
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "state_polygons": {
+            "type": "boolean",
+            "title": "State Polygons",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "url",
+          "reason"
+        ],
+        "title": "MapAsset"
+      },
+      "PathfinderBusiness": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "hypothetical": {
+            "type": "boolean",
+            "title": "Hypothetical"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "capabilities": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderCapability"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "industry",
+          "hypothetical",
+          "products",
+          "capabilities"
+        ],
+        "title": "PathfinderBusiness"
+      },
+      "PathfinderCandidate": {
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "original_rank": {
+            "type": "integer",
+            "title": "Original Rank"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "factors": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderFactor"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "strengths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Strengths"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "missing_information": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Information"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "classifications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Classifications"
+          },
+          "completed_customer_orders": {
+            "type": "integer",
+            "title": "Completed Customer Orders"
+          },
+          "recorded_only_orders": {
+            "type": "integer",
+            "title": "Recorded Only Orders"
+          },
+          "competitor_completed_orders": {
+            "type": "integer",
+            "title": "Competitor Completed Orders"
+          },
+          "unknown_seller_orders": {
+            "type": "integer",
+            "title": "Unknown Seller Orders"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/LeadProduct"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "evidence_total": {
+            "type": "integer",
+            "title": "Evidence Total"
+          },
+          "inspection_href": {
+            "type": "string",
+            "title": "Inspection Href"
+          },
+          "navigation": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Navigation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "name",
+          "industry",
+          "original_rank",
+          "score",
+          "confidence",
+          "factors",
+          "explanation",
+          "strengths",
+          "limitations",
+          "missing_information",
+          "locations",
+          "classifications",
+          "completed_customer_orders",
+          "recorded_only_orders",
+          "competitor_completed_orders",
+          "unknown_seller_orders",
+          "products",
+          "evidence_total",
+          "inspection_href",
+          "navigation"
+        ],
+        "title": "PathfinderCandidate"
+      },
+      "PathfinderCapability": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "last_verified": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Verified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "state",
+          "confidence",
+          "last_verified"
+        ],
+        "title": "PathfinderCapability"
+      },
+      "PathfinderCriterion": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "industry",
+              "role",
+              "capability",
+              "state",
+              "city"
+            ],
+            "title": "Field"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "value"
+        ],
+        "title": "PathfinderCriterion"
+      },
+      "PathfinderDetail": {
+        "properties": {
+          "evaluation_id": {
+            "type": "string",
+            "title": "Evaluation Id"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "session",
+              "stored"
+            ],
+            "title": "Origin"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/PathfinderCandidate"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/LeadSignal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/LeadRequirement"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "capabilities": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderCapability"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "unavailable_evidence_count": {
+            "type": "integer",
+            "title": "Unavailable Evidence Count"
+          },
+          "omitted_evidence_count": {
+            "type": "integer",
+            "title": "Omitted Evidence Count"
+          },
+          "review_action": {
+            "type": "string",
+            "title": "Review Action"
+          },
+          "action_origin": {
+            "type": "string",
+            "const": "evidence_based_review",
+            "title": "Action Origin",
+            "default": "evidence_based_review"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evaluation_id",
+          "origin",
+          "as_of",
+          "candidate",
+          "signals",
+          "requirements",
+          "capabilities",
+          "sources",
+          "evidence_ids",
+          "unavailable_evidence_count",
+          "omitted_evidence_count",
+          "review_action",
+          "interpretation"
+        ],
+        "title": "PathfinderDetail"
+      },
+      "PathfinderEvaluation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "session",
+              "stored"
+            ],
+            "title": "Origin"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "executed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Executed At"
+          },
+          "recorded_after_reference": {
+            "type": "boolean",
+            "title": "Recorded After Reference"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current",
+              "stored"
+            ],
+            "title": "Reference Mode"
+          },
+          "supplier": {
+            "$ref": "#/components/schemas/PathfinderBusiness"
+          },
+          "objective": {
+            "type": "string",
+            "title": "Objective"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "target_industries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Target Industries"
+          },
+          "target_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Target Regions"
+          },
+          "required_capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Required Capabilities"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "request_scope": {
+            "$ref": "#/components/schemas/PathfinderRequestScope"
+          },
+          "score_formula_available": {
+            "type": "boolean",
+            "title": "Score Formula Available"
+          },
+          "companies_in_dataset": {
+            "type": "integer",
+            "title": "Companies In Dataset"
+          },
+          "ranked_pool_count": {
+            "type": "integer",
+            "title": "Ranked Pool Count"
+          },
+          "returned_count": {
+            "type": "integer",
+            "title": "Returned Count"
+          },
+          "post_filter_excluded_count": {
+            "type": "integer",
+            "title": "Post Filter Excluded Count"
+          },
+          "exclusions": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderExclusion"
+            },
+            "type": "array",
+            "title": "Exclusions"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "elapsed_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsed Ms"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "origin",
+          "as_of",
+          "executed_at",
+          "recorded_after_reference",
+          "reference_mode",
+          "supplier",
+          "objective",
+          "method",
+          "effective_product_ids",
+          "target_industries",
+          "target_regions",
+          "required_capabilities",
+          "weights",
+          "request_scope",
+          "score_formula_available",
+          "companies_in_dataset",
+          "ranked_pool_count",
+          "returned_count",
+          "post_filter_excluded_count",
+          "exclusions",
+          "candidates",
+          "elapsed_ms",
+          "interpretation"
+        ],
+        "title": "PathfinderEvaluation"
+      },
+      "PathfinderExclusion": {
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "title": "Company Id"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "company_name",
+          "reason"
+        ],
+        "title": "PathfinderExclusion"
+      },
+      "PathfinderFactor": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          },
+          "score_contribution": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "weight",
+          "score_contribution"
+        ],
+        "title": "PathfinderFactor"
+      },
+      "PathfinderFreshnessPolicy": {
+        "properties": {
+          "max_age_days": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Max Age Days"
+          },
+          "half_life_days": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Half Life Days"
+          },
+          "confirmation_ttl_days": {
+            "type": "number",
+            "title": "Confirmation Ttl Days"
+          },
+          "default_max_age_days": {
+            "type": "number",
+            "title": "Default Max Age Days"
+          },
+          "default_half_life_days": {
+            "type": "number",
+            "title": "Default Half Life Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "max_age_days",
+          "half_life_days",
+          "confirmation_ttl_days",
+          "default_max_age_days",
+          "default_half_life_days"
+        ],
+        "title": "PathfinderFreshnessPolicy"
+      },
+      "PathfinderHistory": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderStoredItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "PathfinderHistory"
+      },
+      "PathfinderInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "existing",
+              "custom"
+            ],
+            "title": "Mode",
+            "default": "existing"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 19
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "business_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Name"
+          },
+          "business_industry": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Industry"
+          },
+          "objective": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 4,
+            "title": "Objective",
+            "default": "Find potential industrial customers"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "product_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 19
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Product Ids"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Categories"
+          },
+          "required_capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Required Capabilities"
+          },
+          "target_industries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 13,
+            "title": "Target Industries"
+          },
+          "target_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Target Regions"
+          },
+          "strict_required": {
+            "type": "boolean",
+            "title": "Strict Required",
+            "default": false
+          },
+          "min_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 20
+          },
+          "result_state_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result State Id"
+          },
+          "result_city_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result City Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PathfinderInput"
+      },
+      "PathfinderMetadata": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "businesses": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderBusiness"
+            },
+            "type": "array",
+            "title": "Businesses"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "industries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "States"
+          },
+          "cities": {
+            "items": {
+              "$ref": "#/components/schemas/GeographicPlace"
+            },
+            "type": "array",
+            "title": "Cities"
+          },
+          "map_asset": {
+            "$ref": "#/components/schemas/MapAsset"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "businesses",
+          "products",
+          "categories",
+          "capabilities",
+          "industries",
+          "regions",
+          "states",
+          "cities",
+          "map_asset",
+          "method",
+          "weights",
+          "interpretation"
+        ],
+        "title": "PathfinderMetadata"
+      },
+      "PathfinderRequestScope": {
+        "properties": {
+          "strict_required": {
+            "type": "boolean",
+            "title": "Strict Required"
+          },
+          "minimum_score": {
+            "type": "number",
+            "title": "Minimum Score"
+          },
+          "engine_result_limit": {
+            "type": "integer",
+            "title": "Engine Result Limit"
+          },
+          "desired_roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Desired Roles"
+          },
+          "desired_company_sizes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Desired Company Sizes"
+          },
+          "excluded_criteria": {
+            "items": {
+              "$ref": "#/components/schemas/PathfinderCriterion"
+            },
+            "type": "array",
+            "title": "Excluded Criteria"
+          },
+          "explicitly_excluded_company_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Explicitly Excluded Company Ids"
+          },
+          "reference_customer_count": {
+            "type": "integer",
+            "title": "Reference Customer Count"
+          },
+          "candidate_restriction_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Restriction Count"
+          },
+          "freshness_policy": {
+            "$ref": "#/components/schemas/PathfinderFreshnessPolicy"
+          }
+        },
+        "type": "object",
+        "required": [
+          "strict_required",
+          "minimum_score",
+          "engine_result_limit",
+          "desired_roles",
+          "desired_company_sizes",
+          "excluded_criteria",
+          "explicitly_excluded_company_ids",
+          "reference_customer_count",
+          "candidate_restriction_count",
+          "freshness_policy"
+        ],
+        "title": "PathfinderRequestScope"
+      },
+      "PathfinderSource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "reliability": {
+            "type": "number",
+            "title": "Reliability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "status",
+          "reliability"
+        ],
+        "title": "PathfinderSource"
+      },
+      "PathfinderStoredItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "supplier": {
+            "type": "string",
+            "title": "Supplier"
+          },
+          "supplier_id": {
+            "type": "string",
+            "title": "Supplier Id"
+          },
+          "objective": {
+            "type": "string",
+            "title": "Objective"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "recorded_after_reference": {
+            "type": "boolean",
+            "title": "Recorded After Reference"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "recommendation_count": {
+            "type": "integer",
+            "title": "Recommendation Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "supplier",
+          "supplier_id",
+          "objective",
+          "as_of",
+          "recorded_at",
+          "recorded_after_reference",
+          "method",
+          "recommendation_count"
+        ],
+        "title": "PathfinderStoredItem"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

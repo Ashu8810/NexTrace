@@ -4,7 +4,7 @@ import { LoadingState } from './components/Feedback'
 import { AppShell } from './components/AppShell'
 import { AccountsPage } from './pages/AccountsPage'
 import { OverviewPage } from './pages/OverviewPage'
-import { PlaceholderPage, NotFoundPage } from './pages/PlaceholderPage'
+import { NotFoundPage } from './pages/PlaceholderPage'
 const CompanyPage = lazy(() =>
   import('./pages/CompanyPage').then((module) => ({
     default: module.CompanyPage,
@@ -14,6 +14,7 @@ const TerritoryPage = lazy(() => import('./pages/TerritoryPage'))
 const TrajectoryEntryPage = lazy(() => import('./pages/TrajectoryEntryPage'))
 const LeadDiscoveryPage = lazy(() => import('./pages/LeadDiscoveryPage'))
 const NextNeedPage = lazy(() => import('./pages/NextNeedPage'))
+const PathfinderPage = lazy(() => import('./pages/PathfinderPage'))
 
 export default function App() {
   return (
@@ -43,7 +44,7 @@ export default function App() {
           />
           <Route
             path="pathfinder"
-            element={<PlaceholderPage module="pathfinder" />}
+            element={<Suspense fallback={<LoadingState message="Opening Opportunity Pathfinder…"/>}><PathfinderPage/></Suspense>}
           />
           <Route
             path="trajectory"

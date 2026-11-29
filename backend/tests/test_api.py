@@ -219,9 +219,12 @@ def test_swagger_and_openapi(client):
     lead_paths = {'/api/leads', '/api/leads/metadata', '/api/leads/overview', '/api/leads/{company_id}'}
     next_need_paths = {'/api/next-needs/metadata', '/api/companies/{company_id}/next-needs',
                       '/api/companies/{company_id}/next-needs/overview', '/api/companies/{company_id}/next-needs/{product_id}'}
-    assert len(paths) == 35
-    assert set(paths) == original_paths | territory_paths | lead_paths | next_need_paths
-    assert all(set(path) == {"get"} for path in paths.values())
+    pathfinder_paths = {'/api/pathfinder/metadata', '/api/pathfinder/evaluate', '/api/pathfinder/evaluations',
+        '/api/pathfinder/evaluations/{evaluation_id}', '/api/pathfinder/evaluations/{evaluation_id}/companies/{company_id}',
+        '/api/pathfinder/sessions/{token}/companies/{company_id}'}
+    assert len(paths) == 41
+    assert set(paths) == original_paths | territory_paths | lead_paths | next_need_paths | pathfinder_paths
+    assert all(set(methods) == ({'post'} if path == '/api/pathfinder/evaluate' else {'get'}) for path, methods in paths.items())
 
     # Pin the complete pre-Phase-4 contract, including responses, validation,
     # parameters, operation IDs and every original component definition.
@@ -266,3 +269,9 @@ def test_swagger_and_openapi(client):
         assert paths[path] == specification, f'Phase 5 path contract changed: {path}'
     for name, specification in phase5['components']['schemas'].items():
         assert document['components']['schemas'][name] == specification, f'Phase 5 schema changed: {name}'
+    phase6 = json.loads((PROJECT_ROOT / 'docs/PHASE_6_BASELINE_OPENAPI.json').read_text(encoding='utf8'))
+    assert len(phase6['paths']) == 35 and len(phase6['components']['schemas']) == 185
+    for path, specification in phase6['paths'].items():
+        assert paths[path] == specification, f'Phase 6 path changed: {path}'
+    for name, specification in phase6['components']['schemas'].items():
+        assert document['components']['schemas'][name] == specification, f'Phase 6 schema changed: {name}'
