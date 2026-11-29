@@ -1,4 +1,6 @@
 import { useCallback } from 'react'
+import { Link } from 'react-router-dom'
+import { nextNeedHref } from '../../lib/nextNeedNavigation'
 import { getOpportunities } from '../../api/accountIntelligence'
 import {
   useAccountIntelligence,
@@ -46,6 +48,7 @@ export function OpportunitiesSection({
                 <div className="record-title">
                   <div>
                     <h3>{item.product.name}</h3>
+                    <Link to={nextNeedHref(companyId, asOf, { product_ids: [String(item.product.id)], population: 'all' })}>Review product in Next-Need Intelligence ↗</Link>
                     <small>
                       {item.product.sku} · {item.product.category}
                     </small>

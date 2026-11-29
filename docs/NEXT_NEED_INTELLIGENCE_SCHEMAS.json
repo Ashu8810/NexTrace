@@ -1,0 +1,2642 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexTrace \u2014 Industrial Opportunity Intelligence",
+    "description": "Read-only company intelligence over the existing NexTrace SQLite workspace.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/next-needs/metadata": {
+      "get": {
+        "tags": [
+          "Next-Need Intelligence"
+        ],
+        "summary": "Metadata",
+        "operationId": "metadata_api_next_needs_metadata_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "classification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "repeat_purchase",
+                "product_gap",
+                "engagement",
+                "project_requirement",
+                "stored_recommendation",
+                "competitor_purchase",
+                "unattributed_purchase",
+                "insufficient_support"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Classification"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "supported",
+                "all"
+              ],
+              "type": "string",
+              "default": "supported",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "evidence",
+                "name",
+                "stored_score",
+                "recent_purchase"
+              ],
+              "type": "string",
+              "default": "evidence",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "revision_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Revision Page"
+            }
+          },
+          {
+            "name": "revision_page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Revision Page Size"
+            }
+          },
+          {
+            "name": "recording_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "at_or_before_reference"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Recording Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextNeedMetadata"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/next-needs/overview": {
+      "get": {
+        "tags": [
+          "Next-Need Intelligence"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_api_companies__company_id__next_needs_overview_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "classification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "repeat_purchase",
+                "product_gap",
+                "engagement",
+                "project_requirement",
+                "stored_recommendation",
+                "competitor_purchase",
+                "unattributed_purchase",
+                "insufficient_support"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Classification"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "supported",
+                "all"
+              ],
+              "type": "string",
+              "default": "supported",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "evidence",
+                "name",
+                "stored_score",
+                "recent_purchase"
+              ],
+              "type": "string",
+              "default": "evidence",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "revision_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Revision Page"
+            }
+          },
+          {
+            "name": "revision_page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Revision Page Size"
+            }
+          },
+          {
+            "name": "recording_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "at_or_before_reference"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Recording Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextNeedOverview"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/next-needs": {
+      "get": {
+        "tags": [
+          "Next-Need Intelligence"
+        ],
+        "summary": "Products",
+        "operationId": "products_api_companies__company_id__next_needs_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "classification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "repeat_purchase",
+                "product_gap",
+                "engagement",
+                "project_requirement",
+                "stored_recommendation",
+                "competitor_purchase",
+                "unattributed_purchase",
+                "insufficient_support"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Classification"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "supported",
+                "all"
+              ],
+              "type": "string",
+              "default": "supported",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "evidence",
+                "name",
+                "stored_score",
+                "recent_purchase"
+              ],
+              "type": "string",
+              "default": "evidence",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "revision_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Revision Page"
+            }
+          },
+          {
+            "name": "revision_page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Revision Page Size"
+            }
+          },
+          {
+            "name": "recording_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "at_or_before_reference"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Recording Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextNeedPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/companies/{company_id}/next-needs/{product_id}": {
+      "get": {
+        "tags": [
+          "Next-Need Intelligence"
+        ],
+        "summary": "Product",
+        "operationId": "product_api_companies__company_id__next_needs__product_id__get",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 19
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supplier Id"
+            }
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "maxItems": 50,
+              "title": "Product Ids"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "title": "Categories"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "classification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "repeat_purchase",
+                "product_gap",
+                "engagement",
+                "project_requirement",
+                "stored_recommendation",
+                "competitor_purchase",
+                "unattributed_purchase",
+                "insufficient_support"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Classification"
+            }
+          },
+          {
+            "name": "population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "supported",
+                "all"
+              ],
+              "type": "string",
+              "default": "supported",
+              "title": "Population"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "evidence",
+                "name",
+                "stored_score",
+                "recent_purchase"
+              ],
+              "type": "string",
+              "default": "evidence",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "revision_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "default": 1,
+              "title": "Revision Page"
+            }
+          },
+          {
+            "name": "revision_page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Revision Page Size"
+            }
+          },
+          {
+            "name": "recording_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "at_or_before_reference"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Recording Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextNeedDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Choice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "Choice"
+      },
+      "EngagementContext": {
+        "properties": {
+          "event_count": {
+            "type": "integer",
+            "title": "Event Count"
+          },
+          "event_types": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Event Types"
+          },
+          "last_event_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Event At"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation",
+            "default": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_count",
+          "event_types",
+          "last_event_at"
+        ],
+        "title": "EngagementContext"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LeadSignal": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "effective_status": {
+            "type": "string",
+            "title": "Effective Status"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "source_status": {
+            "type": "string",
+            "title": "Source Status"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "category",
+          "published_at",
+          "effective_status",
+          "eligible",
+          "confidence",
+          "source_status",
+          "evidence_ids"
+        ],
+        "title": "LeadSignal"
+      },
+      "MoneyTotal": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "completed_value_paise": {
+            "type": "string",
+            "title": "Completed Value Paise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "completed_order_count",
+          "completed_value_paise"
+        ],
+        "title": "MoneyTotal"
+      },
+      "NeedCompany": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "legal_name": {
+            "type": "string",
+            "title": "Legal Name"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "legal_name",
+          "industry"
+        ],
+        "title": "NeedCompany"
+      },
+      "NeedEvaluation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "opportunity_id": {
+            "type": "string",
+            "title": "Opportunity Id"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "header",
+              "revision"
+            ],
+            "title": "Origin"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "evaluation_as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Evaluation As Of"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded At"
+          },
+          "recorded_after_reference": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded After Reference"
+          },
+          "evaluation_state": {
+            "type": "string",
+            "title": "Evaluation State"
+          },
+          "stored_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stored Status"
+          },
+          "scoring_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scoring Method"
+          },
+          "components": {
+            "$ref": "#/components/schemas/StoredComponents"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "reasons_omitted": {
+            "type": "integer",
+            "title": "Reasons Omitted"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StoredAction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_scope": {
+            "type": "string",
+            "const": "legacy_single_supplier_unattributed",
+            "title": "Supplier Scope",
+            "default": "legacy_single_supplier_unattributed"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation",
+            "default": "Unchanged retained inference, not a probability or newly calculated supplier score. Missing method identity prevents assuming comparable revisions; no deltas or interpolation are calculated."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "opportunity_id",
+          "origin",
+          "product_id",
+          "score",
+          "confidence",
+          "category",
+          "evaluation_as_of",
+          "generated_at",
+          "recorded_at",
+          "recorded_after_reference",
+          "evaluation_state",
+          "stored_status",
+          "scoring_method",
+          "components",
+          "reasons",
+          "reasons_omitted",
+          "action"
+        ],
+        "title": "NeedEvaluation"
+      },
+      "NeedEvent": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "event_type": {
+            "type": "string",
+            "title": "Event Type"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "event_type",
+          "occurred_at",
+          "evidence_ids"
+        ],
+        "title": "NeedEvent"
+      },
+      "NeedMetrics": {
+        "properties": {
+          "products_considered": {
+            "type": "integer",
+            "title": "Products Considered"
+          },
+          "products_with_support": {
+            "type": "integer",
+            "title": "Products With Support"
+          },
+          "engaged_products": {
+            "type": "integer",
+            "title": "Engaged Products"
+          },
+          "requirement_matched_products": {
+            "type": "integer",
+            "title": "Requirement Matched Products"
+          },
+          "previously_purchased_products": {
+            "type": "integer",
+            "title": "Previously Purchased Products"
+          },
+          "product_gaps": {
+            "type": "integer",
+            "title": "Product Gaps"
+          },
+          "retained_recommendation_products": {
+            "type": "integer",
+            "title": "Retained Recommendation Products"
+          },
+          "future_evaluation_products": {
+            "type": "integer",
+            "title": "Future Evaluation Products"
+          },
+          "insufficient_support_products": {
+            "type": "integer",
+            "title": "Insufficient Support Products"
+          }
+        },
+        "type": "object",
+        "required": [
+          "products_considered",
+          "products_with_support",
+          "engaged_products",
+          "requirement_matched_products",
+          "previously_purchased_products",
+          "product_gaps",
+          "retained_recommendation_products",
+          "future_evaluation_products",
+          "insufficient_support_products"
+        ],
+        "title": "NeedMetrics"
+      },
+      "NeedNavigation": {
+        "properties": {
+          "account": {
+            "type": "string",
+            "title": "Account"
+          },
+          "graph": {
+            "type": "string",
+            "title": "Graph"
+          },
+          "trajectory": {
+            "type": "string",
+            "title": "Trajectory"
+          },
+          "leads": {
+            "type": "string",
+            "title": "Leads"
+          },
+          "territory": {
+            "type": "string",
+            "title": "Territory"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account",
+          "graph",
+          "trajectory",
+          "leads",
+          "territory"
+        ],
+        "title": "NeedNavigation"
+      },
+      "NeedProduct": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sku": {
+            "type": "string",
+            "title": "Sku"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "classifications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Classifications"
+          },
+          "supported": {
+            "type": "boolean",
+            "title": "Supported"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "purchases": {
+            "$ref": "#/components/schemas/PurchaseContext"
+          },
+          "engagement": {
+            "$ref": "#/components/schemas/EngagementContext"
+          },
+          "applicable_requirement_count": {
+            "type": "integer",
+            "title": "Applicable Requirement Count"
+          },
+          "retained_revision_count": {
+            "type": "integer",
+            "title": "Retained Revision Count"
+          },
+          "future_evaluation_count": {
+            "type": "integer",
+            "title": "Future Evaluation Count"
+          },
+          "latest_applicable_evaluation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NeedEvaluation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_header": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NeedEvaluation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_action": {
+            "$ref": "#/components/schemas/ReviewAction"
+          },
+          "navigation": {
+            "$ref": "#/components/schemas/NeedNavigation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "sku",
+          "category",
+          "classifications",
+          "supported",
+          "reasons",
+          "purchases",
+          "engagement",
+          "applicable_requirement_count",
+          "retained_revision_count",
+          "future_evaluation_count",
+          "latest_applicable_evaluation",
+          "current_header",
+          "review_action",
+          "navigation"
+        ],
+        "title": "NeedProduct"
+      },
+      "NeedRequirement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "signal_id": {
+            "type": "string",
+            "title": "Signal Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "version_active": {
+            "type": "boolean",
+            "title": "Version Active"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "relationship_status": {
+            "type": "string",
+            "title": "Relationship Status"
+          },
+          "relevance": {
+            "type": "number",
+            "title": "Relevance"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation",
+            "default": "Stored extracted version and inferred category match, not confirmed technical fit."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "signal_id",
+          "category",
+          "reason",
+          "valid_from",
+          "valid_to",
+          "version_active",
+          "eligible",
+          "relationship_status",
+          "relevance",
+          "evidence_ids"
+        ],
+        "title": "NeedRequirement"
+      },
+      "NextNeedDetail": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NeedCompany"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "product": {
+            "$ref": "#/components/schemas/NeedProduct"
+          },
+          "specifications": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Specifications"
+          },
+          "current_catalogue_suppliers": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Current Catalogue Suppliers"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/LeadSignal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/NeedRequirement"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/NeedEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "events_total": {
+            "type": "integer",
+            "title": "Events Total"
+          },
+          "revisions": {
+            "items": {
+              "$ref": "#/components/schemas/NeedEvaluation"
+            },
+            "type": "array",
+            "title": "Revisions"
+          },
+          "revisions_total": {
+            "type": "integer",
+            "title": "Revisions Total"
+          },
+          "revision_page": {
+            "type": "integer",
+            "title": "Revision Page"
+          },
+          "revision_page_size": {
+            "type": "integer",
+            "title": "Revision Page Size"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "unavailable_evidence_count": {
+            "type": "integer",
+            "title": "Unavailable Evidence Count"
+          },
+          "omitted_evidence_count": {
+            "type": "integer",
+            "title": "Omitted Evidence Count"
+          },
+          "stored_peer_component": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stored Peer Component"
+          },
+          "peer_count": {
+            "type": "null",
+            "title": "Peer Count"
+          },
+          "peer_interpretation": {
+            "type": "string",
+            "title": "Peer Interpretation",
+            "default": "Only the retained peer component is available. Original same-industry/high-value-customer criteria do not prove technical need. Peer identities, private purchases and unrelated evidence are not exposed."
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "company",
+          "supplier_id",
+          "effective_product_ids",
+          "product",
+          "specifications",
+          "current_catalogue_suppliers",
+          "signals",
+          "requirements",
+          "events",
+          "events_total",
+          "revisions",
+          "revisions_total",
+          "revision_page",
+          "revision_page_size",
+          "evidence_ids",
+          "unavailable_evidence_count",
+          "omitted_evidence_count",
+          "stored_peer_component",
+          "interpretation"
+        ],
+        "title": "NextNeedDetail"
+      },
+      "NextNeedMetadata": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NeedCompany"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "companies": {
+            "items": {
+              "$ref": "#/components/schemas/NeedCompany"
+            },
+            "type": "array",
+            "title": "Companies"
+          },
+          "suppliers": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "classifications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Classifications"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "company",
+          "supplier_id",
+          "effective_product_ids",
+          "companies",
+          "suppliers",
+          "products",
+          "categories",
+          "classifications",
+          "interpretation"
+        ],
+        "title": "NextNeedMetadata"
+      },
+      "NextNeedOverview": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NeedCompany"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/NextNeedQuery"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/NeedMetrics"
+          },
+          "interpretation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "company",
+          "supplier_id",
+          "effective_product_ids",
+          "filters",
+          "metrics",
+          "interpretation"
+        ],
+        "title": "NextNeedOverview"
+      },
+      "NextNeedPage": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reference_mode": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "configured",
+              "current"
+            ],
+            "title": "Reference Mode"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NeedCompany"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "effective_product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Effective Product Ids"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NeedProduct"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "reference_mode",
+          "company",
+          "supplier_id",
+          "effective_product_ids",
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "total_pages"
+        ],
+        "title": "NextNeedPage"
+      },
+      "NextNeedQuery": {
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "company_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 19
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Id"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 19
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "product_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 19
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Product Ids"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Categories"
+          },
+          "q": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q"
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "all",
+              "repeat_purchase",
+              "product_gap",
+              "engagement",
+              "project_requirement",
+              "stored_recommendation",
+              "competitor_purchase",
+              "unattributed_purchase",
+              "insufficient_support"
+            ],
+            "title": "Classification",
+            "default": "all"
+          },
+          "population": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "all"
+            ],
+            "title": "Population",
+            "default": "supported"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "evidence",
+              "name",
+              "stored_score",
+              "recent_purchase"
+            ],
+            "title": "Sort",
+            "default": "evidence"
+          },
+          "page": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Page",
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Page Size",
+            "default": 20
+          },
+          "revision_page": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Revision Page",
+            "default": 1
+          },
+          "revision_page_size": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Revision Page Size",
+            "default": 20
+          },
+          "recording_scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "at_or_before_reference"
+            ],
+            "title": "Recording Scope",
+            "default": "all"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "NextNeedQuery"
+      },
+      "PurchaseContext": {
+        "properties": {
+          "completed_order_count": {
+            "type": "integer",
+            "title": "Completed Order Count"
+          },
+          "quantity": {
+            "type": "string",
+            "title": "Quantity"
+          },
+          "last_completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Completed At"
+          },
+          "intervals_days": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Intervals Days"
+          },
+          "intervals_total": {
+            "type": "integer",
+            "title": "Intervals Total"
+          },
+          "other_supplier_completed_count": {
+            "type": "integer",
+            "title": "Other Supplier Completed Count"
+          },
+          "unknown_seller_completed_count": {
+            "type": "integer",
+            "title": "Unknown Seller Completed Count"
+          },
+          "recorded_only_order_count": {
+            "type": "integer",
+            "title": "Recorded Only Order Count"
+          },
+          "known_supplier_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Known Supplier Ids"
+          },
+          "purchase_totals": {
+            "items": {
+              "$ref": "#/components/schemas/MoneyTotal"
+            },
+            "type": "array",
+            "title": "Purchase Totals"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation",
+            "default": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          }
+        },
+        "type": "object",
+        "required": [
+          "completed_order_count",
+          "quantity",
+          "last_completed_at",
+          "intervals_days",
+          "intervals_total",
+          "other_supplier_completed_count",
+          "unknown_seller_completed_count",
+          "recorded_only_order_count",
+          "known_supplier_ids",
+          "purchase_totals"
+        ],
+        "title": "PurchaseContext"
+      },
+      "ReviewAction": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "stored_recommendation",
+              "evidence_review_rule"
+            ],
+            "title": "Origin"
+          },
+          "evaluation_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation State"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation",
+            "default": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "origin"
+        ],
+        "title": "ReviewAction"
+      },
+      "StoredAction": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Id"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "action",
+          "status"
+        ],
+        "title": "StoredAction"
+      },
+      "StoredComponents": {
+        "properties": {
+          "history": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "History"
+          },
+          "browsing": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Browsing"
+          },
+          "external": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External"
+          },
+          "peers": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peers"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project"
+          }
+        },
+        "type": "object",
+        "title": "StoredComponents"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

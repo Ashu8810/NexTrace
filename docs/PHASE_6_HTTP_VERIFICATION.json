@@ -1,0 +1,1239 @@
+{
+  "captured_at": "2026-11-29T11:16:20.014834+00:00",
+  "reference": "2026-11-28T00:00:00Z",
+  "transport": "Actual sequential localhost HTTP including response transfer and JSON decode. Local samples, not throughput guarantees.",
+  "summary": {
+    "original": {
+      "requests": 7,
+      "successful": 7,
+      "latency_ms": {
+        "median": 27.4,
+        "p95": 82.9,
+        "max": 137.46
+      },
+      "max_response_bytes": 32271
+    },
+    "enhanced": {
+      "requests": 43,
+      "successful": 43,
+      "latency_ms": {
+        "median": 200.21,
+        "p95": 274.95,
+        "max": 352.38
+      },
+      "max_response_bytes": 151909
+    }
+  },
+  "requests": [
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2814,
+      "latency_ms": 231.18
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 121414,
+      "latency_ms": 176.56
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs/97?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 10784,
+      "latency_ms": 329.26
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs/102?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 11102,
+      "latency_ms": 352.38
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/13/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2819,
+      "latency_ms": 183.56
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/13/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 151909,
+      "latency_ms": 178.6
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/13/next-needs/1083?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 13372,
+      "latency_ms": 226.37
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/13/next-needs/1090?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 14807,
+      "latency_ms": 274.36
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/17/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2815,
+      "latency_ms": 200.21
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/17/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 67612,
+      "latency_ms": 189.4
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/17/next-needs/105?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 11544,
+      "latency_ms": 244.04
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/21/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2822,
+      "latency_ms": 198.73
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/21/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 123475,
+      "latency_ms": 174.16
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/21/next-needs/98?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 11805,
+      "latency_ms": 266.44
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/29/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2814,
+      "latency_ms": 183.08
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/29/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 74270,
+      "latency_ms": 188.35
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/29/next-needs/97?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 10285,
+      "latency_ms": 222.0
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/41/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2814,
+      "latency_ms": 170.49
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/41/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 131466,
+      "latency_ms": 162.3
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/41/next-needs/98?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 12127,
+      "latency_ms": 271.83
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/41/next-needs/1124?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 12633,
+      "latency_ms": 209.05
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/49/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2820,
+      "latency_ms": 201.31
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/49/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 623,
+      "latency_ms": 170.34
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2816,
+      "latency_ms": 163.14
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/next-needs?as_of=2026-11-28T00%3A00%3A00Z&page_size=100",
+      "status": 200,
+      "bytes": 77365,
+      "latency_ms": 234.11
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/next-needs/99?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 11996,
+      "latency_ms": 247.75
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/next-needs/105?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 11108,
+      "latency_ms": 274.95
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/next-needs/metadata?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 19018,
+      "latency_ms": 177.28
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/next-needs/metadata?as_of=2026-11-28T00%3A00%3A00Z&supplier_id=677",
+      "status": 200,
+      "bytes": 15291,
+      "latency_ms": 163.14
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/next-needs?as_of=2026-11-28T00%3A00%3A00Z&supplier_id=677&population=all&page_size=100",
+      "status": 200,
+      "bytes": 33387,
+      "latency_ms": 175.7
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/next-needs/metadata?as_of=2026-11-28T00%3A00%3A00Z&supplier_id=680",
+      "status": 200,
+      "bytes": 15130,
+      "latency_ms": 241.99
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/next-needs?as_of=2026-11-28T00%3A00%3A00Z&supplier_id=680&population=all&page_size=100",
+      "status": 200,
+      "bytes": 28838,
+      "latency_ms": 230.66
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/next-needs/metadata?as_of=2026-11-28T00%3A00%3A00Z&supplier_id=693",
+      "status": 200,
+      "bytes": 15168,
+      "latency_ms": 248.29
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/65/next-needs?as_of=2026-11-28T00%3A00%3A00Z&supplier_id=693&population=all&page_size=100",
+      "status": 200,
+      "bytes": 34606,
+      "latency_ms": 208.39
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs?as_of=2020-01-01T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 611,
+      "latency_ms": 72.59
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs?as_of=2026-11-28T00%3A00%3A00Z&recording_scope=at_or_before_reference",
+      "status": 200,
+      "bytes": 65341,
+      "latency_ms": 242.33
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs?as_of=2026-11-28T00%3A00%3A00Z&population=all&product_ids=97",
+      "status": 200,
+      "bytes": 4862,
+      "latency_ms": 176.56
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs?as_of=2026-11-28T00%3A00%3A00Z&categories=Sensors",
+      "status": 200,
+      "bytes": 47407,
+      "latency_ms": 176.96
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs/97?as_of=2026-11-28T00%3A00%3A00Z&recording_scope=at_or_before_reference",
+      "status": 200,
+      "bytes": 7361,
+      "latency_ms": 228.74
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/49/next-needs?as_of=2026-11-28T00%3A00%3A00Z&population=all",
+      "status": 200,
+      "bytes": 37701,
+      "latency_ms": 161.16
+    },
+    {
+      "dataset": "original",
+      "path": "/api/next-needs/metadata?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 5502,
+      "latency_ms": 80.04
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2499,
+      "latency_ms": 82.9
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/next-needs?as_of=2026-11-28T00%3A00%3A00Z&population=all&page_size=100",
+      "status": 200,
+      "bytes": 32271,
+      "latency_ms": 26.32
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/next-needs/100?as_of=2026-11-28T00%3A00%3A00Z&population=all",
+      "status": 200,
+      "bytes": 15506,
+      "latency_ms": 137.46
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2499,
+      "latency_ms": 26.83
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2499,
+      "latency_ms": 25.87
+    },
+    {
+      "dataset": "original",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2499,
+      "latency_ms": 27.4
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2814,
+      "latency_ms": 282.71
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2814,
+      "latency_ms": 177.3
+    },
+    {
+      "dataset": "enhanced",
+      "path": "/api/companies/1/next-needs/overview?as_of=2026-11-28T00%3A00%3A00Z",
+      "status": 200,
+      "bytes": 2814,
+      "latency_ms": 184.05
+    }
+  ],
+  "demonstrations": [
+    {
+      "company_id": "1",
+      "company": "Fictional Demo RoboTech Industries",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 26,
+        "engaged_products": 25,
+        "requirement_matched_products": 0,
+        "previously_purchased_products": 10,
+        "product_gaps": 16,
+        "retained_recommendation_products": 21,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 26
+      },
+      "sample_products": [
+        {
+          "id": "97",
+          "name": "6-axis educational robot arm",
+          "classifications": [
+            "repeat_purchase",
+            "engagement",
+            "stored_recommendation",
+            "unattributed_purchase"
+          ],
+          "purchases": {
+            "completed_order_count": 6,
+            "quantity": "47",
+            "last_completed_at": "2026-11-19T10:03:00Z",
+            "intervals_days": [
+              5.227083,
+              39.746528,
+              51.599306,
+              38.107639,
+              30.097222
+            ],
+            "intervals_total": 5,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 1,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [
+              "677"
+            ],
+            "purchase_totals": [
+              {
+                "currency": "INR",
+                "completed_order_count": 6,
+                "completed_value_paise": "43567000"
+              }
+            ],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 2,
+            "event_types": {
+              "view": 1,
+              "add_to_cart": 1
+            },
+            "last_event_at": "2026-11-10T09:52:45Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 2,
+          "signals": [
+            {
+              "id": "1970",
+              "title": "Synthetic recurring project for account 1",
+              "category": "Robotics",
+              "published_at": "2026-10-08T00:00:00Z",
+              "effective_status": "expired",
+              "eligible": false,
+              "confidence": 0.62,
+              "source_status": "available",
+              "evidence_ids": [
+                "21279",
+                "21280",
+                "21281",
+                "21282",
+                "21283",
+                "21284",
+                "21285",
+                "22159",
+                "22160",
+                "22161",
+                "22162"
+              ]
+            }
+          ],
+          "score": 16.84,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo RoboTech Industries whether 6-axis educational robot arm fits its current requirements. Historical purchase context; Product browsing or enquiry",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        },
+        {
+          "id": "102",
+          "name": "48V brushless motor driver",
+          "classifications": [
+            "product_gap",
+            "engagement"
+          ],
+          "purchases": {
+            "completed_order_count": 0,
+            "quantity": "0",
+            "last_completed_at": null,
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [],
+            "purchase_totals": [],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 1,
+            "event_types": {
+              "add_to_cart": 1
+            },
+            "last_event_at": "2026-01-15T21:36:07Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 2,
+          "signals": [
+            {
+              "id": "1970",
+              "title": "Synthetic recurring project for account 1",
+              "category": "Robotics",
+              "published_at": "2026-10-08T00:00:00Z",
+              "effective_status": "expired",
+              "eligible": false,
+              "confidence": 0.62,
+              "source_status": "available",
+              "evidence_ids": [
+                "21279",
+                "21280",
+                "21281",
+                "21282",
+                "21283",
+                "21284",
+                "21285",
+                "22159",
+                "22160",
+                "22161",
+                "22162"
+              ]
+            }
+          ],
+          "score": 5.99,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo RoboTech Industries whether 48V brushless motor driver fits its current requirements. Historical purchase context; Product browsing or enquiry; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+            "origin": "stored_recommendation",
+            "evaluation_state": "inactive",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        }
+      ]
+    },
+    {
+      "company_id": "13",
+      "company": "Fictional Demo Torquevale Components",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 29,
+        "engaged_products": 23,
+        "requirement_matched_products": 20,
+        "previously_purchased_products": 9,
+        "product_gaps": 20,
+        "retained_recommendation_products": 29,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 23
+      },
+      "sample_products": [
+        {
+          "id": "1083",
+          "name": "Inductive proximity sensor - demo variant 1",
+          "classifications": [
+            "repeat_purchase",
+            "engagement",
+            "project_requirement",
+            "stored_recommendation"
+          ],
+          "purchases": {
+            "completed_order_count": 4,
+            "quantity": "34",
+            "last_completed_at": "2026-11-25T23:03:00Z",
+            "intervals_days": [
+              25.085417,
+              1.047917,
+              51.436806
+            ],
+            "intervals_total": 3,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 1,
+            "known_supplier_ids": [
+              "677",
+              "1072"
+            ],
+            "purchase_totals": [
+              {
+                "currency": "INR",
+                "completed_order_count": 4,
+                "completed_value_paise": "6120000"
+              }
+            ],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 4,
+            "event_types": {
+              "download": 1,
+              "view": 3
+            },
+            "last_event_at": "2026-11-25T11:53:23Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 1,
+          "revision_count": 3,
+          "signals": [
+            {
+              "id": "2173",
+              "title": "Synthetic expanding tender for account 13",
+              "category": "Sensors",
+              "published_at": "2026-11-05T00:00:00Z",
+              "effective_status": "active",
+              "eligible": true,
+              "confidence": 0.86,
+              "source_status": "available",
+              "evidence_ids": [
+                "21311",
+                "21312",
+                "21313",
+                "21314",
+                "21315",
+                "21316",
+                "21317",
+                "22164"
+              ]
+            }
+          ],
+          "score": 33.14,
+          "category": "medium",
+          "action": {
+            "text": "Ask Fictional Demo Torquevale Components whether Inductive proximity sensor - demo variant 1 fits its current requirements. Historical purchase context; Product browsing or enquiry; Fresh business signal; Same-industry high-value customer purchase; Project requirements match this catalogue product",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        },
+        {
+          "id": "1090",
+          "name": "Hybrid stepper motor - demo variant 1",
+          "classifications": [
+            "product_gap",
+            "engagement",
+            "project_requirement",
+            "stored_recommendation"
+          ],
+          "purchases": {
+            "completed_order_count": 0,
+            "quantity": "0",
+            "last_completed_at": null,
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [],
+            "purchase_totals": [],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 5,
+            "event_types": {
+              "download": 1,
+              "view": 4
+            },
+            "last_event_at": "2026-11-25T11:51:55Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 1,
+          "revision_count": 3,
+          "signals": [
+            {
+              "id": "2172",
+              "title": "Synthetic expanding project for account 13",
+              "category": "Motors",
+              "published_at": "2026-11-07T00:00:00Z",
+              "effective_status": "active",
+              "eligible": true,
+              "confidence": 0.62,
+              "source_status": "available",
+              "evidence_ids": [
+                "21304",
+                "21305",
+                "21306",
+                "21307",
+                "21308",
+                "21309",
+                "21310",
+                "22163",
+                "22234",
+                "22235",
+                "22250"
+              ]
+            }
+          ],
+          "score": 26.2,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Torquevale Components whether Hybrid stepper motor - demo variant 1 fits its current requirements. Historical purchase context; Product browsing or enquiry; Fresh business signal; Same-industry high-value customer purchase; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        }
+      ]
+    },
+    {
+      "company_id": "17",
+      "company": "Fictional Demo Skyloom Drone Systems",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 13,
+        "engaged_products": 13,
+        "requirement_matched_products": 13,
+        "previously_purchased_products": 0,
+        "product_gaps": 13,
+        "retained_recommendation_products": 11,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 39
+      },
+      "sample_products": [
+        {
+          "id": "105",
+          "name": "24V 10A industrial power supply",
+          "classifications": [
+            "product_gap",
+            "engagement",
+            "project_requirement"
+          ],
+          "purchases": {
+            "completed_order_count": 0,
+            "quantity": "0",
+            "last_completed_at": null,
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [],
+            "purchase_totals": [],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 3,
+            "event_types": {
+              "download": 1,
+              "add_to_cart": 1,
+              "view": 1
+            },
+            "last_event_at": "2026-08-07T04:36:48Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 1,
+          "revision_count": 2,
+          "signals": [
+            {
+              "id": "2226",
+              "title": "Synthetic relevant prospect project for account 17",
+              "category": "Drones",
+              "published_at": "2026-09-05T00:00:00Z",
+              "effective_status": "active",
+              "eligible": true,
+              "confidence": 0.74,
+              "source_status": "available",
+              "evidence_ids": [
+                "21318",
+                "21319",
+                "21320",
+                "21321",
+                "21322",
+                "21323",
+                "22165",
+                "22166",
+                "22167"
+              ]
+            }
+          ],
+          "score": 10.71,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Skyloom Drone Systems whether 24V 10A industrial power supply fits its current requirements. Product browsing or enquiry; Project requirements match this catalogue product; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+            "origin": "stored_recommendation",
+            "evaluation_state": "inactive",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        }
+      ]
+    },
+    {
+      "company_id": "21",
+      "company": "Fictional Demo Bayfield Warehouse Systems",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 26,
+        "engaged_products": 26,
+        "requirement_matched_products": 0,
+        "previously_purchased_products": 0,
+        "product_gaps": 26,
+        "retained_recommendation_products": 25,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 26
+      },
+      "sample_products": [
+        {
+          "id": "98",
+          "name": "24V PLC controller",
+          "classifications": [
+            "product_gap",
+            "engagement",
+            "stored_recommendation"
+          ],
+          "purchases": {
+            "completed_order_count": 0,
+            "quantity": "0",
+            "last_completed_at": null,
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [],
+            "purchase_totals": [],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 3,
+            "event_types": {
+              "download": 2,
+              "view": 1
+            },
+            "last_event_at": "2026-11-23T15:30:21Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 3,
+          "signals": [],
+          "score": 15.36,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Bayfield Warehouse Systems whether 24V PLC controller fits its current requirements. Product browsing or enquiry; Same-industry high-value customer purchase; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        }
+      ]
+    },
+    {
+      "company_id": "29",
+      "company": "Fictional Demo Meadow Circuit Works",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 16,
+        "engaged_products": 0,
+        "requirement_matched_products": 0,
+        "previously_purchased_products": 0,
+        "product_gaps": 16,
+        "retained_recommendation_products": 16,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 36
+      },
+      "sample_products": [
+        {
+          "id": "97",
+          "name": "6-axis educational robot arm",
+          "classifications": [
+            "product_gap",
+            "stored_recommendation"
+          ],
+          "purchases": {
+            "completed_order_count": 0,
+            "quantity": "0",
+            "last_completed_at": null,
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [],
+            "purchase_totals": [],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 0,
+            "event_types": {},
+            "last_event_at": null,
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 2,
+          "signals": [
+            {
+              "id": "2336",
+              "title": "Synthetic sparse hiring for account 29",
+              "category": "Robotics",
+              "published_at": "2026-06-19T00:00:00Z",
+              "effective_status": "expired",
+              "eligible": false,
+              "confidence": 0.95,
+              "source_status": "available",
+              "evidence_ids": [
+                "21336",
+                "21337",
+                "21338",
+                "21339",
+                "21340",
+                "21341"
+              ]
+            }
+          ],
+          "score": 5.17,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Meadow Circuit Works whether 6-axis educational robot arm fits its current requirements. Same-industry high-value customer purchase; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        }
+      ]
+    },
+    {
+      "company_id": "41",
+      "company": "Fictional Demo Prismrail Devices",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 25,
+        "engaged_products": 25,
+        "requirement_matched_products": 0,
+        "previously_purchased_products": 8,
+        "product_gaps": 17,
+        "retained_recommendation_products": 23,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 27
+      },
+      "sample_products": [
+        {
+          "id": "98",
+          "name": "24V PLC controller",
+          "classifications": [
+            "product_gap",
+            "engagement",
+            "stored_recommendation"
+          ],
+          "purchases": {
+            "completed_order_count": 0,
+            "quantity": "0",
+            "last_completed_at": null,
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [],
+            "purchase_totals": [],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 1,
+            "event_types": {
+              "download": 1
+            },
+            "last_event_at": "2026-01-15T22:18:30Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 2,
+          "signals": [
+            {
+              "id": "2537",
+              "title": "Synthetic conflicting project project for account 41",
+              "category": "Industrial automation",
+              "published_at": "2026-11-18T00:00:00Z",
+              "effective_status": "conflicting",
+              "eligible": false,
+              "confidence": 0.86,
+              "source_status": "available",
+              "evidence_ids": [
+                "21374",
+                "21375",
+                "21376",
+                "21377",
+                "21378",
+                "21379",
+                "22173"
+              ]
+            }
+          ],
+          "score": 8.5,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Prismrail Devices whether 24V PLC controller fits its current requirements. Historical purchase context; Product browsing or enquiry; Same-industry high-value customer purchase; Conflicting sources halve the project and external contributions; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        },
+        {
+          "id": "1124",
+          "name": "Compact PLC controller - demo variant 3",
+          "classifications": [
+            "repeat_purchase",
+            "engagement",
+            "stored_recommendation"
+          ],
+          "purchases": {
+            "completed_order_count": 2,
+            "quantity": "50",
+            "last_completed_at": "2026-11-20T04:04:00Z",
+            "intervals_days": [
+              470.049306
+            ],
+            "intervals_total": 1,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [
+              "677"
+            ],
+            "purchase_totals": [
+              {
+                "currency": "INR",
+                "completed_order_count": 2,
+                "completed_value_paise": "245000000"
+              }
+            ],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 1,
+            "event_types": {
+              "view": 1
+            },
+            "last_event_at": "2026-05-06T21:58:11Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 3,
+          "signals": [
+            {
+              "id": "2537",
+              "title": "Synthetic conflicting project project for account 41",
+              "category": "Industrial automation",
+              "published_at": "2026-11-18T00:00:00Z",
+              "effective_status": "conflicting",
+              "eligible": false,
+              "confidence": 0.86,
+              "source_status": "available",
+              "evidence_ids": [
+                "21374",
+                "21375",
+                "21376",
+                "21377",
+                "21378",
+                "21379",
+                "22173"
+              ]
+            }
+          ],
+          "score": 24.53,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Prismrail Devices whether Compact PLC controller - demo variant 3 fits its current requirements. Historical purchase context; Product browsing or enquiry; Same-industry high-value customer purchase; Conflicting sources halve the project and external contributions",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        }
+      ]
+    },
+    {
+      "company_id": "49",
+      "company": "Fictional Demo Aerovale Systems",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 0,
+        "engaged_products": 0,
+        "requirement_matched_products": 0,
+        "previously_purchased_products": 0,
+        "product_gaps": 0,
+        "retained_recommendation_products": 0,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 52
+      },
+      "sample_products": []
+    },
+    {
+      "company_id": "65",
+      "company": "Fictional Demo Servofern Robotics",
+      "metrics": {
+        "products_considered": 52,
+        "products_with_support": 16,
+        "engaged_products": 13,
+        "requirement_matched_products": 0,
+        "previously_purchased_products": 5,
+        "product_gaps": 11,
+        "retained_recommendation_products": 13,
+        "future_evaluation_products": 0,
+        "insufficient_support_products": 36
+      },
+      "sample_products": [
+        {
+          "id": "99",
+          "name": "32-bit development board",
+          "classifications": [
+            "product_gap",
+            "engagement"
+          ],
+          "purchases": {
+            "completed_order_count": 0,
+            "quantity": "0",
+            "last_completed_at": null,
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [],
+            "purchase_totals": [],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 2,
+            "event_types": {
+              "enquiry": 1,
+              "download": 1
+            },
+            "last_event_at": "2026-07-25T11:49:53Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 3,
+          "signals": [
+            {
+              "id": "2717",
+              "title": "Synthetic competitor customer project for account 65",
+              "category": "Electronic components",
+              "published_at": "2026-05-23T00:00:00Z",
+              "effective_status": "expired",
+              "eligible": false,
+              "confidence": 0.95,
+              "source_status": "available",
+              "evidence_ids": [
+                "21411",
+                "21412",
+                "21413",
+                "21414",
+                "21415",
+                "21416",
+                "22174"
+              ]
+            }
+          ],
+          "score": 6.62,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Servofern Robotics whether 32-bit development board fits its current requirements. Product browsing or enquiry; Potential product gap; no completed purchase found. Confirm the requirement with the customer.",
+            "origin": "stored_recommendation",
+            "evaluation_state": "inactive",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        },
+        {
+          "id": "105",
+          "name": "24V 10A industrial power supply",
+          "classifications": [
+            "repeat_purchase",
+            "engagement",
+            "stored_recommendation"
+          ],
+          "purchases": {
+            "completed_order_count": 1,
+            "quantity": "2",
+            "last_completed_at": "2026-01-28T18:18:00Z",
+            "intervals_days": [],
+            "intervals_total": 0,
+            "other_supplier_completed_count": 0,
+            "unknown_seller_completed_count": 0,
+            "recorded_only_order_count": 0,
+            "known_supplier_ids": [
+              "1072"
+            ],
+            "purchase_totals": [
+              {
+                "currency": "INR",
+                "completed_order_count": 1,
+                "completed_value_paise": "580000"
+              }
+            ],
+            "interpretation": "Completed selected-attribution purchases and descriptive order intervals; no expected reorder date. Other known and unknown sellers remain separate."
+          },
+          "engagement": {
+            "event_count": 1,
+            "event_types": {
+              "search": 1
+            },
+            "last_event_at": "2026-07-06T09:23:10Z",
+            "interpretation": "Observed product interactions; not confirmed demand and never attributed to catalogue ownership."
+          },
+          "applicable_requirements": 0,
+          "revision_count": 3,
+          "signals": [],
+          "score": 10.63,
+          "category": "low",
+          "action": {
+            "text": "Ask Fictional Demo Servofern Robotics whether 24V 10A industrial power supply fits its current requirements. Historical purchase context; Product browsing or enquiry; Same-industry high-value customer purchase",
+            "origin": "stored_recommendation",
+            "evaluation_state": "at_evaluation_cutoff",
+            "interpretation": "A suggestion to investigate, not an outreach event or customer commitment."
+          }
+        }
+      ]
+    }
+  ],
+  "supplier_catalogues": {
+    "677": {
+      "products": 13,
+      "company_65_product_count": 13
+    },
+    "680": {
+      "products": 12,
+      "company_65_product_count": 12
+    },
+    "693": {
+      "products": 12,
+      "company_65_product_count": 12
+    }
+  },
+  "legacy_score_audit": {
+    "active_headers": 1725,
+    "classifications": {
+      "low": 1619,
+      "medium": 102,
+      "high": 4
+    },
+    "median": 12.28,
+    "p95": 31.8,
+    "maximum": 62.69,
+    "retained_revisions": 4602,
+    "revisions_without_scoring_method": 4602,
+    "interpretation": "Original fixed component weights and identity multiplier are unchanged. Missing/decayed components are not renormalized. Direct support is discoverable independently of low retained scores; no equivalent-method delta is inferred."
+  }
+}

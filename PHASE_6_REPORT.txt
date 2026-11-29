@@ -1,0 +1,218 @@
+NexTrace — Phase 6: Complete Next-Need Intelligence
+Implementation and final verification — 29 November 2026 (Asia/Calcutta)
+
+DELIVERED
+Complete read-only backend/frontend product investigation at /next-need. Search
+existing companies; optionally select a catalogue supplier and searchable product/
+category union; pin UTC reference; inspect supported opportunities, observations,
+requirements, original scores/revisions, actions and scoped evidence. Loading,
+retry, empty, unavailable, mobile and stale-response cancellation states are covered.
+Account brief/opportunities, Lead details, Trajectory Future and Territory account
+rows preserve representable company/reference/catalogue context. Broader links
+are labelled. Pathfinder remains planned; no Phase 7 implementation is included.
+
+ADDITIVE GET API
+/api/companies/{company_id}/next-needs
+/api/companies/{company_id}/next-needs/overview
+/api/companies/{company_id}/next-needs/{product_id}
+/api/next-needs/metadata
+All 31 previous path definitions and all 170 previous schema definitions remain
+identical. Exact inventory is 35 paths; original 20/138 and Phase 4 27/157 contract
+checks remain. New contracts use Pydantic allowlists and generated TypeScript.
+
+INTELLIGENCE AND REUSE
+Unique-product metrics overlap across completed history, engagement, applicable
+requirements, independently supported gaps and retained inference. Absence alone
+never establishes relevance. Unknown sellers prevent gap claims. Supplier choice
+restricts current catalogue only; historical sellers remain independent. Without
+a supplier, observed buyer completions include unknown sellers with separate
+attribution labels. With a supplier, quantities/value/intervals use that seller.
+Paid/fulfilled trusted links, exact matching-line paise strings, separate currency
+totals and descriptive intervals are preserved. No expected reorder date exists.
+Actual event types/times respect both session and event cutoff. Browsing is not
+demand or supplier attribution. Original freshness/lifecycle/requirement versions
+and endpoint-specific rejection rules establish eligibility; ineligible context
+remains inspectable. Category matches require technical confirmation.
+
+Inspected analytics.product_gaps(s, company_id, as_of): read-only, exact retained
+header-cutoff/global purchase semantics and unrestricted contribution evidence.
+Inspected pathfinder.next_need_for_business(s, company_id, requesting_business_id,
+as_of, policy=None): read-only live heuristic, per-product queries, different session
+cutoff/repeat-date semantics. Neither is presented as a retained score or invoked
+to generate a second numerical recommendation. Original mutation/evaluation,
+refresh, requirement synchronization and graph/snapshot writers are never called.
+Reused TerritoryData trusted bulk attribution, original signal_state policy,
+AccountContext and trajectory snapshot/components/reasons/state/action helpers.
+No protected engine, data, schema, migrations, dependencies or thresholds changed.
+
+Retained score/category/confidence/components/reasons/actions are unchanged and
+explicitly legacy supplier-unattributed even inside a supplier catalogue. Latest
+applicable snapshots use evaluation cutoff then recording time and ID. Headers,
+generation and recording times remain separate. Future cutoffs are context, not
+forecasts; later recordings are labelled or explicitly filtered. Missing historical
+product identity remains unavailable. Inactive inference does not establish support.
+All enhanced revisions lack retained method identity: no equivalent-method delta,
+trend interpolation, probability or confidence aggregation is invented.
+Preferred stored actions retain their snapshot scope; fallback review suggestions
+are labelled evidence-based investigation rules, never outreach or commitments.
+Original fixed weights and identity multiplication do not renormalize sparse or
+decayed factors. Low scores remain low and do not gate strong direct evidence.
+Protected formula: round(100 * identity_confidence * (0.15*history + 0.25*browsing
++ 0.15*external + 0.15*peers + 0.30*project), 2). Retained confidence is the original
+identity-weighted maximum component. This endpoint does not rerun either formula.
+Legacy score audit: {"active_headers": 1725, "classifications": {"low": 1619, "medium": 102, "high": 4}, "median": 12.28, "p95": 31.8, "maximum": 62.69, "retained_revisions": 4602, "revisions_without_scoring_method": 4602, "interpretation": "Original fixed component weights and identity multiplier are unchanged. Missing/decayed components are not renormalized. Direct support is discoverable independently of low retained scores; no equivalent-method delta is inferred."}
+Peer logic uses same-industry/high-value customers and does not prove technical
+need. Its global purchase-value midpoint is not partitioned by currency. Only
+its retained component is exposed; peer identity/count/private history
+is unavailable. Every offered reference intersects account/reference allowlists
+and focal owned entities or selected public product. Contribution links alone do
+not expose another buyer. Native Evidence Inspector redaction/provenance is reused.
+
+ACTUAL ENHANCED DEMONSTRATION — 2026-11-28T00:00:00Z
+Company 1 — Fictional Demo RoboTech Industries: {"products_considered": 52, "products_with_support": 26, "engaged_products": 25, "requirement_matched_products": 0, "previously_purchased_products": 10, "product_gaps": 16, "retained_recommendation_products": 21, "future_evaluation_products": 0, "insufficient_support_products": 26}
+  Product 97 6-axis educational robot arm: repeat_purchase, engagement, stored_recommendation, unattributed_purchase; completed 6, events 2, eligible matches 0, revisions 2, original score/category 16.84/low; signal statuses expired.
+  Product 102 48V brushless motor driver: product_gap, engagement; completed 0, events 1, eligible matches 0, revisions 2, original score/category 5.99/low; signal statuses expired.
+Company 13 — Fictional Demo Torquevale Components: {"products_considered": 52, "products_with_support": 29, "engaged_products": 23, "requirement_matched_products": 20, "previously_purchased_products": 9, "product_gaps": 20, "retained_recommendation_products": 29, "future_evaluation_products": 0, "insufficient_support_products": 23}
+  Product 1083 Inductive proximity sensor - demo variant 1: repeat_purchase, engagement, project_requirement, stored_recommendation; completed 4, events 4, eligible matches 1, revisions 3, original score/category 33.14/medium; signal statuses active.
+  Product 1090 Hybrid stepper motor - demo variant 1: product_gap, engagement, project_requirement, stored_recommendation; completed 0, events 5, eligible matches 1, revisions 3, original score/category 26.2/low; signal statuses active.
+Company 17 — Fictional Demo Skyloom Drone Systems: {"products_considered": 52, "products_with_support": 13, "engaged_products": 13, "requirement_matched_products": 13, "previously_purchased_products": 0, "product_gaps": 13, "retained_recommendation_products": 11, "future_evaluation_products": 0, "insufficient_support_products": 39}
+  Product 105 24V 10A industrial power supply: product_gap, engagement, project_requirement; completed 0, events 3, eligible matches 1, revisions 2, original score/category 10.71/low; signal statuses active.
+Company 21 — Fictional Demo Bayfield Warehouse Systems: {"products_considered": 52, "products_with_support": 26, "engaged_products": 26, "requirement_matched_products": 0, "previously_purchased_products": 0, "product_gaps": 26, "retained_recommendation_products": 25, "future_evaluation_products": 0, "insufficient_support_products": 26}
+  Product 98 24V PLC controller: product_gap, engagement, stored_recommendation; completed 0, events 3, eligible matches 0, revisions 3, original score/category 15.36/low; signal statuses none.
+Company 29 — Fictional Demo Meadow Circuit Works: {"products_considered": 52, "products_with_support": 16, "engaged_products": 0, "requirement_matched_products": 0, "previously_purchased_products": 0, "product_gaps": 16, "retained_recommendation_products": 16, "future_evaluation_products": 0, "insufficient_support_products": 36}
+  Product 97 6-axis educational robot arm: product_gap, stored_recommendation; completed 0, events 0, eligible matches 0, revisions 2, original score/category 5.17/low; signal statuses expired.
+Company 41 — Fictional Demo Prismrail Devices: {"products_considered": 52, "products_with_support": 25, "engaged_products": 25, "requirement_matched_products": 0, "previously_purchased_products": 8, "product_gaps": 17, "retained_recommendation_products": 23, "future_evaluation_products": 0, "insufficient_support_products": 27}
+  Product 98 24V PLC controller: product_gap, engagement, stored_recommendation; completed 0, events 1, eligible matches 0, revisions 2, original score/category 8.5/low; signal statuses conflicting.
+  Product 1124 Compact PLC controller - demo variant 3: repeat_purchase, engagement, stored_recommendation; completed 2, events 1, eligible matches 0, revisions 3, original score/category 24.53/low; signal statuses conflicting.
+Company 49 — Fictional Demo Aerovale Systems: {"products_considered": 52, "products_with_support": 0, "engaged_products": 0, "requirement_matched_products": 0, "previously_purchased_products": 0, "product_gaps": 0, "retained_recommendation_products": 0, "future_evaluation_products": 0, "insufficient_support_products": 52}
+Company 65 — Fictional Demo Servofern Robotics: {"products_considered": 52, "products_with_support": 16, "engaged_products": 13, "requirement_matched_products": 0, "previously_purchased_products": 5, "product_gaps": 11, "retained_recommendation_products": 13, "future_evaluation_products": 0, "insufficient_support_products": 36}
+  Product 99 32-bit development board: product_gap, engagement; completed 0, events 2, eligible matches 0, revisions 3, original score/category 6.62/low; signal statuses expired.
+  Product 105 24V 10A industrial power supply: repeat_purchase, engagement, stored_recommendation; completed 1, events 1, eligible matches 0, revisions 3, original score/category 10.63/low; signal statuses none.
+Supplier catalogue checks: {"677": {"products": 13, "company_65_product_count": 13}, "680": {"products": 12, "company_65_product_count": 12}, "693": {"products": 12, "company_65_product_count": 12}}
+Actual examples include historical 2020 cutoff, later-recording exclusion, Sensors
+and product filtering, unsupported all-products review, missing methods/scores and
+original-database responses. No scenario was fabricated to force a recommendation.
+
+FINAL VERIFICATION
+Backend: 453 passed (417 existing plus 36 new cases). Existing API: 42 passed.
+Territory HTTP: 10. Lead HTTP: 10. Next-Need HTTP: 10. All passed.
+Chromium: existing 69; territory/geography 14; leads 11; Next-Need 14. All passed.
+Enhanced tooling: 12 passed. ESLint, strict TypeScript/production build and
+generated Next-Need type --check passed. Focused tests preceded one complete final
+regression matrix; browser suites ran serially. Initial Territory (13 passed/1
+loading timeout) and Lead (10 passed/1 loading timeout) runs were superseded by
+complete unchanged serial reruns. All final command exit codes are zero.
+Remaining failures: none. Initial fixture, detail-query, asynchronous validation
+and picker locator failures are documented in the verification manifest and fixed
+without weakening unrelated assertions. Existing httpx TestClient deprecation and
+dependency module-directive warnings remain. No dependency change was introduced.
+
+PERFORMANCE AND WORK LIMITS
+Actual sequential HTTP samples: 50, all 200. Actual sequential localhost HTTP including response transfer and JSON decode. Local samples, not throughput guarantees.
+{"original": {"requests": 7, "successful": 7, "latency_ms": {"median": 27.4, "p95": 82.9, "max": 137.46}, "max_response_bytes": 32271}, "enhanced": {"requests": 43, "successful": 43, "latency_ms": {"median": 200.21, "p95": 274.95, "max": 352.38}, "max_response_bytes": 151909}}
+Summary retrieval is bulk and does not construct account graphs. Selected evidence
+is loaded on demand. Inherited Territory budgets plus 200 effective products,
+5,000 focal headers/actions, 20,000 revisions, 64,000 bytes per revision and
+2,000,000 revision payload bytes per account are enforced. Detail additionally
+guards evidence/graph/identity/requirement tables and bounds result previews.
+Exceeding work budgets is explicit 503 rather than silently partial intelligence.
+
+PRESERVATION
+data/nextrace.sqlite SHA-256 unchanged: 2488bc58ac93d70becd260e31f5b24c9b6a6ce0109cfb46e94f1e65e0af48172
+data/nextrace_demo.sqlite SHA-256 unchanged: a3e4eecbefa4a9977578e3a2c89157f125b76cfcb065c7741f78c6bbcbf0355a
+Both integrity checks: ok; foreign-key violations: zero; schema version: 3.
+Original/enhanced schema definitions are identical. All 31 protected files and all
+unrelated incoming files among 329 captured files remain byte-identical.
+Git HEAD and staged diff remain unchanged. The old generated Phase 3B API artifact
+was restored byte-for-byte after its existing suite ran. No stage/commit/push.
+Restricted SOI source/display geometry and local Phase 4 map captures remain
+ignored, untracked and unstaged. The five new screenshots contain no map geometry.
+Incoming enhanced dataset/reference restored on 8000; user frontend 5173 retained.
+Owned verification ports 8002/8003/5174 stopped. Permanent .env/defaults unchanged.
+
+EXACT MODIFIED EXISTING FILES
+backend/app/main.py
+backend/tests/test_api.py
+frontend/src/App.tsx
+frontend/src/components/AppShell.tsx
+frontend/src/components/account/BriefSection.tsx
+frontend/src/components/account/OpportunitiesSection.tsx
+frontend/src/components/trajectory/OpportunityEvolutionSection.tsx
+frontend/src/pages/LeadDiscoveryPage.tsx
+frontend/src/pages/TerritoryPage.tsx
+frontend/tests/browser/workspace.spec.ts
+
+EXACT NEW FILES
+PHASE_6_REPORT.txt
+backend/app/routes/next_needs.py
+backend/app/schemas/next_needs.py
+backend/app/services/next_need_service.py
+backend/scripts/export_next_need_schema.py
+backend/scripts/finalize_phase6.py
+backend/scripts/verify_phase6_http.py
+backend/tests/test_next_needs.py
+docs/NEXT_NEED_INTELLIGENCE_API.md
+docs/NEXT_NEED_INTELLIGENCE_HTTP_EXAMPLES.json
+docs/NEXT_NEED_INTELLIGENCE_SCHEMAS.json
+docs/PHASE_5_BASELINE_OPENAPI.json
+docs/PHASE_6_HTTP_VERIFICATION.json
+docs/PHASE_6_PRESERVATION.json
+docs/PHASE_6_VERIFICATION.json
+docs/phase6-screenshots/01-next-need-workspace.png
+docs/phase6-screenshots/02-supplier-product-opportunities.png
+docs/phase6-screenshots/03-selected-product-reasons-actions.png
+docs/phase6-screenshots/04-retained-revision-history.png
+docs/phase6-screenshots/05-account-scoped-evidence.png
+docs/phase6-screenshots/capture-results.json
+frontend/playwright.next-needs.config.ts
+frontend/scripts/capture-phase6.mjs
+frontend/scripts/generate-next-need-types.mjs
+frontend/scripts/next-needs.integration.mjs
+frontend/src/api/nextNeedIntelligence.ts
+frontend/src/api/nextNeedTypes.ts
+frontend/src/lib/nextNeedNavigation.ts
+frontend/src/pages/NextNeedPage.tsx
+frontend/src/pages/next-needs.css
+frontend/tests/next-needs/next-needs.spec.ts
+
+LOCAL STARTUP — POWERSHELL FROM REPOSITORY ROOT
+Restored feature: http://localhost:5173/next-need
+For fresh startup after stopping only the intended old backend:
+  $env:NEXTRACE_DATABASE_PATH = (Resolve-Path .\data\nextrace_demo.sqlite).Path
+  $env:NEXTRACE_REFERENCE_TIME = '2026-11-28T00:00:00Z'
+  .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+In another terminal: cd frontend; npm run dev
+Original regression fixture: data/nextrace.sqlite, 8000, reference override unset.
+Enhanced verification: 8002, pinned reference, CORS http://127.0.0.1:5174 and
+http://localhost:5174; frontend VITE_API_BASE_URL=http://127.0.0.1:8002/api with
+node scripts/preview-enhanced.mjs on 5174. Original comparison HTTP: 8003.
+Only territory map tests use explicit existing NEXTRACE_LOCAL_MAP=1 opt-in.
+Next-Need itself needs no map source asset. See API documentation for commands.
+
+COMMANDS EXECUTED
+python -m pytest backend/tests -q
+npm run test:api
+node --test scripts/territory.integration.mjs
+node --test scripts/leads.integration.mjs
+node --test scripts/next-needs.integration.mjs
+python -m pytest enhancement/tests -q
+npx playwright test
+npx playwright test --config playwright.territory.config.ts
+npx playwright test --config playwright.leads.config.ts
+npx playwright test --config playwright.next-needs.config.ts
+npm run lint
+npm run build
+node scripts/generate-next-need-types.mjs --check
+node scripts/capture-phase6.mjs
+python backend/scripts/verify_phase6_http.py
+
+ARTIFACTS AND READINESS
+docs/NEXT_NEED_INTELLIGENCE_API.md; generated schemas/types; actual HTTP examples;
+docs/PHASE_6_HTTP_VERIFICATION.json; verification/preservation manifests;
+docs/PHASE_5_BASELINE_OPENAPI.json; five visually reviewed actual screenshots in
+docs/phase6-screenshots. Local ignored logs/baseline: backend/.pytest_cache/phase6.
+Read-only Next-Need is ready as the Phase 7 foundation. Complete Opportunity
+Pathfinder remains unfinished. Latest-known historical context, unknown method
+identity/peer detail, inferred technical fit, work budgets and geographic license
+restrictions remain explicit. No authentication, deployment, forecast, new scoring
+algorithm, ingestion or Phase 7 implementation was added.

@@ -13,6 +13,7 @@ const CompanyPage = lazy(() =>
 const TerritoryPage = lazy(() => import('./pages/TerritoryPage'))
 const TrajectoryEntryPage = lazy(() => import('./pages/TrajectoryEntryPage'))
 const LeadDiscoveryPage = lazy(() => import('./pages/LeadDiscoveryPage'))
+const NextNeedPage = lazy(() => import('./pages/NextNeedPage'))
 
 export default function App() {
   return (
@@ -38,7 +39,7 @@ export default function App() {
           <Route path="leads" element={<Suspense fallback={<LoadingState message="Opening Lead Discovery…"/>}><LeadDiscoveryPage/></Suspense>} />
           <Route
             path="next-need"
-            element={<PlaceholderPage module="nextNeed" />}
+            element={<Suspense fallback={<LoadingState message="Opening Next-Need Intelligence…"/>}><NextNeedPage/></Suspense>}
           />
           <Route
             path="pathfinder"

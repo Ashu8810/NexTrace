@@ -1,4 +1,6 @@
 import { useCallback, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { nextNeedHref } from '../../lib/nextNeedNavigation'
 import type { StoredComponents, TrajectoryMetadataResponse } from '../../api/trajectoryTypes'
 import { getTrajectoryOpportunities } from '../../api/trajectoryIntelligence'
 import { useTrajectoryIntelligence } from '../../hooks/useTrajectoryIntelligence'
@@ -29,6 +31,7 @@ export function OpportunityEvolutionSection({ companyId, asOf, active, metadata,
   const selected = params.getAll('t_evaluation')
   return <div className="trajectory-stack">
     <TemporalPanel title="Stored opportunity evolution" note="Latest headers, retained recordings and customer suggestions are separate collections. No new evaluation runs.">
+      <Link className="button secondary" to={nextNeedHref(companyId, asOf)}>Open Next-Need Intelligence ↗</Link>
       <OpportunityFilter key={params.get('t_opportunity')} value={params.get('t_opportunity') ?? ''} apply={(id) => change({ t_opportunity: id }, pages)} />
       <details className="trajectory-filter-list"><summary>Evaluation states · {selected.length ? `${selected.length} selected` : 'All states'}</summary><div>{metadata.evaluation_states.map((state) => <label key={state}><input key={`${state}:${selected.includes(state)}`} type="checkbox" defaultChecked={selected.includes(state)} onChange={(event) => toggle('t_evaluation', state, event.target.checked, pages)} />{label(state)}</label>)}</div></details>
       <button className="trajectory-text-button" onClick={() => change({}, opportunityKeys)}>Reset opportunity filters</button>
@@ -45,6 +48,7 @@ export function OpportunityEvolutionSection({ companyId, asOf, active, metadata,
             <p>{row.sales_action ? `Stored action #${row.sales_action.id}: ${row.sales_action.action} · ${label(row.sales_action.status)}` : 'No stored action available.'}</p>
             <p className="trajectory-footnote">{row.header_semantics}</p><TrajectoryEvidence evidence={row.evidence} /><ConstellationLinks reference={row.graph} open={openGraph} />
             <button className="button secondary" onClick={() => change({ t_opportunity: row.id }, pages)}>Focus opportunity #{row.id}</button>
+            <Link className="button secondary" to={nextNeedHref(companyId, asOf, { product_ids: [row.product.id], population: 'all' })}>Review product in Next-Need Intelligence ↗</Link>
           </div>
         </details>)}</div> : <Empty name="stored product headers" />}
         <TrajectoryPagination data={data.opportunities} name="Headers" parameter="t_header_page" sizeParameter="t_header_size" metadata={metadata} />

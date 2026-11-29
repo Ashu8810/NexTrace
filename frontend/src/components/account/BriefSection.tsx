@@ -1,4 +1,6 @@
 import { lazy, Suspense, useCallback } from 'react'
+import { Link } from 'react-router-dom'
+import { nextNeedHref } from '../../lib/nextNeedNavigation'
 import type { BriefResponse } from '../../api/accountTypes'
 import { getCompany } from '../../api/client'
 import { useAccountIntelligence } from '../../hooks/useAccountIntelligence'
@@ -50,6 +52,7 @@ export function BriefSection({
         <button className="button secondary" onClick={() => navigate('trajectory')}>Open Trajectory Intelligence ↗</button>
       </div>
       <CompanyInformation company={brief.company} />
+      <div className="brief-graph-entry"><div><span className="eyebrow">PRODUCT CONTEXT · STORED INTELLIGENCE</span><h2>Investigate what could be relevant next.</h2><p>Observed purchases, recorded interest, applicable requirements and unchanged retained evaluations.</p></div><Link className="button secondary" to={nextNeedHref(companyId, brief.as_of)}>Open Next-Need Intelligence ↗</Link></div>
       <CompanyLocations locations={brief.locations} />
       <Suspense fallback={<p className="muted">Loading geographic context…</p>}><AccountLocationMap companyId={companyId} asOf={brief.as_of} active={active} locations={brief.locations}/></Suspense>
       <Resource result={profile}>

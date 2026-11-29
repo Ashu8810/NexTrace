@@ -41,7 +41,6 @@ const navigation = [
     to: '/next-need',
     label: 'Next-Need Intelligence',
     icon: Lightbulb,
-    planned: true,
   },
   {
     to: '/pathfinder',
