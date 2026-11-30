@@ -10,6 +10,7 @@ from .database import create_readonly_engine
 from .routes import account_intelligence, companies, health, knowledge_graph, trajectory, territories, leads, next_needs, pathfinder
 from .services.pathfinder_service import EvaluationRuntime
 from .middleware import PathfinderCors
+from .routes import collection
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     application = FastAPI(
         title="NexTrace — Industrial Opportunity Intelligence",
-        description="Read-only company intelligence over the existing NexTrace SQLite workspace.",
+        description="Company intelligence over SQLite, with local reviewed public-source collection into a separate live workspace.",
         version="0.1.0",
         lifespan=lifespan,
     )
@@ -60,6 +61,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(leads.router, prefix="/api")
     application.include_router(next_needs.router, prefix="/api")
     application.include_router(pathfinder.router, prefix="/api")
+    application.include_router(collection.router, prefix="/api")
     return application
 
 

@@ -15,6 +15,7 @@ const TrajectoryEntryPage = lazy(() => import('./pages/TrajectoryEntryPage'))
 const LeadDiscoveryPage = lazy(() => import('./pages/LeadDiscoveryPage'))
 const NextNeedPage = lazy(() => import('./pages/NextNeedPage'))
 const PathfinderPage = lazy(() => import('./pages/PathfinderPage'))
+const CollectionPage = lazy(() => import('./pages/CollectionPage'))
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<OverviewPage />} />
+          <Route path="collect" element={<Suspense fallback={<LoadingState message="Opening public sources…" />}><CollectionPage /></Suspense>} />
           <Route path="accounts" element={<AccountsPage />} />
           <Route
             path="accounts/:companyId"

@@ -1,5 +1,10 @@
 NexTrace — Industrial Opportunity Intelligence, database version 3
 
+Live public company collection is available at /collect. It previews website
+claims and imports reviewed facts with source URLs, evidence and change history
+into a separate, unseeded database. Optional Claude extraction uses server-side
+credentials. See docs/LIVE_DATA.md for setup, checks and current limits.
+
 Phase 3B adds Trajectory Intelligence as the ninth account section. Open
 /accounts/1?tab=trajectory or use Open Trajectory Intelligence in the brief.
 Past, Present and Future use the five existing read-only trajectory APIs, a

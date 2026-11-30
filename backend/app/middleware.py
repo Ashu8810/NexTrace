@@ -1,4 +1,4 @@
-"""Preserve GET-only cross-origin access except the computational evaluation route."""
+"""Limit cross-origin POST access to evaluation and explicit public collection routes."""
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -9,5 +9,6 @@ class PathfinderCors:
         self.evaluation=CORSMiddleware(app,allow_methods=['POST'],**common)
 
     async def __call__(self,scope,receive,send):
-        middleware=self.evaluation if scope.get('path')=='/api/pathfinder/evaluate' else self.readonly
+        write_paths = {'/api/pathfinder/evaluate', '/api/collection/preview', '/api/collection/import'}
+        middleware=self.evaluation if scope.get('path') in write_paths else self.readonly
         await middleware(scope,receive,send)

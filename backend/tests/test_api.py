@@ -222,9 +222,11 @@ def test_swagger_and_openapi(client):
     pathfinder_paths = {'/api/pathfinder/metadata', '/api/pathfinder/evaluate', '/api/pathfinder/evaluations',
         '/api/pathfinder/evaluations/{evaluation_id}', '/api/pathfinder/evaluations/{evaluation_id}/companies/{company_id}',
         '/api/pathfinder/sessions/{token}/companies/{company_id}'}
-    assert len(paths) == 41
-    assert set(paths) == original_paths | territory_paths | lead_paths | next_need_paths | pathfinder_paths
-    assert all(set(methods) == ({'post'} if path == '/api/pathfinder/evaluate' else {'get'}) for path, methods in paths.items())
+    collection_paths = {'/api/collection/status', '/api/collection/preview', '/api/collection/import'}
+    assert len(paths) == 44
+    assert set(paths) == original_paths | territory_paths | lead_paths | next_need_paths | pathfinder_paths | collection_paths
+    post_paths = {'/api/pathfinder/evaluate', '/api/collection/preview', '/api/collection/import'}
+    assert all(set(methods) == ({'post'} if path in post_paths else {'get'}) for path, methods in paths.items())
 
     # Pin the complete pre-Phase-4 contract, including responses, validation,
     # parameters, operation IDs and every original component definition.

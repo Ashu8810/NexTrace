@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+*.log
+data/nextrace-live.sqlite*
 backend/.env
 *.sqlite-shm
 *.sqlite-wal

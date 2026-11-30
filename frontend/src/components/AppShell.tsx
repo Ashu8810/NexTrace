@@ -30,6 +30,7 @@ import { DemoDataBadge } from './DemoDataBadge'
 
 const navigation = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/collect', label: 'Collect company data', icon: Database },
   { to: '/accounts', label: 'Account Intelligence', icon: Building2 },
   {
     to: '/territory',
