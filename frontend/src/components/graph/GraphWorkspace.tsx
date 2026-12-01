@@ -293,7 +293,13 @@ export default function GraphWorkspace({
           <button
             className="graph-icon-button"
             aria-label="Fit graph to view"
-            onClick={() => void flow?.fitView({ padding: '16%', duration: 0 })}
+            onClick={() =>
+              void flow?.fitView({
+                padding: { top: 0.12, right: 0.16, bottom: 0.28, left: 0.16 },
+                maxZoom: 0.95,
+                duration: 0,
+              })
+            }
           >
             <Scan size={16} />
           </button>

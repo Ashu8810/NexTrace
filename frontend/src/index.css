@@ -40,6 +40,18 @@
   --nx-primary-hover: #000000;
   --nx-row-hover: #f8fafc;
   --nx-highlight: #fffbf9;
+  --nx-kind-companies: #ff5a27;
+  --nx-kind-records: #475569;
+  --nx-kind-contacts: #334155;
+  --nx-kind-locations: #4f46e5;
+  --nx-kind-orders: #0d9488;
+  --nx-kind-sessions: #4338ca;
+  --nx-kind-activity: #db2777;
+  --nx-kind-signals: #d97706;
+  --nx-kind-requirements: #ea580c;
+  --nx-kind-capabilities: #65a30d;
+  --nx-kind-products: #0284c7;
+  --nx-kind-categories: #9333ea;
 }
 
 html.dark {
@@ -64,8 +76,20 @@ html.dark {
   --nx-primary-bg: #ff5a27;
   --nx-primary-text: #ffffff;
   --nx-primary-hover: #e44211;
-  --nx-row-hover: rgba(255, 255, 255, 0.04);
+  --nx-row-hover: #21212c;
   --nx-highlight: rgba(255, 90, 39, 0.08);
+  --nx-kind-companies: #ff6b3d;
+  --nx-kind-records: #94a3b8;
+  --nx-kind-contacts: #cbd5e1;
+  --nx-kind-locations: #a5b4fc;
+  --nx-kind-orders: #2dd4bf;
+  --nx-kind-sessions: #818cf8;
+  --nx-kind-activity: #f472b6;
+  --nx-kind-signals: #fbbf24;
+  --nx-kind-requirements: #fb923c;
+  --nx-kind-capabilities: #a3e635;
+  --nx-kind-products: #38bdf8;
+  --nx-kind-categories: #c084fc;
 }
 
 body, button, input, select, textarea {
@@ -780,7 +804,7 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 tbody tr:hover {
-  background: #f8fafc;
+  background: var(--nx-row-hover);
 }
 .recent-accounts-table th,
 .recent-accounts-table td {
@@ -838,7 +862,7 @@ tbody tr:hover {
 .company-link strong {
   display: block;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--nx-text);
   font-size: 13px;
   letter-spacing: -0.01em;
   transition: color 0.15s ease;
@@ -1302,7 +1326,7 @@ tbody tr:hover {
 .detail-field dd {
   font-size: 13px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--nx-text);
   margin: 0;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -1948,10 +1972,99 @@ tbody tr:hover {
 .brief-card,
 .brief-graph-entry,
 .detail-grid,
-.evidence-drawer {
+.evidence-inspector,
+.geographic-details,
+.trajectory-hero,
+.trajectory-panel,
+.trajectory-perspective-card,
+.trajectory-event > details,
+.trajectory-record,
+.trajectory-table-scroll,
+.trajectory-chart,
+.graph-toolbar,
+.graph-scoped-stats {
   background: var(--nx-surface) !important;
   border-color: var(--nx-border) !important;
   color: var(--nx-text-body) !important;
+}
+.trajectory-workspace {
+  --trajectory-border: var(--nx-border);
+}
+.trajectory-perspectives {
+  background: var(--nx-surface-muted) !important;
+  border-color: var(--nx-border) !important;
+}
+.trajectory-perspectives button:not(.selected) {
+  background: transparent !important;
+  color: var(--nx-text-muted) !important;
+}
+.trajectory-perspectives button.selected,
+.trajectory-window button.selected {
+  background: var(--nx-primary-bg) !important;
+  color: #ffffff !important;
+  border-color: var(--nx-primary-bg) !important;
+}
+.trajectory-perspective-context,
+.trajectory-semantics,
+.graph-search-results,
+.pf-geography,
+.pf-connection,
+.chart-tooltip,
+.observation-value,
+details.account-disclosure,
+details.account-disclosure[open],
+.match-record,
+.territory-semantics,
+.lead-notes,
+.need-interpretation {
+  background: var(--nx-surface-alt) !important;
+  border-color: var(--nx-border) !important;
+  color: var(--nx-text-body) !important;
+}
+.trajectory-window button:not(.selected),
+.trajectory-perspective-card > button,
+.graph-tool,
+.graph-icon-button,
+.graph-search-results button,
+.evidence-button,
+.geographic-switch button:not([aria-pressed='true']) {
+  background: var(--nx-surface-alt) !important;
+  border-color: var(--nx-border-input) !important;
+  color: var(--nx-text) !important;
+}
+.evidence-button:hover,
+.trajectory-perspective-card > button:hover,
+.graph-tool:hover,
+.graph-icon-button:hover {
+  border-color: #ff5a27 !important;
+  background: var(--nx-btn-hover) !important;
+  color: var(--nx-text) !important;
+}
+.trajectory-window input,
+.trajectory-workspace select,
+.graph-search,
+.geographic-details > label select {
+  background: var(--nx-surface-alt) !important;
+  border-color: var(--nx-border-input) !important;
+  color: var(--nx-text) !important;
+}
+.graph-search input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--nx-text) !important;
+}
+.trajectory-event-marker {
+  background: var(--nx-surface) !important;
+}
+.trajectory-window,
+.trajectory-evidence,
+.trajectory-filter-list,
+.trajectory-event-body,
+.trajectory-match,
+.trajectory-bottom-note,
+.trajectory-perspective-card dl > div,
+.geographic-record {
+  border-color: var(--nx-border) !important;
 }
 html.dark .brief-graph-entry.brief-trajectory-entry {
   background: linear-gradient(105deg, rgba(255, 90, 39, 0.14), #181820) !important;
@@ -2140,11 +2253,12 @@ html.dark .badge-purple {
   background: var(--nx-surface) !important;
 }
 
-/* Buttons and Action Pills across all subpages (excluding borderless text buttons & step tabs) */
-.lead-workspace button:not(.lead-company-name),
-.territory-workspace button:not(.territory-clear):not(.lead-company-name),
+/* Buttons and Action Pills across all subpages (excluding borderless text buttons, card buttons & step tabs) */
+.lead-workspace button:not(.lead-company-name):not(.pf-history-item):not(.need-company-card),
+.territory-layers button,
+.territory-pagination button,
 .need-workspace button:not(.lead-company-name):not(.need-company-card),
-.pf-workspace button:not(.lead-company-name),
+.pf-workspace button:not(.lead-company-name):not(.pf-history-item),
 .button.secondary {
   background: var(--nx-btn-bg) !important;
   border: 1px solid var(--nx-border-input) !important;
@@ -2153,13 +2267,56 @@ html.dark .badge-purple {
   font-weight: 600 !important;
   transition: all 0.2s ease !important;
 }
-.lead-workspace button:not(.lead-company-name):hover,
-.territory-workspace button:not(.territory-clear):not(.lead-company-name):hover,
+.lead-workspace button:not(.lead-company-name):not(.pf-history-item):not(.need-company-card):hover,
+.territory-layers button:hover,
+.territory-pagination button:hover,
 .need-workspace button:not(.lead-company-name):not(.need-company-card):hover,
-.pf-workspace button:not(.lead-company-name):hover,
+.pf-workspace button:not(.lead-company-name):not(.pf-history-item):hover,
 .button.secondary:hover {
   background: var(--nx-btn-hover) !important;
   color: var(--nx-text) !important;
+}
+html.dark input[type='checkbox'],
+html.dark input[type='radio'] {
+  background: transparent !important;
+}
+.territory-city-directory button {
+  background: var(--nx-surface-alt) !important;
+  border: 1px solid var(--nx-border) !important;
+  color: var(--nx-text) !important;
+  border-radius: 16px !important;
+}
+.territory-city-directory button[aria-pressed='true'] {
+  border-color: #ff5a27 !important;
+  background: var(--nx-highlight) !important;
+}
+.territory-product-panel article > button {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: var(--nx-text) !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+}
+.pf-workspace .pf-history-item {
+  border-radius: 18px !important;
+  padding: 20px !important;
+  background: var(--nx-surface-alt) !important;
+  border: 1px solid var(--nx-border) !important;
+  color: var(--nx-text) !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+}
+.pf-workspace .pf-history-item:hover {
+  background: var(--nx-btn-hover) !important;
+}
+.pf-workspace .pf-history-item.active {
+  border-color: #ff5a27 !important;
+  background: var(--nx-highlight) !important;
+}
+.pf-workspace .pf-history-item p {
+  color: var(--nx-text-muted) !important;
 }
 .lead-workspace .lead-company-name,
 .need-workspace .lead-company-name,
@@ -2189,16 +2346,17 @@ html.dark .badge-purple {
   box-shadow: inset 0 -3px #ff5a27 !important;
 }
 .button.primary,
-.pf-workspace .pf-primary,
-.lead-search button,
-.territory-search button,
+.lead-workspace.pf-workspace .pf-primary,
+.lead-workspace .lead-search button,
+.territory-workspace .territory-search button,
 .collection-panel button,
 .brief-graph-entry .button,
-.territory-layers button[aria-pressed=true],
-.pf-workspace-tabs button[aria-pressed=true],
+.territory-workspace .territory-layers button[aria-pressed='true'],
+.geographic-switch button[aria-pressed='true'],
+.lead-workspace.pf-workspace .pf-workspace-tabs button[aria-pressed='true'],
 .account-tabs button.selected,
-.account-tabs button[aria-pressed=true],
-.need-detail-tabs button[aria-pressed=true] {
+.account-tabs button[aria-pressed='true'],
+.lead-workspace.need-workspace .need-detail-tabs button[aria-pressed='true'] {
   background: var(--nx-primary-bg) !important;
   color: var(--nx-primary-text) !important;
   border: 1px solid var(--nx-primary-bg) !important;
@@ -2339,6 +2497,9 @@ html.dark .company-avatar {
 .panel-footnote,
 .results-caption,
 .pagination,
+.lead-pagination,
+.need-pagination,
+.territory-pagination,
 .lead-control-top,
 .territory-control-top,
 .need-control-top,
@@ -2363,5 +2524,169 @@ html.dark .trajectory-workspace p,
 html.dark .collection-panel p,
 html.dark .account-workspace p {
   color: #94a3b8;
+}
+
+/* High-contrast typography, definition lists, callouts, pills & charts in Dark & Light modes */
+.account-facts dd,
+.account-workspace dd,
+.detail-field dd,
+.need-facts dd,
+.trajectory-facts dd,
+.trajectory-perspective-card dd,
+.trajectory-coverage strong,
+.account-panel h3,
+.account-panel h4,
+.record-title h3,
+.timeline-heading h3,
+.inspector-heading h2,
+.evidence-detail,
+.evidence-detail h4,
+.territory-company > div:last-child strong,
+.territory-city-directory button strong,
+.need-score strong,
+.need-evaluation strong,
+.need-components strong,
+.need-action p,
+.need-account-summary h2,
+.pf-history-item strong,
+.lead-workspace summary,
+.territory-workspace summary,
+.need-workspace summary,
+.pf-workspace summary,
+.account-workspace summary,
+.trajectory-workspace summary,
+.geo-mini-heading h2,
+.geographic-details h3,
+.geographic-record strong,
+.graph-heading h2,
+.graph-scoped-stats strong,
+.trajectory-hero h2,
+.trajectory-hero-reference time,
+.trajectory-panel h3,
+.trajectory-panel h4,
+.trajectory-perspective-card h3,
+.trajectory-big-value,
+.trajectory-perspective-context strong,
+.trajectory-collection-heading h3,
+.trajectory-event summary strong,
+.trajectory-event-body > h4,
+.trajectory-record-title h4,
+.trajectory-record > summary strong,
+.trajectory-record summary,
+.trajectory-record-body h4,
+.trajectory-observations strong,
+.trajectory-suggestions h4,
+.trajectory-chart figcaption,
+.trajectory-semantics summary {
+  color: var(--nx-text) !important;
+}
+.account-facts dt,
+.account-workspace dt,
+.detail-field dt,
+.need-facts dt,
+.trajectory-facts dt,
+.trajectory-coverage span,
+.territory-city-directory button span {
+  color: var(--nx-text-muted) !important;
+}
+.territory-city-directory button small {
+  color: var(--nx-text-soft) !important;
+}
+.need-check-list label {
+  color: var(--nx-text-body) !important;
+}
+.graph-workspace {
+  color: var(--nx-text-body) !important;
+}
+.graph-legend,
+.graph-inspector {
+  color: var(--nx-text-body) !important;
+}
+.graph-legend h3,
+.graph-inspector h3,
+.graph-inspector h4,
+.graph-inspector-title,
+.graph-inspector .account-facts dd,
+.entity-key label {
+  color: var(--nx-text) !important;
+}
+.graph-legend .graph-small,
+.graph-inspector p,
+.graph-inspector .source-info {
+  color: var(--nx-text-muted) !important;
+}
+html.dark .event-icon {
+  background: rgba(255, 90, 39, 0.16) !important;
+  color: #ff5a27 !important;
+}
+.account-panel .detail-table th,
+.trajectory-workspace th {
+  background: var(--nx-surface-alt) !important;
+  color: var(--nx-text-muted) !important;
+  border-bottom: 1px solid var(--nx-border) !important;
+}
+.account-panel .detail-table td,
+.trajectory-workspace td,
+.trajectory-record li,
+.trajectory-record-body > ul,
+.trajectory-observations li {
+  color: var(--nx-text-body) !important;
+  border-color: var(--nx-border) !important;
+}
+.territory-badges span,
+.need-count-pill,
+.geo-mini-locations span,
+.trajectory-event-badges > span,
+.trajectory-state-counts > span:not(.badge) {
+  background: var(--nx-surface-alt) !important;
+  border-color: var(--nx-border-input) !important;
+  color: var(--nx-text-body) !important;
+}
+html.dark .graph-tool > span {
+  background: rgba(255, 90, 39, 0.16) !important;
+  color: #fdba74 !important;
+}
+html.dark .caution-note,
+html.dark .trajectory-caution,
+html.dark .trajectory-record.conflicting {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.32) !important;
+  color: #fde68a !important;
+}
+html.dark .account-note,
+html.dark .pf-business,
+html.dark .pf-running,
+html.dark .collection-facts blockquote,
+html.dark .trajectory-interpretation,
+html.dark .perspective-future .trajectory-perspective-context,
+html.dark .map-availability {
+  background: rgba(255, 90, 39, 0.12) !important;
+  border-color: rgba(255, 90, 39, 0.35) !important;
+  color: #fed7aa !important;
+}
+html.dark .caution-note *,
+html.dark .trajectory-caution *,
+html.dark .account-note *,
+html.dark .pf-business *,
+html.dark .pf-running *,
+html.dark .collection-facts blockquote *,
+html.dark .trajectory-interpretation *,
+html.dark .map-availability * {
+  color: inherit !important;
+}
+html.dark select[multiple] option:checked {
+  background: rgba(255, 90, 39, 0.28) !important;
+  color: #ffffff !important;
+}
+html.dark .map-background {
+  fill: #14141b !important;
+}
+html.dark .city-marker {
+  stroke: #14141b !important;
+}
+html.dark .map-controls button {
+  background: #1f1f29 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
 }
 

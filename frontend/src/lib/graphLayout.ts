@@ -24,12 +24,14 @@ export function constellationLayout(
   for (const [groupIndex, kind] of groups.entries()) {
     const members = fresh.filter((node) => node.entity_kind === kind)
     const angle = -Math.PI / 2 + (groupIndex * Math.PI * 2) / groups.length
+    const step = members.length > 5 ? 0.34 : 0.42
     members.forEach((node, index) => {
-      const spread = (index - (members.length - 1) / 2) * 0.32
-      const ring = 330 + Math.floor(index / 4) * 170
+      const spread = (index - (members.length - 1) / 2) * step
+      const radialStagger = (index % 2) * 65
+      const ring = 420 + Math.floor(index / 4) * 230 + radialStagger
       positions[node.id] = {
-        x: root.x + Math.cos(angle + spread) * ring * 1.3,
-        y: root.y + Math.sin(angle + spread) * ring,
+        x: root.x + Math.cos(angle + spread) * ring * 1.45,
+        y: root.y + Math.sin(angle + spread) * ring * 1.1,
       }
     })
   }
@@ -96,7 +98,7 @@ export function constellationLayout(
       for (let x = -ring; x <= ring; x++)
         for (let y = -ring; y <= ring; y++) {
           if (Math.max(Math.abs(x), Math.abs(y)) === ring)
-            candidates.push({ x: desired.x + x * 230, y: desired.y + y * 145 })
+            candidates.push({ x: desired.x + x * 255, y: desired.y + y * 155 })
         }
       candidates.sort(
         (a, b) =>
@@ -108,10 +110,10 @@ export function constellationLayout(
       for (const candidate of candidates) {
         const blocked = placed.some((id) => {
           const other = positions[id]
+          const isRoot = id === view.root_node_id
           return (
-            Math.abs(candidate.x - other.x) <
-              (id === view.root_node_id ? 260 : 220) &&
-            Math.abs(candidate.y - other.y) < 140
+            Math.abs(candidate.x - other.x) < (isRoot ? 300 : 250) &&
+            Math.abs(candidate.y - other.y) < (isRoot ? 170 : 145)
           )
         })
         if (!blocked) {

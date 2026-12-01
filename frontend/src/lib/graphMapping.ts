@@ -16,29 +16,29 @@ import {
 import type { GraphEdge, GraphMetadata, GraphLimits } from '../api/graphTypes'
 
 export const ENTITY_VISUALS = {
-  companies: { color: '#F1F5FF', icon: Building2 },
-  company_records: { color: '#94A3B8', icon: Fingerprint },
-  contacts: { color: '#CBD5E1', icon: UserRound },
-  locations: { color: '#A5B4FC', icon: MapPin },
-  orders: { color: '#2DD4BF', icon: ShoppingBag },
-  sessions: { color: '#818CF8', icon: Globe },
-  activity_events: { color: '#F472B6', icon: MousePointer2 },
-  business_signals: { color: '#FBBF24', icon: Radar },
-  project_requirements: { color: '#FB923C', icon: ListChecks },
-  company_capabilities: { color: '#A3E635', icon: Wrench },
-  products: { color: '#38BDF8', icon: Box },
-  product_categories: { color: '#C084FC', icon: Layers3 },
+  companies: { color: 'var(--nx-kind-companies, #0f172a)', icon: Building2 },
+  company_records: { color: 'var(--nx-kind-records, #475569)', icon: Fingerprint },
+  contacts: { color: 'var(--nx-kind-contacts, #334155)', icon: UserRound },
+  locations: { color: 'var(--nx-kind-locations, #4f46e5)', icon: MapPin },
+  orders: { color: 'var(--nx-kind-orders, #0d9488)', icon: ShoppingBag },
+  sessions: { color: 'var(--nx-kind-sessions, #6366f1)', icon: Globe },
+  activity_events: { color: 'var(--nx-kind-activity, #db2777)', icon: MousePointer2 },
+  business_signals: { color: 'var(--nx-kind-signals, #d97706)', icon: Radar },
+  project_requirements: { color: 'var(--nx-kind-requirements, #ea580c)', icon: ListChecks },
+  company_capabilities: { color: 'var(--nx-kind-capabilities, #65a30d)', icon: Wrench },
+  products: { color: 'var(--nx-kind-products, #0284c7)', icon: Box },
+  product_categories: { color: 'var(--nx-kind-categories, #9333ea)', icon: Layers3 },
 }
 export function entityVisual(kind: string) {
   const visuals: Partial<
     Record<string, { color: string; icon: typeof Building2 }>
   > = ENTITY_VISUALS
-  return visuals[kind] ?? { color: '#94A3B8', icon: CircleHelp }
+  return visuals[kind] ?? { color: 'var(--nx-kind-records, #64748b)', icon: CircleHelp }
 }
 export const NATURE_VISUALS = {
-  observed: { color: '#7DD3FC', dash: undefined, label: 'Observed' },
-  inferred: { color: '#C084FC', dash: '7 5', label: 'Inferred' },
-  structural: { color: '#94A3B8', dash: '2 5', label: 'Structural' },
+  observed: { color: '#0ea5e9', dash: undefined, label: 'Observed' },
+  inferred: { color: '#a855f7', dash: '7 5', label: 'Inferred' },
+  structural: { color: '#64748b', dash: '2 5', label: 'Structural' },
 }
 // One fallback contract, derived from the backend schema defaults. Responses
 // override these values; they are not duplicated in controls or merge code.

@@ -64,15 +64,23 @@ export function ConstellationCanvas({
       // the last visible camera instead of translating it by half the canvas.
       if (!nextWidth || !nextHeight) return
       if (width && height && (nextWidth !== width || nextHeight !== height)) {
-        const current = flow.getViewport()
-        void flow.setViewport(
-          {
-            ...current,
-            x: current.x + (nextWidth - width) / 2,
-            y: current.y + (nextHeight - height) / 2,
-          },
-          { duration: 0 },
-        )
+        if (Math.abs(nextWidth - width) > 24 || Math.abs(nextHeight - height) > 24) {
+          void flow.fitView({
+            padding: { top: 0.12, right: 0.16, bottom: 0.28, left: 0.16 },
+            maxZoom: 0.95,
+            duration: 0,
+          })
+        } else {
+          const current = flow.getViewport()
+          void flow.setViewport(
+            {
+              ...current,
+              x: current.x + (nextWidth - width) / 2,
+              y: current.y + (nextHeight - height) / 2,
+            },
+            { duration: 0 },
+          )
+        }
       }
       width = nextWidth
       height = nextHeight
@@ -143,7 +151,12 @@ export function ConstellationCanvas({
   useEffect(() => {
     if (layoutVersion && flow) {
       const frame = requestAnimationFrame(
-        () => void flow.fitView({ padding: '16%', duration: 0 }),
+        () =>
+          void flow.fitView({
+            padding: { top: 0.12, right: 0.16, bottom: 0.28, left: 0.16 },
+            maxZoom: 0.95,
+            duration: 0,
+          }),
       )
       return () => cancelAnimationFrame(frame)
     }
@@ -188,7 +201,7 @@ export function ConstellationCanvas({
     })
   }, [view.edges, metadata.relationship_types, selection, labels, onSelect])
   const canvasStyle: CSSProperties & { '--label-scale': number } = {
-    '--label-scale': Math.min(2.5, 1 / zoom),
+    '--label-scale': Math.min(1.3, Math.max(0.88, 1 / Math.max(zoom, 0.72))),
   }
   return (
     <div
@@ -223,8 +236,11 @@ export function ConstellationCanvas({
         }}
         defaultViewport={viewport}
         fitView={!viewport}
-        fitViewOptions={{ padding: '16%', maxZoom: 1 }}
-        minZoom={0.15}
+        fitViewOptions={{
+          padding: { top: 0.12, right: 0.16, bottom: 0.28, left: 0.16 },
+          maxZoom: 0.95,
+        }}
+        minZoom={0.2}
         maxZoom={2.5}
         nodesConnectable={false}
         edgesReconnectable={false}
