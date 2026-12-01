@@ -1,13 +1,101 @@
-.collection-page { max-width: 1050px; }
-.collection-panel { background: var(--surface, #fff); border: 1px solid var(--border, #e3e5ed); border-radius: 16px; padding: 24px; margin-bottom: 22px; }
-.collection-panel h2 { margin: 0 0 12px; font-size: 20px; }
-.collection-panel p { line-height: 1.65; overflow-wrap: anywhere; }
-.collection-panel form { display: grid; gap: 12px; }
-.collection-panel label { font-weight: 600; }
-.collection-panel input, .collection-panel select { width: 100%; min-width: 0; padding: 12px; border: 1px solid #c9cedb; border-radius: 8px; background: #fff; color: #182038; font: inherit; }
-.collection-panel button { justify-self: start; }
-.collection-status { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 20px; }
-.collection-facts article { border-top: 1px solid #e3e5ed; padding: 20px 0; }
-.collection-facts blockquote { margin: 8px 0; padding: 12px 16px; border-left: 3px solid #8270df; background: #f6f5fc; color: #4b5268; overflow-wrap: anywhere; }
-.collection-error { border: 1px solid #e8b6ab; border-radius: 10px; background: #fff4f0; padding: 16px; }
-@media (max-width: 620px) { .collection-panel { padding: 16px; } }
+/* Public Sources Collection - Finexy Clean Light Theme */
+.collection-page {
+  max-width: 1100px;
+}
+.collection-panel {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 28px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+.collection-panel h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+.collection-panel p {
+  line-height: 1.7;
+  color: #475569;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.collection-panel form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.collection-panel label {
+  font-weight: 600;
+  font-size: 12px;
+  color: #475569;
+}
+.collection-panel input,
+.collection-panel select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+}
+.collection-panel input:focus,
+.collection-panel select:focus {
+  outline: none;
+  border-color: #ff5a27;
+  background: #ffffff;
+}
+.collection-panel button {
+  justify-self: start;
+  background: #18181b;
+  color: #ffffff;
+  border: 0;
+  border-radius: 9999px;
+  padding: 12px 26px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.collection-panel button:hover {
+  background: #000000;
+}
+.collection-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.collection-facts article {
+  border-top: 1px solid #f1f5f9;
+  padding: 20px 0;
+}
+.collection-facts blockquote {
+  margin: 10px 0;
+  padding: 14px 18px;
+  border-left: 3px solid #ff5a27;
+  background: #fff7ed;
+  color: #9a3412;
+  border-radius: 0 12px 12px 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.collection-error {
+  border: 1px solid #fecaca;
+  border-radius: 16px;
+  background: #fef2f2;
+  padding: 18px;
+  color: #991b1b;
+}
+@media (max-width: 620px) {
+  .collection-panel {
+    padding: 20px;
+  }
+}

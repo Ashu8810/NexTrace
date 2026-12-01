@@ -1,3 +1,415 @@
-.india-map{position:relative;min-height:580px;border:1px solid #25384d;border-radius:14px;background:#07111f;overflow:hidden;isolation:isolate}.india-map>svg{width:100%;height:620px;display:block;touch-action:none;cursor:grab}.india-map>svg:active{cursor:grabbing}.india-map.compact{min-height:280px}.india-map.compact>svg{height:300px}.map-tools{position:absolute;z-index:2;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}.map-tools>span{font-size:10px;font-weight:700;letter-spacing:1.8px;color:#a5c3d5}.map-tools>div{display:flex;gap:4px;pointer-events:auto}.map-tools button{display:grid;place-items:center;border:1px solid #2e4257;background:#0c1c2b;color:#c8dae7;border-radius:6px;width:30px;height:30px}.map-grid{stroke:#30445a;stroke-width:.65;stroke-dasharray:2 7;opacity:.4}.map-axis{fill:#536a80;font-size:10px}.india-outline{stroke:#5784a0;stroke-width:.85;fill:#10273a;vector-effect:non-scaling-stroke}.map-country-label{fill:#4a6b80;font-size:15px;letter-spacing:5px}.city-marker{cursor:pointer;outline:none;color:#42dfcb}.city-marker.violet{color:#b292ff}.city-marker.amber{color:#f8ba67}.city-marker.blue{color:#79baff}.city-core{fill:currentColor;stroke:#bafcf0;stroke-width:.7;opacity:.85}.city-halo{fill:currentColor;opacity:.08}.city-marker:hover .city-halo,.city-marker:focus .city-halo,.city-marker.selected .city-halo{opacity:.3}.city-marker.selected .city-core,.city-marker:focus .city-core{stroke:#fff;stroke-width:2}.city-label{font-size:11px;fill:#d6eaf4;paint-order:stroke;stroke:#07111f;stroke-width:4px;stroke-linejoin:round}.map-relationship{fill:none;stroke:#52daca;stroke-width:1.8;stroke-opacity:.7;vector-effect:non-scaling-stroke;cursor:pointer;outline:none}.map-relationship.inferred{stroke:#bd9eff;stroke-dasharray:6 5}.map-relationship.structural{stroke:#a2b0c0;stroke-dasharray:2 4}.map-relationship:hover,.map-relationship:focus{stroke-width:4;stroke-opacity:1}.map-legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:11px 18px;color:#7f9ab0;font-size:10px;border-top:1px solid #1d3043;background:#0a1524}.legend-dot{display:inline-block;width:7px;height:7px;background:#42dfcb;border-radius:50%;margin-right:5px}.map-attribution{font-size:9px;color:#7290a6;line-height:1.6;padding:0 18px 12px;background:#0a1524}.map-availability{position:absolute;left:18px;right:18px;top:62px;display:flex;gap:6px;flex-direction:column;padding:12px;border:1px solid #39445b;border-radius:7px;background:#0a1729ed;color:#9fb5c8;font-size:11px;max-width:380px}.map-availability button{align-self:flex-start;background:transparent;color:#72dece;border:0;cursor:pointer}.map-empty{position:absolute;left:18px;right:18px;top:45%;text-align:center;color:#8299b0;font-size:12px}.geographic-switch{display:flex;gap:5px;padding:10px 0}.geographic-switch button{border:1px solid #2b3d51;padding:9px 15px;color:#8ca3b9;background:#0b1624;border-radius:6px;font-size:12px}.geographic-switch button[aria-pressed=true]{background:#143b43;color:#8df3dd;border-color:#32746c}.geographic-workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;padding:10px 0}.geographic-details{min-width:0;max-height:780px;overflow:auto;border:1px solid #25364b;border-radius:10px;background:#0a1625;padding:16px}.geographic-details h3{font-size:15px;margin:0 0 10px}.geographic-details p{font-size:11px;color:#8ba0b7;line-height:1.7}.geographic-record{padding:12px 0;border-bottom:1px solid #213146;display:grid;gap:7px}.geographic-record strong{font-size:12px}.geographic-record small{font-size:10px;color:#839bb1}.geographic-record button,.geographic-record a{font-size:11px;color:#82e5d2;background:transparent;border:0;text-align:left;padding:0;cursor:pointer}.geo-mini-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:15px}.geo-mini-heading h2{font-size:15px;margin:0 0 5px}.geo-mini-heading p{font-size:11px;color:#8ba0b7;margin:0}.geo-mini-heading a{font-size:11px;color:#78e6d0}.geo-mini-locations{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.geo-mini-locations span{font-size:10px;color:#92acc0;background:#101e30;padding:7px;border-radius:4px}@media(max-width:900px){.geographic-workspace{grid-template-columns:1fr}.geographic-details{max-height:350px}.india-map>svg{height:520px}.india-map{min-height:510px}}@media(max-width:600px){.india-map>svg{height:440px}.india-map{min-height:440px}.map-tools{left:10px;right:10px}.map-tools>span{font-size:8px;letter-spacing:1px}.map-legend{font-size:9px;padding:10px}.map-attribution{padding:0 10px 10px}.geo-mini-heading{align-items:flex-start;flex-direction:column}.geographic-switch button{padding:8px 10px}}
-.account-location-map{padding:18px}.geographic-caption{font-size:11px;line-height:1.8;color:#8da4bb;margin:12px 3px}.geographic-details>label{display:grid;gap:8px;font-size:11px;color:#95adbf;margin:14px 0}.geographic-details>label select{min-width:0;width:100%;background:#0b192a;color:#bbd1df;border:1px solid #30475d;border-radius:5px;padding:8px;font-size:11px}.graph-stage[hidden]{display:none!important}
-.geo-mini-locations small{display:block;font-size:9px;color:#718fa5;line-height:1.7}.india-map.compact .city-label{font-size:20px;stroke-width:5px}
+/* Geography and India Territory Map - Finexy Clean Light Theme */
+.india-map {
+  position: relative;
+  min-height: 580px;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  background: #f8fafc;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.india-map > svg {
+  width: 100%;
+  height: 620px;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.india-map > svg:active {
+  cursor: grabbing;
+}
+.india-map.compact {
+  min-height: 280px;
+}
+.india-map.compact > svg {
+  height: 300px;
+}
+.map-tools {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.map-tools > span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+.map-tools > div {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.map-tools button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 9999px;
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.map-tools button:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+.map-grid {
+  stroke: #e2e8f0;
+  stroke-width: 0.8;
+  stroke-dasharray: 3 6;
+  opacity: 0.8;
+}
+.map-axis {
+  fill: #94a3b8;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.india-outline {
+  stroke: #cbd5e1;
+  stroke-width: 1.2;
+  fill: #ffffff;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.03));
+}
+.map-country-label {
+  fill: #cbd5e1;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+.city-marker {
+  cursor: pointer;
+  outline: none;
+  color: #ff5a27;
+}
+.city-marker.violet {
+  color: #8b5cf6;
+}
+.city-marker.amber {
+  color: #f59e0b;
+}
+.city-marker.blue {
+  color: #3b82f6;
+}
+.city-core {
+  fill: currentColor;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  opacity: 1;
+}
+.city-halo {
+  fill: currentColor;
+  opacity: 0.18;
+}
+.city-marker:hover .city-halo,
+.city-marker:focus .city-halo,
+.city-marker.selected .city-halo {
+  opacity: 0.4;
+}
+.city-marker.selected .city-core,
+.city-marker:focus .city-core {
+  stroke: #0f172a;
+  stroke-width: 2.5;
+}
+.city-label {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #0f172a;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.map-relationship {
+  fill: none;
+  stroke: #ff5a27;
+  stroke-width: 1.8;
+  stroke-opacity: 0.8;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+}
+.map-relationship.inferred {
+  stroke: #8b5cf6;
+  stroke-dasharray: 6 5;
+}
+.map-relationship.structural {
+  stroke: #94a3b8;
+  stroke-dasharray: 3 4;
+}
+.map-relationship:hover,
+.map-relationship:focus {
+  stroke-width: 3.5;
+  stroke-opacity: 1;
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 12px 20px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+  border-top: 1px solid #f1f5f9;
+  background: #ffffff;
+}
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff5a27;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.map-attribution {
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.6;
+  padding: 0 20px 14px;
+  background: #ffffff;
+}
+.map-availability {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 62px;
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  padding: 14px 18px;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 12px;
+  max-width: 380px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.map-availability button {
+  align-self: flex-start;
+  background: transparent;
+  color: #c2410c;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+}
+.map-empty {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 45%;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+.geographic-switch {
+  display: flex;
+  gap: 6px;
+  padding: 10px 0;
+}
+.geographic-switch button {
+  border: 1px solid #e2e8f0;
+  padding: 8px 16px;
+  color: #64748b;
+  background: #ffffff;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.geographic-switch button[aria-pressed=true] {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+.geographic-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  padding: 10px 0;
+}
+.geographic-details {
+  min-width: 0;
+  max-height: 780px;
+  overflow: auto;
+  border: 1px solid #f1f5f9;
+  border-radius: 24px;
+  background: #ffffff;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+.geographic-details h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+.geographic-details p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.7;
+}
+.geographic-record {
+  padding: 14px 0;
+  border-bottom: 1px solid #f1f5f9;
+  display: grid;
+  gap: 6px;
+}
+.geographic-record strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.geographic-record small {
+  font-size: 11px;
+  color: #64748b;
+}
+.geographic-record button,
+.geographic-record a {
+  font-size: 12px;
+  color: #ff5a27;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+.geo-mini-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.geo-mini-heading h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 5px;
+}
+.geo-mini-heading p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+.geo-mini-heading a {
+  font-size: 12px;
+  color: #ff5a27;
+  font-weight: 600;
+}
+.geo-mini-locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.geo-mini-locations span {
+  font-size: 11px;
+  font-weight: 500;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+}
+.account-location-map {
+  padding: 24px;
+}
+.geographic-caption {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #64748b;
+  margin: 12px 3px;
+}
+.geographic-details > label {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin: 14px 0;
+}
+.geographic-details > label select {
+  min-width: 0;
+  width: 100%;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+.graph-stage[hidden] {
+  display: none !important;
+}
+.geo-mini-locations small {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.7;
+}
+.india-map.compact .city-label {
+  font-size: 18px;
+  stroke-width: 4px;
+}
+@media (max-width: 900px) {
+  .geographic-workspace {
+    grid-template-columns: 1fr;
+  }
+  .geographic-details {
+    max-height: 350px;
+  }
+  .india-map > svg {
+    height: 520px;
+  }
+  .india-map {
+    min-height: 510px;
+  }
+}
+@media (max-width: 600px) {
+  .india-map > svg {
+    height: 440px;
+  }
+  .india-map {
+    min-height: 440px;
+  }
+  .map-tools {
+    left: 10px;
+    right: 10px;
+  }
+  .map-tools > span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .map-legend {
+    font-size: 10px;
+    padding: 10px;
+  }
+  .map-attribution {
+    padding: 0 10px 10px;
+  }
+  .geo-mini-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .geographic-switch button {
+    padding: 8px 12px;
+  }
+}
