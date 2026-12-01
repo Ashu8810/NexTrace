@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   font-family:
@@ -22,6 +23,49 @@
   --purple: #8b5cf6;
   --blue: #3b82f6;
   --amber: #f59e0b;
+  --nx-surface: #ffffff;
+  --nx-surface-alt: #f8fafc;
+  --nx-surface-muted: #f4f5f8;
+  --nx-border: #f1f5f9;
+  --nx-border-input: #e2e8f0;
+  --nx-text: #0f172a;
+  --nx-text-body: #1e293b;
+  --nx-text-muted: #64748b;
+  --nx-text-soft: #94a3b8;
+  --nx-btn-bg: #f4f5f8;
+  --nx-btn-hover: #e2e8f0;
+  --nx-btn-text: #334155;
+  --nx-primary-bg: #18181b;
+  --nx-primary-text: #ffffff;
+  --nx-primary-hover: #000000;
+  --nx-row-hover: #f8fafc;
+  --nx-highlight: #fffbf9;
+}
+
+html.dark {
+  color-scheme: dark;
+  color: #f1f5f9;
+  background: #09090b;
+  --surface: #181820;
+  --border: rgba(255, 255, 255, 0.09);
+  --muted: #94a3b8;
+  --nx-surface: #181820;
+  --nx-surface-alt: #1f1f29;
+  --nx-surface-muted: #14141b;
+  --nx-border: rgba(255, 255, 255, 0.09);
+  --nx-border-input: rgba(255, 255, 255, 0.14);
+  --nx-text: #f8fafc;
+  --nx-text-body: #e2e8f0;
+  --nx-text-muted: #94a3b8;
+  --nx-text-soft: #64748b;
+  --nx-btn-bg: #23232e;
+  --nx-btn-hover: #2d2d3b;
+  --nx-btn-text: #e2e8f0;
+  --nx-primary-bg: #ff5a27;
+  --nx-primary-text: #ffffff;
+  --nx-primary-hover: #e44211;
+  --nx-row-hover: rgba(255, 255, 255, 0.04);
+  --nx-highlight: rgba(255, 90, 39, 0.08);
 }
 
 body, button, input, select, textarea {
@@ -82,10 +126,22 @@ a {
 .dock-icon-link:hover svg {
   stroke: #0f172a;
 }
+html.dark .dock-icon-link:hover {
+  color: #f8fafc !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .dock-icon-link:hover svg {
+  stroke: #f8fafc;
+}
 .dock-icon-link.active {
   background-color: #18181b !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+}
+html.dark .dock-icon-link.active {
+  background-color: #ff5a27 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(255, 90, 39, 0.35) !important;
 }
 .dock-icon-link.active svg {
   stroke: #ffffff !important;
@@ -726,6 +782,18 @@ tbody tr:last-child td {
 tbody tr:hover {
   background: #f8fafc;
 }
+.recent-accounts-table th,
+.recent-accounts-table td {
+  padding: 12px 6px;
+}
+.recent-accounts-table th:first-child,
+.recent-accounts-table td:first-child {
+  padding-left: 2px;
+}
+.recent-accounts-table th:last-child,
+.recent-accounts-table td:last-child {
+  padding-right: 2px;
+}
 .company-table {
   min-width: 850px;
 }
@@ -795,13 +863,13 @@ tbody tr:hover {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--nx-text);
 }
 .confidence-track {
   display: inline-block;
   width: 54px;
   height: 5px;
-  background: #e2e8f0;
+  background: var(--nx-border-input);
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -1827,8 +1895,8 @@ tbody tr:hover {
 }
 
 /* ========================================================
-   UNIFIED LIGHT CANVAS & COMPONENT THEME OVERRIDES
-   Matches the premium rounded dashboard aesthetic across all subpages
+   UNIFIED LIGHT & DARK CANVAS THEME OVERRIDES
+   Matches the rounded dashboard aesthetic across all subpages
    ======================================================== */
 
 .page-heading {
@@ -1838,15 +1906,15 @@ tbody tr:hover {
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: #0f172a;
+  color: var(--nx-text);
   margin: 4px 0 6px;
 }
 .page-heading p {
-  color: #64748b;
+  color: var(--nx-text-muted);
   font-size: 13px;
 }
 .eyebrow {
-  color: #94a3b8;
+  color: var(--nx-text-soft);
   font-weight: 600;
 }
 
@@ -1858,23 +1926,48 @@ tbody tr:hover {
 .lead-notes,
 .territory-control-panel,
 .territory-atlas-panel,
+.territory-company-panel,
+.territory-product-panel,
 .need-control-panel,
 .need-list-panel,
 .need-detail-panel,
+.need-showcase-panel,
 .pf-builder,
 .pf-stored,
 .pf-builder-intro,
 .trajectory-workspace-panel,
 .trajectory-card,
+.trajectory-entry-panel,
 .collection-panel,
 .need-detail-view,
-.lead-results-layout,
-.territory-region-panel {
-  background: #ffffff !important;
-  border: 1px solid #f1f5f9 !important;
-  border-radius: 24px !important;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04) !important;
-  color: #1e293b !important;
+.territory-region-panel,
+.account-header,
+.reference-control,
+.account-metrics,
+.account-panel,
+.brief-card,
+.brief-graph-entry,
+.detail-grid,
+.evidence-drawer {
+  background: var(--nx-surface) !important;
+  border-color: var(--nx-border) !important;
+  color: var(--nx-text-body) !important;
+}
+html.dark .brief-graph-entry.brief-trajectory-entry {
+  background: linear-gradient(105deg, rgba(255, 90, 39, 0.14), #181820) !important;
+  border-color: rgba(255, 90, 39, 0.3) !important;
+}
+.reference-control strong {
+  color: var(--nx-text) !important;
+}
+.reference-control time {
+  color: var(--nx-text-muted) !important;
+}
+html.dark .territory-live,
+html.dark .lead-live {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
 }
 
 /* Typography, Headings, and Titles */
@@ -1886,7 +1979,7 @@ h1, h2, h3, h4, h5, h6,
 .pf-builder h2,
 .lead-results-heading h2 {
   font-family: 'Plus Jakarta Sans', Inter, sans-serif !important;
-  color: #0f172a !important;
+  color: var(--nx-text) !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em !important;
 }
@@ -1903,9 +1996,9 @@ p, span, div, li, small, label {
   font-weight: 600 !important;
   border-radius: 9999px !important;
   padding: 4px 10px !important;
-  border: 1px solid #e2e8f0 !important;
-  background: #f8fafc !important;
-  color: #475569 !important;
+  border: 1px solid var(--nx-border-input) !important;
+  background: var(--nx-surface-alt) !important;
+  color: var(--nx-text-muted) !important;
 }
 .lead-support.supported,
 .badge-purple {
@@ -1913,130 +2006,217 @@ p, span, div, li, small, label {
   color: #2563eb !important;
   border-color: #dbeafe !important;
 }
+html.dark .lead-support.supported,
+html.dark .badge-purple {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
 
 .pf-builder-intro h2,
 .pf-builder-intro p,
 .pf-builder-intro div {
-  color: #0f172a !important;
+  color: var(--nx-text) !important;
 }
 .pf-steps {
-  background: #f8fafc !important;
-  border-color: #f1f5f9 !important;
+  background: var(--nx-surface-alt) !important;
+  border-color: var(--nx-border) !important;
 }
 .pf-steps button {
-  color: #64748b !important;
-  border-color: #f1f5f9 !important;
+  color: var(--nx-text-muted) !important;
+  border-color: var(--nx-border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
 }
 .pf-steps [aria-current=step] {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  box-shadow: inset 0 -2px #ff5a27 !important;
+  background: var(--nx-surface) !important;
+  color: var(--nx-text) !important;
+  box-shadow: inset 0 -3px #ff5a27 !important;
 }
 .pf-builder-footer {
-  background: #ffffff !important;
-  border-color: #f1f5f9 !important;
+  background: var(--nx-surface) !important;
+  border-color: var(--nx-border) !important;
 }
 
 /* Metric / Stat cards across Lead, Territory, Next-Need, Pathfinder */
 .lead-metrics article,
 .territory-stat,
 .need-metrics article,
+.trajectory-stat-card,
+.account-metric,
+.need-company-card,
+.lead-product,
+.need-action,
+.need-evaluation,
+.need-multi,
+.need-multi-body,
+.territory-coordinates,
+.territory-city-directory button,
+.order-details {
+  background: var(--nx-surface-alt) !important;
+  border-color: var(--nx-border) !important;
+  color: var(--nx-text) !important;
+}
+.lead-metrics article,
+.territory-stat,
+.need-metrics article,
 .trajectory-stat-card {
-  background: #ffffff !important;
-  border: 1px solid #f1f5f9 !important;
+  background: var(--nx-surface) !important;
+  border: 1px solid var(--nx-border) !important;
   border-radius: 20px !important;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03) !important;
-  color: #0f172a !important;
 }
 .lead-metrics strong,
 .territory-stat > strong,
-.need-metrics strong {
-  color: #0f172a !important;
+.need-metrics strong,
+.account-metric strong,
+.need-card-body strong,
+.territory-region-facts strong,
+.lead-product strong {
+  color: var(--nx-text) !important;
   font-weight: 800 !important;
 }
 .lead-metrics span,
 .territory-stat > span,
-.need-metrics span {
-  color: #64748b !important;
+.need-metrics span,
+.account-metric > span,
+.need-card-body span {
+  color: var(--nx-text-muted) !important;
 }
 
 /* Form Controls, Inputs, and Selects across all subpages */
-.lead-workspace input,
+.lead-workspace input:not([type='checkbox']):not([type='radio']),
 .lead-workspace select,
 .lead-workspace textarea,
 .territory-reference input,
 .territory-filters select,
-.need-workspace input,
+.territory-panel-heading select,
+.need-workspace input:not([type='checkbox']):not([type='radio']),
 .need-workspace select,
 .need-workspace textarea,
-.pf-workspace input,
+.pf-workspace input:not([type='checkbox']):not([type='radio']),
 .pf-workspace select,
-.pf-workspace textarea {
-  background: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #0f172a !important;
+.pf-workspace textarea,
+.collection-panel input,
+.collection-panel select {
+  background: var(--nx-surface-alt) !important;
+  border: 1px solid var(--nx-border-input) !important;
+  color: var(--nx-text) !important;
   border-radius: 12px !important;
 }
-.account-search-form input {
+.account-search-form input,
+.lead-search input,
+.territory-search input {
   background: transparent !important;
   border: 0 !important;
-  color: #0f172a !important;
+  color: var(--nx-text) !important;
   outline: none !important;
   box-shadow: none !important;
 }
-.account-search {
-  border: 1px solid #e2e8f0 !important;
-  background: #f8fafc !important;
+.account-search,
+.lead-search,
+.territory-search {
+  border: 1px solid var(--nx-border-input) !important;
+  background: var(--nx-surface-alt) !important;
   border-radius: 9999px !important;
   box-shadow: none !important;
 }
-.account-search:focus-within {
+.account-search:focus-within,
+.lead-search:focus-within,
+.territory-search:focus-within {
   border-color: #ff5a27 !important;
-  background: #ffffff !important;
+  background: var(--nx-surface) !important;
   box-shadow: 0 0 0 2px rgba(255, 90, 39, 0.15) !important;
 }
 .lead-workspace input:focus,
 .lead-workspace select:focus,
 .territory-filters select:focus,
 .need-workspace input:focus,
-.pf-workspace input:focus {
+.pf-workspace input:focus,
+.collection-panel input:focus,
+.collection-panel select:focus {
   outline: none !important;
   border-color: #ff5a27 !important;
-  background: #ffffff !important;
+  background: var(--nx-surface) !important;
 }
 
-/* Buttons and Action Pills across all subpages */
-.lead-workspace button,
-.territory-workspace button,
-.need-workspace button,
-.pf-workspace button,
+/* Buttons and Action Pills across all subpages (excluding borderless text buttons & step tabs) */
+.lead-workspace button:not(.lead-company-name),
+.territory-workspace button:not(.territory-clear):not(.lead-company-name),
+.need-workspace button:not(.lead-company-name):not(.need-company-card),
+.pf-workspace button:not(.lead-company-name),
 .button.secondary {
-  background: #f4f5f8 !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #334155 !important;
+  background: var(--nx-btn-bg) !important;
+  border: 1px solid var(--nx-border-input) !important;
+  color: var(--nx-btn-text) !important;
   border-radius: 9999px !important;
   font-weight: 600 !important;
   transition: all 0.2s ease !important;
 }
-.lead-workspace button:hover,
-.territory-workspace button:hover,
-.need-workspace button:hover,
-.pf-workspace button:hover,
+.lead-workspace button:not(.lead-company-name):hover,
+.territory-workspace button:not(.territory-clear):not(.lead-company-name):hover,
+.need-workspace button:not(.lead-company-name):not(.need-company-card):hover,
+.pf-workspace button:not(.lead-company-name):hover,
 .button.secondary:hover {
-  background: #e2e8f0 !important;
-  color: #0f172a !important;
+  background: var(--nx-btn-hover) !important;
+  color: var(--nx-text) !important;
+}
+.lead-workspace .lead-company-name,
+.need-workspace .lead-company-name,
+.pf-workspace .lead-company-name {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: var(--nx-text) !important;
+  text-align: left !important;
+}
+.lead-workspace .lead-company-name:hover,
+.need-workspace .lead-company-name:hover,
+.pf-workspace .lead-company-name:hover {
+  color: #ff5a27 !important;
+}
+.pf-workspace .pf-steps button {
+  border: 0 !important;
+  border-right: 1px solid var(--nx-border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--nx-text-muted) !important;
+}
+.pf-workspace .pf-steps button[aria-current=step] {
+  background: var(--nx-surface) !important;
+  color: var(--nx-text) !important;
+  box-shadow: inset 0 -3px #ff5a27 !important;
 }
 .button.primary,
 .pf-workspace .pf-primary,
-.lead-search button {
-  background: #18181b !important;
-  color: #ffffff !important;
-  border: 1px solid #18181b !important;
+.lead-search button,
+.territory-search button,
+.collection-panel button,
+.brief-graph-entry .button,
+.territory-layers button[aria-pressed=true],
+.pf-workspace-tabs button[aria-pressed=true],
+.account-tabs button.selected,
+.account-tabs button[aria-pressed=true],
+.need-detail-tabs button[aria-pressed=true] {
+  background: var(--nx-primary-bg) !important;
+  color: var(--nx-primary-text) !important;
+  border: 1px solid var(--nx-primary-bg) !important;
   border-radius: 9999px !important;
 }
+.account-tabs button:not(.selected) {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--nx-text-muted) !important;
+}
+.account-tabs button:not(.selected):hover {
+  background: var(--nx-btn-hover) !important;
+  color: var(--nx-text) !important;
+}
 .button.primary:hover,
-.pf-workspace .pf-primary:hover {
-  background: #000000 !important;
+.pf-workspace .pf-primary:hover,
+.collection-panel button:hover {
+  background: var(--nx-primary-hover) !important;
   color: #ffffff !important;
 }
 
@@ -2045,21 +2225,69 @@ p, span, div, li, small, label {
 .territory-workspace,
 .need-workspace,
 .pf-workspace,
-.trajectory-workspace {
-  color: #1e293b !important;
+.trajectory-workspace,
+.account-workspace {
+  color: var(--nx-text-body) !important;
 }
 .lead-workspace h1, .lead-workspace h2, .lead-workspace h3,
 .territory-workspace h1, .territory-workspace h2, .territory-workspace h3,
 .need-workspace h1, .need-workspace h2, .need-workspace h3,
-.pf-workspace h1, .pf-workspace h2, .pf-workspace h3 {
-  color: #0f172a !important;
+.pf-workspace h1, .pf-workspace h2, .pf-workspace h3,
+.account-workspace h1, .account-workspace h2, .account-workspace h3 {
+  color: var(--nx-text) !important;
 }
 .lead-workspace label,
 .territory-workspace label,
 .need-workspace label,
-.pf-workspace label {
-  color: #475569 !important;
+.pf-workspace label,
+.collection-panel label {
+  color: var(--nx-text-muted) !important;
   font-weight: 600 !important;
+}
+
+/* Selected / Accent Cards across subpages */
+.lead-result.selected {
+  background: var(--nx-highlight) !important;
+}
+.account-tabs {
+  background: var(--nx-surface-muted) !important;
+  border-color: var(--nx-border) !important;
+}
+.lead-navigation a,
+.pf-city-links a {
+  background: var(--nx-surface-alt) !important;
+  border-color: var(--nx-border-input) !important;
+}
+.need-multi > summary {
+  color: var(--nx-text) !important;
+}
+
+/* India Map Dark Mode support */
+html.dark .india-map {
+  background: #14141b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark .india-outline {
+  fill: #1f1f29 !important;
+  stroke: #475569 !important;
+}
+html.dark .map-grid {
+  stroke: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .map-tools button {
+  background: #1f1f29 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+}
+html.dark .city-label {
+  fill: #f8fafc !important;
+  stroke: #14141b !important;
+}
+html.dark .map-legend,
+html.dark .map-attribution {
+  background: #181820 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #94a3b8 !important;
 }
 
 /* Tables across workspaces */
@@ -2067,31 +2295,44 @@ p, span, div, li, small, label {
 .lead-workspace table,
 .territory-workspace table,
 .need-workspace table,
-.pf-workspace table {
-  background: #ffffff !important;
+.pf-workspace table,
+.account-workspace table {
+  background: var(--nx-surface) !important;
 }
 .company-table th,
 .lead-workspace th,
 .territory-workspace th,
 .need-workspace th,
-.pf-workspace th {
-  background: #ffffff !important;
-  color: #64748b !important;
-  border-bottom: 1px solid #f1f5f9 !important;
+.pf-workspace th,
+.account-workspace th {
+  background: var(--nx-surface) !important;
+  color: var(--nx-text-muted) !important;
+  border-bottom: 1px solid var(--nx-border) !important;
 }
 .company-table td,
 .lead-workspace td,
 .territory-workspace td,
 .need-workspace td,
-.pf-workspace td {
-  background: #ffffff !important;
-  color: #334155 !important;
-  border-bottom: 1px solid #f8fafc !important;
+.pf-workspace td,
+.account-workspace td {
+  background: var(--nx-surface) !important;
+  color: var(--nx-text-body) !important;
+  border-bottom: 1px solid var(--nx-border) !important;
 }
 .company-table tr:hover td,
 .lead-workspace tr:hover td,
-.territory-workspace tr:hover td {
-  background: #f8fafc !important;
+.territory-workspace tr:hover td,
+.account-workspace tr:hover td {
+  background: var(--nx-row-hover) !important;
+}
+html.dark .company-link strong,
+html.dark .territory-company a,
+html.dark .trajectory-list-link strong {
+  color: #f8fafc !important;
+}
+html.dark .company-avatar {
+  background: #23232e !important;
+  color: #f8fafc !important;
 }
 
 /* Section dividers and footnotes */
@@ -2100,9 +2341,27 @@ p, span, div, li, small, label {
 .pagination,
 .lead-control-top,
 .territory-control-top,
-.need-control-top {
-  border-color: #f1f5f9 !important;
-  background: #ffffff !important;
-  color: #64748b !important;
+.need-control-top,
+.table-header,
+.account-pagination {
+  border-color: var(--nx-border) !important;
+  background: var(--nx-surface) !important;
+  color: var(--nx-text-muted) !important;
+}
+html.dark .trajectory-entry-row,
+html.dark .trajectory-list-row,
+html.dark .lead-result,
+html.dark .territory-company,
+html.dark .activity-timeline > li {
+  border-color: var(--nx-border) !important;
+}
+html.dark .lead-workspace p,
+html.dark .territory-workspace p,
+html.dark .need-workspace p,
+html.dark .pf-workspace p,
+html.dark .trajectory-workspace p,
+html.dark .collection-panel p,
+html.dark .account-workspace p {
+  color: #94a3b8;
 }
 

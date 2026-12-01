@@ -20,9 +20,9 @@ export function AppShell() {
   )
 
   return (
-    <div className="min-h-screen bg-[#dce0e8] text-slate-900 p-2 sm:p-4 md:p-6 flex items-center justify-center font-sans antialiased">
+    <div className="min-h-screen bg-[#dce0e8] dark:bg-[#09090b] text-slate-900 dark:text-slate-100 p-2 sm:p-4 md:p-6 flex items-center justify-center font-sans antialiased transition-colors duration-200">
       {/* Outer Rounded Container Canvas (matching the exact aesthetic frame from the reference screenshot) */}
-      <div className="w-full max-w-[1520px] min-h-[92vh] bg-[#f4f5f8] rounded-[36px] shadow-2xl border border-white/70 overflow-hidden flex flex-col">
+      <div className="w-full max-w-[1520px] min-h-[92vh] bg-[#f4f5f8] dark:bg-[#111116] rounded-[36px] shadow-2xl border border-white/70 dark:border-white/10 overflow-hidden flex flex-col transition-colors duration-200">
         {/* Top Header Navbar */}
         <div className="px-6 pt-4 pb-2">
           <NexTraceTopNav connection={connection} onRefresh={refresh} />
@@ -36,7 +36,7 @@ export function AppShell() {
           </div>
 
           {/* Main Workspace Outlet */}
-          <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-8 pt-2">
+          <main className="flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-8 pt-2">
             <Outlet context={workspace} />
           </main>
         </div>

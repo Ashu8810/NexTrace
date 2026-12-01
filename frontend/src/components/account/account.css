@@ -113,7 +113,7 @@
 }
 .account-metrics {
   display: grid;
-  grid-template-columns: 1.35fr repeat(4, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
   border: 1px solid #f1f5f9;
   border-radius: 24px;
   background: #ffffff;

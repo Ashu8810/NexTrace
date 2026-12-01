@@ -16,6 +16,13 @@ import { NavLink } from 'react-router-dom'
 
 export function NexTraceDock() {
   const [isDark, setIsDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nextrace-theme')
+      if (saved === 'dark') return true
+      if (saved === 'light') return false
+    } catch {
+      // ignore storage errors
+    }
     return document.documentElement.classList.contains('dark')
   })
 
@@ -24,6 +31,11 @@ export function NexTraceDock() {
       document.documentElement.classList.add('dark')
     } else {
       document.documentElement.classList.remove('dark')
+    }
+    try {
+      localStorage.setItem('nextrace-theme', isDark ? 'dark' : 'light')
+    } catch {
+      // ignore storage errors
     }
   }, [isDark])
 
@@ -41,15 +53,16 @@ export function NexTraceDock() {
   return (
     <aside className="w-16 flex flex-col items-center pt-2 pb-6 justify-between select-none shrink-0 h-full">
       {/* Top: Day / Night Theme Pill Switcher */}
-      <div className="flex flex-col items-center bg-[#f4f5f8] p-1 rounded-full border border-slate-200/60 shadow-inner">
+      <div className="flex flex-col items-center bg-[#f4f5f8] dark:bg-[#1c1c24] p-1 rounded-full border border-slate-200/60 dark:border-white/10 shadow-inner">
         <button
           type="button"
           onClick={() => setIsDark(false)}
           title="Light mode"
+          aria-pressed={!isDark}
           className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
             !isDark
               ? 'bg-white text-amber-500 shadow-sm'
-              : 'text-slate-400 hover:text-slate-600'
+              : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <Sun size={14} strokeWidth={2.2} />
@@ -58,9 +71,10 @@ export function NexTraceDock() {
           type="button"
           onClick={() => setIsDark(true)}
           title="Dark mode"
+          aria-pressed={isDark}
           className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
             isDark
-              ? 'bg-[#18181b] text-white shadow-sm'
+              ? 'bg-[#ff5a27] text-white shadow-sm'
               : 'text-slate-400 hover:text-slate-600'
           }`}
         >

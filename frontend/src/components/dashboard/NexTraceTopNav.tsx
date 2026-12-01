@@ -46,7 +46,7 @@ export function NexTraceTopNav({ connection, onRefresh }: NexTraceTopNavProps) {
         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5a27] to-[#ff4114] flex items-center justify-center shadow-xs shrink-0">
           <Network className="w-5 h-5 text-white" strokeWidth={2.2} />
         </div>
-        <span className="text-xl font-bold tracking-tight text-slate-900 font-sans">
+        <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white font-sans">
           Nex<span className="text-[#ff5a27]">Trace</span>
         </span>
       </div>

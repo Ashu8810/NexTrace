@@ -78,14 +78,15 @@
   font-family: 'JetBrains Mono', monospace;
 }
 .india-outline {
-  stroke: #cbd5e1;
-  stroke-width: 1.2;
+  stroke: #94a3b8;
+  stroke-width: 1.25;
   fill: #ffffff;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.03));
+  filter: drop-shadow(0 6px 18px rgba(15, 23, 42, 0.06));
 }
 .map-country-label {
-  fill: #cbd5e1;
+  fill: #94a3b8;
+  opacity: 0.45;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 6px;

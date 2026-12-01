@@ -61,7 +61,7 @@ export default function IndiaMap({asset,markers,selected,onSelect,metricLabel='a
       onPointerDown={e=>{if((e.target as Element).closest('[data-marker],[data-connection]'))return;e.currentTarget.setPointerCapture(e.pointerId);pan.current={x:e.clientX,y:e.clientY,originX:view.x,originY:view.y}}}
       onPointerMove={e=>{if(!pan.current)return;const r=e.currentTarget.getBoundingClientRect();setView(v=>({...v,x:pan.current!.originX+(e.clientX-pan.current!.x)*900/r.width,y:pan.current!.originY+(e.clientY-pan.current!.y)*760/r.height}))}}
       onPointerUp={()=>{pan.current=null}} onPointerCancel={()=>{pan.current=null}}>
-      <defs><radialGradient id="atlas-glow"><stop stopColor="#183b55" stopOpacity=".6"/><stop offset="1" stopColor="#07101f" stopOpacity="0"/></radialGradient></defs>
+      <defs><radialGradient id="atlas-glow"><stop stopColor="#e2e8f0" stopOpacity=".45"/><stop offset="1" stopColor="#f8fafc" stopOpacity="0"/></radialGradient></defs>
       <rect width="900" height="760" fill="url(#atlas-glow)"/>
       <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
         {[10,20,30].map(lat=><g key={lat}><path d={`M40 ${project([66,lat])[1]}H788`} className="map-grid"/><text x="48" y={project([66,lat])[1]-5} className="map-axis">{lat}° N</text></g>)}
