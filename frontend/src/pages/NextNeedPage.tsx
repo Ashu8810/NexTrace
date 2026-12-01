@@ -97,8 +97,75 @@ export default function NextNeedPage() {
   const metadata = meta.data, data = result.data
   return <div className="lead-workspace need-workspace"><header className="lead-heading"><div><span className="eyebrow">NEXTRACE / PRODUCT INTELLIGENCE</span><h1>Next-Need Intelligence</h1><p>What might be relevant next — and what should you investigate?</p></div><span className="lead-live"><Lightbulb size={18}/> OBSERVATIONS · RETAINED INTELLIGENCE</span></header>
     {meta.error ? <><ErrorState message={meta.error.message} onRetry={meta.retry}/><button onClick={() => setParams({})}>Reset selection</button></> : !metadata ? <LoadingState message="Reading existing accounts and catalogue options…"/> : <>
-      <section className="lead-controls"><div className="lead-control-top"><Reference key={asOf || metadata.as_of} asOf={asOf || metadata.as_of} apply={v => change({ as_of: v, reference_mode: 'explicit' })}/><button onClick={clear}>Clear product filters</button></div><CompanyPicker companies={metadata.companies} selected={cid} choose={id => change({ company_id: id })}/><div className="need-catalogue-controls"><label>Catalogue supplier · optional<select aria-label="Next-need supplier" value={supplier || ''} onChange={e => change({ supplier_id: e.target.value, product_ids: [], categories: [] })}><option value="">All catalogue products · no supplier attribution</option>{metadata.suppliers.map(s => <option key={s.id} value={s.id}>{s.label.replace('Fictional Demo ', '')}</option>)}</select></label><MultiChoice key={`products:${supplier}`} title="Products" choices={metadata.products} selected={filters.product_ids || []} choose={ids => change({ product_ids: ids })}/><MultiChoice key={`categories:${supplier}`} title="Categories" choices={metadata.categories.map(c => ({ id: c, label: c }))} selected={filters.categories || []} choose={ids => change({ categories: ids })}/><label>Recording visibility<select aria-label="Next-need recording scope" value={filters.recording_scope} onChange={e => change({ recording_scope: e.target.value })}><option value="all">Include and label later recordings</option><option value="at_or_before_reference">Only recorded by reference</option></select></label></div><p className="lead-help">Current catalogue scope is separate from historical seller attribution. Product/category selections form a union. No purchase date, stock or conversion probability is predicted.</p></section>
-      {!cid ? <section className="lead-empty panel"><h2>Choose an existing account</h2><p>Search above to review real product history, engagement, applicable requirements and retained evaluations.</p></section> : result.error ? <><ErrorState message={result.error.message} onRetry={result.retry}/><button onClick={clear}>Reset product filters</button></> : result.loading ? <LoadingState message="Reading product observations and unchanged recommendation history…"/> : data && <>
+      <section className="lead-controls">
+        <div className="lead-control-top">
+          <Reference key={asOf || metadata.as_of} asOf={asOf || metadata.as_of} apply={v => change({ as_of: v, reference_mode: 'explicit' })}/>
+          <button type="button" onClick={clear}>Clear product filters</button>
+        </div>
+        <CompanyPicker companies={metadata.companies} selected={cid} choose={id => change({ company_id: id })}/>
+        <div className="need-catalogue-controls">
+          <label>
+            <span>Catalogue supplier · optional</span>
+            <select aria-label="Next-need supplier" value={supplier || ''} onChange={e => change({ supplier_id: e.target.value, product_ids: [], categories: [] })}>
+              <option value="">All catalogue products · no supplier attribution</option>
+              {metadata.suppliers.map(s => <option key={s.id} value={s.id}>{s.label.replace('Fictional Demo ', '')}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Catalogue products</span>
+            <MultiChoice key={`products:${supplier}`} title="Products" choices={metadata.products} selected={filters.product_ids || []} choose={ids => change({ product_ids: ids })}/>
+          </label>
+          <label>
+            <span>Product categories</span>
+            <MultiChoice key={`categories:${supplier}`} title="Categories" choices={metadata.categories.map(c => ({ id: c, label: c }))} selected={filters.categories || []} choose={ids => change({ categories: ids })}/>
+          </label>
+          <label>
+            <span>Recording visibility</span>
+            <select aria-label="Next-need recording scope" value={filters.recording_scope} onChange={e => change({ recording_scope: e.target.value })}>
+              <option value="all">Include and label later recordings</option>
+              <option value="at_or_before_reference">Only recorded by reference</option>
+            </select>
+          </label>
+        </div>
+        <p className="lead-help">Current catalogue scope is separate from historical seller attribution. Product/category selections form a union. No purchase date, stock or conversion probability is predicted.</p>
+      </section>
+      {!cid ? (
+        <section className="need-showcase-panel">
+          <div className="need-showcase-header">
+            <div>
+              <span className="eyebrow">CHOOSE AN ACCOUNT</span>
+              <h2>Select a Canonical Enterprise Account</h2>
+              <p>Explore real product history, engagement, applicable requirements and retained evaluations.</p>
+            </div>
+            <span className="need-count-pill">{metadata.companies.length} Accounts Available</span>
+          </div>
+          <div className="need-company-grid">
+            {metadata.companies.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className="need-company-card"
+                onClick={() => change({ company_id: c.id })}
+              >
+                <div className="need-card-header">
+                  <div className="need-avatar">
+                    {c.legal_name.slice(0, 2).toUpperCase()}
+                  </div>
+                  <span className="need-id-tag">ID {c.id.padStart(4, '0')}</span>
+                </div>
+                <div className="need-card-body">
+                  <strong>{c.legal_name}</strong>
+                  <span>{c.industry || 'Industrial Enterprise'}</span>
+                </div>
+                <div className="need-card-footer">
+                  <span>Inspect next needs</span>
+                  <span className="arrow">→</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : result.error ? <><ErrorState message={result.error.message} onRetry={result.retry}/><button onClick={clear}>Reset product filters</button></> : result.loading ? <LoadingState message="Reading product observations and unchanged recommendation history…"/> : data && <>
         <div className="need-account-summary"><div><span className="eyebrow">SELECTED ACCOUNT</span><h2>{data.overview.company?.legal_name}</h2><p>{data.overview.company?.industry || 'Industry unavailable'} · {timestamp(data.overview.as_of)}</p></div><Link to={`/accounts/${cid}?${new URLSearchParams({ as_of: data.overview.as_of })}`}>Open account <ArrowUpRight size={14}/></Link></div>
         <div className="lead-metrics need-metrics">{[
           ['SUPPORTED PRODUCTS', data.overview.metrics.products_with_support], ['RECORDED ENGAGEMENT', data.overview.metrics.engaged_products],
