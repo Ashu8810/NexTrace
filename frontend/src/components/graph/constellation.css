@@ -1057,12 +1057,26 @@ html.dark .graph-warning {
     gap: 10px;
   }
   .constellation-canvas {
-    height: 560px;
-    min-height: 450px;
+    height: 460px;
+    min-height: 380px;
+  }
+  .star-label {
+    max-width: 165px;
+    min-width: 88px;
+    padding: 4px 8px;
+  }
+  .star-label > span {
+    font-size: calc(10px * var(--label-scale, 1));
+  }
+  .focal-star .star-label {
+    max-width: 195px;
+    padding: 5px 10px;
   }
   .constellation-presentation-note {
     font-size: 9px;
-    width: 210px;
+    max-width: calc(100% - 110px);
+    left: 12px;
+    bottom: 10px;
   }
   .graph-inspector-mobile {
     position: fixed;

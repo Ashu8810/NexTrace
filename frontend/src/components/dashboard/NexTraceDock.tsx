@@ -37,7 +37,17 @@ export function NexTraceDock() {
     } catch {
       // ignore storage errors
     }
+    window.dispatchEvent(new CustomEvent('nextrace-theme-change', { detail: isDark }))
   }, [isDark])
+
+  useEffect(() => {
+    const sync = (event: Event) => {
+      const next = (event as CustomEvent<boolean>).detail
+      if (typeof next === 'boolean') setIsDark(next)
+    }
+    window.addEventListener('nextrace-theme-change', sync)
+    return () => window.removeEventListener('nextrace-theme-change', sync)
+  }, [])
 
   // Real NexTrace core navigation items
   const navItems = [

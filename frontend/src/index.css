@@ -773,11 +773,25 @@ kbd {
 .panel-heading > .text-link {
   flex-shrink: 0;
 }
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .table-scroll {
+  display: block;
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #494050 transparent;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.accounts-panel {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 table {
   border-collapse: collapse;
@@ -2688,5 +2702,57 @@ html.dark .map-controls button {
   background: #1f1f29 !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   color: #f8fafc !important;
+}
+
+/* Responsive table & layout refinements for Tablet and Mobile */
+@media (max-width: 900px) {
+  .accounts-panel .company-table {
+    min-width: 0 !important;
+  }
+  .accounts-panel .company-table th:nth-child(3),
+  .accounts-panel .company-table td:nth-child(3) {
+    display: none;
+  }
+  .accounts-panel .company-table th,
+  .accounts-panel .company-table td {
+    padding: 14px 12px !important;
+  }
+  .accounts-panel .company-link {
+    min-width: 0 !important;
+  }
+}
+@media (max-width: 640px) {
+  .accounts-panel .company-table th:nth-child(2),
+  .accounts-panel .company-table td:nth-child(2),
+  .accounts-panel .company-table th:nth-child(5),
+  .accounts-panel .company-table td:nth-child(5) {
+    display: none;
+  }
+  .company-table th:first-child,
+  .company-table td:first-child {
+    padding-left: 16px !important;
+  }
+  .company-link strong {
+    max-width: 165px;
+  }
+  .accounts-toolbar {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+  .account-search-form {
+    flex-direction: column;
+    padding: 0 16px 18px;
+  }
+  .account-search-form .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .pagination {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+  .overview-aside {
+    grid-template-columns: 1fr;
+  }
 }
 

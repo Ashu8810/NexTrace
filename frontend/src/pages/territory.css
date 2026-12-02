@@ -174,8 +174,11 @@
   color: #94a3b8;
 }
 .territory-stat > span {
+  display: block;
+  padding-right: 26px;
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.35;
   letter-spacing: 0.04em;
   color: #64748b;
   text-transform: uppercase;
@@ -653,17 +656,39 @@
   }
 }
 @media (max-width: 600px) {
+  .territory-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
   .territory-header h1 {
     font-size: 24px;
+  }
+  .territory-control-top {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .territory-reference {
+    width: 100%;
+    gap: 8px;
+  }
+  .territory-reference label {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .territory-reference input {
+    width: 100%;
   }
   .territory-filters {
     grid-template-columns: 1fr 1fr;
   }
   .territory-control-panel {
-    padding: 14px;
+    padding: 16px;
   }
-  .territory-reference {
-    gap: 8px;
+  .territory-cards {
+    gap: 12px;
   }
   .territory-stat {
     padding: 16px;
@@ -679,6 +704,11 @@
     grid-template-columns: 1fr 1fr;
   }
   .territory-region-facts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .territory-filters {
     grid-template-columns: 1fr;
   }
 }
