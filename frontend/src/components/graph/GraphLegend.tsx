@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, RefreshCw, X } from 'lucide-react'
+import { ChevronDown, Filter, RefreshCw, X } from 'lucide-react'
 import type { GraphMetadata } from '../../api/graphTypes'
 import type { GraphQuery } from '../../api/knowledgeGraph'
 import {
@@ -49,21 +49,56 @@ export function GraphLegend({
   return (
     <aside className="graph-legend" aria-label="Legend and filters">
       <div className="graph-panel-heading">
-        <h3>Legend & Filters</h3>
+        <h3>
+          <Filter size={13} /> FILTERS &amp; TOGGLES
+        </h3>
         <button
           className="graph-icon-button"
           onClick={close}
           aria-label="Collapse legend and filters"
         >
-          <X size={15} />
+          <X size={14} />
         </button>
       </div>
-      <p className="graph-small">
-        Available counts describe the permitted account projection, before view
-        filters.
-      </p>
       <div className="graph-key-heading">
-        <h4>Entity key</h4>
+        <h4>Edges Display</h4>
+        <button onClick={() => change(GRAPH_PARAMS.relationship_natures, [])}>
+          All natures
+        </button>
+      </div>
+      <div className="edge-toggle-pills">
+        {Object.entries(NATURE_VISUALS).map(([nature, visual]) => {
+          const checked =
+            !query.relationship_natures?.length ||
+            query.relationship_natures.includes(nature)
+          return (
+            <label
+              className={`edge-toggle-pill ${checked ? 'active' : ''}`}
+              key={nature}
+              style={{ '--pill-color': visual.color } as React.CSSProperties}
+            >
+              <input
+                className="sr-only"
+                type="checkbox"
+                aria-label={`Show ${visual.label.toLowerCase()} relationships`}
+                checked={checked}
+                onChange={() =>
+                  toggle(
+                    GRAPH_PARAMS.relationship_natures,
+                    query.relationship_natures,
+                    Object.keys(NATURE_VISUALS),
+                    nature,
+                  )
+                }
+              />
+              <span className="edge-toggle-dot" />
+              <span>{visual.label}</span>
+            </label>
+          )
+        })}
+      </div>
+      <div className="graph-key-heading">
+        <h4>Entity Types</h4>
         <button onClick={() => change(GRAPH_PARAMS.node_types, [])}>
           All types
         </button>
@@ -94,9 +129,7 @@ export function GraphLegend({
                   )
                 }
               />
-              <span className="legend-star" style={{ color: visual.color }}>
-                ✦
-              </span>
+              <span className="legend-star" style={{ color: visual.color }} />
               <Icon size={12} style={{ color: visual.color }} />
               <span>{type.label}</span>
               <strong>{type.available_count}</strong>
@@ -104,45 +137,10 @@ export function GraphLegend({
           )
         })}
       </div>
-      <div className="graph-key-heading">
-        <h4>Relationship key</h4>
-        <button onClick={() => change(GRAPH_PARAMS.relationship_natures, [])}>
-          All natures
-        </button>
-      </div>
-      {Object.entries(NATURE_VISUALS).map(([nature, visual]) => (
-        <label className="relationship-key" key={nature}>
-          <input
-            type="checkbox"
-            aria-label={`Show ${visual.label.toLowerCase()} relationships`}
-            checked={
-              !query.relationship_natures?.length ||
-              query.relationship_natures.includes(nature)
-            }
-            onChange={() =>
-              toggle(
-                GRAPH_PARAMS.relationship_natures,
-                query.relationship_natures,
-                Object.keys(NATURE_VISUALS),
-                nature,
-              )
-            }
-          />
-          <svg width="48" height="14" aria-hidden="true">
-            <path
-              d="M1 7H42"
-              stroke={visual.color}
-              strokeWidth="1.5"
-              strokeDasharray={visual.dash}
-            />
-            <path d="M38 3L44 7L38 11" stroke={visual.color} fill="none" />
-          </svg>
-          <span>{visual.label}</span>
-        </label>
-      ))}
-      <small className="graph-small">
-        Arrowhead = actual stored direction.
-      </small>
+      <p className="graph-small">
+        Counts show permitted account projection before filters; arrows match
+        stored direction.
+      </p>
       <details className="graph-filter-details">
         <summary>
           Exact relationship types <ChevronDown size={12} />

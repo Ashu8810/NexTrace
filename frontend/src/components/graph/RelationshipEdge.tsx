@@ -50,9 +50,9 @@ export const RelationshipEdge = memo(function RelationshipEdge({
         interactionWidth={18}
         style={{
           stroke: visual.color,
-          strokeWidth: selected ? 2.4 : hovered ? 1.9 : 1.25,
+          strokeWidth: selected ? 2.5 : hovered ? 2.0 : 1.35,
           strokeDasharray: visual.dash,
-          opacity: data.dimmed ? 0.14 : selected || hovered ? 0.96 : 0.34,
+          opacity: data.dimmed ? 0.14 : selected || hovered ? 0.98 : 0.48,
         }}
       />
       {(selected || hovered || data.showLabels) && (

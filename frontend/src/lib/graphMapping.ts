@@ -36,9 +36,9 @@ export function entityVisual(kind: string) {
   return visuals[kind] ?? { color: 'var(--nx-kind-records, #64748b)', icon: CircleHelp }
 }
 export const NATURE_VISUALS = {
-  observed: { color: '#0ea5e9', dash: undefined, label: 'Observed' },
-  inferred: { color: '#a855f7', dash: '7 5', label: 'Inferred' },
-  structural: { color: '#64748b', dash: '2 5', label: 'Structural' },
+  observed: { color: '#ea8c3e', dash: undefined, label: 'Observed' },
+  inferred: { color: '#a855f7', dash: '6 5', label: 'Inferred' },
+  structural: { color: '#60a5fa', dash: '2 5', label: 'Structural' },
 }
 // One fallback contract, derived from the backend schema defaults. Responses
 // override these values; they are not duplicated in controls or merge code.

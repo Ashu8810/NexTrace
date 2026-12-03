@@ -3,7 +3,7 @@ import '../geography/geography.css'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import {
-  Orbit,
+  Layers,
   SlidersHorizontal,
   Maximize2,
   Minimize2,
@@ -15,6 +15,10 @@ import {
   List,
   X,
   RotateCcw,
+  Play,
+  Pause,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react'
 import type { ReactFlowInstance, Viewport } from '@xyflow/react'
 import { getGraphMetadata } from '../../api/knowledgeGraph'
@@ -155,10 +159,47 @@ export default function GraphWorkspace({
     )
   const refreshMetadata = () =>
     metadataRequested ? metadataResult.retry() : setMetadataRequested(true)
-  const locate = (id: string) => {
-    const point = flow?.getNode(id)?.position ?? graph.positions[id]
-    if (point) void flow?.setCenter(point.x, point.y, { zoom: 1, duration: 0 })
-  }
+  const locate = useCallback(
+    (id: string) => {
+      const point = flow?.getNode(id)?.position ?? graph.positions[id]
+      if (point) void flow?.setCenter(point.x, point.y, { zoom: 1, duration: 0 })
+    },
+    [flow, graph.positions],
+  )
+  const orderedNodes = useMemo(() => {
+    const nodes = graph.view?.nodes ?? []
+    const rootId = graph.view?.root_node_id
+    return [...nodes].sort((a, b) =>
+      a.id === rootId ? -1 : b.id === rootId ? 1 : a.entity_kind.localeCompare(b.entity_kind) || a.id.localeCompare(b.id),
+    )
+  }, [graph.view])
+  const [playing, setPlaying] = useState(false)
+  const [stepSpeed, setStepSpeed] = useState(1200)
+  const activeStepIndex = useMemo(() => {
+    if (!orderedNodes.length) return 0
+    if (selected?.kind === 'node') {
+      const idx = orderedNodes.findIndex((n) => n.id === selected.id)
+      if (idx >= 0) return idx
+    }
+    return 0
+  }, [orderedNodes, selected])
+  const goToStep = useCallback(
+    (index: number) => {
+      if (!orderedNodes.length) return
+      const safe = ((index % orderedNodes.length) + orderedNodes.length) % orderedNodes.length
+      const target = orderedNodes[safe]
+      if (!target) return
+      select({ kind: 'node', id: target.id })
+    },
+    [orderedNodes, select],
+  )
+  useEffect(() => {
+    if (!playing || !active || orderedNodes.length <= 1) return
+    const timer = window.setInterval(() => {
+      goToStep(activeStepIndex + 1)
+    }, stepSpeed)
+    return () => window.clearInterval(timer)
+  }, [playing, active, orderedNodes.length, activeStepIndex, stepSpeed, goToStep])
   const hits =
     graph.view?.nodes
       .filter((node) =>
@@ -213,29 +254,35 @@ export default function GraphWorkspace({
       <div className="graph-heading">
         <div>
           <div className="graph-eyebrow">
-            <Orbit size={13} /> NEXTRACE / CONNECTED INTELLIGENCE
+            <Layers size={13} /> NEXTRACE / CONNECTED INTELLIGENCE
           </div>
           <h2>Account Constellation</h2>
           <p>
             {graph.view?.nodes.find(
               (node) => node.id === graph.view?.root_node_id,
             )?.label ?? `Account ${companyId}`}{' '}
-            · Explore connected records and their evidence.
+            · Interactive relationship network &amp; scoped evidence.
           </p>
         </div>
-        <button
-          className="button secondary"
-          onClick={() => {
-            setExpanded((value) => !value)
-            setLayoutVersion((value) => value + 1)
-          }}
-          aria-label={
-            expanded ? 'Exit expanded graph' : 'Expand graph workspace'
-          }
-        >
-          {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-          {expanded ? 'Exit expanded view' : 'Expanded view'}
-        </button>
+        <div className="graph-heading-right">
+          <div className="geographic-switch" role="group" aria-label="Knowledge graph view">
+            <button aria-pressed={!geographic} onClick={() => setGeographic(false)}>Constellation View</button>
+            <button aria-pressed={geographic} onClick={() => { setGeographicVisited(true); setGeographic(true) }}>Geographic View</button>
+          </div>
+          <button
+            className="button secondary"
+            onClick={() => {
+              setExpanded((value) => !value)
+              setLayoutVersion((value) => value + 1)
+            }}
+            aria-label={
+              expanded ? 'Exit expanded graph' : 'Expand graph workspace'
+            }
+          >
+            {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+            {expanded ? 'Exit expanded view' : 'Expanded view'}
+          </button>
+        </div>
       </div>
       {(nodeHint || edgeHint) && !linkedSelection && <p role="alert" className="graph-notice">Invalid constellation reference. Use a scoped entity or relationship reference.</p>}
       {active && selected && graph.view && !selectionLoaded && <p role="status" className="graph-notice">The requested record is outside the loaded neighbourhood or current display filters. Its scoped inspector uses the same account and reference. Filters are unchanged; no connecting records have been fabricated.</p>}
@@ -246,8 +293,8 @@ export default function GraphWorkspace({
           aria-expanded={legendOpen}
           aria-label="Toggle legend and filters"
         >
-          <SlidersHorizontal size={15} />
-          Legend & Filters <span>{filterCount(query)}</span>
+          <SlidersHorizontal size={14} />
+          Filters &amp; Toggles <span>{filterCount(query)}</span>
         </button>
         <form
           className="graph-search"
@@ -277,60 +324,18 @@ export default function GraphWorkspace({
             </button>
           )}
         </form>
+        <div className="graph-scoped-pills">
+          <span><strong>{graph.view?.nodes.length ?? '…'}</strong> stars</span>
+          <span><strong>{graph.view?.edges.length ?? '…'}</strong> edges</span>
+          {metadata && <span>{metadata.scope_node_count} scope nodes</span>}
+        </div>
         <div className="graph-tools">
-          <button
-            className="graph-icon-button"
-            aria-label="Zoom in graph"
-            onClick={() => void flow?.zoomIn({ duration: 0 })}
-          >
-            <ZoomIn size={16} />
-          </button>
-          <button
-            className="graph-icon-button"
-            aria-label="Zoom out graph"
-            onClick={() => void flow?.zoomOut({ duration: 0 })}
-          >
-            <ZoomOut size={16} />
-          </button>
-          <button
-            className="graph-icon-button"
-            aria-label="Fit graph to view"
-            onClick={() =>
-              void flow?.fitView({
-                padding: { top: 0.12, right: 0.16, bottom: 0.28, left: 0.16 },
-                maxZoom: 0.95,
-                duration: 0,
-              })
-            }
-          >
-            <Scan size={16} />
-          </button>
-          <button
-            className="graph-icon-button"
-            aria-label="Reset graph layout"
-            onClick={() => {
-              graph.layout()
-              setLayoutVersion((value) => value + 1)
-            }}
-          >
-            <RotateCcw size={15} />
-          </button>
-          <button
-            className="graph-icon-button"
-            aria-label="Reset loaded graph"
-            onClick={() => {
-              graph.retry()
-              select(null)
-            }}
-          >
-            <RefreshCw size={15} />
-          </button>
           <button
             className="graph-tool"
             aria-expanded={recordsOpen}
             onClick={() => setRecordsOpen((value) => !value)}
           >
-            <List size={15} />
+            <List size={14} />
             Loaded records
           </button>
         </div>
@@ -356,37 +361,8 @@ export default function GraphWorkspace({
           )}
         </div>
       )}
-      <div className="graph-scoped-stats">
-        <span>
-          <strong>{graph.view?.nodes.length ?? '…'}</strong> displayed stars
-        </span>
-        <span>
-          <strong>{graph.view?.edges.length ?? '…'}</strong> displayed
-          relationships
-        </span>
-        <span>
-          Permitted account projection:{' '}
-          {metadata
-            ? `${metadata.scope_node_count} nodes / ${metadata.scope_edge_count} relationships`
-            : 'loading…'}
-        </span>
-        <span>{timestamp(asOf)}</span>
-      </div>
-      <div className="geographic-switch" role="group" aria-label="Knowledge graph view"><button aria-pressed={!geographic} onClick={()=>setGeographic(false)}>Constellation View</button><button aria-pressed={geographic} onClick={()=>{setGeographicVisited(true);setGeographic(true)}}>Geographic View</button></div>
       {geographicVisited&&<div hidden={!geographic}><Suspense fallback={<LoadingState message="Opening graph geographic view…"/>}><AccountGeographicView companyId={companyId} asOf={asOf} active={active&&geographic} scope="graph" graph={graph.view||undefined} selectGraph={select} navigate={navigate} registerCancellation={registerGeoCancellation}/></Suspense></div>}
       <div className="graph-content-grid">
-        {legendOpen && metadata && (
-          <GraphLegend
-            metadata={metadata}
-            query={query}
-            change={change}
-            reset={resetFilters}
-            close={() => setLegendOpen(false)}
-            refresh={refreshMetadata}
-            refreshing={metadataRequested && metadataResult.loading}
-            metadataError={metadataResult.error?.message}
-          />
-        )}
         <div className="graph-stage" hidden={geographic}>
           <div className="graph-view-settings">
             <label>
@@ -407,7 +383,7 @@ export default function GraphWorkspace({
               </select>
             </label>
             <label>
-              Response limits
+              Limits
               <select
                 aria-label="Graph response node limit"
                 value={query.max_nodes ?? limits.default_max_nodes}
@@ -444,7 +420,7 @@ export default function GraphWorkspace({
               Show edge labels
             </label>
             {selected && (
-              <button className="graph-reset-link" onClick={() => select(null)}>
+              <button className="graph-reset-link" onClick={() => { setPlaying(false); select(null) }}>
                 Clear selection
               </button>
             )}
@@ -463,30 +439,114 @@ export default function GraphWorkspace({
           ) : (
             graph.view &&
             metadata && (
-              <>
-                {active && (
-                  <ConstellationCanvas
-                    key={graph.key}
-                    view={graph.view}
-                    positions={graph.positions}
-                    metadata={metadata}
-                    selection={selected}
-                    onSelect={select}
-                    onExpand={expandNode}
-                    completed={graph.completed}
-                    expanding={graph.expanding}
-                    labels={labels}
-                    layoutVersion={layoutVersion}
-                    onMoveNode={graph.move}
-                    onFlow={setFlow}
-                    viewport={
-                      viewport?.key === graph.key ? viewport.value : undefined
-                    }
-                    onViewport={(value) =>
-                      setViewport({ key: graph.key, value })
-                    }
-                  />
-                )}
+              <div className="graph-canvas-shell">
+                <div className="graph-stage-canvas">
+                  {legendOpen && metadata && (
+                    <GraphLegend
+                      metadata={metadata}
+                      query={query}
+                      change={change}
+                      reset={resetFilters}
+                      close={() => setLegendOpen(false)}
+                      refresh={refreshMetadata}
+                      refreshing={metadataRequested && metadataResult.loading}
+                      metadataError={metadataResult.error?.message}
+                    />
+                  )}
+                  {active && (
+                    <ConstellationCanvas
+                      key={graph.key}
+                      view={graph.view}
+                      positions={graph.positions}
+                      metadata={metadata}
+                      selection={selected}
+                      onSelect={(next) => { setPlaying(false); select(next) }}
+                      onExpand={expandNode}
+                      completed={graph.completed}
+                      expanding={graph.expanding}
+                      labels={labels}
+                      layoutVersion={layoutVersion}
+                      onMoveNode={graph.move}
+                      onFlow={setFlow}
+                      viewport={
+                        viewport?.key === graph.key ? viewport.value : undefined
+                      }
+                      onViewport={(value) =>
+                        setViewport({ key: graph.key, value })
+                      }
+                    />
+                  )}
+                  <div className="graph-zoom-dock" aria-label="Graph canvas controls">
+                    <button
+                      className="graph-icon-button"
+                      aria-label="Zoom in graph"
+                      onClick={() => void flow?.zoomIn({ duration: 0 })}
+                    >
+                      <ZoomIn size={15} />
+                    </button>
+                    <button
+                      className="graph-icon-button"
+                      aria-label="Zoom out graph"
+                      onClick={() => void flow?.zoomOut({ duration: 0 })}
+                    >
+                      <ZoomOut size={15} />
+                    </button>
+                    <button
+                      className="graph-icon-button"
+                      aria-label="Fit graph to view"
+                      onClick={() =>
+                        void flow?.fitView({
+                          padding: { top: 0.12, right: 0.16, bottom: 0.24, left: 0.16 },
+                          maxZoom: 0.95,
+                          duration: 0,
+                        })
+                      }
+                    >
+                      <Scan size={15} />
+                    </button>
+                    <button
+                      className="graph-icon-button"
+                      aria-label="Reset graph layout"
+                      onClick={() => {
+                        graph.layout()
+                        setLayoutVersion((value) => value + 1)
+                      }}
+                    >
+                      <RotateCcw size={14} />
+                    </button>
+                    <button
+                      className="graph-icon-button"
+                      aria-label="Reset loaded graph"
+                      onClick={() => {
+                        setPlaying(false)
+                        graph.retry()
+                        select(null)
+                      }}
+                    >
+                      <RefreshCw size={14} />
+                    </button>
+                  </div>
+                  {active && selected && graph.view && metadata && (
+                    <GraphInspector
+                      key={`${graph.key}:${selected.kind}:${selected.id}`}
+                      companyId={companyId}
+                      asOf={asOf}
+                      selection={selected}
+                      view={graph.view}
+                      metadata={metadata}
+                      onClose={() => select(null)}
+                      expand={expandNode}
+                      locate={locate}
+                      navigate={navigate}
+                      canLocate={selectionLoaded}
+                      canExpand={
+                        !!selectedNode?.can_expand &&
+                        !graph.completed.includes(selectedNode.id) &&
+                        !graph.expanding
+                      }
+                    />
+                  )}
+                </div>
                 {graph.view.nodes.length === 1 && (
                   <div className="graph-notice">
                     Only the focal company was returned.{' '}
@@ -501,6 +561,61 @@ export default function GraphWorkspace({
                     )}
                   </div>
                 )}
+                <div className="graph-playback-bar" aria-label="Node inspection stepper">
+                  <button
+                    type="button"
+                    className={`graph-play-btn ${playing ? 'playing' : ''}`}
+                    aria-label={playing ? 'Pause star tour' : 'Play star tour'}
+                    onClick={() => {
+                      if (!playing && !selected) goToStep(0)
+                      setPlaying((p) => !p)
+                    }}
+                  >
+                    {playing ? <Pause size={15} /> : <Play size={15} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="graph-step-btn"
+                    aria-label="Previous star"
+                    onClick={() => { setPlaying(false); goToStep(activeStepIndex - 1) }}
+                  >
+                    <ChevronLeft size={13} /> Step
+                  </button>
+                  <button
+                    type="button"
+                    className="graph-step-btn"
+                    aria-label="Next star"
+                    onClick={() => { setPlaying(false); goToStep(activeStepIndex + 1) }}
+                  >
+                    Step <ChevronRight size={13} />
+                  </button>
+                  <label className="graph-speed-control">
+                    <span>SPEED:</span>
+                    <select
+                      aria-label="Step speed"
+                      value={stepSpeed}
+                      onChange={(e) => setStepSpeed(Number(e.target.value))}
+                    >
+                      <option value={800}>0.8s (Fast)</option>
+                      <option value={1200}>1.2s (Normal)</option>
+                      <option value={2200}>2.2s (Slow)</option>
+                    </select>
+                  </label>
+                  <div className="graph-scrubber-wrap">
+                    <span className="graph-scrubber-pill">
+                      STAR #{activeStepIndex + 1} / {orderedNodes.length}
+                    </span>
+                    <input
+                      type="range"
+                      aria-label="Step through loaded stars"
+                      min={0}
+                      max={Math.max(0, orderedNodes.length - 1)}
+                      value={activeStepIndex}
+                      onChange={(e) => { setPlaying(false); goToStep(Number(e.target.value)) }}
+                    />
+                    <span className="graph-scrubber-ref">{timestamp(asOf)}</span>
+                  </div>
+                </div>
                 <div className="graph-response-status">
                   <span>
                     Last response: {last?.returned_node_count} /{' '}
@@ -573,30 +688,10 @@ export default function GraphWorkspace({
                     </button>
                   </div>
                 )}
-              </>
+              </div>
             )
           )}
         </div>
-        {active && selected && graph.view && metadata && (
-          <GraphInspector
-            key={`${graph.key}:${selected.kind}:${selected.id}`}
-            companyId={companyId}
-            asOf={asOf}
-            selection={selected}
-            view={graph.view}
-            metadata={metadata}
-            onClose={() => select(null)}
-            expand={expandNode}
-            locate={locate}
-            navigate={navigate}
-            canLocate={selectionLoaded}
-            canExpand={
-              !!selectedNode?.can_expand &&
-              !graph.completed.includes(selectedNode.id) &&
-              !graph.expanding
-            }
-          />
-        )}
       </div>
       {recordsOpen && graph.view && metadata && (
         <GraphEntityList

@@ -2,22 +2,35 @@
   scroll-margin-top: 96px;
   --graph-border: var(--nx-border, #e2e8f0);
   --graph-muted: var(--nx-text-muted, #64748b);
+  --graph-glass-bg: rgba(255, 255, 255, 0.88);
+  --graph-glass-border: rgba(15, 23, 42, 0.08);
   color: var(--nx-text-body, #1e293b);
   min-width: 0;
+}
+html.dark .graph-workspace {
+  --graph-glass-bg: rgba(19, 20, 29, 0.86);
+  --graph-glass-border: rgba(255, 255, 255, 0.11);
 }
 .graph-workspace button:focus-visible,
 .graph-workspace input:focus-visible,
 .graph-workspace select:focus-visible,
 .graph-workspace summary:focus-visible {
-  outline: 2px solid #ff5a27;
+  outline: 2px solid #8b5cf6;
   outline-offset: 2px;
 }
 .graph-heading {
   display: flex;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.graph-heading-right {
+  display: flex;
   align-items: center;
-  margin-bottom: 20px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 .graph-eyebrow {
   display: flex;
@@ -33,7 +46,7 @@
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin: 6px 0;
+  margin: 4px 0;
   color: var(--nx-text, #0f172a);
 }
 .graph-heading p {
@@ -45,9 +58,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 14px 18px;
+  padding: 12px 16px;
   border: 1px solid var(--graph-border);
-  border-radius: 20px 20px 0 0;
+  border-radius: 18px 18px 0 0;
   background: var(--nx-surface, #ffffff);
 }
 .graph-tool,
@@ -60,7 +73,7 @@
   background: var(--nx-surface-alt, #f8fafc);
   color: var(--nx-text-body, #334155);
   border-radius: 9999px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   font-size: 12px;
   font-weight: 600;
   min-height: 34px;
@@ -71,21 +84,40 @@
 .graph-tool:hover,
 .graph-icon-button:hover {
   color: var(--nx-text, #0f172a);
-  border-color: #ff5a27;
+  border-color: #8b5cf6;
   background: var(--nx-btn-hover, #f1f5f9);
 }
 .graph-icon-button {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   flex-shrink: 0;
+  border-radius: 10px;
 }
 .graph-tool > span {
-  color: #ff5a27;
+  color: #a78bfa;
   font-size: 11px;
   padding: 2px 7px;
-  background: rgba(255, 90, 39, 0.12);
+  background: rgba(139, 92, 246, 0.14);
   border-radius: 9999px;
+}
+.graph-scoped-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--graph-muted);
+}
+.graph-scoped-pills > span {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--nx-surface-alt, #f8fafc);
+  border: 1px solid var(--graph-border);
+}
+.graph-scoped-pills strong {
+  color: var(--nx-text, #0f172a);
+  font-weight: 700;
 }
 .graph-tools {
   margin-left: auto;
@@ -100,10 +132,10 @@
   border: 1px solid var(--nx-border-input, #e2e8f0);
   background: var(--nx-surface-alt, #f8fafc);
   border-radius: 9999px;
-  padding: 7px 14px;
-  min-width: 190px;
+  padding: 6px 14px;
+  min-width: 180px;
   flex: 1;
-  max-width: 300px;
+  max-width: 280px;
   color: var(--graph-muted);
 }
 .graph-search input {
@@ -144,7 +176,7 @@
   cursor: pointer;
 }
 .graph-search-results button:hover {
-  border-color: #ff5a27;
+  border-color: #8b5cf6;
 }
 .graph-search-results small {
   display: block;
@@ -152,276 +184,325 @@
   margin-top: 4px;
   font-size: 10px;
 }
-.graph-scoped-stats {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px 20px;
-  font-size: 12px;
-  line-height: 1.6;
-  padding: 12px 18px;
+
+/* Studio Canvas Container: full-bleed stage with floating glassmorphic HUD */
+.graph-content-grid {
+  position: relative;
+  display: block;
   border: 1px solid var(--graph-border);
   border-top: 0;
-  border-radius: 0 0 20px 20px;
-  background: var(--nx-surface, #ffffff);
-  color: var(--graph-muted);
-  margin-bottom: 14px;
-}
-.graph-scoped-stats strong {
-  color: var(--nx-text, #0f172a);
-  font-size: 14px;
-  font-weight: 700;
-}
-.graph-scoped-stats > span:last-child {
-  margin-left: auto;
-  font-size: 11px;
-}
-.graph-content-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  border: 1px solid var(--graph-border);
-  border-radius: 24px;
+  border-radius: 0 0 22px 22px;
   overflow: hidden;
-  background: var(--nx-surface, #ffffff);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: #f4f6fa;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
 }
-.graph-content-grid:has(> .graph-legend) {
-  grid-template-columns: 248px minmax(0, 1fr);
-}
-.graph-content-grid:has(> .graph-inspector) {
-  grid-template-columns: minmax(0, 1fr) 316px;
-}
-.graph-content-grid:has(> .graph-legend):has(> .graph-inspector) {
-  grid-template-columns: 240px minmax(0, 1fr) 310px;
+html.dark .graph-content-grid {
+  background: #0d0e15;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 .graph-stage {
   min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
+.graph-canvas-shell {
+  position: relative;
+  width: 100%;
+}
+.graph-stage-canvas {
+  position: relative;
+  width: 100%;
+}
 .graph-view-settings {
   display: flex;
-  gap: 14px 18px;
+  gap: 12px 16px;
   align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
   font-size: 12px;
-  padding: 12px 18px;
+  padding: 10px 18px;
   background: var(--nx-surface, #ffffff);
   border-bottom: 1px solid var(--graph-border);
   color: var(--nx-text-body, #334155);
-  min-height: 52px;
+  min-height: 46px;
 }
 .graph-view-settings label {
   display: flex;
-  gap: 8px;
+  gap: 7px;
   align-items: center;
   font-weight: 500;
 }
 .graph-workspace select {
-  font-size: 12px;
+  font-size: 11px;
   background: var(--nx-surface-alt, #f8fafc);
   border: 1px solid var(--nx-border-input, #e2e8f0);
   color: var(--nx-text, #0f172a);
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 10px;
   min-width: 0;
 }
 .graph-workspace input[type='checkbox'] {
-  accent-color: #ff5a27;
+  accent-color: #8b5cf6;
   width: 14px;
   height: 14px;
   flex-shrink: 0;
   cursor: pointer;
 }
+
 .constellation-canvas {
   position: relative;
   width: 100%;
-  height: 640px;
+  height: 670px;
   min-height: 480px;
-  background-color: #f8fafc;
+  background-color: #f4f6fa;
   background-image:
-    radial-gradient(ellipse at 50% 48%, rgba(255, 90, 39, 0.04) 0, transparent 58%),
+    radial-gradient(ellipse at 52% 48%, rgba(139, 92, 246, 0.06) 0, transparent 55%),
+    radial-gradient(ellipse at 70% 35%, rgba(234, 140, 62, 0.05) 0, transparent 48%),
     radial-gradient(#cbd5e1 1px, transparent 1.2px);
-  background-size: 100% 100%, 28px 28px;
-  background-position: 0 0, 14px 14px;
+  background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 html.dark .constellation-canvas {
-  background-color: #0b0d14;
+  background-color: #0d0e15;
   background-image:
-    radial-gradient(ellipse at 50% 48%, rgba(255, 90, 39, 0.06) 0, rgba(11, 13, 20, 0) 60%),
-    radial-gradient(rgba(148, 163, 184, 0.22) 0.9px, transparent 1.1px),
-    radial-gradient(rgba(255, 255, 255, 0.14) 0.7px, transparent 1px);
-  background-size: 100% 100%, 44px 44px, 113px 127px;
-  background-position: 0 0, 10px 16px, 52px 39px;
+    radial-gradient(ellipse at 55% 48%, rgba(234, 140, 62, 0.07) 0, transparent 50%),
+    radial-gradient(ellipse at 25% 60%, rgba(139, 92, 246, 0.07) 0, transparent 52%),
+    radial-gradient(rgba(148, 163, 184, 0.18) 0.9px, transparent 1.1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px;
 }
 .constellation-canvas .react-flow {
   background: transparent !important;
 }
 .constellation-canvas-caption {
   position: absolute;
-  top: 16px;
-  left: 18px;
+  top: 14px;
+  right: 18px;
   pointer-events: none;
   z-index: 4;
+  text-align: right;
   color: var(--nx-text-muted, #64748b);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 .constellation-canvas-caption span {
   display: block;
   color: var(--nx-text-soft, #94a3b8);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.1em;
 }
 .constellation-presentation-note {
   position: absolute;
   bottom: 14px;
-  left: 18px;
+  right: 16px;
   z-index: 4;
   pointer-events: none;
   color: var(--nx-text-muted, #64748b);
-  font-size: 11px;
-  max-width: 310px;
-  background: rgba(255, 255, 255, 0.8);
-  padding: 5px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--nx-border-input, #e2e8f0);
-  backdrop-filter: blur(6px);
-}
-html.dark .constellation-presentation-note {
-  background: rgba(17, 19, 28, 0.78);
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  font-size: 10px;
+  max-width: 280px;
+  text-align: right;
+  opacity: 0.8;
 }
 .constellation-canvas .react-flow__attribution {
-  background: rgba(255, 255, 255, 0.8);
-  font-size: 9px;
-  color: #64748b;
-  padding: 2px 6px;
-  border-radius: 6px 0 0 0;
+  display: none;
 }
-html.dark .constellation-canvas .react-flow__attribution {
-  background: rgba(11, 13, 20, 0.85);
-  color: #64748b;
+
+/* Floating Bottom-Left Zoom & Fit Pill Dock (inside canvas stage above playback bar) */
+.graph-zoom-dock {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--graph-glass-bg);
+  border: 1px solid var(--graph-glass-border);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
+
+/* Glowing 3D Orb & Diamond Crystal Nodes */
 .constellation-canvas .react-flow__node-star {
   background: transparent;
   border: none;
   padding: 0;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
 }
 .constellation-canvas .react-flow__node-star:has(.focal-star) {
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
 }
 .constellation-canvas .react-flow__node:focus-visible {
-  outline: 2px solid #ff5a27;
+  outline: 2px solid #8b5cf6;
   outline-offset: 6px;
 }
 .constellation-star {
   position: relative;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  transition: opacity 0.14s ease, transform 0.14s ease;
+  width: 56px;
+  height: 56px;
+  transition: opacity 0.16s ease, transform 0.16s ease;
   cursor: pointer;
 }
 .constellation-star:hover {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 .constellation-star.focal-star {
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
 }
-.star-core {
+
+/* 3D Glossy Orb & Rotated Crystal Diamond */
+.node-gem {
+  position: relative;
+  display: block;
+  z-index: 2;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.node-orb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    color-mix(in srgb, currentColor 82%, #ffffff) 22%,
+    currentColor 58%,
+    color-mix(in srgb, currentColor 55%, #020617) 100%
+  );
+  box-shadow:
+    0 0 18px color-mix(in srgb, currentColor 55%, transparent),
+    0 4px 10px rgba(0, 0, 0, 0.28),
+    inset -3px -4px 8px rgba(0, 0, 0, 0.35);
+}
+.node-diamond {
   width: 24px;
   height: 24px;
-  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14));
+  border-radius: 6px;
+  transform: rotate(45deg);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, currentColor 35%, #ffffff) 0%,
+    currentColor 55%,
+    color-mix(in srgb, currentColor 65%, #020617) 100%
+  );
+  box-shadow:
+    0 0 20px color-mix(in srgb, currentColor 62%, transparent),
+    0 4px 12px rgba(0, 0, 0, 0.32),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.55);
 }
-html.dark .star-core {
-  filter: drop-shadow(0 0 8px currentColor);
+.focal-star .node-diamond {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  box-shadow:
+    0 0 28px color-mix(in srgb, currentColor 80%, transparent),
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 4px rgba(255, 255, 255, 0.7);
 }
-.focal-star .star-core {
-  width: 40px;
-  height: 40px;
-  filter: drop-shadow(0 4px 12px rgba(255, 90, 39, 0.35));
-}
-html.dark .focal-star .star-core {
-  filter: drop-shadow(0 0 14px rgba(255, 107, 61, 0.65));
-}
-.star-halo {
+.node-gem-specular {
   position: absolute;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.12;
+  top: 4px;
+  left: 5px;
+  width: 8px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.6);
+  transform: rotate(-28deg);
   pointer-events: none;
 }
-html.dark .star-halo {
-  opacity: 0.14;
-  box-shadow: 0 0 18px 4px currentColor;
+.node-diamond .node-gem-specular {
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  transform: none;
+}
+
+/* Concentric Outer Hairline Halo Ring (from reference screenshot) */
+.star-halo {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, currentColor 14%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
 }
 .focal-star .star-halo {
-  width: 58px;
-  height: 58px;
-  opacity: 0.16;
+  width: 54px;
+  height: 54px;
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, currentColor 62%, transparent);
 }
 .star-selection-ring {
   position: absolute;
-  inset: 2px;
+  inset: -2px;
   border-radius: 50%;
-  border: 2px solid #ff5a27;
+  border: 2px solid #a855f7;
   opacity: 0;
   pointer-events: none;
-}
-.star-selected .star-selection-ring,
-.constellation-star:hover .star-selection-ring {
-  opacity: 0.9;
+  transition: opacity 0.15s ease;
 }
 .constellation-star:hover .star-selection-ring {
+  opacity: 0.7;
   border-style: dashed;
 }
 .star-selected .star-selection-ring {
+  opacity: 1;
   border-style: solid !important;
-  box-shadow: 0 0 0 5px rgba(255, 90, 39, 0.14);
+  box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.2);
 }
 .star-dimmed {
-  opacity: 0.3;
+  opacity: 0.24;
 }
+
+/* Crisp Typography Below Nodes */
 .star-label {
   position: absolute;
   top: calc(100% + 4px);
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  min-width: 112px;
-  max-width: 224px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
-  backdrop-filter: blur(8px);
+  min-width: 96px;
+  max-width: 210px;
+  padding: 3px 8px;
+  border-radius: 8px;
   text-align: center;
   color: #0f172a;
   pointer-events: none;
+  text-shadow:
+    0 1px 4px rgba(255, 255, 255, 0.95),
+    0 0 10px rgba(255, 255, 255, 0.95);
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 html.dark .star-label {
-  background: rgba(20, 23, 33, 0.92);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
   color: #f8fafc;
+  text-shadow:
+    0 1px 6px rgba(10, 11, 18, 0.96),
+    0 0 12px rgba(10, 11, 18, 0.98);
+}
+.constellation-star:hover .star-label,
+.star-selected .star-label {
+  background: var(--graph-glass-bg);
+  border: 1px solid var(--graph-glass-border);
+  backdrop-filter: blur(10px);
+  text-shadow: none;
 }
 .star-selected .star-label {
-  border-color: #ff5a27;
+  border-color: #a855f7;
 }
 .star-label > span {
   display: -webkit-box;
@@ -429,7 +510,7 @@ html.dark .star-label {
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: calc(11.5px * var(--label-scale, 1));
-  line-height: 1.35;
+  line-height: 1.32;
   font-weight: 600;
   overflow-wrap: break-word;
 }
@@ -438,46 +519,39 @@ html.dark .star-label {
   gap: 4px;
   justify-content: center;
   align-items: center;
-  margin-top: 3px;
+  margin-top: 2px;
   font-size: calc(9px * var(--label-scale, 1));
   color: #64748b;
-  line-height: 1.3;
+  line-height: 1.25;
   font-weight: 500;
 }
 html.dark .star-label small {
   color: #94a3b8;
 }
 .star-label small > svg {
-  width: calc(10px * var(--label-scale, 1));
-  height: calc(10px * var(--label-scale, 1));
+  width: calc(9.5px * var(--label-scale, 1));
+  height: calc(9.5px * var(--label-scale, 1));
   color: currentColor;
   flex-shrink: 0;
 }
 .focal-star .star-label {
-  max-width: 268px;
-  padding: 8px 14px;
-  border-color: rgba(255, 90, 39, 0.45);
+  max-width: 245px;
 }
 .focal-star .star-label > span {
-  font-size: calc(13px * var(--label-scale, 1));
+  font-size: calc(12.5px * var(--label-scale, 1));
   font-weight: 700;
-  color: #0f172a;
-  -webkit-line-clamp: 3;
-}
-html.dark .focal-star .star-label > span {
-  color: #f8fafc;
 }
 .focal-star .star-label small {
   color: #ff5a27;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 .star-expand {
   position: absolute;
-  right: -6px;
+  right: -4px;
   top: -2px;
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   border: 1px solid var(--nx-border-input, #cbd5e1);
   border-radius: 50%;
   background: var(--nx-surface, #ffffff);
@@ -488,11 +562,11 @@ html.dark .focal-star .star-label > span {
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  z-index: 4;
 }
 .star-expand:hover {
-  border-color: #ff5a27;
-  color: #ff5a27;
+  border-color: #a855f7;
+  color: #a855f7;
 }
 .constellation-star .react-flow__handle {
   opacity: 0;
@@ -508,18 +582,18 @@ html.dark .focal-star .star-label > span {
 }
 .star-caution {
   position: absolute;
-  left: -4px;
+  left: -2px;
   top: -2px;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: #fef3c7;
   border: 1px solid #f59e0b;
   color: #b45309;
-  font-size: 10px;
+  font-size: 9px;
   display: grid;
   place-items: center;
-  line-height: 1;
+  z-index: 4;
 }
 html.dark .star-caution {
   background: #2b2110;
@@ -528,25 +602,19 @@ html.dark .star-caution {
 }
 .relationship-label {
   position: absolute;
-  background: rgba(255, 255, 255, 0.94);
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
+  background: var(--graph-glass-bg);
+  color: var(--nx-text, #0f172a);
+  border: 1px solid var(--graph-glass-border);
   border-radius: 9999px;
   padding: 4px 10px;
   font-size: 10px;
   font-weight: 600;
   pointer-events: all;
-  max-width: 230px;
+  max-width: 220px;
   text-align: center;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(8px);
   cursor: pointer;
-}
-html.dark .relationship-label {
-  background: rgba(24, 24, 32, 0.94);
-  color: #f8fafc;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 .relationship-caution {
   color: #d97706;
@@ -555,17 +623,27 @@ html.dark .relationship-caution {
   color: #fbbf24;
 }
 .constellation-canvas .react-flow__edge:focus-visible {
-  outline: 1.5px dashed #ff5a27;
+  outline: 1.5px dashed #8b5cf6;
 }
+
+/* Floating Glassmorphic Left Filters & Toggles Panel */
 .graph-legend {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  bottom: 66px;
+  width: 264px;
+  z-index: 14;
   min-width: 0;
-  max-height: 920px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
-  padding: 18px;
-  background: var(--nx-surface, #ffffff);
-  border-right: 1px solid var(--graph-border);
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--graph-glass-bg);
+  border: 1px solid var(--graph-glass-border);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
   font-size: 12px;
   color: var(--nx-text-body, #1e293b);
 }
@@ -574,50 +652,95 @@ html.dark .relationship-caution {
   gap: 10px;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--graph-border);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--graph-glass-border);
   margin-bottom: 12px;
 }
 .graph-panel-heading h3 {
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--nx-text, #0f172a);
+}
+.graph-panel-heading h3 > svg {
+  color: #a855f7;
 }
 .graph-small {
   font-size: 11px;
   color: var(--graph-muted);
-  line-height: 1.65;
+  line-height: 1.55;
   overflow-wrap: anywhere;
+  margin-top: 8px;
 }
 .graph-key-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 18px 0 8px;
+  margin: 14px 0 8px;
 }
 .graph-key-heading h4 {
-  text-transform: uppercase;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--graph-muted);
-  letter-spacing: 0.06em;
 }
 .graph-key-heading button,
 .graph-reset-link {
   background: none;
   border: none;
-  color: #ff5a27;
+  color: #a855f7;
   font-size: 11px;
   font-weight: 600;
-  padding: 4px 6px;
+  padding: 2px 6px;
   cursor: pointer;
 }
+
+/* Edges Display Toggle Pills (Imports / Co-change style) */
+.edge-toggle-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.edge-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--graph-glass-border);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--graph-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.edge-toggle-pill.active {
+  border-color: color-mix(in srgb, var(--pill-color, #a855f7) 65%, transparent);
+  background: color-mix(in srgb, var(--pill-color, #a855f7) 16%, transparent);
+  color: var(--nx-text, #0f172a);
+}
+.edge-toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pill-color, #a855f7);
+  opacity: 0.4;
+}
+.edge-toggle-pill.active .edge-toggle-dot {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--pill-color, #a855f7);
+}
+
 .entity-key label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 30px;
+  gap: 7px;
+  min-height: 28px;
   font-size: 11px;
   line-height: 1.3;
   color: var(--nx-text-body, #334155);
@@ -634,42 +757,38 @@ html.dark .relationship-caution {
   font-variant-numeric: tabular-nums;
 }
 .legend-star {
-  font-size: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  flex-shrink: 0;
 }
 .key-zero {
-  opacity: 0.55;
-}
-.relationship-key {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 30px;
-  font-size: 11px;
-  color: var(--nx-text-body, #334155);
-  cursor: pointer;
+  opacity: 0.5;
 }
 .graph-filter-details {
-  border-top: 1px solid var(--graph-border);
-  margin-top: 14px;
-  padding-top: 12px;
+  border-top: 1px solid var(--graph-glass-border);
+  margin-top: 12px;
+  padding-top: 10px;
 }
 .graph-filter-details summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--nx-text, #0f172a);
   cursor: pointer;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 .graph-filter-details ul {
   padding-left: 16px;
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 11px;
   color: var(--graph-muted);
-  line-height: 1.7;
+  line-height: 1.65;
   list-style: disc;
 }
 .graph-type-check {
@@ -677,8 +796,8 @@ html.dark .relationship-caution {
   align-items: flex-start;
   gap: 7px;
   font-size: 11px;
-  padding: 7px 0;
-  line-height: 1.45;
+  padding: 6px 0;
+  line-height: 1.4;
   color: var(--nx-text-body, #334155);
   cursor: pointer;
 }
@@ -689,26 +808,202 @@ html.dark .relationship-caution {
 }
 .graph-select-label {
   display: grid;
-  gap: 6px;
+  gap: 5px;
   color: var(--graph-muted);
   font-size: 11px;
   font-weight: 600;
-  margin: 12px 0;
+  margin: 10px 0;
 }
 .graph-select-label select {
   width: 100%;
-  min-height: 34px;
+  min-height: 32px;
 }
 .graph-legend-actions {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 14px;
+  padding-top: 12px;
 }
 .graph-legend-actions .button {
   font-size: 11px;
+  min-height: 32px;
+}
+
+/* Floating Glassmorphic Right Entity Inspector */
+.graph-inspector {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  bottom: 14px;
+  width: 312px;
+  z-index: 14;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--graph-glass-bg);
+  border: 1px solid var(--graph-glass-border);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  color: var(--nx-text-body, #334155);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.graph-inspector .graph-panel-heading {
+  align-items: flex-start;
+  position: sticky;
+  top: -18px;
+  z-index: 4;
+  background: var(--graph-glass-bg);
+  backdrop-filter: blur(16px);
+  padding-top: 4px;
+}
+.graph-inspector .graph-eyebrow {
+  font-size: 9px;
+  margin-bottom: 4px;
+}
+.graph-inspector-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 12px 0 6px;
+  color: var(--nx-text, #0f172a);
+  overflow-wrap: anywhere;
+}
+.graph-inspector .account-facts {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.graph-inspector .account-facts dd {
+  font-size: 12px;
+  color: var(--nx-text, #0f172a);
+}
+.graph-inspector p,
+.graph-inspector .source-info {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--nx-text-body, #475569);
+  overflow-wrap: anywhere;
+}
+.graph-inspector .source-info small {
+  font-size: 11px;
+  color: var(--graph-muted);
+}
+.graph-inspector h4:not(.graph-inspector-title) {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nx-text, #0f172a);
+  margin: 14px 0 8px;
+}
+.graph-inspector .badge {
+  font-size: 10px;
+}
+.graph-edge-direction {
+  color: var(--nx-text-body, #334155);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--graph-glass-border);
+}
+.graph-edge-direction > span {
+  color: #a855f7;
+  font-weight: 700;
+  margin: 0 4px;
+}
+.graph-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.graph-inspector-actions .button {
+  font-size: 11px;
   min-height: 34px;
 }
+
+/* Bottom Interactive Step-Through & Playback Footer Bar (matching reference) */
+.graph-playback-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 18px;
+  background: var(--nx-surface, #ffffff);
+  border-top: 1px solid var(--graph-border);
+  flex-wrap: wrap;
+}
+.graph-play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.graph-play-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.5);
+}
+.graph-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--nx-border-input, #e2e8f0);
+  background: var(--nx-surface-alt, #f8fafc);
+  color: var(--nx-text, #0f172a);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.graph-step-btn:hover {
+  border-color: #8b5cf6;
+}
+.graph-speed-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--graph-muted);
+}
+.graph-scrubber-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 220px;
+}
+.graph-scrubber-pill {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.graph-scrubber-wrap input[type='range'] {
+  flex: 1;
+  min-width: 80px;
+  accent-color: #a855f7;
+  cursor: pointer;
+}
+.graph-scrubber-ref {
+  font-size: 10.5px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--graph-muted);
+  white-space: nowrap;
+}
+
 .graph-notice {
   color: #9a3412;
   background: #fff7ed;
@@ -741,133 +1036,39 @@ html.dark .graph-notice {
 html.dark .graph-warning {
   color: #fbbf24;
 }
-.graph-response-status {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  padding: 12px 18px;
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--graph-muted);
-  background: var(--nx-surface, #ffffff);
-  border-top: 1px solid var(--graph-border);
-}
-.graph-response-status > span:nth-child(2) {
-  color: #ff5a27;
-  font-weight: 600;
-}
 .graph-selected-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 12px 18px;
   font-size: 12px;
   font-weight: 600;
   color: var(--nx-text, #0f172a);
+  background: var(--nx-surface, #ffffff);
+  border-top: 1px solid var(--graph-border);
+}
+.graph-response-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 10px 18px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--graph-muted);
   background: var(--nx-surface-alt, #f8fafc);
   border-top: 1px solid var(--graph-border);
 }
-.graph-selected-actions > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.graph-selected-actions .button {
-  font-size: 11px;
+.graph-response-status > span:nth-child(2) {
+  color: #a855f7;
+  font-weight: 600;
 }
 .graph-loading {
   min-height: 540px;
   background: var(--nx-surface, #ffffff);
   text-align: center;
   padding-top: 100px;
-}
-.graph-inspector {
-  min-width: 0;
-  padding: 18px;
-  border-left: 1px solid var(--graph-border);
-  background: var(--nx-surface, #ffffff);
-  color: var(--nx-text-body, #334155);
-  max-height: 920px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
-  font-size: 12px;
-  line-height: 1.7;
-}
-.graph-inspector .graph-panel-heading {
-  align-items: flex-start;
-  position: sticky;
-  top: -18px;
-  z-index: 4;
-  background: var(--nx-surface, #ffffff);
-  padding-top: 4px;
-}
-.graph-inspector .graph-eyebrow {
-  font-size: 9px;
-  margin-bottom: 4px;
-}
-.graph-inspector-title {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.45;
-  margin: 14px 0 6px;
-  color: var(--nx-text, #0f172a);
-  overflow-wrap: anywhere;
-}
-.graph-inspector .account-facts {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-.graph-inspector .account-facts dd {
-  font-size: 12px;
-  color: var(--nx-text, #0f172a);
-}
-.graph-inspector p,
-.graph-inspector .source-info {
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--nx-text-body, #475569);
-  overflow-wrap: anywhere;
-}
-.graph-inspector .source-info small {
-  font-size: 11px;
-  color: var(--graph-muted);
-}
-.graph-inspector h4:not(.graph-inspector-title) {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--nx-text, #0f172a);
-  margin: 16px 0 8px;
-}
-.graph-inspector .badge {
-  font-size: 10px;
-}
-.graph-edge-direction {
-  color: var(--nx-text-body, #334155);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--graph-border);
-}
-.graph-edge-direction > span {
-  color: #ff5a27;
-  font-weight: 700;
-  margin: 0 4px;
-}
-.graph-inspector-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.graph-inspector-actions .button {
-  font-size: 11px;
-  min-height: 34px;
-}
-.graph-inspector .feedback {
-  min-height: 200px;
-  padding: 25px 5px;
-}
-.graph-inspector .feedback h3 {
-  font-size: 13px;
 }
 .graph-record-list {
   padding: 20px;
@@ -966,117 +1167,96 @@ html.dark .graph-warning {
   border: 1px solid var(--graph-border);
   border-radius: 24px;
   padding: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 .graph-expanded .constellation-canvas {
   height: calc(100dvh - 280px);
   min-height: 480px;
 }
-.graph-expanded .graph-legend,
-.graph-expanded .graph-inspector {
-  max-height: calc(100dvh - 200px);
-}
-@media (max-width: 1250px) and (min-width: 761px) {
-  .graph-content-grid:has(> .graph-legend):has(> .graph-inspector) {
-    grid-template-columns: minmax(0, 1fr) 290px;
-  }
-  .graph-content-grid:has(> .graph-inspector) > .graph-legend {
-    grid-column: 1/-1;
-    max-height: 280px;
+
+/* Tablet & Mobile stacking (never covers 390px or 768px canvases) */
+@media (max-width: 1023px) {
+  .graph-legend,
+  .graph-inspector {
+    position: static;
+    width: 100%;
+    max-height: 360px;
+    border-radius: 0;
+    border-left: 0;
     border-right: 0;
+    box-shadow: none;
+  }
+  .graph-legend {
     border-bottom: 1px solid var(--graph-border);
   }
-  .graph-content-grid:has(> .graph-inspector) > .graph-stage {
-    grid-column: 1;
+  .graph-inspector {
+    border-top: 1px solid var(--graph-border);
   }
-  .graph-content-grid:has(> .graph-inspector) > .graph-inspector {
-    grid-column: 2;
+  .entity-key {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
   }
 }
 @media (max-width: 760px) {
   .graph-heading {
     align-items: flex-start;
-    flex-wrap: wrap;
   }
   .graph-heading h2 {
     font-size: 21px;
   }
-  .graph-heading > button {
-    font-size: 11px;
-    min-height: 34px;
-  }
-  .graph-content-grid,
-  .graph-content-grid:has(> .graph-legend),
-  .graph-content-grid:has(> .graph-inspector),
-  .graph-content-grid:has(> .graph-legend):has(> .graph-inspector) {
-    display: flex;
-    flex-direction: column;
-  }
-  .graph-stage {
-    width: 100%;
-  }
-  .graph-legend {
-    width: 100%;
-    max-height: 400px;
-    border-right: 0;
-    border-bottom: 1px solid var(--graph-border);
-  }
-  .entity-key {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 14px;
-  }
   .graph-toolbar {
-    padding: 12px;
+    padding: 10px 12px;
     gap: 8px;
   }
   .graph-search {
     max-width: none;
-    flex: 1;
-    min-width: 130px;
+    flex: 1 1 100%;
   }
   .graph-tool {
     font-size: 11px;
     padding: 6px 10px;
   }
   .graph-tools {
-    margin-left: 0;
-    justify-content: space-between;
-    width: 100%;
-  }
-  .graph-scoped-stats {
-    padding: 10px 12px;
-    gap: 5px 16px;
-  }
-  .graph-scoped-stats > span:last-child {
-    margin-left: 0;
-    width: 100%;
+    margin-left: auto;
   }
   .graph-view-settings {
+    justify-content: flex-start;
     padding: 10px 12px;
-    gap: 10px;
+    gap: 8px;
   }
   .constellation-canvas {
-    height: 460px;
-    min-height: 380px;
+    height: 440px;
+    min-height: 360px;
+  }
+  .graph-zoom-dock {
+    left: 10px;
+    bottom: 10px;
   }
   .star-label {
-    max-width: 165px;
-    min-width: 88px;
-    padding: 4px 8px;
+    max-width: 160px;
+    min-width: 82px;
+    padding: 2px 6px;
   }
   .star-label > span {
     font-size: calc(10px * var(--label-scale, 1));
   }
   .focal-star .star-label {
-    max-width: 195px;
-    padding: 5px 10px;
+    max-width: 190px;
   }
   .constellation-presentation-note {
-    font-size: 9px;
-    max-width: calc(100% - 110px);
-    left: 12px;
-    bottom: 10px;
+    display: none;
+  }
+  .graph-playback-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .graph-scrubber-wrap {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  .graph-scrubber-ref {
+    display: none;
   }
   .graph-inspector-mobile {
     position: fixed;
@@ -1098,20 +1278,19 @@ html.dark .graph-warning {
   .graph-record-columns {
     grid-template-columns: 1fr;
   }
-  .graph-selected-actions {
-    flex-wrap: wrap;
-  }
   .graph-expanded {
     inset: 0;
     border-radius: 0;
-    padding: 14px;
+    padding: 12px;
   }
   .graph-expanded .constellation-canvas {
-    height: calc(100dvh - 260px);
-    min-height: 440px;
+    height: calc(100dvh - 280px);
+    min-height: 380px;
   }
-  .graph-expanded .graph-legend {
-    max-height: 330px;
+}
+@media (max-width: 440px) {
+  .entity-key {
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {

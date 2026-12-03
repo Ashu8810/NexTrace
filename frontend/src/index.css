@@ -79,16 +79,16 @@ html.dark {
   --nx-row-hover: #21212c;
   --nx-highlight: rgba(255, 90, 39, 0.08);
   --nx-kind-companies: #ff6b3d;
-  --nx-kind-records: #94a3b8;
-  --nx-kind-contacts: #cbd5e1;
+  --nx-kind-records: #38bdf8;
+  --nx-kind-contacts: #94a3b8;
   --nx-kind-locations: #a5b4fc;
-  --nx-kind-orders: #2dd4bf;
-  --nx-kind-sessions: #818cf8;
+  --nx-kind-orders: #34d399;
+  --nx-kind-sessions: #38bdf8;
   --nx-kind-activity: #f472b6;
   --nx-kind-signals: #fbbf24;
   --nx-kind-requirements: #fb923c;
   --nx-kind-capabilities: #a3e635;
-  --nx-kind-products: #38bdf8;
+  --nx-kind-products: #2dd4bf;
   --nx-kind-categories: #c084fc;
 }
 

@@ -4,6 +4,8 @@ import type { NodeProps } from '@xyflow/react'
 import { entityVisual } from '../../lib/graphMapping'
 import type { StarFlowNode } from './flowTypes'
 
+const DIAMOND_KINDS = new Set(['companies', 'business_signals', 'locations'])
+
 export const StarNode = memo(function StarNode({
   id,
   data,
@@ -11,6 +13,8 @@ export const StarNode = memo(function StarNode({
 }: NodeProps<StarFlowNode>) {
   const visual = entityVisual(data.record.entity_kind)
   const Icon = visual.icon
+  const isDiamond =
+    data.record.is_root || DIAMOND_KINDS.has(data.record.entity_kind)
   return (
     <div
       data-entity-kind={data.record.entity_kind}
@@ -21,13 +25,12 @@ export const StarNode = memo(function StarNode({
       <Handle type="target" position={Position.Top} isConnectable={false} />
       <span className="star-halo" />
       <span className="star-selection-ring" />
-      <svg className="star-core" viewBox="0 0 40 40" aria-hidden="true">
-        <path
-          d="M20 0 L24 14 L40 20 L24 25 L20 40 L15 25 L0 20 L15 14 Z"
-          fill="currentColor"
-        />
-        <circle cx="20" cy="20" r="4" fill="#fff" />
-      </svg>
+      <span
+        className={`node-gem ${isDiamond ? 'node-diamond' : 'node-orb'}`}
+        aria-hidden="true"
+      >
+        <span className="node-gem-specular" />
+      </span>
       {data.record.status &&
         /conflict|inactive|reject/i.test(data.record.status) && (
           <span
@@ -42,7 +45,7 @@ export const StarNode = memo(function StarNode({
       <span className="star-label">
         <span>{data.record.label}</span>
         <small>
-          <Icon size={11} />
+          <Icon size={10} />
           {data.record.is_root ? 'FOCAL COMPANY' : data.typeLabel}
         </small>
       </span>
